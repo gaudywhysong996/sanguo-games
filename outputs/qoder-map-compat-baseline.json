@@ -1,0 +1,1090 @@
+[
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\app.js",
+    "Hash": "33C19B612288345DCC3602CEA21571C7FE9BC17DE0E752547B65062CE72496C7"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\atlas.js",
+    "Hash": "AF01762073656B56BF6E60703BB2A44F181B7B090357CCF23965A2E50A9324DD"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\effects.js",
+    "Hash": "D82A22899F8662BB81ED4B9C7C3328C39C54BB3E1BBF29E67097D2CA310A2C55"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\engine-ai-casting.js",
+    "Hash": "1C38C292769A817E90F8EED192AC62F403D6CEE00AE788B56033932113CACD99"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\engine-ai-officers.js",
+    "Hash": "E1680373CCDD25A0CD04416E500A30DCBC2C1A376C129A9EE8FDA23E0E47C063"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\engine-ai-operations.js",
+    "Hash": "B6EC39A6FDC83DA97C1AF5C8A9AECA493E634360BE1D6D5CFB7B9D6EA4598C1C"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\engine-ai-targeting.js",
+    "Hash": "D2D00EF914A9EF6CDE20342FC49EFAEE8F1B8CCDCBF2CC5E6CE286D68560C74F"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\engine-diplomacy.js",
+    "Hash": "EC453884BA3E0466B346D58378835D27856377CEC600702ECDBCDE00B5ECA811"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\engine-faction-events.js",
+    "Hash": "8F2F065CB31881AD620F1C651D1AA322D4015E22F577F50D010AB78637BCB632"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\engine-roster.js",
+    "Hash": "8622DD337600D2DD3A79F5C1B76611AE8E7763366093C0E68DB33741C7B83B89"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\engine-skill-events.js",
+    "Hash": "D0696533E67F17BB8A42420BFAE92AB3C389BF8C1C515176E9D53681EA6DF6D9"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\engine-supply-transport.js",
+    "Hash": "CDD05C7633B8EDF3FCD56FD7C988EA6ED927662A11078E1D3C19A372B8EBBEAC"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\engine.js",
+    "Hash": "99CD7EE6687D5F1E3F3EDF5972278600EF9FF280C63B8C9C60A082E9A6A721ED"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\hero-appearances.js",
+    "Hash": "33C99818202DCBBC25A181BFDE3D8FE9E9C45F6A04E5BB765E457C5DC5688ED7"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\hero-library-data.js",
+    "Hash": "9198CB2D76737873D8A65ED9710ABFB03BD09A168126F0131E2F8F9A288BAC97"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\hero-library.css",
+    "Hash": "068A90A00F6EFA2DB850508FF2828536AC5998BCD3DCCECC6A173F29C43B2001"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\hero-library.js",
+    "Hash": "4DB34217A4615397619D45BFBBC7D124799745CCD32E168A653361EC0C1F89B8"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\heroes.js",
+    "Hash": "37C6AA45E530A56B95A517FBF41998321F996AEC2D07959F827D0FA29A46C8AA"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\relationships-data.js",
+    "Hash": "6D55C07C3FE836EAED1424C184F1CF2A75F02664919EE5C0191B7B5D626DBA84"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\relationships.js",
+    "Hash": "27653EA83DA8741DF80989C456C989F6D9FB1F481EAF6A8D1710F7E1FBE67824"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\scenario-184.js",
+    "Hash": "6D0FA9BA45710B7C33AA791F343D45863416BC6F461B60834BB559DA8EC8525B"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\scenario-190-preview.js",
+    "Hash": "711290126D06279AA42D005228DE856544596BC5F7C46B55901C198D40F49CA7"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\scenario-190.js",
+    "Hash": "5E6C716833F9A29E586E30CD257656F6D67C0111DBF0B6C56888CE8335C09D99"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\scenario-jiufa-map.js",
+    "Hash": "44FEDA1BFCDE0117044C718C42EF2DEA9D6A17C940735F4FB1E27C666AE1EA43"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\scenario-jiufa.js",
+    "Hash": "FABB9B2C9E1C7EF79B524097D7C670A3CD1C4A34C883306A5D8CD2996AC4A3BC"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\scenario-play.js",
+    "Hash": "143AA429CD960B603E1A2BE43BEEB6846F3F1CC1A0953589967098322E544FB7"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\scenario-preview.js",
+    "Hash": "3CDC45FC6423DF291108D803F5A423DCE118E32020D8FF189DC6DD475F9111C3"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\scenario-war.js",
+    "Hash": "BCB03999A075C06654D01A12F986C6BC9EDCE2030912309433B899AD15B7B6D9"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\skills.js",
+    "Hash": "30824D0B9BF78F80158416E9C526EA3A01332B55AC2526D6F0F9C37913E32CBF"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\style.css",
+    "Hash": "D07DAD66B7797CB2111839731ABCE1F26FBA49C78E35A9C6EB224E29FD662951"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\technologies.js",
+    "Hash": "20E63245354CBFB404B32F90723441444F05E80F3DB7446654F75F13C3B43FDE"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\units.js",
+    "Hash": "051071709F73E26C11C9969B2CEA9CF8455B14EABA36458DF9AFDD667AE35592"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\world-map-art.js",
+    "Hash": "5A257A75BB9229A04DAA01BCB88241DC8DFE2D4D008B3B03015696D4073919E3"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\src\\world-map.js",
+    "Hash": "5C5C36A8F9BD13C64ED58A6055E103F5ACA083ABDC7256D60D77249A2F5B234B"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\browser-source.cjs",
+    "Hash": "DC9D9EC2A9554AC8878B4B170968A31B740A00D445EE1B1D97AC07625A5B29FD"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-ai-alliance.cjs",
+    "Hash": "679FCAB96DC30EA55C0AA12E5871F066A414D8ABA6BDD15FDF02F0FA3E21F998"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-ai-governance.cjs",
+    "Hash": "EEB554D5D5CB399D326776311AA36D1EAE595EE00F25D004BBDC08F2746231C5"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-ai-offense-multiplier.cjs",
+    "Hash": "539D250E416C27570F7D171AF74306BF60832815E6C45A2F52A7317182D7ACAE"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-ai-officer-facts.cjs",
+    "Hash": "DE4EC528717679ECB635D3683E2FEFD36BF1455E099262BDD1B1A1E7FBD525B8"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-ai-officer-priority.cjs",
+    "Hash": "6414CBD4AF485342BCF74FD7A0ED4D13E6DFE7DC8C57C8BB7F2093500CE1D1EA"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-ai-opportunity-strike.cjs",
+    "Hash": "150114F397ED1E363FC03235AE20FE5B1CDDF180C1D3AEF867A351E8D8E719D2"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-ai-stationed.cjs",
+    "Hash": "E002842D1F27BD94B6894F42C61B93D798938BE810C57A9AD53F3DBCB6EA2ADD"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-ai-target-bias.cjs",
+    "Hash": "EB6B857D4EC4558F444B66033B5700E587C90462F30F96F5E4947C593934DE33"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-ai-target-scoring.cjs",
+    "Hash": "F19C28FB19D989CEC4BF88B25C8C5900B8CAB46DD487802E1BBCF79FDF10A776"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-alliance-offers.cjs",
+    "Hash": "BF1AC8F051234FC1138BFE47134F4D7D4E5C224AF2C2ADC38730E32DDA85CA84"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-alliance.cjs",
+    "Hash": "641885C98FFE8BC0F0F6DC15F85DD5C37A81DBC4D9C03C1D20AB1CDDAC95C01C"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-allied-passage.cjs",
+    "Hash": "70B54FB0925E5CE650078E6DCCF4731592BA02E6CD9D1B21C930849CC6C460BA"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-army-strategy.cjs",
+    "Hash": "8D45A185ABAEEBC7E73AA9E2409F1080451DF1CC6CE1823BD425BE064281906E"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-attachments.cjs",
+    "Hash": "7FC53EFE3B422D312375B4E4808B1536A7659A18DDECBBC53EC2ABEF7C4F83B4"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-battle-ui.cjs",
+    "Hash": "87836823DE3664D8E463544DEC3D6724EF7CDBD5E749CAEFAF62FD35E1424849"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-camp-grain.cjs",
+    "Hash": "EF94B207ED4EF6950509940D90FA5EB6162955AC3FD9C2210D8FED978F742862"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-camp-wounded.cjs",
+    "Hash": "3AC9537065D7C9FF58C7A8DDF91A7C68D01EC6FD8144BCA7E97899FDB0290374"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-city-capacity.cjs",
+    "Hash": "2455D4B8640C6C93F2FDFED74DC024BF1851F4FD5704410DD4B5F5997F9BF72C"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-commerce.cjs",
+    "Hash": "DFE64DA4C05478E011686EFCD8549AE63C8BDC76697D57C592E2519C9F1252A1"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-defeat-return.cjs",
+    "Hash": "929AF782BFBFFE3FC161922C59522DE7B8CB51D49513A52566E0D3D471C9DFB7"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-diplomacy-actions.cjs",
+    "Hash": "1C32BD9D7ACC7A7E45EEAC8E9254387B21B13AA2364CAD654FBE172435166B80"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-effect-catalogue.cjs",
+    "Hash": "C6B4E49E18D1CFC97F0A0AF228EA61B197F9172288A40CE4E4CAB184BE863706"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-engine-modules.cjs",
+    "Hash": "121A057D4FDD8B5345BBBD8F715E3C4C0C9386A48FAEC9EB424106F5FC5D6E2C"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-engine.cjs",
+    "Hash": "DC1F3C2107D66D736355EA4264B2D6595ACCD3F8641E89799C83A9CC9C869EC2"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-extra-effects.cjs",
+    "Hash": "11AEB22C39B75CA3F11F4135EC6F6B29470F2FED734F60730939EA0E53F2CAE3"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-faction-diplomacy.cjs",
+    "Hash": "D61DEC0A184FB2238F06BAC921B1117338661046493E1E1CF38C4598B5FFEA91"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-faction-events-184.cjs",
+    "Hash": "691566427B2180EB8E05E3762CA8B8FA6150E6A4EA9AA716605FF7E63F371BC0"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-faction-exile.cjs",
+    "Hash": "410A620AE01E44CB117A23CFFA1460F5D0C75DE4E223B5943C7DA1E87E5BACAC"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-faction-tech-runtime.cjs",
+    "Hash": "7E6DDD49D5AC977A8E9A7F26104E681B20A2C5C4ED0EF2C3D8929F95387687B4"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-field-cast-ai.cjs",
+    "Hash": "AEB4E60399E39D126BA07AE408946CBF56AC54B612585A8B4C09ED5E56AC6019"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-focus-damage.cjs",
+    "Hash": "545310138FDDC28313B70A0E24040DB85C08BD9A4CD736DA90DDFBAC7192BCC9"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-governor.cjs",
+    "Hash": "A70A1174B581F130CAD7798089D4E141CE6D83DB851E1EADC431D5619DCD89F8"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-han-coalition.cjs",
+    "Hash": "6C844D35A094291387B9BE54B0E8C61B2F4896CD6BC6482D263D8E8C264CE452"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-hero-appearances.cjs",
+    "Hash": "A98C0E9FCDDA352BB306BF5CAAA8FC6BB53C7E6E02E1C8F6C885F53241D8CC9A"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-hero-arrivals.cjs",
+    "Hash": "C6A44A6AFCA19EF5112FA89D93494B550192242BDF103F5E00C22C9BFFF1F64F"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-hero-library.cjs",
+    "Hash": "3DB8250E607F47BFCDC86FD248DAC670B528D2133D79119E82FFCDCA6367CDDB"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-hero-skills.cjs",
+    "Hash": "F38CE0D992DA45E31397D4EB763B8FDCA1792D87E110D9CD32CDAC0FF0F8A9AB"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-injury.cjs",
+    "Hash": "3F36252234395EDE72AA01AFC10B496572D9DF287929B87EBBBE405D9F643D78"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-latest-effects.cjs",
+    "Hash": "836926A67C1C45E4B6E8A25A936574FCCB67012B891042CC4C5EA621261E7EAB"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-liuyan-runtime.cjs",
+    "Hash": "4622D51CFD7658E2776FAD8AB04D2A69CA7197A4162A3D02C6F2B541EAC15C5A"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-money.cjs",
+    "Hash": "C6FFC039E75AD6E0B38A5A7573C7CC1D7F76A24CC08AAE907CE8C4FBFBDBB315"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-multi-road-siege.cjs",
+    "Hash": "EBACADE2C44BA660F4231C83F634D49A41DE3C4C516B7787398733FA26174CBE"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-normal-avoidance.cjs",
+    "Hash": "6AC023C4EA44FD3A9769392BB7FDCA5F1B30C035FCBDF4C22BC214C1E5EB698D"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-observer-mode.cjs",
+    "Hash": "2E999FFCE19C65809A7AE7CAC559D29A25B247F3A1797B0D59C2570254F982D5"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-public-support.cjs",
+    "Hash": "BCCCAF18274D6F344B21E8F24C95720930BE297A51D3E9D6DB5A54064E1CF2B3"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-recruit-officer.cjs",
+    "Hash": "963B8440409D4950C1A45C17E2D6B50F128C4020E4E1AB136E152F399448B65C"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-relationships.cjs",
+    "Hash": "1DD650993EA8C876BD5C1828975152D35233353E185750F96E57FF565F84527A"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-research.cjs",
+    "Hash": "F6EEBA23690467D631A9390ECE0D209893C60FCCEBEED16176327F77BF6D883F"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-ruler-personality.cjs",
+    "Hash": "B491DC57D74B12FFBF77DFE0283CD5761862C07415F6A46285133206A8D65A36"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-scenario-184-deadsky.cjs",
+    "Hash": "7F3288FD417B50E67CD8CE0705E0AC8FA8D7647721EB6A553900975EC9032EBF"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-scenario-184-roster.cjs",
+    "Hash": "C9CEB6763F2D836AEE4F6E84DC3AA14D4508453B85722FC8B2C52141D6993440"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-scenario-184.cjs",
+    "Hash": "EC1FCAA2F4CCF71EE804B6BEF5D0E153753F5B72F0AA47B9E0AD5D3B78197FD9"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-scenario-190-faction-trees.cjs",
+    "Hash": "C63436EC78BFD2722FA67D6BCC82BEEE942F77C255C07925C6EA44FB35D8C7AB"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-scenario-190.cjs",
+    "Hash": "7FB9DBC67810133375C43EB7F698B17CFDCB5D4FD5F1E83F570D75B64861998B"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-scenario-jiufa.cjs",
+    "Hash": "F8D42198FABEE2A9945594C7B5CCE207AFE64268A77DB5A0C1EA5091EBAE2FE7"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-scenario-main-engine.cjs",
+    "Hash": "0C8E70F9A46AC11D2B83E19600B6A9B66D9059DEE8BF4E4B918CCE5D5306649E"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-scenario-play.cjs",
+    "Hash": "16CAE98B6E7DEF38070F7A0BB17A6F2683FB3C8E03B932B219CEE1AE073A63E4"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-scenario-war.cjs",
+    "Hash": "DE0980303CD164BDABED434D3D3CE4BFCDC5B11A73F7200DC9DADB8A090BD1A0"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-siege-counterattack.cjs",
+    "Hash": "5F07246E87B18DA829EC6E8DFC552589E482FA75FB61ADF5445A89C321400AA3"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-21heroes.cjs",
+    "Hash": "AC98F5DE58D1CFE7D50086D7363C2353D2231CDE8BC271C14B19EC6A83564188"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-active.cjs",
+    "Hash": "4298D5D4EED0C5F2AFF8743D7616263E1BE272F9CDC3770067BBA3FB45D05FB6"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-anji.cjs",
+    "Hash": "5A5319FB7ECD5C4EDB375B356E1083BA0422C1A6D5152AACAF325A921435B762"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-annual-growth.cjs",
+    "Hash": "23352B2EADE599D5C0B6A18B96E3C70CF82C4324469323261F11DD8CCAAC9C2F"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-aoqi.cjs",
+    "Hash": "883B6442A12A86873EB20C1F02B9F2A5F02A39E9C5FC5DC6E79AEEBB59809C6D"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-baimayangwei.cjs",
+    "Hash": "692E303B8922FF8AF903F4DADBFB1CFC5EEE9BDBD31A43AFB18193BBE7182F4C"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-caofang.cjs",
+    "Hash": "CDBAE90E92B4BB18551BC7417E4CFF29A6148FD3B66934D145183AE54A801761"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-capacity.cjs",
+    "Hash": "713D845978720185CA09F9251501F8F11EB45F68296EA295C8B989CD52FB0019"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-catalogue.cjs",
+    "Hash": "DE3F07679254B00F279CB32E0A8C71A3C879EA863DCEC92AEA63976465A1F054"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-changqu.cjs",
+    "Hash": "D1AA3B923E32A9FAA750B6B954904C68F8A7385A6D0575813CD475C6B27109A8"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-chengxi.cjs",
+    "Hash": "EF26CB0AB1F86808B8B283D773E24AA1090FA5A22AFBF3DB704FEE1B481E3E57"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-chijun.cjs",
+    "Hash": "005A8E36345C2726CCD6928D3BACCD6AA5F881C72B159504B470760549CF1E6E"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-chiyuan.cjs",
+    "Hash": "5B7C85FA41570D3857C464FA5DCD85E471886A3B34B5F91F0496C7BA98168437"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-choice.cjs",
+    "Hash": "82CE13B2FAC6F7808D52AA783174DB9F1D46DC5E30A08D594988487F24C31A87"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-combat-growth.cjs",
+    "Hash": "1D3BF2539136AF26B62066C41B30E8C2FED02DF93673E83F07B2F2DB91FF0AFA"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-conditions.cjs",
+    "Hash": "F30D13545AFC02E617D9AFA61A785E800682B06D9C7FA609CDD0F8A00612FDD5"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-confirmed-conditions.cjs",
+    "Hash": "DB866464414A9D19768CA50559AF5E30B84382229AC7DC366EF864099019F8C4"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-contexts.cjs",
+    "Hash": "76E20EC663B4C13626A907CB63F263DE050BA3E222881EF7B1EB7189BE510B93"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-council-capacity.cjs",
+    "Hash": "5367D700E6AA2EB2183F962D06283874CB395EC76AFC86832E2B3B9BCF2144F6"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-council-modifiers.cjs",
+    "Hash": "1DE59DCB90481C01EEC1E199C1EB5858467C0DB7A0C06CCC0F874ADE54C9B871"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-departure.cjs",
+    "Hash": "E99671F146798ABD70B30CB6AB75F2A5EE79E83235182B3A5E10D9A6F8A3C4E4"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-dingjun.cjs",
+    "Hash": "12CF9B858F8A858E15E5B4C98BFA8A2A468943DDC7D3A42A51B665B8A40AF943"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-diplomacy.cjs",
+    "Hash": "B8A9A8B16EFC87AAA23D78A107C2A63D4F2FD3778C8FC77D223A4BB25E9F4D85"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-dongzhuo.cjs",
+    "Hash": "212069611FB88F15E9D570E102219E599409C90003FC1BB67FA7DC858EE42116"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-evacuation.cjs",
+    "Hash": "3A3527009DAFBDC1131034EC3C4585162A78E5846CDF5081CF0702B55BEC1175"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-events.cjs",
+    "Hash": "0A0ABA6A759653C599E4AC1378D91995F93F1B36B31AF99B4F1B1DC1893F6EC9"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-fanjian.cjs",
+    "Hash": "2DCA7579F69CC36B7C3AA3B185C6C7C5D631C87572F2951E5A0330AD53FD4FEC"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-feijiang.cjs",
+    "Hash": "F8A94CF71AAFB752B61460E2C39D3BD512126EDF8BA4F3D6CA3DB71B67D1FE39"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-fenghan.cjs",
+    "Hash": "A889C93033821E9975C2B922CD2373C5401D1182F828E515706360E926879EB2"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-fenshen.cjs",
+    "Hash": "A02CB6DDD193901576391ADF28DFC6294C5507962E8BD533A3F6C3A891F7A891"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-force-return.cjs",
+    "Hash": "E652F507E48C03F91B45CF2DADE4BAE7B7A33E7CAD1F758B0B59FAC9FEA82655"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-framework.cjs",
+    "Hash": "B93B61D236AC1F886352D8BA0B11FBB64D129E6F6080EBAA018EE273C678B418"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-fushendaiqi.cjs",
+    "Hash": "71E8B5D762DFC684D188D94F8FE956EDB2F90CB7F498389A74FD1CBB265405E5"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-ganglie.cjs",
+    "Hash": "B4E56D468195A0AF26C2423C77C88BA9FB1F2C2A7DAB2F2C7791DD6497893B03"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-ganning.cjs",
+    "Hash": "806E2E40230F18C26881A2CBEBC6680C8BB7625062EE3B4A4D90505C83FA771A"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-gongyaoji.cjs",
+    "Hash": "C6D593E30A7E578F4A804560F294DAC4739C52E6B0813040C78C0965E07E57F2"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-governance-network.cjs",
+    "Hash": "68864D85DDA5382B9BBDC10EDA1AEB4104A5DB54739D2BE00934A3CB3E165B99"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-grainfire.cjs",
+    "Hash": "94376CF2180F2B33209E2320049F13C838F20D440D2006EED54B0F6F4371C65C"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-guancheng.cjs",
+    "Hash": "B55B873931D30A61A3B1244AAC3EAB5DD44FD3855D5C171ECD7254973F674D54"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-guanxi.cjs",
+    "Hash": "A1D50FA81A4FC596F3C5C4565D4F6DAD70A3C5C9C7E89ECA8AE76051B4037398"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-guicai.cjs",
+    "Hash": "F1EDECCF86F8D8B4CB3273A3FB41117C69DEE0CB9C5F0F52BBED07966A22D7FD"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-guijun.cjs",
+    "Hash": "2A29B3E8CB067C4E4026188F2334A7870C281F1E36CF69D8DAF39D927B63E56E"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-huangjin-generals.cjs",
+    "Hash": "36266923887DF2D7E83F080F69FECFE73E2171437532C95BE3062305AF23B13B"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-huaxiong.cjs",
+    "Hash": "B5E1784ABD16662D8176C1641362CBB6C9545D360FDB430E66F32507D5056331"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-hubao.cjs",
+    "Hash": "2513BDC69FD3B89A9C651F1E32D1F6ECD9D2114B3372D10FDB0EC9FC0E26D6A4"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-huimajian.cjs",
+    "Hash": "E7CA73573193945BFD85C42E4BBFB2733DF83045FCE9B08841C9BD0783CB6807"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-hunv.cjs",
+    "Hash": "AC65D65A7273F537130FA405E77BF94B12387CD16454CED6D8147E2CA4A9D413"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-injury-offense.cjs",
+    "Hash": "F4A9A2D93A78B09AFF920DA236EDEFA2C93FDA2E69F5BBC6CCB8E90D2FC0C8E2"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-injury-reactions.cjs",
+    "Hash": "E38AE648B1D306D6C8F5B9ED06B28C55DD8BF48ABF72AA4ED8F7CB1889643DAE"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-jianshou.cjs",
+    "Hash": "F44203E73B896AADE416AB58CBC3EBD0CAD51ED950E6ABB3745CC4CD90BC3FB9"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-jieji.cjs",
+    "Hash": "0BDC215451D65CE272EDCB1BFE17A9942AB3344C43662D8FD05F32C9F757FF5A"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-jiewei.cjs",
+    "Hash": "785E5BC80B6191355F4A9156704298CDB8C5E350BF1A5513206DEA5A5324A12B"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-jieying.cjs",
+    "Hash": "5C5DFCE5DB97BAB6EDE5DB8F09AA85BF8E4F28BECBFF1BD403B2307695BB89F4"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-jigong.cjs",
+    "Hash": "87469EBE0C17C077FF24F84F27D7CD77C830B43E99A5632BC25D67DCDC798DE3"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-jijin.cjs",
+    "Hash": "0D53058378BF44808E6DB706A99DDA4389CE47D0FEC76DA801C84A21137FF360"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-jinglue.cjs",
+    "Hash": "3C28298C235BD37FAA0E6FA1253D6FC0A143C8CA58D733297E82F27B41C6C2CD"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-jiufa.cjs",
+    "Hash": "DD1DEA83A9A0D62A206FDEB7B9C4D0F2F9F0D3923E8E641ADB4DDB56B13623EA"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-jushi.cjs",
+    "Hash": "ABB5186B0A2F37C68E67A33B3F687D7045F8645D5BB1FA7E1664F78D6FD13802"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-juxianyingzhan.cjs",
+    "Hash": "ED4ED95D5796AC442583A271CCDD1C81E0A11A1604D1F7354BCD8A19D90749E0"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-kuneryoumou.cjs",
+    "Hash": "E2C7DAE767E36F680F9553E91FE444891B67AFED91875D0B3EE3BF268C73A978"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-kunshou.cjs",
+    "Hash": "22178126928BB50DC617EB23642B1AC4CBC55593CFEDE20FD5E91657C22FB6A0"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-late-batch1-3.cjs",
+    "Hash": "1839538526C11B505A660EE85C9C6896BF3991D7AA1A3F0C4E1C05B6D8F628F2"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-lianhuan.cjs",
+    "Hash": "8F6A27531C02D47580299309A7DD99E78FA6E1C53F85243F0FD3D9A7FFF5E9BD"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-liaodi.cjs",
+    "Hash": "44DBAB4272295A017C991776003ECD378A1A1EA59788714B3E03BC9CFF5B2089"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-lifecycle.cjs",
+    "Hash": "B0502D4357C49F8311CA1F379FEE63238A669D231D7D9B469B9EAC6BF2C69B33"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-lijianhebing.cjs",
+    "Hash": "9D0D509F0EF18E26C9F64445AA04FAEFBFBD291F47567D6FD24FE242A4BCE136"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-lijue.cjs",
+    "Hash": "E95F3097CEE5A1AE5C54BB04A8F8AB8D89E48020F29DFD33BCB9C1F5CCD0010D"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-lingtong.cjs",
+    "Hash": "3880AF0318378030F22001792E60AD4833FA30EB047A6CF0422FBE6864F38835"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-lizhanyangshi.cjs",
+    "Hash": "BAD46A40E0952FA34CCD489D9C967E4A1B7CF7CB7C8D6BEFB4F50A5C3C86E465"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-luanwu.cjs",
+    "Hash": "2A0E76BB639699CE8C514EAB18A1656281E53EF52C2C24132333A8C75D1B21E8"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-lumeng.cjs",
+    "Hash": "EDB66CC917D0C2025E2001EB996B03AD1734BD5920B0BF20A5A523530BA434ED"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-luxun-fire.cjs",
+    "Hash": "F6BAB306D150A26EF595E8C19FA4641ADC017739B2C24F17EA757A97108E178D"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-lvfeng.cjs",
+    "Hash": "2E8E52F1284CB4D1E892797E036B2B8895B65E6A2A824682F8EBF46A1A7BFC64"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-medical-cooperation.cjs",
+    "Hash": "06B0224A96799BCF275567F103635C56CDB90767C8AF0FA3DF8AF069542F8886"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-medical-recovery.cjs",
+    "Hash": "816A9203F4019C63479EB6BB14565D521B79054DBA6DC4CF5EF9DB21FC4E9726"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-mimouzhuni.cjs",
+    "Hash": "7E5E0390F5464454166305795234B3BC43322A688124DD5DE3B557F1AB86BE5E"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-mingdandujun.cjs",
+    "Hash": "B143761B4791EACAC69A67D3D9D2795E1A0235A28DBFEBA8662E149D61558150"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-paoxiao.cjs",
+    "Hash": "45ED6F705FC2F3F8FBEC78F3EA75F7AA3F86DE68EE807C0670A3C35D613A0A48"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-pass-raid.cjs",
+    "Hash": "295578C474EA26BE84DE8F386CA4E2EEDED006AAA6E165BBF76B3A1320B8DAF3"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-pass-recruitment.cjs",
+    "Hash": "0E257D2349C7EB0A33983D8B12F08A8E263D79BBD98C9AD98A76D1BC9D8926EE"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-qianmou.cjs",
+    "Hash": "BCA6C1550B04C4737F15C897425AE449C3E0B83B09B93D156CF579B95841184B"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-qiaobian.cjs",
+    "Hash": "4B659A0BBEA3600AC95E9F1FE45A399126C7FEC597745E3A950D5CC04F4454C2"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-qibing.cjs",
+    "Hash": "2B98B478913BCAD8684F32CD9091421DF5582CACF28325B737413580E9DDBC8D"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-qinbian.cjs",
+    "Hash": "93E8A9B3FE64F8FE66778565CA83E59297ACA39039D62019453082967BE34102"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-qingzi.cjs",
+    "Hash": "3D2EB6EAA6797FFE024DE0142940ADC9CDF8E4880B9881AC0522510AEE2FD617"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-qizhen.cjs",
+    "Hash": "2A72F2BB97A271F281D576DCC148C8320EE909DECA07E4701FB2B69E5C5D4622"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-recruit-chance.cjs",
+    "Hash": "CD57A4403F395831E35EF6D1D43B226835599DD2590292107153B43FA11F7C1A"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-rende.cjs",
+    "Hash": "845D3FD96E5B580157A94AD571D1505C7BAA10D9132CC2BB337210FDC2EC5905"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-resident-shields.cjs",
+    "Hash": "1B19CB477E8D26036F0CB60F852A2A21A5C4D45DC7C16961F088A706F0D029FF"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-resources.cjs",
+    "Hash": "F8F790EF7747FE6A05310F11550A813BD432615C74D85F65521C85113216C1D8"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-road-cast.cjs",
+    "Hash": "46CD8BF284DF711D2A33B202874937F7E89275E80CCA4A9B7FF1D871CCE80C67"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-sanchao.cjs",
+    "Hash": "A47FC8D64FEC525557B22B3F7D8C639FA3545DB92F4CDBEAFDA65ADA5F996088"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-sangong.cjs",
+    "Hash": "E73D9A3615DCF358BF5235B1959A75D8E09B979969BC67CF6D7D02F9AA4DC002"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-shece.cjs",
+    "Hash": "4CD3DC547C1F3FD148909644EEEC1AE6D63EF15F4A61F7264AFA87983BD07836"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-shengong.cjs",
+    "Hash": "E1D39F053E19ED00891705B0AAC4B14DDB5D78ED5D114AEA845A2B1AE11F9A0A"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-shenshangshi.cjs",
+    "Hash": "0647F83E75B871EB995D847CD0AB2D7717E27CDC06EC8D54C9F93C1DBCA9328C"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-siege-council.cjs",
+    "Hash": "69448E16DCDD0436536B87915C915D3B2C81C9E5AB9D082D113ED5BA39FE7106"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-simazhao.cjs",
+    "Hash": "671DDBEC4C26EF791C7B5133C2F7CA8B949EA32A8F01E3AC77BC40CFD3E95C82"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-sortie.cjs",
+    "Hash": "1C85D2C8FA7BE7185E09514D566B8655A3931097AC114820A4F2353F3637DC47"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-strike.cjs",
+    "Hash": "0B501A70A4F3442A12F3D97555FD8FD675042001455600C22F473C99E674DA33"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-suirong.cjs",
+    "Hash": "D052004D313106D10560A0C97E76537410A21D30DF85D79C0F63C6028F7E984C"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-sunjian.cjs",
+    "Hash": "1BB9D1C976388C68E66C22FFF69D1E77068DA3CCC5034C361022E4395C1F2058"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-taiguan.cjs",
+    "Hash": "6EDC8121B1E523A1015A87B93DDCF46A16F1BFEC6C5F76C6F4FA51D33583575F"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-taishici.cjs",
+    "Hash": "77ABB34281FD6B71F8E6B9B7ADD4E4E48B52EF68A7343A4F3F5E16800CF21C76"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-tieqi.cjs",
+    "Hash": "C2F9F250F3F847A5588D368EE2C2AD33EAF75B1C749C6968B7F8F0361ED3E2F5"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-tonghao.cjs",
+    "Hash": "5B915DB1D4D8BB4C3128A45769DBEE5FFC890DFDF280B254613C94ADA05115CA"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-tunbing.cjs",
+    "Hash": "DB43E71C031E6F08709ADC937744D35E906A92C88AB5365ABEE2467C0757E3EE"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-tuzhen.cjs",
+    "Hash": "39F894FBDB74FE6A6C225B7B1C30A5D6A8355C13D7351AFDA743579B5E00C7FA"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-wanglei.cjs",
+    "Hash": "CF6DAB0CDDE2656B21AD8D085AEDF3270A486E645121ECD1E008F85CE39D6D80"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-wangping.cjs",
+    "Hash": "E0EF7790A2609BAA17AB37F912553B91A3EBC96909F6CF58B86C0147136DC349"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-wangzuo.cjs",
+    "Hash": "62F9D4A0A5636EE5F4A441A91FDD1291AD5F1CA971C5E86B08C7AD09726CF11F"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-weicheng.cjs",
+    "Hash": "D7F5C703C6543BD70B7B479B58A742A8109A08519DEF0D1CF1ED65A6C0BD16EA"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-weizheng.cjs",
+    "Hash": "C2004F43121118CF688ECF985D1045702DDDC9F8028ACCAF5472A24167E1663D"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-weizhengxianfu.cjs",
+    "Hash": "360BC3B5FD02EE0FD1AA5607CF5C21A0EF42A2D06631F7323AD72ED86D77D727"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-wenfu.cjs",
+    "Hash": "57736A4ABC57FD49DC13F668177A673E70597DBEBE760B07AC67CAC7691E1802"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-wolong.cjs",
+    "Hash": "1F17D3F34BB510CCD9546A403C68CAB16E120DA4D2D70A9FF825BBE9687DC580"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-wuanguo.cjs",
+    "Hash": "4275A4343ADED8FB7F9CCCAD1EC5571D4CECD9593B090CA4B5FF9B97C76D1DA3"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-wuchaozhimou.cjs",
+    "Hash": "7B0B782139F205FEA5F14D15AA7472719559641372FAF3FD6D7BD5E2D563072B"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-wusheng.cjs",
+    "Hash": "9A0FE677CC16B6AB3E323F3F73518B5D8F950E7747A8C3BAFD3FA8A60DC28510"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-wuyan.cjs",
+    "Hash": "CB68A613CCED937BE51507D91E24D671CCA4183B510215E7CB7A8E0B15C66E3F"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-xiaojiang.cjs",
+    "Hash": "ACA6A8B2446E9C26B71FA2FD9D2F985B1FA06C7CE827350488951F73950AB745"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-xiejun.cjs",
+    "Hash": "3E2F552EE4C3329CFFD5244CA13D09D96298C0EE4CC3BBCE56F27078F1C9F924"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-xieli.cjs",
+    "Hash": "5CE833A375E6970D0DD8622AEB3857B3401DC239F0B536C8FCF5657E4DDAC0B3"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-xiying.cjs",
+    "Hash": "8C47803BE427724BDCE09CF618F9A93CF17B1082A8666AB14020C21380306A29"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-xuancao.cjs",
+    "Hash": "B49E4345F95C4DA37DB574ABF66A87BF28C6C7952F1185670E062EAD86A618DA"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-xuehen.cjs",
+    "Hash": "19A82C70CD7BEED39D705A644CAE85D672D7B8DCC54D35B71CC12B06ADFFB708"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-xuezhan.cjs",
+    "Hash": "ED8C675E0807C5A647BE0BAB38EE7E18F18CFFAB5CC564D3C559E014E515D1A0"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-xusheng-fenshen.cjs",
+    "Hash": "B4B4DE82E355185D198602983D7077BCF62A2CD51852A1662C99D80C79CFD728"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-yazi.cjs",
+    "Hash": "9115FF299783F63A720077C39099A85891D406929290EF86BEFBE368194F122F"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-yinbing.cjs",
+    "Hash": "56AB7964631F7CFC80E53AD1735804B383EA058F7BD7BFF79142711C2A125A67"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-yingshi.cjs",
+    "Hash": "DBCDAF0A75B1DE0A1196CF4D439AC3A0D264A857FDB33035161AC9555CCF14F7"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-yinyang.cjs",
+    "Hash": "906E0879B3C0CD109D7DFDF24C4B88F6E6B6747FBBBE3F3E3A563B79DFFC9987"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-yizhong.cjs",
+    "Hash": "3E9A21CCF17344E957F7C46EB62C1331B2167027E86B3D141A243B2C60A38A10"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-youzhoubianwu.cjs",
+    "Hash": "1F5113A34744AADC0DFB663462814678A8DE68398CC9CC0A6A44E44A1118B08C"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-zhemao.cjs",
+    "Hash": "864D27BC843CD1C65A1736FC9D089CC610737673497CCD19E685BCCC341FFF1C"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-zhengsheng.cjs",
+    "Hash": "73B77AB149E0118AD67B029D98EB83EAFCBA2ABE75EC8371D162426F8C7FEE06"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-zhenmou.cjs",
+    "Hash": "2DEFEDDD74128EED4BD2067DB153946214678D80D4EFED8978334A1E916F6D80"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-zhiheng.cjs",
+    "Hash": "D0AC041C69B0C4DBFAF2221C48F8A40DFE0D1BAAC58C3E7D1DD8660426BBC187"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-zhishu.cjs",
+    "Hash": "60387F45FF308DA579E734B7125093B0D26B858C51FE714F55F9C2A30525CBA3"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-zhuanhu.cjs",
+    "Hash": "C8028B4314E8ADB78E866CDA5B48439155DF6E0864219DB3097E40CCDA1E0A61"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-zhuiqijinshe.cjs",
+    "Hash": "F6560439D1B94CDA3A448F4215FCF3B772284872C2C12727691D166BDD09918F"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skill-zuoduandongnan.cjs",
+    "Hash": "42420D22122401038A00371CB9F864342C9E497A2E215031A30F46E7E08AE694"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-skills.cjs",
+    "Hash": "E7B442B364899885DBE62D3E4E8E8AABDDCDA561B693956B055EEBF3CDCD5F48"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-station-ai.cjs",
+    "Hash": "058A002171D0657C59D5C17D45012C27F3D11613A61DBDC0276A64B9B1C86330"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-status-effects.cjs",
+    "Hash": "FDAD588D70046AA139BECBA5F5D0931F2572D2E3FF203F728B6FF710A12267D3"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-supply-transport.cjs",
+    "Hash": "5A03C6FA8894BA83D5A364B54A74105CD72825FD8E3569495C3E6A616826CFE5"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-surround-morale.cjs",
+    "Hash": "60BEBBD42343C180F87C757C73809AAACA9E9D3D6F184D7E91227423DCF6E555"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-tech-capacity.cjs",
+    "Hash": "71F98C13403A5668AB3B4F689DBDFE01A87D4374C2B42A0621329B9E59E24B7F"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-technology-catalogue.cjs",
+    "Hash": "8460625C4428715E5123E41324C447262C7F29B385CD337760D65548B19B1120"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-terrain.cjs",
+    "Hash": "5B85C498BE40F7E1B61EED8EB7AFD4594B39A992699C875CEEDF31D1FC756FFC"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-unit-catalogue.cjs",
+    "Hash": "8274E4C0EE984B25660D58D4D7E28681EAF39E10A0D23C1712B13BE7D81A757A"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-unit-composition.cjs",
+    "Hash": "F4411E4350E41576DE0A85906248806E02C869054ACA9E7065926C829F5F1CEE"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-world-map.cjs",
+    "Hash": "70E9061B4DA3ABC2C5F332D6345704E75D2CA23163F7314F309A8532F3CEDDF2"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\test-youzhou-runtime.cjs",
+    "Hash": "2FEDA68404B0361F5A6E4EA4BCB72C5ECBABC1FF15C32261C3A06A87C6AEA8C2"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\tests\\testing-fixtures.cjs",
+    "Hash": "5A9FCCD166057F3F2E30245D43289B1A663DA9972A62C40FE6172899A1AE39B0"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\docs\\.DS_Store",
+    "Hash": "804C939E4810EE5B0D1AA8860439ABD3331E657E1FB971AD3BED0B5448780709"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\docs\\AI_BEHAVIOR_OPTIMIZATION_PLAN.md",
+    "Hash": "525F2423961CDA5DB1FB2FFC99959DBA77A004B6571E90E078A8C9F5DF1D8B95"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\docs\\ARCHITECTURE.md",
+    "Hash": "E7F7A6E343ED3ADD1D0494A99574BAE99B431BB78718D7C150CE6D9F9E41ECE0"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\docs\\ARMY_COMPOSITION.md",
+    "Hash": "E8BA70E6E5F870645A886698ABB3DAA361588A0C080665749C58D0321858499B"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\docs\\CITY_BALANCE.md",
+    "Hash": "BC17422F760917B2E2EC5AB36CAB2FCB7A8692C4A543960AAA6A50B7CA1880A0"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\docs\\DEVELOPMENT.md",
+    "Hash": "089DA6CC78872C5EBC8DD2E4D19776653475D87357B1A81F0E2B027890191C81"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\docs\\GAME_MECHANICS.md",
+    "Hash": "CAB3BB9A36CF99F31E200B99E37221970A83690594F980C2C0915FEA28ADDB45"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\docs\\HERO_APPEARANCES.md",
+    "Hash": "C4E7E7BDCEB60FB68F0CF873807C01DD32D82EA203CC8302702D239971559E31"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\docs\\HERO_BALANCE.md",
+    "Hash": "6CDB5A83EE31378E363F915D67E8D1B6501B28939E9960BA9E4EACEADC3CC95F"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\docs\\MARCH_GEOGRAPHY.md",
+    "Hash": "92CA7C84D60860320115C06BE2A452844D78C12505A2E880378B27B4F3FEA51E"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\docs\\MONEY_BALANCE.md",
+    "Hash": "C5CC521413A133C14076533C9E1615FC59DDA6381196A167B37107BE904E4EAB"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\docs\\RELATIONSHIP_TABLE.md",
+    "Hash": "88687457ACD90201D23BEE2E7283ED6AE27D84724AE7DCD18886026769885985"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\docs\\RELATIONSHIPS.md",
+    "Hash": "0DAD316831AA16B4489CADAC941CABC030E9D9A385BD644A8E7EF812DEFB9320"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\docs\\SKILL_FRAMEWORK_DESIGN.md",
+    "Hash": "4AC0D9C06519729F84F1C7A6F445A3A0C4F955BD2896A4058E2C97DF099E7987"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\docs\\SKILL_PENDING_DECISIONS.md",
+    "Hash": "7BFB38C0E092A6D9D13245C5EBFC5FE81B38B6A8493F571A1BC5044E400F64D0"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\docs\\SKILL_SPECIFICATIONS.md",
+    "Hash": "AE9D9851E710C36EBA899BD408A391C48F5643CC17A7574ABF52937C4297B9FC"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\docs\\SKILLS_API.md",
+    "Hash": "26B8CB2BCD355D4B96B56A4471EF9685B8994F363FCAE66B7825F45123418CF6"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\docs\\STATUS_EFFECTS.md",
+    "Hash": "8A1ED6CED55AC6364CD2F13432368800CE658BD471C552557F2EA8EF985C2D9A"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\docs\\TECHNOLOGY.md",
+    "Hash": "7DB3D1C1DCDB3B9FAE0B8F7AE2A03B4FCF6BF2B4D012E5422915CE78FB9F9964"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\docs\\archive\\AGENTS_HISTORY_20261027.md",
+    "Hash": "B1D9A544068C86AC19C85265ABFDD6776D320A82B8BA3790A2FE22F7E30EC230"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\docs\\archive\\DEVELOPMENT_HISTORY_20261027.md",
+    "Hash": "7314BFE760D54B2A3C63D3F47E689FA70F024417D20DF07D1D3DACBE07781600"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\index.html",
+    "Hash": "8EAADFA5AD624A32CBC59384A6FB8B1EBED53AA5251FC880AE83B176B7EFFDB0"
+  },
+  {
+    "Path": "C:\\Users\\Administrator\\Desktop\\小游戏\\更新日志.md",
+    "Hash": "5B40365D9F12310619E5E79F4F20DB24A631A8633CEC198450546D0FA93BB916"
+  }
+]

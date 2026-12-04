@@ -1,0 +1,12 @@
+# jingxiang / observer / seed 987654321
+- engine 520fda384bfd，推进 600 游戏秒（2400 tick，5.9 秒真实时间），结束原因 time-limit，存活势力 3
+- tick 耗时 p50 2.01ms / p95 4.97ms / max 21.43ms
+- 出征 37（有将 15、无将 22）；无将原因 {"no_eligible_leader":22}
+- 调遣 3（任务分布 {"rear":3}）；调走后无统兵官的城 0 次；300 秒内 A→B→A 0 次
+- 城池·秒 {"city.rear.noCommander":4899,"city.rear.oneCommander":1091,"pass.rear.noCommander":295,"city.rear.many":10,"pass.rear.oneCommander":299.5,"pass.rear.many":5.5}
+- 战役 开 7、占城 2、取消 3、达需求 0、累计投入 877.17 人
+- 运输 发车 0、结束 0、交付粮 0／钱 0、在途秒 0、在途峰值 0、道路失守 0
+- 研究 空闲势力·秒 1238.5、立项 9、完成 7；结盟 1 次
+- 城市易手 占领 2、失守 2；玩家势力自发行动 0（应为 0）
+- 存档往返校验失败 0
+- 说明：全部指标由公共只读接口按 tick 差分得到，不写入战局、不消耗存档随机数；技能施放与决策内部原因码尚未覆盖（B0 边界）。

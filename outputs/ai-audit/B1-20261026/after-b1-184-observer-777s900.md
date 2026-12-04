@@ -1,0 +1,12 @@
+# 184 / observer / seed 777
+- engine 0b4d0f4dde9e，推进 900 游戏秒（3600 tick，34.1 秒真实时间），结束原因 time-limit，存活势力 4
+- tick 耗时 p50 6.79ms / p95 22.59ms / max 71.36ms
+- 出征 163（有将 92、无将 71）；无将原因 {"no_eligible_leader":70,"eligible_leader_not_assigned":1}
+- 调遣 79（任务分布 {"frontier":17,"rear":62}）；调走后无统兵官的城 2 次；300 秒内 A→B→A 29 次
+- 城池·秒 {"city.frontier.many":2438,"city.rear.many":5312,"pass.rear.noCommander":3583,"city.frontier.oneCommander":2222.5,"city.rear.oneCommander":7066,"pass.frontier.many":115.25,"pass.rear.oneCommander":1195.25,"pass.frontier.oneCommander":53.75,"city.rear.noCommander":1652.25,"city.frontier.noCommander":651.25,"pass.rear.many":160.5}
+- 战役 开 42、占城 26、取消 12、达需求 9、累计投入 6116.06 人
+- 运输 发车 49、结束 41、交付粮 0／钱 0、在途秒 3443、在途峰值 7、道路失守 2
+- 研究 空闲势力·秒 3496.5、立项 36、完成 33；结盟 5 次
+- 城市易手 占领 28、失守 17；玩家势力自发行动 0（应为 0）
+- 存档往返校验失败 0
+- 说明：全部指标由公共只读接口按 tick 差分得到，不写入战局、不消耗存档随机数；技能施放与决策内部原因码尚未覆盖（B0 边界）。

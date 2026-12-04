@@ -1,0 +1,1038 @@
+{
+ "scenario": "jingxiang",
+ "mode": "observer",
+ "seed": 987654321,
+ "sourceRoot": "src",
+ "meta": {
+  "engineSha256": "4307a61f88afb235b2e22739b10495c7705b0dcb0fd3fcf480e54d6cd1ffab0c",
+  "worldMapSha256": "8094b2979c9e99a735d809d822092806af041cca73524389d228f29aa3e80547",
+  "skillsSha256": "36619dc3778082d31892217c4dcad458d3c9407191369c86be5c9449b5537602",
+  "technologiesSha256": "4b0d04e10bbbb767c4a23b863e0888e2c73a6e46ee9de198962f2ba50ca4918d",
+  "node": "v24.18.0",
+  "dt": 0.25,
+  "recordedAt": "2026-10-26T11:55:28.912Z"
+ },
+ "counters": {
+  "sorties": 37,
+  "sortiesLed": 15,
+  "sortiesLeaderless": 22,
+  "leaderlessReasons": {
+   "no_eligible_leader": 22
+  },
+  "transferCommands": 3,
+  "transfersByTask": {
+   "rear": 3
+  },
+  "lastCommanderRemoved": 0,
+  "oscillatingTransfers": 0,
+  "citySeconds": {
+   "city.rear.noCommander": 4899,
+   "city.rear.oneCommander": 1091,
+   "pass.rear.noCommander": 295,
+   "city.rear.many": 10,
+   "pass.rear.oneCommander": 299.5,
+   "pass.rear.many": 5.5
+  },
+  "operationsOpened": 7,
+  "operationsWon": 2,
+  "operationsCanceled": 3,
+  "operationsGoalReached": 0,
+  "operationTroopsCommitted": 877.17,
+  "transportDispatched": 0,
+  "transportArrived": 0,
+  "transportLost": 0,
+  "transportGrainDelivered": 0,
+  "transportMoneyDelivered": 0,
+  "transportPeakActive": 0,
+  "transportInTransitSeconds": 0,
+  "researchIdleSeconds": 1238.5,
+  "researchStarted": 9,
+  "researchCompleted": 7,
+  "allianceFormed": 1,
+  "playerInitiated": 0,
+  "validationErrors": [],
+  "citiesCaptured": 2,
+  "citiesLost": 2,
+  "transportCargoDestroyedGrain": 0,
+  "transportCargoDestroyedMoney": 0
+ },
+ "events": {
+  "sorties": [
+   {
+    "t": 9,
+    "faction": "wei",
+    "from": "xiangyang",
+    "to": "shangyong",
+    "destination": "shangyong",
+    "troops": 192,
+    "hero": "xia",
+    "deputies": 0,
+    "operation": "xiangyang>shangyong:gather"
+   },
+   {
+    "t": 9,
+    "faction": "wei",
+    "from": "wan",
+    "to": "xiangyang",
+    "destination": "shangyong",
+    "troops": 188,
+    "hero": null,
+    "deputies": 0,
+    "operation": "xiangyang>shangyong:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 9,
+    "faction": "wei",
+    "from": "changan",
+    "to": "wuguan",
+    "destination": "shangyong",
+    "troops": 187,
+    "hero": "cao",
+    "deputies": 0,
+    "operation": "xiangyang>shangyong:gather"
+   },
+   {
+    "t": 9,
+    "faction": "wei",
+    "from": "hanzhong",
+    "to": "changan",
+    "destination": "shangyong",
+    "troops": 160,
+    "hero": null,
+    "deputies": 0,
+    "operation": "xiangyang>shangyong:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 9,
+    "faction": "wu",
+    "from": "jiangxia",
+    "to": "wan",
+    "destination": "wan",
+    "troops": 389,
+    "hero": "zhou",
+    "deputies": 0,
+    "operation": "jiangxia>wan:gather"
+   },
+   {
+    "t": 9,
+    "faction": "wu",
+    "from": "chai",
+    "to": "jiangxia",
+    "destination": "wan",
+    "troops": 346,
+    "hero": "sun",
+    "deputies": 0,
+    "operation": "jiangxia>wan:gather"
+   },
+   {
+    "t": 18,
+    "faction": "shu",
+    "from": "shangyong",
+    "to": "xiangyang",
+    "destination": "xiangyang",
+    "troops": 240,
+    "hero": "xu",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 18,
+    "faction": "shu",
+    "from": "jiangling",
+    "to": "xiangyang",
+    "destination": "xiangyang",
+    "troops": 340,
+    "hero": "liu",
+    "deputies": 0,
+    "operation": "jiangling>xiangyang:gather"
+   },
+   {
+    "t": 18,
+    "faction": "shu",
+    "from": "yongan",
+    "to": "jiangling",
+    "destination": "xiangyang",
+    "troops": 299,
+    "hero": "zhao",
+    "deputies": 0,
+    "operation": "jiangling>xiangyang:gather"
+   },
+   {
+    "t": 72,
+    "faction": "wei",
+    "from": "xiangyang",
+    "to": "wan",
+    "destination": "wan",
+    "troops": 191,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 108,
+    "faction": "wei",
+    "from": "wuguan",
+    "to": "wan",
+    "destination": "xiangyang",
+    "troops": 210,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 117,
+    "faction": "wei",
+    "from": "changan",
+    "to": "wuguan",
+    "destination": "xiangyang",
+    "troops": 294,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 126,
+    "faction": "wei",
+    "from": "hanzhong",
+    "to": "changan",
+    "destination": "xiangyang",
+    "troops": 310,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 135,
+    "faction": "shu",
+    "from": "jiangling",
+    "to": "xiangyang",
+    "destination": "xiangyang",
+    "troops": 166,
+    "hero": null,
+    "deputies": 0,
+    "operation": "jiangling>xiangyang:attack",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 171,
+    "faction": "wu",
+    "from": "jiangxia",
+    "to": "wan",
+    "destination": "wan",
+    "troops": 224,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 171,
+    "faction": "wu",
+    "from": "chai",
+    "to": "jiangxia",
+    "destination": "wan",
+    "troops": 223,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 180,
+    "faction": "wu",
+    "from": "jiangling",
+    "to": "changsha",
+    "destination": "changsha",
+    "troops": 232,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 189,
+    "faction": "shu",
+    "from": "jiangling",
+    "to": "xiangyang",
+    "destination": "jiangxia",
+    "troops": 112,
+    "hero": null,
+    "deputies": 0,
+    "operation": "xiangyang>jiangxia:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 189,
+    "faction": "shu",
+    "from": "yongan",
+    "to": "shangyong",
+    "destination": "jiangxia",
+    "troops": 100,
+    "hero": null,
+    "deputies": 0,
+    "operation": "xiangyang>jiangxia:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 189,
+    "faction": "wu",
+    "from": "changsha",
+    "to": "chai",
+    "destination": "wan",
+    "troops": 245,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 198,
+    "faction": "shu",
+    "from": "shangyong",
+    "to": "hanzhong",
+    "destination": "hanzhong",
+    "troops": 160,
+    "hero": "xu",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 198,
+    "faction": "wu",
+    "from": "chai",
+    "to": "jiangxia",
+    "destination": "wan",
+    "troops": 157,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 207,
+    "faction": "wu",
+    "from": "changsha",
+    "to": "chai",
+    "destination": "wan",
+    "troops": 231,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 225,
+    "faction": "shu",
+    "from": "jiangling",
+    "to": "changsha",
+    "destination": "changsha",
+    "troops": 171,
+    "hero": "liu",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 360,
+    "faction": "wu",
+    "from": "wan",
+    "to": "wuguan",
+    "destination": "wuguan",
+    "troops": 400,
+    "hero": "zhou",
+    "deputies": 0,
+    "operation": "wan>wuguan:gather"
+   },
+   {
+    "t": 369,
+    "faction": "wei",
+    "from": "changan",
+    "to": "wuguan",
+    "destination": "wuguan",
+    "troops": 249,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 378,
+    "faction": "wei",
+    "from": "changan",
+    "to": "wuguan",
+    "destination": "wuguan",
+    "troops": 249,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 396,
+    "faction": "shu",
+    "from": "jiangling",
+    "to": "xiangyang",
+    "destination": "hanzhong",
+    "troops": 186,
+    "hero": "liu",
+    "deputies": 0,
+    "operation": "shangyong>hanzhong:gather"
+   },
+   {
+    "t": 468,
+    "faction": "shu",
+    "from": "shangyong",
+    "to": "hanzhong",
+    "destination": "hanzhong",
+    "troops": 180,
+    "hero": "xu",
+    "deputies": 0,
+    "operation": "shangyong>hanzhong:gather"
+   },
+   {
+    "t": 477,
+    "faction": "shu",
+    "from": "yongan",
+    "to": "shangyong",
+    "destination": "hanzhong",
+    "troops": 153,
+    "hero": null,
+    "deputies": 0,
+    "operation": "shangyong>hanzhong:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 477,
+    "faction": "wu",
+    "from": "changsha",
+    "to": "jiangling",
+    "destination": "jiangling",
+    "troops": 293,
+    "hero": null,
+    "deputies": 0,
+    "operation": "changsha>jiangling:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 477,
+    "faction": "wu",
+    "from": "jiangxia",
+    "to": "chai",
+    "destination": "jiangling",
+    "troops": 310,
+    "hero": "sun",
+    "deputies": 0,
+    "operation": "changsha>jiangling:gather"
+   },
+   {
+    "t": 477,
+    "faction": "wu",
+    "from": "chai",
+    "to": "changsha",
+    "destination": "changsha",
+    "troops": 192,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 495,
+    "faction": "wei",
+    "from": "hanzhong",
+    "to": "changan",
+    "destination": "wuguan",
+    "troops": 170,
+    "hero": "cao",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 558,
+    "faction": "wu",
+    "from": "wan",
+    "to": "wuguan",
+    "destination": "wuguan",
+    "troops": 340,
+    "hero": "zhou",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 567,
+    "faction": "wei",
+    "from": "changan",
+    "to": "wuguan",
+    "destination": "wuguan",
+    "troops": 187,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 567,
+    "faction": "wu",
+    "from": "changsha",
+    "to": "jiangling",
+    "destination": "jiangling",
+    "troops": 364,
+    "hero": null,
+    "deputies": 0,
+    "operation": "changsha>jiangling:attack",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   }
+  ],
+  "transfers": [
+   {
+    "t": 175.25,
+    "faction": "shu",
+    "hero": "liu",
+    "from": "xiangyang",
+    "to": "jiangling",
+    "task": "rear",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "xiangyang>jiangling",
+    "destination": "jiangling"
+   },
+   {
+    "t": 175.25,
+    "faction": "wu",
+    "hero": "sun",
+    "from": "wan",
+    "to": "jiangxia",
+    "task": "rear",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "wan>jiangxia",
+    "destination": "jiangxia"
+   },
+   {
+    "t": 301.25,
+    "faction": "wei",
+    "hero": "cao",
+    "from": "wuguan",
+    "to": "hanzhong",
+    "task": "rear",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "wuguan>changan>hanzhong",
+    "destination": "hanzhong"
+   }
+  ],
+  "campaigns": [
+   {
+    "t": 9,
+    "key": "wei|xiangyang|shangyong",
+    "startedAt": 9,
+    "requirement": 688,
+    "phase": "gather"
+   },
+   {
+    "t": 9,
+    "key": "wu|jiangxia|wan",
+    "startedAt": 9,
+    "requirement": 414,
+    "phase": "gather"
+   },
+   {
+    "t": 18,
+    "key": "shu|jiangling|xiangyang",
+    "startedAt": 18,
+    "requirement": 500,
+    "phase": "gather"
+   },
+   {
+    "t": 169.25,
+    "key": "wei|xiangyang|shangyong",
+    "ended": true,
+    "won": false,
+    "committed": 347,
+    "requirement": 688,
+    "waited": 160.3
+   },
+   {
+    "t": 169.25,
+    "key": "shu|jiangling|xiangyang",
+    "ended": true,
+    "won": true,
+    "committed": 124.1710573336758,
+    "requirement": 500,
+    "waited": 151.3
+   },
+   {
+    "t": 171.25,
+    "key": "wu|jiangxia|wan",
+    "ended": true,
+    "won": true,
+    "committed": 197,
+    "requirement": 414,
+    "waited": 162.3
+   },
+   {
+    "t": 189,
+    "key": "shu|xiangyang|jiangxia",
+    "startedAt": 189,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 360,
+    "key": "wu|wan|wuguan",
+    "startedAt": 360,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 395,
+    "key": "shu|xiangyang|jiangxia",
+    "ended": true,
+    "won": false,
+    "committed": 3,
+    "requirement": 400,
+    "waited": 206
+   },
+   {
+    "t": 396,
+    "key": "shu|shangyong|hanzhong",
+    "startedAt": 396,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 477,
+    "key": "wu|changsha|jiangling",
+    "startedAt": 477,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 503,
+    "key": "wu|wan|wuguan",
+    "ended": true,
+    "won": false,
+    "committed": 1,
+    "requirement": 400,
+    "waited": 143
+   }
+  ],
+  "transport": [],
+  "alliances": [
+   {
+    "t": 144,
+    "pair": "shu+wu"
+   }
+  ]
+ },
+ "stages": [
+  {
+   "t": 60,
+   "alive": 3,
+   "ended": false,
+   "holdings": {
+    "wei": {
+     "cities": 4,
+     "passes": 1,
+     "troops": 2553,
+     "armies": 720
+    },
+    "shu": {
+     "cities": 3,
+     "passes": 0,
+     "troops": 1621,
+     "armies": 870.6
+    },
+    "wu": {
+     "cities": 3,
+     "passes": 0,
+     "troops": 1435,
+     "armies": 735
+    }
+   },
+   "operations": 3,
+   "transports": 0,
+   "leaderlessSorties": 2,
+   "transfers": 0
+  },
+  {
+   "t": 120,
+   "alive": 3,
+   "ended": false,
+   "holdings": {
+    "wei": {
+     "cities": 4,
+     "passes": 1,
+     "troops": 1940,
+     "armies": 1120
+    },
+    "shu": {
+     "cities": 3,
+     "passes": 0,
+     "troops": 1621,
+     "armies": 543.35
+    },
+    "wu": {
+     "cities": 3,
+     "passes": 0,
+     "troops": 1463.1236363636417,
+     "armies": 735
+    }
+   },
+   "operations": 3,
+   "transports": 0,
+   "leaderlessSorties": 5,
+   "transfers": 0
+  },
+  {
+   "t": 180,
+   "alive": 3,
+   "ended": false,
+   "holdings": {
+    "wei": {
+     "cities": 2,
+     "passes": 1,
+     "troops": 719,
+     "armies": 1161
+    },
+    "wu": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 1198.708028790194,
+     "armies": 679
+    },
+    "shu": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 2007.7069058552966,
+     "armies": 0
+    }
+   },
+   "operations": 0,
+   "transports": 0,
+   "leaderlessSorties": 10,
+   "transfers": 2
+  },
+  {
+   "t": 240,
+   "alive": 3,
+   "ended": false,
+   "holdings": {
+    "wei": {
+     "cities": 2,
+     "passes": 1,
+     "troops": 1029,
+     "armies": 147
+    },
+    "wu": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 821.6396516543743,
+     "armies": 1080
+    },
+    "shu": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 1470.5802851923872,
+     "armies": 543
+    }
+   },
+   "operations": 1,
+   "transports": 0,
+   "leaderlessSorties": 15,
+   "transfers": 2
+  },
+  {
+   "t": 300,
+   "alive": 3,
+   "ended": false,
+   "holdings": {
+    "wei": {
+     "cities": 2,
+     "passes": 1,
+     "troops": 1004.8912499999991,
+     "armies": 0
+    },
+    "wu": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 1419.2515546667657,
+     "armies": 633
+    },
+    "shu": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 1561.5705754920177,
+     "armies": 355
+    }
+   },
+   "operations": 1,
+   "transports": 0,
+   "leaderlessSorties": 15,
+   "transfers": 2
+  },
+  {
+   "t": 360,
+   "alive": 3,
+   "ended": false,
+   "holdings": {
+    "wei": {
+     "cities": 2,
+     "passes": 1,
+     "troops": 1011.496376063476,
+     "armies": 0
+    },
+    "wu": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 1414.4896282801042,
+     "armies": 876
+    },
+    "shu": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 1675.7987234966452,
+     "armies": 100
+    }
+   },
+   "operations": 2,
+   "transports": 0,
+   "leaderlessSorties": 15,
+   "transfers": 3
+  },
+  {
+   "t": 420,
+   "alive": 3,
+   "ended": false,
+   "holdings": {
+    "wei": {
+     "cities": 2,
+     "passes": 1,
+     "troops": 533.4787469376711,
+     "armies": 498
+    },
+    "wu": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 2175.41715732103,
+     "armies": 386
+    },
+    "shu": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 1635.4818824102097,
+     "armies": 186
+    }
+   },
+   "operations": 2,
+   "transports": 0,
+   "leaderlessSorties": 17,
+   "transfers": 3
+  },
+  {
+   "t": 480,
+   "alive": 3,
+   "ended": false,
+   "holdings": {
+    "wei": {
+     "cities": 2,
+     "passes": 1,
+     "troops": 773.0652241906828,
+     "armies": 0
+    },
+    "wu": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 1681.7867654645488,
+     "armies": 858
+    },
+    "shu": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 1462.2193477472024,
+     "armies": 519
+    }
+   },
+   "operations": 3,
+   "transports": 0,
+   "leaderlessSorties": 20,
+   "transfers": 3
+  },
+  {
+   "t": 540,
+   "alive": 3,
+   "ended": false,
+   "holdings": {
+    "wei": {
+     "cities": 2,
+     "passes": 1,
+     "troops": 774.8444513106595,
+     "armies": 170
+    },
+    "wu": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 1931.5684565785011,
+     "armies": 795
+    },
+    "shu": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 1634.542626741219,
+     "armies": 519
+    }
+   },
+   "operations": 2,
+   "transports": 0,
+   "leaderlessSorties": 20,
+   "transfers": 3
+  },
+  {
+   "t": 600,
+   "alive": 3,
+   "ended": false,
+   "holdings": {
+    "wei": {
+     "cities": 2,
+     "passes": 1,
+     "troops": 640.1554145976186,
+     "armies": 357
+    },
+    "wu": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 1660.688456578508,
+     "armies": 1014
+    },
+    "shu": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 1672.757919704468,
+     "armies": 396
+    }
+   },
+   "operations": 2,
+   "transports": 0,
+   "leaderlessSorties": 22,
+   "transfers": 3
+  },
+  {
+   "t": 600,
+   "alive": 3,
+   "ended": false,
+   "holdings": {
+    "wei": {
+     "cities": 2,
+     "passes": 1,
+     "troops": 640.1554145976186,
+     "armies": 357
+    },
+    "wu": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 1660.688456578508,
+     "armies": 1014
+    },
+    "shu": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 1672.757919704468,
+     "armies": 396
+    }
+   },
+   "operations": 2,
+   "transports": 0,
+   "leaderlessSorties": 22,
+   "transfers": 3
+  }
+ ],
+ "summary": {
+  "gameSeconds": 600,
+  "ticks": 2400,
+  "realSeconds": 8.27,
+  "endReason": "time-limit",
+  "aliveFactions": 3,
+  "tickCostMs": {
+   "p50": 2.77,
+   "p95": 6.9,
+   "max": 24.18
+  }
+ },
+ "final": {
+  "holdings": {
+   "wei": {
+    "cities": 2,
+    "passes": 1,
+    "troops": 640
+   },
+   "wu": {
+    "cities": 4,
+    "passes": 0,
+    "troops": 1661
+   },
+   "shu": {
+    "cities": 4,
+    "passes": 0,
+    "troops": 1674
+   }
+  },
+  "research": {
+   "wei": {
+    "completed": 1,
+    "active": null
+   },
+   "wu": {
+    "completed": 5,
+    "active": "inn"
+   },
+   "shu": {
+    "completed": 1,
+    "active": "bazaar"
+   }
+  },
+  "commanderCoverage": {
+   "wei": {
+    "cities": 3,
+    "withCommander": 1
+   },
+   "wu": {
+    "cities": 4,
+    "withCommander": 0
+   },
+   "shu": {
+    "cities": 4,
+    "withCommander": 1
+   }
+  }
+ }
+}

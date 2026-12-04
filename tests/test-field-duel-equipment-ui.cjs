@@ -1,0 +1,107 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const html=fs.readFileSync('index.html','utf8'),nodes=new Map();
+function node(){return {value:'',valueAsNumber:400,innerHTML:'',textContent:'',hidden:false,disabled:false,dataset:{},events:{},listeners:{},attributes:{},children:[],setAttribute(k,v){this.attributes[k]=v;},addEventListener(k,v){this.events[k]=v;(this.listeners[k]??=[]).push(v);},dispatchEvent(e){for(const fn of this.listeners[e.type]??[])fn(e);},append(...children){this.children.push(...children);},matches(s){return s===':disabled'&&this.disabled;},focus(){this.focused=true;},showModal(){this.open=true;},close(){this.open=false;this.events.close?.();},querySelector(){return node();},querySelectorAll(){return [];}};}
+for(const [,id] of html.matchAll(/id="([^"]+)"/g))nodes.set(id,node());
+const get=id=>{assert(nodes.has(id),id);return nodes.get(id);};
+const gearData=require('../src/equipment-data.js');
+const sides=[0,1].map(faction=>{
+  const side=node();side.dataset={duelFaction:String(faction),duelTeam:'0'};
+  const roles=Object.fromEntries(['main','deputy'].map(role=>{
+    const group=node();group.dataset.duelGearRole=role;
+    const inputs={},buttons={};
+    for(const slot of ['weapon','mount','treasure']){
+      inputs[slot]=node();inputs[slot].dataset.duelGear=slot;
+      const label=node(),button=node();button.dataset.duelGearOpen=slot;button.querySelector=()=>label;button.closest=selector=>selector==='.duel-side'?side:selector==='[data-duel-gear-role]'?group:null;buttons[slot]=button;
+    }
+    group.inputs=inputs;group.buttons=buttons;
+    group.querySelectorAll=()=>Object.values(inputs);
+    group.querySelector=selector=>{const slot=selector.match(/="([^"]+)"/)?.[1];return selector.startsWith('[data-duel-gear-open')?buttons[slot]:inputs[slot];};
+    return [role,group];
+  }));
+  const officers=Object.fromEntries(['main','deputy'].map(role=>{
+    const officer=node(),label=node();officer.dataset.duelSlot=role;officer.querySelector=()=>label;officer.closest=()=>side;return [role,officer];
+  }));
+  const special=node();special.hidden=true;const troops=node(),mix=node();
+  const picker=node(),officerSearch=node(),officerMatches=node();
+  picker.querySelector=selector=>selector==='[data-duel-search]'?officerSearch:officerMatches;
+  side.roles=roles;side.officers=officers;side.officerMatches=officerMatches;
+  side.querySelectorAll=selector=>selector==='[data-duel-slot]'?Object.values(officers):[];
+  side.querySelector=selector=>{
+    if(selector.includes('data-duel-gear-role'))return roles[selector.match(/="([^"]+)"/)[1]];
+    if(selector.includes('data-duel-slot'))return officers[selector.match(/="([^"]+)"/)[1]];
+    if(selector==='[data-duel-troops]')return troops;
+    if(selector==='[data-duel-mix]')return mix;
+    if(selector==='[data-duel-picker]')return picker;
+    return special;
+  };
+  return side;
+});
+const form=get('field-duel-form');
+const road=get('field-duel-road'),counts=[get('field-duel-count-a'),get('field-duel-count-b')],speed=get('field-duel-speed');
+for(const [select,label,values] of [[road,'交战道路',[['road','平原'],['mountain','山路']]],[counts[0],'甲方',[['1','1 队'],['2','2 队']]],[counts[1],'乙方',[['1','1 队'],['2','2 队']]],[speed,'战况速度',[['1','慢速'],['4','标准']]]]){
+  select.parentElement={childNodes:[{nodeType:3,textContent:label}]};select.options=values.map(([value,textContent])=>({value,textContent}));
+  Object.defineProperty(select,'selectedOptions',{get(){return this.options.filter(x=>x.value===this.value);}});
+  select.insertAdjacentElement=(where,details)=>{select.details=details;};
+}
+speed.value='4';
+form.querySelectorAll=selector=>selector==='.duel-side'?sides:selector==='select'?[road,...counts,speed]:[];
+get('field-duel-count-a').value='1';get('field-duel-count-b').value='1';
+get('duel-equipment-list').querySelector=()=>node();
+let submitted,submittedRoad;
+const {specialHeroes}=require('../src/engine.js').fieldDuel;
+const duel={blankHeroes:[],specialHeroes,teamLimit:1,troopLimit:10000,units:[],valleyMax:0,renMax:0,reserveMax:0,roads:()=>[{id:'road',mapId:'world',from:'a',to:'b'}],defaultRoad:'road',create(lineups,seed,roadId){submitted=lineups;submittedRoad=roadId;throw Error('检查完成');}};
+const context={GameEngine:{fieldDuel:duel},HeroCatalogue:require('../src/heroes.js'),EquipmentData:gearData,SkillCatalogue:require('../src/skills.js'),WorldMap:{travel:()=>({terrainId:'plain'})},document:{getElementById:get,createElement(tag){const n=node();if(tag==='summary')n.querySelector=()=>n.children[0];return n;}},Event:class{constructor(type){this.type=type;}},setTimeout,clearTimeout};
+vm.runInNewContext(fs.readFileSync('src/field-duel.js','utf8'),context);
+get('open-field-duel').events.click({currentTarget:node()});
+assert(road.hidden&&road.details,'道路选择使用自定义菜单');
+const roadSummary=road.details.children[0],roadOptions=road.details.children[1].children;
+assert.equal(roadSummary.children[0].textContent,'平原');
+roadOptions[1].closest=selector=>selector==='.duel-select'?road.details:null;
+form.events.click({target:{closest:selector=>selector==='[data-duel-option]'?roadOptions[1]:null}});
+assert.equal(road.value,'mountain');assert.equal(roadSummary.children[0].textContent,'山路');
+roadSummary.closest=selector=>selector==='.duel-select'?road.details:null;road.details.open=true;
+form.events.keydown({target:roadSummary,key:'Escape',preventDefault(){},stopPropagation(){}});
+assert(!road.details.open&&roadSummary.focused,'Esc 关闭下拉并恢复焦点');
+const countSummary=counts[0].details.children[0],countOptions=counts[0].details.children[1].children;
+countOptions[1].closest=selector=>selector==='.duel-select'?counts[0].details:null;
+form.events.click({target:{closest:selector=>selector==='[data-duel-option]'?countOptions[1]:null}});
+assert.equal(counts[0].value,'2');assert.equal(countSummary.children[0].textContent,'2 队');
+const speedOptions=speed.details.children[1].children;speedOptions[0].closest=selector=>selector==='.duel-select'?speed.details:null;
+form.events.click({target:{closest:selector=>selector==='[data-duel-option]'?speedOptions[0]:null}});assert.equal(speed.value,'1');
+const clickGear=(side,role,slot)=>form.events.click({target:{closest:selector=>selector==='[data-duel-gear-open]'?side.roles[role].buttons[slot]:null}});
+const pick=id=>get('duel-equipment-list').events.click({target:{closest:()=>({dataset:{gearItem:id}})}});
+const tab=id=>get('duel-equipment-tabs').events.click({target:{closest:()=>({dataset:{gearTab:id}})}});
+clickGear(sides[0],'main','weapon');
+assert(get('duel-equipment-dialog').open);
+assert(get('duel-equipment-owner').textContent.includes('赵云'));
+get('duel-equipment-search').value='青龙偃月刀';get('duel-equipment-search').events.input({});
+assert(get('duel-equipment-list').innerHTML.includes('青龙偃月刀'));
+assert(get('duel-equipment-list').innerHTML.includes('普攻伤害+7%'));
+pick('weapon_青龙偃月刀');assert.equal(sides[0].roles.main.inputs.weapon.value,'weapon_青龙偃月刀');
+tab('mount');assert.equal(get('duel-equipment-search').value,'');
+pick('mount_赤兔马');assert.equal(sides[0].roles.main.inputs.mount.value,'mount_赤兔马');
+get('duel-equipment-clear').events.click();assert.equal(sides[0].roles.main.inputs.mount.value,'');
+tab('treasure');get('duel-equipment-search').value='宝光';get('duel-equipment-search').events.input({});
+assert(get('duel-equipment-list').innerHTML.includes('八宝夜明铠'));
+assert(get('duel-equipment-list').innerHTML.includes('神话与幻想'));
+pick('treasure_八宝夜明铠');get('duel-equipment-close').events.click();
+assert(!get('duel-equipment-dialog').open);
+assert(sides[0].roles.main.buttons.weapon.focused,'关闭后焦点回到入口');
+form.events.submit({preventDefault(){}});
+assert.equal(submittedRoad,'mountain');
+assert.equal(submitted[0].equipment.main.weapon,'weapon_青龙偃月刀');
+assert.equal(submitted[0].equipment.main.treasure,'treasure_八宝夜明铠');
+assert(!submitted[0].equipment.main.mount);
+const openOfficer=side=>form.events.click({target:{closest:selector=>selector==='[data-duel-slot]'?side.officers.main:null}});
+openOfficer(sides[0]);
+assert(sides[0].officerMatches.innerHTML.includes('data-duel-pick="s_zhonghui"'));
+assert(sides[0].officerMatches.innerHTML.includes('data-duel-pick="zhonghui"'));
+form.events.click({target:{closest:selector=>selector==='[data-duel-pick]'?{dataset:{duelPick:'s_zhonghui'}}:null}});
+assert.equal(sides[0].officers.main.querySelector('strong').textContent,'矫诏问鼎｜钟会');
+openOfficer(sides[1]);
+assert(!sides[1].officerMatches.innerHTML.includes('data-duel-pick="zhonghui"'));
+assert(!sides[1].officerMatches.innerHTML.includes('data-duel-pick="s_zhonghui"'));
+form.events.submit({preventDefault(){}});
+assert.equal(submitted[0].hero,'s_zhonghui');
+console.log('斗蛐蛐装备、神将选择、同一人物排重与战斗配置专项通过');

@@ -1,0 +1,1721 @@
+(function(root){
+  'use strict';
+  const common=Object.freeze([
+    ['households','户籍','interior',[],400,60,'recruit',.05,0,1,'征兵速度 +5%',150],
+    ['office','官署','interior',['households'],650,90,'support',.15,1,0,'和平民心恢复 +15%',250],
+    ['granary','仓廪','interior',['households'],650,90,'grainCapacity',.26,1,2,'储粮上限 +26%',250],
+    ['treasury','府库','interior',['granary'],800,120,'moneyCapacity',.25,2,2,'金库容量 +25%',300],
+    ['relief','赈济','interior',['office','granary'],1000,150,'support',.25,2,1,'和平民心恢复再 +25%',450],
+    ['academy','学宫','interior',['office','relief'],1200,120,'researchTime',.10,3,0,'新立项研究耗时 -10%',500],
+    ['works','营缮司','interior',['office'],900,120,'wear',.08,2,0,'城防耐久损耗 -8%',350],
+    ['wellfields','井田','agriculture',[],400,60,'grain',.07,0,1,'产粮 +7%',150],
+    ['terraces','梯田','agriculture',['wellfields'],650,90,'grain',.08,1,0,'产粮再 +8%',250],
+    ['communalGranary','社仓','agriculture',['terraces'],800,120,'grainCapacity',.17,1,1,'储粮上限 +17%',350],
+    ['canals','引水渠','agriculture',['wellfields'],650,90,'grain',.08,1,2,'产粮再 +8%',250],
+    ['waterwheel','水车','agriculture',['canals'],900,120,'grain',.10,2,2,'产粮再 +10%',350],
+    ['colonies','屯田','agriculture',['terraces'],900,120,'grain',.10,2,0,'产粮再 +10%',350],
+    ['ridgeFields','代田法','agriculture',['colonies'],1000,150,'grain',.12,3,0,'产粮再 +12%',500],
+    ['reserveGranary','备荒仓','agriculture',['colonies','communalGranary'],900,110,'lowStockGrainSpeed',.25,3,2,'城池及小据点未受围且存粮低于30%时，征粮速度 +25%',700],
+    ['equalfields','均田','agriculture',['colonies','waterwheel'],1200,180,'grain',.13,3,1,'产粮再 +13%',600],
+    ['lumber','木厂','agriculture',['canals'],800,120,'repair',.15,2,1,'城防修复 +15%',300],
+    ['drillground','校场','military',[],400,60,'recruit',.05,0,1,'征兵速度 +5%',200],
+    ['barracks','校尉营','military',['drillground'],650,90,'recruit',.08,1,0,'征兵速度再 +8%',300],
+    ['militaryLaw','军法','military',['barracks'],800,120,'combatMoraleLossReduction',.15,1,1,'交战自然士气流失 -15%',400],
+    ['infirmary','军医所','military',['barracks'],800,120,'woundedRecoveryRatio',.06,2,1,'每次伤兵恢复比例 5%→6%（同类科技相加）；伤兵转化 +5个百分点',350],
+    ['commandery','牙将府','military',['barracks'],1000,150,'attack',.08,2,0,'普通攻击伤害 +8%',500],
+    ['baggageTrain','辎重营','military',['commandery'],1000,120,'marchMoney',.10,3,0,'出征行军费 -10%',350],
+    ['training','练兵台','military',['drillground'],650,90,'attack',.05,1,2,'普通攻击伤害 +5%',300],
+    ['siegeCover','盾车掩进','military',['drillground'],800,120,'besiegingDamageReduction',.05,1,3,'攻城部队免伤 +5个百分点',450],
+    ['siegeTactics','攻城战法','military',['siegeCover'],1300,180,'besiegingDamageBonus',.10,2,3,'攻城部队增伤 +10个百分点',700],
+    ['workshop','工坊','military',['training'],900,120,'repair',.15,2,2,'城防修复 +15%',450],
+    ['siegeRams','冲车攻垒','military',['workshop','siegeCover'],1100,130,'siegeRamWearBonus',.20,3,3,'可战兵≥150时，城防耐久损耗 +20%',600],
+    ['stoneworks','石工坊','military',['workshop'],1200,180,'wear',.08,3,1,'城防耐久损耗 -8%',650],
+    ['market','集市','commerce',[],200,60,'money',.05,0,1,'税收收入 +5%',200],
+    ['bazaar','市肆','commerce',['market'],350,90,'money',.06,1,0,'税收收入 +6%',300],
+    ['inn','客栈','commerce',['market'],350,90,'transferTime',.20,1,2,'武将调遣时间 -20%',250],
+    ['postRoad','驿道','commerce',['inn'],650,120,'marchSpeed',.08,2,2,'沿道路行军时间 -8%',300],
+    ['merchant','商馆','commerce',['bazaar'],500,120,'money',.10,2,0,'税收收入 +10%',400],
+    ['regionalMarkets','郡县通市','commerce',['merchant','postRoad'],900,140,'adjacentMarketTax',.06,3,3,'未受围的城池与小据点之间，每直连一处己方据点，税收 +6%（最多 +18%）',850],
+    ['priceoffice','平淮所','commerce',['bazaar'],500,120,'money',.07,2,1,'税收收入 +7%',350],
+    ['marketoffice','市令所','commerce',['merchant'],650,150,'money',.08,3,0,'税收收入 +8%',500],
+    ['mint','铸币厂','commerce',['merchant','priceoffice'],800,180,'money',.12,3,1,'税收收入 +12%',650],
+    ['transport','漕运','commerce',['inn','priceoffice'],650,150,'trainingMoney',.15,3,2,'新增配属费用 -15%',450],
+    ['riverTransport','河运','commerce',['transport','postRoad'],1200,180,'sortieGrainReduction',.10,4,2,'出兵粮草消耗 -10%',500],
+    ['civilRecovery','劝业安民','interior',['office','priceoffice'],1000,140,'governedSupportLossRelief',1/3,3,1,'粮税民心减产减轻三分之一。城池和小据点有内政官、未受围攻且民心为20至不足80时生效。',900]
+  ].map(([id,name,branch,requires,cost,duration,effect,value,column,row,description,moneyCost=0])=>Object.freeze({id,name,branch,...(id==='riverTransport'?{requiresMode:'any'}:{}),requires:Object.freeze(requires),cost,moneyCost,duration,effect,value,column,row,description,extraEffects:Object.freeze(({workshop:{durability:.15},stoneworks:{durability:.20},infirmary:{woundedRatio:.05},reserveGranary:{lowStockGrainThreshold:.30},regionalMarkets:{adjacentMarketLimit:3}})[id]||{})})));
+  const jiufaGrainCapacity=Object.freeze({granary:.15,communalGranary:.10});
+  const jiufaCommon=Object.freeze(common.map(t=>{
+    const value=jiufaGrainCapacity[t.id];
+    return value===undefined?t:Object.freeze({...t,value,description:`储粮上限 +${Math.round(value*100)}%`});
+  }));
+  const commonFor=scenarioId=>scenarioId==='jiufa-253'?jiufaCommon:common;
+  const factionResearchBalance=Object.freeze({
+    yt_muster:[480,240,90],yt_followers:[900,600,150],yt_districts:[1000,800,150],yt_mutualAid:[720,280,120],
+    han_legitimacy:[480,240,90],han_levy:[480,240,90],han_guards:[900,600,150],han_guardTraining:[1000,800,150],han_supply:[720,320,120],
+    dz_allies:[480,240,90],dz_bears:[900,600,150],dz_charge:[1200,900,180],dz_rewards:[640,360,120],dz_stores:[800,400,150],
+    mt_pastures:[600,300,90],mt_cavalry:[900,600,150],mt_relief:[1000,800,150],mt_frontier:[640,280,120],mt_rest:[1000,500,150],mt_farmland:[720,320,120],
+    gs_pastures:[600,300,90],gs_whiteHorse:[900,600,150],gs_archery:[1000,800,150],gs_relief:[520,280,90],gs_supply:[720,320,120],gs_strikers:[900,700,150],
+    dy_discipline:[480,240,90],dy_veterans:[900,600,150],dy_combinedArms:[1000,800,150],dy_arsenal:[900,450,120],dy_rotation:[800,400,150],
+    sj_zhaomu:[480,240,90],sj_shenxian:[720,480,150],sj_xiandeng:[800,640,150],sj_zhuanzhan:[800,480,150],sj_buqu:[720,360,120]
+  });
+  const factionTech=(profile,t)=>{
+    const gate=t.researchGate?.chosenOption,choiceOwner=gate?.owner===undefined&&profile==='jiufaShu'?'shu':gate?.owner,branchExclusive=(profile==='jiufaWei'||profile==='jiufaShu')&&(t.acquisition===undefined||t.acquisition==='research')&&choiceOwner==='shu'&&gate?.tech==='jf_shu_route_choice'&&gate.option==='alternate';
+    return deepFreeze({branch:'faction',profile,implementation:'runtime',acquisition:'research',cost:null,moneyCost:null,duration:null,...t,...(branchExclusive?{jiufaBranchExclusive:true}:{}),...(factionResearchBalance[t.id]?{cost:factionResearchBalance[t.id][0],moneyCost:factionResearchBalance[t.id][1],duration:factionResearchBalance[t.id][2]}:{})});
+  };
+  const factionTrees=Object.freeze({
+    yellowTurbans:Object.freeze([
+      {id:'yt_muster',name:'聚众成军',requires:['households'],effects:{recruit:.2,initialLeaderCapacity:200},description:'自动征兵速度提高20%；初始黄巾武将仍效力于黄巾且担任主将时，带兵上限增加200。后招募武将及副将不享受。'},
+      {id:'yt_followers',name:'黄巾众',requires:['yt_muster'],effects:{unlockUnit:'yellowFollowers'},description:'解锁独立兵种黄巾众，由普通兵转换；可在出兵时配置人数，不增加城市募兵模式。费用及基础攻防见兵种说明。'},
+      {id:'yt_districts',name:'三十六方',requires:['yt_followers','barracks'],effects:{yellowFollowersAttackPenalty:.1},description:'黄巾众普通攻击惩罚由20%降至10%；受到普通伤害增加10%的惩罚保持不变。'},
+      {id:'yt_mutualAid',name:'乡里互助',requires:['yt_muster','relief'],effects:{woundedRecoveryRatio:.06,supportRecovery:.3,grain:.1},description:'和平驻城或主动驻扎时，每6秒恢复现有伤兵的比例提至6%，与同类科技相加；仍受容量、供粮及禁止治疗效果限制。本势力全部城市基础产粮提高10%，和平民心自然恢复速度提高30%。'},
+      {id:'yt_deadSky',name:'苍天已死',requires:[],acquisition:'event',trigger:{type:'scenarioStart',once:true},conditionText:'184年黄巾战局开局自动达成',cost:0,moneyCost:0,duration:0,effects:{targetBias:{city:'chenliu',weight:1.5,duration:380}},windowEffects:{duration:380,effects:{recruit:1.2,grain:1.7,money:.4,attack:.5},captureAttack:.05,captureDuration:15,captureSupport:40,captureDurability:30},description:'开局生效380秒：征兵+120%、产粮+170%、税收+40%、普攻+50%。这段时间每攻下一座新城（同一座城只算一次，关口不算），普攻再+5%、时间再+15秒，并为该城立即恢复40点民心、把城防耐久补回30点；AI对陈留的进攻权重×1.5；对何进用兵更积极，对其他有主势力明显更谨慎。',details:'开局自动获得，不用研究。攻城按不同城市计，城丢了再占回来不重复加成；加成和延时都只在窗口内有效，窗口一过全部清零，已征的兵和入库的粮钱不回收。窗口内攻下的城当场补40民心、30耐久：耐久受本城最大耐久裁断，民心最高100，超出部分不发，同一座城整局只补一次，窗口到期后再攻下不补。普攻加成只算普通攻击，技能伤害、冲撞、城防损耗都不吃。窗口内对何进据点的出兵概率×2、对其他有主势力×0.06，打无主城不受影响；AI对陈留的进攻权重×1.5，随窗口延长，到期失效。'},
+      {id:'yt_luoyang',name:'黄旗入洛',requires:[],acquisition:'event',trigger:{type:'firstEnemyCityCapture',city:'luoyang',once:true},conditionText:'黄巾首次攻下洛阳',cost:0,moneyCost:0,duration:0,effects:{captureRecoveryOnce:0,captureSupport:50,captureSupportLoss:5,otherFactionDispatchMorale:-10,shockDuration:1200},description:'首次攻下洛阳时自动获得：洛阳民心立即提高50点；本次洛阳免除45秒整备减产；此后占城民心损失降至5点，包含此次洛阳。其他所有势力（含盟友）新出征部队初始士气降低10，持续一年（1200游戏秒）。',details:'不消耗粮钱、不耗研究时间、不占研究队列。民心50点只在授予这一次发放，在占城民心下降与技能民心改动之后补上，最高100、超出部分不发，之后失去或再夺洛阳都不重复发放。震慑包括进攻与增援，不追扣在外部队、不扣源城剩余士气，不影响单独调遣；到期不返还已扣士气，可正常恢复。该效果独立于恐慌。失去洛阳不撤销永久科技，再夺不刷新期限。'},
+      // 洛阳权重只改变评分，曾让黄巾主力继续开河北战线；战役参数在功业目录，AI 仅执行可行且安全的阶段目标。
+{id:'yt_heaven',name:'黄天当立',requires:[],acquisition:'event',trigger:{type:'simultaneousCityOwnership',cityKind:'city',count:8,once:true},conditionText:'黄巾同时控制至少8座普通城市（关口不计）',cost:0,moneyCost:0,duration:0,effects:{minimumCities:8,recruitAura:.25,dispatchMoraleAura:3,targetBias:{city:'luoyang',weight:4},capitalCampaign:{target:'luoyang',reserveOperationSlots:1,commitmentRatio:1.4,minimumCommitment:900,pauseOtherNewOperations:true}},description:'黄巾同时控制8座普通城市时自动获得。此后只要仍控制至少8座普通城市，全势力自动征兵速度提高25%，新出征部队初始士气提高3。AI优先沿前哨组织洛阳战役，预留一个攻势名额，并集结至少900人且达到预计需求的140%再攻城；洛阳首次被攻下后结束。',details:'状态随控制城市数即时开关：跌破8座暂停，重新达到8座恢复，不重复获得。只计普通城市，关口、盟友城市不计。士气包括进攻与增援，不影响在外部队、源城驻军或单独调遣；不追扣已获得士气。无研究前置、不耗资源、不占队列。达成时写入洛阳目标权重×4，黄巾首次攻下洛阳后一次性清除且不再复活。战役在洛阳或通向洛阳的首个敌方前哨具有安全可用兵力时优先新开该方向攻势；已有其他攻势继续执行，战役进行中暂缓新开其他方向，兵力不足时正常扩张。仍遵守道路、守军预留、粮钱和武将限制；不直接提高战斗伤害。玩家亲自指挥时战役AI效果无实际作用。'},
+      {id:'yt_fourSides',name:'四方响应',requires:[],acquisition:'event',trigger:{type:'simultaneousCityOwnership',cityKind:'city',count:12,once:true},conditionText:'黄巾首次同时控制12座普通城市（关口不计）',cost:0,moneyCost:0,duration:0,effects:{minimumCities:12,recruitAura:.2},description:'黄巾同时控制12座普通城市时自动获得。此后只要仍控制至少12座普通城市，全势力自动征兵速度提高20%。',details:'状态随控制城市数即时开关：跌破12座暂停，重新达到12座恢复，不重复获得。只计普通城市，关口、盟友城市不计。与其他征兵加成相加；无研究前置、不耗资源、不占队列。'},
+      {id:'yt_siegeCrowd',name:'围城动众',requires:[],acquisition:'event',trigger:{type:'multiArmySiege',minimumArmies:3,minimumStrongArmies:2,minimumTroops:150,once:true},conditionText:'首次以至少3支黄巾部队同时攻打一座非无主城市，其中2支各至少150人',cost:0,moneyCost:0,duration:0,effects:{siegeWearBonus:.3,siegeDamageBonus:1,minimumArmies:3,minimumStrongArmies:2,minimumTroops:150},description:'黄巾部队参与围城时，造成的城防损耗常驻提高30%；触发当次的围城队本次攻城伤害再+100%，只奖励触发当次，攻城结束或覆灭即失效。',details:'同一座非无主城市城下须有至少3支黄巾部队，其中至少2支各150人以上才触发。触发后不重复获得；30%城防损耗加成常驻，触发与否都生效。+100%攻城伤害只作用于触发当次围城中的黄巾围城队，随围城结束、据点易主或围城队覆灭清除；中立（无主）城市既不触发该功业，也不享受这项加伤。不提高普通攻击或技能伤害。无研究前置、不耗资源、不占队列。'},
+      {id:'yt_recapture',name:'黄旗不倒',requires:[],acquisition:'event',trigger:{type:'recaptureFormerCity',cityKind:'city',once:true},conditionText:'首次从非黄巾势力手中夺回一座曾由黄巾控制的普通城市',cost:0,moneyCost:0,duration:0,effects:{recaptureSupport:40,recaptureDurability:30,recaptureTroops:200,recoveryReduction:20},description:'首次夺回旧城时自动获得：该城立即补200兵力、恢复40点民心、城防耐久补回30点；此后黄巾每次夺回曾属黄巾的普通城市，整备时间缩短20秒。',details:'曾由黄巾控制包含开局即属黄巾的城市；关口不计。只认从非黄巾势力手中攻占，盟友城市不计。兵力、民心与耐久只在首次夺回的那一座城发放一次，兵力受本城驻军容量截断、民心最高100、耐久补回不超过上限，超出部分不发。整备缩短作用于45秒整备，最短为0秒，免整备效果不变。无研究前置、不耗资源、不占队列，只触发一次。'}
+    ].map(t=>factionTech('yellowTurbans',t)))
+, 
+    hanCourt:Object.freeze([
+      {id:'han_coalition',name:'州郡合讨',requires:[],implementation:'runtime',acquisition:'event',conditionText:'黄巾军首次同时控制10座不同的普通城市（关口不计）',trigger:{type:'enemySimultaneousCityOwnership',targetProfile:'yellowTurbans',cityKind:'city',count:10,once:true},cost:0,moneyCost:0,duration:0,effects:{allianceDuration:1200,mutualAffinity:10,attackWillingness:1.5},description:'黄巾军首次同时控制10座普通城市时自动触发：所有仍存续的非黄巾势力强制结盟1200游戏秒，彼此双向好感增加10（最高100）；盟期内不得主动解盟或背盟，AI对黄巾发动攻势的意愿提高50%。',details:'只提高AI通过既有安全检查后发动攻势的概率，不降低集结兵力门槛，不改变前线守军预留、钱粮、武将、行军与战斗数值。1200秒结束后临时进攻倾向和盟约锁定立即消失；已经出发或集结的部队继续执行原命令。已有更晚到期的盟约不被缩短。与京师告急声明的同类加成（yellowAttackWillingness）取较大值，不叠加。'},
+      {id:'han_luoyangPact',name:'京师告急',requires:[],implementation:'runtime',acquisition:'event',conditionText:'洛阳首次被任一势力攻下（关口不计，攻下者不限）',trigger:{type:'firstCityCapture',city:'luoyang',cityKind:'city',grantProfile:'hanCourt',excludeProfile:'yellowTurbans',once:true},cost:0,moneyCost:0,duration:0,effects:{allianceExtension:800,yellowAttackWillingness:1.5},windowEffects:{duration:150,effects:{defenseReduction:.3}},description:'一次性功业：洛阳第一次被攻下时自动获得，所有仍存续的非黄巾势力立即强制结盟800游戏秒——已有盟约的双方在原到期时刻上继续加800秒，没有盟约的双方当场缔结800秒盟约；此外本势力由AI指挥时，对黄巾发动攻势的意愿永久提高50%；达成后150游戏秒内，本势力据点的守城战斗中守军承受的普通攻击伤害降低30%。',details:'整局只在洛阳第一次易主时结算一次，之后洛阳再失或再夺都不重复触发。存续判定沿用既有口径（有城或有在外部队），黄巾势力不在结盟范围内，也不打断其行军。这笔盟约不享受州郡合讨600秒期的解盟锁定，到期自动解除，期内仍按既有规则判定背盟；不改变好感度、不新增随机数消耗。对黄巾的攻势意愿加成不随800秒盟期结束，与州郡合讨的同类加成取较大值、不叠加；只提高AI在既有安全检查之后发动攻势的概率，不改变集结兵力门槛、前线守军预留、钱粮、武将与行军要求，最终仍封顶100%。150秒守城免伤窗口从洛阳第一次易主的授予时刻起算，时长与减免比例都只写在目录（`windowEffects.duration`／`windowEffects.effects.defenseReduction`），窗口内本势力城市或关口被敌军围攻时守军承受的普通攻击伤害×0.7，围攻方是谁同样减免，但只有何进一方获得；不减免城防耐久损耗、野战、技能直接伤害与冲撞，也不改变守军打出的伤害，到期后不重新开启，洛阳此后失守或夺回都不延长窗口。除功业时间戳外无新增存档字段、不迁移、不新增随机数消耗点。'},
+      {id:'han_legitimacy',name:'汉室正统',requires:[],effects:{captureRecoveryMultiplier:.5},description:'此后新占据点整备时间减少50%，由45秒缩短至22.5秒。已有整备倒计时不追溯调整；免整备效果仍为0秒。'},
+      {id:'han_levy',name:'汉庭征调',requires:['households'],effects:{money:.1,recruit:.05},description:'税收提高10%，自动征兵速度提高5%；不增加带兵上限。'},
+      {id:'han_guards',name:'羽林军',requires:['han_levy','drillground'],effects:{unlockUnit:'imperialGuards'},description:'解锁独立兵种羽林军，由普通兵付费转换，在出兵时配置人数；不额外增加兵力，不叠加骑兵、弓兵或盾兵基础效果。'},
+      {id:'han_guardTraining',name:'禁军精练',requires:['han_guards','training'],effects:{unitOverrides:{imperialGuards:{attack:.5,taken:-.3}}},description:'羽林军普通攻击加成由40%提高至50%，受到普通伤害降低由25%提高至30%。满编效果按当前人数占比折算，不影响独立状态扣兵。'},
+      {id:'han_supply',name:'太仓供军',requires:['han_levy','granary'],effects:{sortieGrainReduction:.15},description:'本势力全部兵种出兵粮草消耗降低15%，由每人2粮降至1.7粮；400人出兵由800粮降至680粮。不改变征兵粮草门槛、驻扎耗粮或入城补粮。'},
+      {id:'han_restoration',name:'重整山河',requires:[],acquisition:'event',conditionText:'汉室累计攻下3座不同的黄巾军城市（关口不计）',trigger:{type:'distinctEnemyCitiesCaptured',previousOwnerProfile:'yellowTurbans',cityKind:'city',count:3,once:true},cost:0,moneyCost:0,duration:0,effects:{supportRecoveryBonus:.5,dispatchMorale:5,benefitDuration:1200,cityScope:'ownedAtTrigger'},description:'一次性功业，持续一年（1200游戏秒）：触发时己方所有城市民心自然恢复速率提高50%，本势力新出征部队初始士气提高5。',details:'占领前属于黄巾且由汉室攻下才计数；同城反复易主只计一次，无须同时持有三城。民心加成锁定触发时城市，新占城市不追加，失守暂停、期限内夺回恢复；只加快自然恢复，不减轻民心下降。士气包括进攻与增援，不影响在外部队、不扣源城士气，到期不追扣。无需前置研究、不耗资源、不占队列，不重复触发或刷新；不提供一次性民心或永久整备加成。'},
+      {id:'han_factions',name:'党锢解禁',requires:[],acquisition:'event',conditionText:'汉室首次失去一座普通城市（关口不计）',trigger:{type:'firstOwnCityLost',cityKind:'city',once:true},cost:0,moneyCost:0,duration:0,effects:{supportInstant:10,researchDurationWindow:-.25,recruitWindow:.1,benefitDuration:1200},description:'首次被敌军攻下普通城市时自动获得：己方其余所有据点民心立即+10；此后1200游戏秒内，新立项研究耗时-25%，自动征兵速度+10%。',details:'失城本身仍按原规则扣民心，本效果只补其余己方据点；无据点则不补。研究减免只作用于触发后新开始的研究，已在研项目不追溯。征兵加成与同类科技相加；士气不在此效果内。无研究前置、不耗资源、不占队列，只触发一次。'},
+      {id:'han_capitalDefense',name:'京畿保卫',requires:[],acquisition:'event',trigger:{type:'capitalSiegeDefense',cities:['luoyang','hulao','hangu'],besiegerProfile:'yellowTurbans',minimumEnemyTroops:300,once:true},conditionText:'首次在洛阳、虎牢关或函谷关击溃至少300人的黄巾攻城部队，且据点未失守',cost:0,moneyCost:0,duration:0,effects:{repairInstant:.15,repairWindow:.1,benefitDuration:600},description:'首次达成时该据点立即恢复15%最大城防；此后600游戏秒内，何进势力和平城防修复速度提高10%。',details:'人数按本次攻城开始时敌队兵力判定；据点须仍属何进且驻军存活。友军协同可计入，但敌队须被击溃。立即修复按最大耐久计算并受上限限制；和平修复只在无敌军围城时生效。无研究前置、不耗资源、不占队列，只触发一次。'},
+      {id:'han_jointSiege',name:'诸军会师',requires:[],acquisition:'event',trigger:{type:'jointEnemyCityCapture',targetProfile:'yellowTurbans',minimumFactions:2,cityKind:'city',once:true},conditionText:'至少两个不同的非黄巾势力在同一座黄巾城市城下实际参与攻城，并最终攻下该城',cost:0,moneyCost:0,duration:0,effects:{mutualAffinity:15,dispatchMorale:3,benefitDuration:600},description:'达成时参与攻城的非黄巾势力彼此双向好感+15；此后600游戏秒内，何进势力新出征部队初始士气+3。',details:'参与指本次围城期间对守军造成过实际攻击；只计非黄巾势力，旁观与未出手部队不计。好感提升双向且封顶100；士气只作用于触发后新出征的何进部队，包含进攻与增援，不影响在外部队或源城驻军。无研究前置、不耗资源、不占队列，只触发一次。'}
+    ].map(t=>factionTech('hanCourt',t)))
+    ,liangzhou:Object.freeze([
+      {id:'dz_allies',name:'凉州豪帅',requires:['households'],effects:{recruit:.1,unitTrainingDiscount:{cavalry:.1,flyingBears:.1}},description:'自动征兵速度提高10%；普通骑兵与飞熊军新增配属费用降低10%，不降低出兵军费。'},
+      {id:'dz_bears',name:'飞熊军',requires:['dz_allies','drillground'],effects:{unlockUnit:'flyingBears'},description:'解锁独立兵种飞熊军，由普通兵付费转换；不额外增加兵力，不叠加普通骑、弓、盾效果。'},
+      {id:'dz_charge',name:'骁骑冲阵',requires:['dz_bears','training'],effects:{unitSortieImpact:{unit:'flyingBears',ratio:.15,base:'minCurrentTroops',scaling:'currentTroopShare',once:'sortie',timing:'beforeFirstNormalAttack',requiresRoad:true,blockedTerrain:['mountain','gorge'],blockedWater:true,shieldAbsorbable:true,woundedRatio:.35,ignoreNormalModifiers:true}},description:'终极科技：每次出征首次进入有效地形野战时，对当前目标额外造成冲击兵损＝双方当前可战兵力较小值×15%×本队飞熊军占比。普通冲撞保持+90%，行军保持+25%，普攻与减伤不变。',details:'山路、峡谷、渡河及攻守城不触发也不消耗机会；换目标、再次接战或读档不刷新。先于首轮普通攻击结算，多队依次按目标剩余可战兵力计算；不受普攻增伤、暴击、士气或普通减伤影响，护盾可以吸收，实际兵损35%转为伤兵。满400飞熊对400敌军额外造成60兵损。'},
+      {id:'dz_rewards',name:'厚赏养士',requires:['dz_allies','bazaar'],effects:{dispatchMorale:5,dispatchAttack:.1,marchMoneyIncrease:.2},description:'新出征部队初始士气提高5、普通攻击伤害提高10%（加成随该队保留，部队覆灭或解散后消失），本次基础军费增加20%；不提高新增配属费用。包括进攻和增援，不改变在外部队、源城驻军或单独调遣。'},
+      {id:'dz_stores',name:'郿坞积储',requires:['granary','treasury'],effects:{grainCapacity:.2,moneyCapacity:.2},description:'粮仓与金库容量各提高20%，与同类容量科技相加；不增加产量、不立即补发资源。'},
+      {id:'dz_capital',name:'入主京师',requires:[],acquisition:'event',conditionText:'董卓势力首次攻下洛阳（不论原主属谁）',trigger:{type:'firstEnemyCityCapture',city:'luoyang',once:true},cost:0,moneyCost:0,duration:0,effects:{moneyGrant:1000,moneyGrantPriority:'capturedCity',moneyGrantOverflow:'discard',attack:.1,unitTrainingDiscount:{flyingBears:.15},benefitDuration:1200},description:'一次性功业：获得1000钱，优先存入洛阳，余款分入己方金库，超过总空位部分不保留；此后本势力普通攻击伤害永久提高10%，1200游戏秒内飞熊军新增配属费用再降低15%。',details:'洛阳从任何一方手中攻下都算（汉室、黄巾、其他诸侯，无主空城同样计入），整局只触发一次。无需研究前置、不耗资源、不占研究队列。普攻加成永久生效，与并吞关东、羌胡归义等同类效果相加，只作用于普通攻击，不提高技能直接伤害、冲撞或城防损耗，失去洛阳也不撤销。与凉州豪帅的专属配属折扣相加；不降低出兵军费。再夺不重复触发或刷新期限。'},
+      {id:'dz_guard',name:'收编禁军',requires:[],acquisition:'event',conditionText:'连续控制洛阳、虎牢关、函谷关200游戏秒',trigger:{type:'holdCities',cities:['luoyang','hulao','hangu'],duration:200,once:true},cost:0,moneyCost:0,duration:0,effects:{recruit:.2,grain:.1,trainingWindow:-.15,benefitDuration:600},description:'连续控制洛阳、虎牢与函谷关满200游戏秒后自动获得：全势力自动征兵速度永久+20%、基础产粮永久+10%；此后600游戏秒内，所有兵种新增配属费用-15%。',details:'三处必须同时由董卓势力控制；任一失守立即重置连续计时，重新齐备后从0计算。配属费减免只对触发后新配置的转换兵计费，不降低出兵军费、粮耗或既有编成。失城不撤销已获得的永久征兵与产粮加成。无研究前置、不耗资源、不占队列，只触发一次。'},
+      {id:'dz_relief',name:'西军入援',requires:[],acquisition:'event',trigger:{type:'reliefAlliedCity',besiegerProfile:'yellowTurbans',once:true},conditionText:'董卓部队首次实际增援一座正遭黄巾攻城的非董卓友城（不要求解围成功）',cost:0,moneyCost:0,duration:0,effects:{armyMorale:10,reliefArmyAttack:.5,friendlyReinforcementSpeed:.3,benefitDuration:600},description:'触发时该增援部队士气+10、普通攻击伤害永久+50%（随队，部队覆灭或解散后消失）；此后600游戏秒内，董卓势力增援行军速度提高30%。',details:'目标在回合开始时正被黄巾围攻、且最终目的地是一座仍属友方的非董卓城即触发，董卓须为增援方之一；不要求城下无敌军、不要求解围成功或城池未易主。士气与普攻加成只给触发的那一支援军，士气不超过110，普攻加成永久随队、只作用于普通攻击，不提高技能直接伤害、冲撞与城防损耗，也不转移给其他部队。行军加速只作用于最终目的地仍属己方的增援，与兵种速度相乘，不作用于进攻、调遣、败退或撤离。无研究前置、不耗资源、不占队列，只触发一次。'},
+      {id:'dz_ambition',name:'狼子野心',requires:[],acquisition:'event',trigger:{type:'factionEliminated',profile:'yellowTurbans',once:true},conditionText:'黄巾势力灭亡（失去全部据点与在外部队）',cost:0,moneyCost:0,duration:0,effects:{targetBias:{city:'luoyang',weight:2}},windowEffects:{duration:300,effects:{movementSpeed:.2,recruit:.2,grain:.2,attack:.3}},description:'黄巾势力灭亡时自动获得：AI对洛阳的进攻权重×2，直到董卓攻下洛阳为止；此后300游戏秒内，本势力行军速度提高20%、自动征兵速度提高20%、基础产粮提高20%、普通攻击伤害提高30%。',details:'黄巾失去全部据点与在外可战部队后授予，整局一次。授予时洛阳若已在董卓手中，则不获得进攻权重，其余限时加成照常。进攻权重只改AI选定目标时的评分，不改部队强度、攻城门槛与钱粮要求，玩家亲自指挥时没有实际效果；董卓攻下洛阳后一次性清除，此后失城或再夺都不恢复。行军速度按×1.2计，等施行军时间约缩短16.7%，与驿道、轻军疾进等同类效果相加，不作用于整备与败退；征兵、产粮与普攻同为300秒窗口，到期自动失效，不补发库存也不追扣；普攻不提高技能直接伤害、冲撞与城防损耗。无研究前置、不耗资源、不占队列。'}
+    ].map(t=>factionTech('liangzhou',t)))
+,
+    xiliang:Object.freeze([
+      {id:'mt_pastures',name:'凉州牧马',requires:['colonies'],effects:{unitTrainingDiscount:{cavalry:.15,xiliangCavalry:.15}},description:'普通骑兵及西凉铁骑新增配属费用降低15%，不降低出兵军费、不增加产粮。'},
+      {id:'mt_cavalry',name:'西凉铁骑',requires:['mt_pastures','drillground'],effects:{unlockUnit:'xiliangCavalry'},description:'解锁独立西凉铁骑，由普通兵付费转换；满编有15%概率格挡普通攻击，混编按当前可战人数占比折算。'},
+      {id:'mt_relief',name:'长驱驰援',requires:['mt_cavalry','training'],effects:{unitEffects:{xiliangCavalry:{speed:.45,charge:1}}},description:'西凉铁骑满编行军加成由35%提高至45%，首次普通冲撞由70%提高至100%；地形限制不变，不增加格挡或常规减伤。'},
+      {id:'mt_frontier',name:'抚羌安边',requires:['office'],effects:{supportRecovery:.2,recruitAtSupport80:.15},description:'和平民心自然恢复效率提高20%；民心达到80的普通城市自动征兵速度提高15%，仍受粮草和容量限制。'},
+      {id:'mt_rest',name:'休兵养锐',requires:['mt_cavalry','granary'],effects:{unitCampGrainReduction:{xiliangCavalry:.3},unitCampMoraleRecovery:{xiliangCavalry:.25}},description:'主动驻扎时，按西凉铁骑占当前可战兵力比例，驻扎总耗粮最多降低30%、士气恢复效率最多提高25%。不加快伤兵治疗。',details:'满编铁骑减耗30%，半编减耗15%；减耗应用于含伤兵的原驻扎粮耗，不额外消除伤兵粮耗。可战兵力为0时不提供加成，缺粮仍按实际供给比例限制恢复，威慑等禁恢复效果照常生效。'},
+      {id:'mt_guanlong',name:'威震关陇',requires:[],acquisition:'event',conditionText:'首次同时控制武威、天水、长安',trigger:{type:'simultaneousCityOwnership',cities:['wuwei','tianshui','changan'],once:true},cost:0,moneyCost:0,duration:0,effects:{unitTrainingDiscount:{cavalry:.1,xiliangCavalry:.1},dispatchMorale:5,benefitDuration:1200},description:'一次性功业：1200游戏秒内普通骑兵及西凉铁骑新增配属费再降低10%，本势力新出征部队士气提高5。',details:'与凉州牧马的专属折扣相加至25%；包括进攻与增援，不影响在外部队或源城士气。外交获得城市亦计入控制；无研究前置、不耗资源、不占队列，失城不取消，再达成不刷新。'},
+      {id:'mt_qiang',name:'羌胡来附',requires:[],acquisition:'event',conditionText:'以不超过敌军80%的开战兵力，且骑兵与西凉铁骑合计至少150人，在野战中击溃敌军',trigger:{type:'outnumberedFieldVictory',maxTroopRatio:.8,minimumCavalry:150,once:true},cost:0,moneyCost:0,duration:0,effects:{armyMorale:20,trainingWindow:{cavalry:.1,xiliangCavalry:.1},benefitDuration:600},description:'以少击众获胜时自动获得：触发本队士气+20（上限110）；此后600游戏秒内普通骑兵与西凉铁骑新增配属费用-10%。',details:'兵力按双方开始本次交战时快照，本队须存活并对被击溃敌队造成实际兵损；友军协同可计入，攻守城、双方同归于尽不计。骑兵包含普通骑兵与西凉铁骑，不含其他专属骑兵。士气只加触发队，不追溯其他部队。配属减免与凉州牧马、威震关陇等同类折扣相加；无研究前置、不耗资源、不占队列，只触发一次。'},
+      {id:'mt_gate',name:'凉州出关',requires:[],acquisition:'event',trigger:{type:'captureWithUnit',cities:['changan','tongguan'],unitKinds:['cavalry','xiliangCavalry'],minimumTroops:100,once:true},conditionText:'马腾势力首次攻下长安或潼关，且攻占时至少有100名骑兵或西凉铁骑参战',cost:0,moneyCost:0,duration:0,effects:{trainingWindow:{cavalry:.08,xiliangCavalry:.08},benefitDuration:600,gateCaptureSupport:20,gateCaptureDurability:30},description:'此后600游戏秒内，普通骑兵与西凉铁骑新增配属费用降低8%，且本势力每攻下一座新的普通城市立即民心+20、城防耐久+30。',details:'骑兵合计包含普通骑兵与西凉铁骑，按攻占时参与攻城的马腾部队当前兵力统计。配属减免只对新增转换人数计费，不降低出兵军费与粮耗。窗口内的城市补发只给普通城市，关口不计，同一座城整窗口只补一次；民心最高100、耐久最多补到本城最大耐久，超出部分不发，也不免除该城的占领整备。达成当次攻下的那座长安或潼关本身不补，窗口结束后攻下也不再补。不再有触发部队士气加成。长安或潼关只要其一即可，失去不撤销已获得奖励，再夺不重复触发。无研究前置、不耗资源、不占队列。'},
+      {id:'mt_shoubian',name:'戍边',requires:[],acquisition:'event',trigger:{type:'scenarioStart',once:true},conditionText:'184年黄巾战局马腾开局自动达成',cost:0,moneyCost:0,duration:0,effects:{aiOffenseMultiplier:.3,untilAnyCompleted:'han_coalition'},description:'开局自动获得：本势力由AI指挥时，发动攻势的意愿大幅降低（出兵概率×0.3，约减七成）；何进势力达成“州郡合讨”后永久失效。',details:'只降低AI在既有安全检查之后决定是否发动攻势的随机门控概率，即最终出兵概率×0.3；不改变选目标倾向、集结兵力门槛、前线守军预留、钱粮与武将要求，也不改变部队强度、行军与战斗数值。玩家亲自指挥马腾时没有实际效果。失效按“任意势力完成州郡合讨”判定，一经触发永久失效、不再恢复。无需研究前置、不耗资源、不占研究队列，读档重复载入不重复授予。'},
+      {id:'mt_guardCapital',name:'拱卫京师',requires:[],acquisition:'event',trigger:{type:'factionTechCompleted',profile:'hanCourt',tech:'han_luoyangPact',once:true},conditionText:'何进势力达成功业“京师告急”时自动获得',cost:0,moneyCost:0,duration:0,windowEffects:{duration:800,effects:{movementSpeed:.6,recruit:.3,attack:.3,yellowAttackChance:.1}},description:'何进势力触发“京师告急”后自动获得：800游戏秒内，本势力全部部队移动速度提高60%、自动征兵速度提高30%、普通攻击伤害提高30%，且AI对黄巾势力目标发动攻势的概率额外提高10个百分点。',details:'“京师告急”指洛阳第一次被任一势力攻下，攻下者不限，黄巾同样触发；授予时何进须已完成该功业。加速作用于本势力所有行军，包括进攻、增援、调遣与撤回，按移动速度×1.6换算（行军时间×1/1.6，约缩短37.5%），与驿道、轻军疾进及兵种速度等效果相乘；征兵与普攻分别与同类科技相加，普攻不提高技能直接伤害、冲撞与城防损耗；那10个百分点是加算，写在windowEffects.effects.yellowAttackChance，只加在AI通过既有安全检查后的出兵概率上、与州郡合讨和京师告急的倍率通道互不覆盖，封顶100%，不改变集结兵力门槛、前线守军预留、钱粮与武将要求，玩家亲自指挥时没有实际效果。四项同时随窗口到期恢复常值，不追扣已走完的行程。无研究前置、不耗资源、不占队列，只触发一次。'}
+    ].map(t=>factionTech('xiliang',t)))
+,
+    bingzhou:Object.freeze([
+      {id:'dy_discipline',name:'严明军纪',requires:['drillground'],effects:{combatMoraleLossReduction:.2},description:'部队与驻军在交战中的自然士气流失降低20%。',details:'仅修正按交战时间计算的士气损耗，与围攻及恐慌倍率相乘；不抵消技能直接扣除士气，不提高初始士气或驻扎恢复速度。'},
+      {id:'dy_veterans',name:'并州锐士',requires:['dy_discipline'],effects:{unlockUnit:'bingzhouVeterans'},description:'解锁独立步兵并州锐士，由普通兵付费转换；兼顾正面攻防，作为步骑混编的步兵主体。'},
+      {id:'dy_combinedArms',name:'步骑协同',requires:['dy_veterans','training'],effects:{compositionBonus:{units:['bingzhouVeterans','cavalry'],minimumShare:.25,battle:'field',terrain:['plain','hill'],blockedWater:true,attack:.1,taken:-.1}},description:'干燥平原或丘陵野战中，同队并州锐士与普通骑兵各占可战兵力至少25%时，全队普通攻击伤害提高10%，受到普通伤害降低10%。',details:'两类兵力均按当前可战人数判定，伤亡后重新检查；伤兵不计。与兵种基础攻防倍率相乘。山路、峡谷、渡河及攻守城不生效，不跨队共享，不强化独立技能伤害或城防损耗。其他专属骑兵不替代普通骑兵满足条件。'},
+      {id:'dy_arsenal',name:'军械统筹',requires:['dy_discipline','workshop'],effects:{unitTrainingDiscount:{cavalry:.15,shields:.15,bingzhouVeterans:.15}},description:'普通骑兵、盾兵与并州锐士的新增配属费用降低15%。',details:'仅对本次新增转换人数计费，不降低出兵军费与粮耗；不影响既有编成，不自动赠送士兵。'},
+      {id:'dy_rotation',name:'屯戍轮休',requires:['dy_discipline','relief'],effects:{woundedRecoveryRatio:.06},description:'和平驻城或主动驻扎时，每6秒恢复现有伤兵的比例提至6%，与同类科技相加。',details:'至少恢复1人，至多恢复剩余伤兵；仍受城市容量、驻扎供粮及封疗限制。行军、交战期间不恢复，不额外生成伤兵。'},
+      {id:'dy_holdLine',name:'并州坚阵',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,trigger:{type:'firstGarrisonDefenseVictory',minimumGarrisonTroops:200,minimumEnemyTroops:300,snapshot:'engagementStart',requiresSurvival:true,requiresDamageContribution:true,once:true},conditionText:'首次以初始至少200人的驻军，击溃初始至少300人的攻城敌队，且驻军存活、据点未失守',effects:{benefitDuration:1200,repairWindow:.3,recruitWindow:.1},description:'一次性功业：1200游戏秒内，全势力和平城防修复速度提高30%，基础征兵速度提高10%。',details:'城市与关口均可触发；人数按本次攻城交战开始时取值，驻军须对被击溃敌队造成实际兵损。友军协同可计入，仅由援军击溃、驻军未造成实际兵损时不计。驻军覆灭或据点易主不计。无需额外研究，不占队列；读档或再次获胜不刷新。关口基础征兵仍为0，交战时仍不修复城防；各项加成分别与同类科技相加。'},
+      {id:'dy_might',name:'并州雄武',requires:[],acquisition:'event',conditionText:'野战中本队并州锐士与普通骑兵各占开战兵力至少25%，并击溃敌军',trigger:{type:'compositionFieldVictory',units:{bingzhouVeterans:.25,cavalry:.25},once:true},cost:0,moneyCost:0,duration:0,effects:{dispatchAttack:.08,dispatchTakenReduction:.05},description:'步骑混编取胜时自动获得：此后本势力新出征的部队永久携带“并州雄武”，普通攻击伤害+8%，受到普通伤害−5%，随部队保留至解散或覆灭。',details:'两类兵力按开始交战时人数判定，各需达到本队25%；事件只触发一次，达成时不追溯在外部队与源城驻军，此后每一支新出征的部队（含增援）都带上这两项加成，直到该队覆灭或解散。加成只影响普通攻击与普通受伤，不提高技能直接伤害、冲撞与城防损耗，也不与步骑协同的战场条件互相替代。旧档里挂在这支部队上的军旗记录在载入时清除，之后统一按新口径计算。无研究前置、不耗资源、不占队列。'},
+      {id:'dy_guardCapital',name:'拱卫京师',requires:[],acquisition:'event',trigger:{type:'factionTechCompleted',profile:'hanCourt',tech:'han_luoyangPact',once:true},conditionText:'何进势力达成功业“京师告急”时自动获得',cost:0,moneyCost:0,duration:0,windowEffects:{duration:800,effects:{movementSpeed:.6,recruit:.3,attack:.3,yellowAttackChance:.1}},description:'何进势力触发“京师告急”后自动获得：800游戏秒内，本势力全部部队移动速度提高60%、自动征兵速度提高30%、普通攻击伤害提高30%，且AI对黄巾势力目标发动攻势的概率额外提高10个百分点。',details:'“京师告急”指洛阳第一次被任一势力攻下，攻下者不限，黄巾同样触发；授予时何进须已完成该功业。加速作用于本势力所有行军，包括进攻、增援、调遣与撤回，按移动速度×1.6换算（行军时间×1/1.6，约缩短37.5%），与驿道、轻军疾进及兵种速度等效果相乘；征兵与普攻分别与同类科技相加，普攻不提高技能直接伤害、冲撞与城防损耗；那10个百分点是加算，写在windowEffects.effects.yellowAttackChance，只加在AI通过既有安全检查后的出兵概率上、与州郡合讨和京师告急的倍率通道互不覆盖，封顶100%，不改变集结兵力门槛、前线守军预留、钱粮与武将要求，玩家亲自指挥时没有实际效果。四项同时随窗口到期恢复常值，不追扣已走完的行程。无研究前置、不耗资源、不占队列，只触发一次。'}
+    ].map(t=>factionTech('bingzhou',t))),
+    youzhou:Object.freeze([
+      {id:'gs_pastures',cost:600,moneyCost:300,duration:90,name:'边郡牧养',requires:['drillground'],effects:{unitTrainingDiscount:{cavalry:.1,whiteHorse:.1}},description:'普通骑兵与白马义从新增配属费用降低10%，不降低出兵军费、不赠送士兵。'},
+      {id:'gs_whiteHorse',cost:900,moneyCost:600,duration:150,name:'白马义从',requires:['gs_pastures'],effects:{unlockUnit:'whiteHorse'},description:'解锁独立骑射兵白马义从，由普通兵付费转换；重视机动与持续作战，不叠加普通骑兵、弓兵或盾兵效果。'},
+      {id:'gs_archery',cost:1000,moneyCost:800,duration:150,name:'游骑袭扰',requires:['gs_whiteHorse','training'],effects:{unitConditionalAttack:{unit:'whiteHorse',bonus:.15,battle:'field',terrain:['plain','hill'],blockedWater:true}},description:'干燥平原或丘陵野战中，白马义从按当前可战人数占比额外提供最多15%普通攻击加成，满编总加成40%→55%。',details:'与本兵种基础增伤加法累计，其他独立倍率照常相乘；山路、峡谷、渡河及攻守城不生效。不生成额外射击、不增加射程，不提高冲撞、减伤或格挡。'},
+      {id:'gs_relief',cost:520,moneyCost:280,duration:90,name:'驰援边塞',requires:['gs_pastures'],effects:{friendlyReinforcementSpeed:.1},description:'最终目的地仍属己方的增援部队，行军速度额外提高10%；与兵种速度倍率相乘。',details:'逐段检查最终目标归属，失守后停止加成；己方中转城不使进攻军令获得加速。不作用于单独调遣、败退归队、容量溢出返程或解盟撤离；同一部队仅计算一次，救主若满足条件也只计算一次。道路地形与渡河减速照常生效。'},
+      {id:'gs_supply',cost:720,moneyCost:320,duration:120,name:'塞上军屯',requires:['colonies'],effects:{grain:.08,campGrainReduction:.15},description:'基础产粮提高8%，主动驻扎总耗粮降低15%；不增加粮仓容量、不减出兵粮耗，不加快伤兵或士气恢复。'},
+      {id:'gs_frontier',name:'白马扬威',requires:[],acquisition:'event',conditionText:'首次以至少200名白马义从参战，击溃初始至少150人的敌军且本队存活',trigger:{type:'firstUnitFieldVictory',unit:'whiteHorse',minimumUnitTroops:200,minimumEnemyTroops:150,snapshot:'engagementStart',requiresSurvival:true,requiresDamageContribution:true,once:true},cost:0,moneyCost:0,duration:0,effects:{unitTrainingDiscount:{whiteHorse:.15},dispatchMorale:5,benefitDuration:1200},description:'一次性功业：1200游戏秒内白马义从新增配属费用再降低15%，本势力新出征部队士气提高5。',details:'与边郡牧养的白马专属折扣相加至25%，普通骑兵不享受该额外折扣；包括进攻与增援，不改变在外部队或源城士气。人数取双方开始本次交战时的快照；本队须对被击溃敌队造成实际兵损，友军协同可计入，旁观、攻守城及双方同归于尽不计。一次出征或同轮击溃多队也只触发一次；无额外研究前置、不耗资源、不占队列，再获胜或读档不刷新。此为游戏战功目标，不对应某次特定史实战役。'},
+      {id:'gs_breakSiege',name:'白马解围',requires:[],acquisition:'event',conditionText:'首次以至少100名白马义从的增援部队，为被围的己方普通城市解围',trigger:{type:'reliefVictory',cityKind:'city',unit:'whiteHorse',minimumUnitTroops:100,once:true},cost:0,moneyCost:0,duration:0,effects:{reliefDurability:.2,minimumWhiteHorse:100,friendlyReinforcementSpeed:.05},description:'首次成功解围后自动获得：此后每次以至少100名白马义从为被围己方城市解围，立即恢复该城20%最大城防耐久；本势力增援行军速度永久+5%。',details:'解围指目标城在本轮开始时正被敌军围攻，本轮结束时仍属己方且已无敌军留在城下；触发当次不回耐久，后续每次解围各恢复一次，按最大耐久20%计算并受上限限制。增援速度只作用于最终目的地仍属己方的增援，与驰援边塞、兵种速度相乘；不作用于进攻、调遣、败退或撤离。无研究前置、不耗资源、不占队列，只触发一次。'},
+      {id:'gs_south',name:'边骑南下',requires:[],acquisition:'event',conditionText:'白马义从解锁后，首次以至少150名白马义从攻下一座黄巾普通城市',trigger:{type:'captureWithUnit',targetProfile:'yellowTurbans',unit:'whiteHorse',minimumTroops:150,cityKind:'city',once:true},cost:0,moneyCost:0,duration:0,effects:{whiteHorseDispatchMorale:5,benefitDuration:600},description:'此后600游戏秒内，白马义从部队新出征时初始士气+5；不增加永久攻击力。',details:'攻占时触发部队须有至少150名白马义从；只计黄巾普通城市，关口不计。士气只作用于触发后新出征且编有白马义从的部队，包含进攻与增援，不影响在外部队或源城驻军，也不提高普通攻击。无额外研究前置、不耗资源、不占队列，只触发一次。'},
+      {id:'gs_shoubian',name:'戍边',requires:[],acquisition:'event',trigger:{type:'scenarioStart',once:true},conditionText:'184年黄巾战局公孙瓒开局自动达成',cost:0,moneyCost:0,duration:0,effects:{aiOffenseMultiplier:.3,untilAnyCompleted:'han_coalition'},description:'开局自动获得：本势力由AI指挥时，发动攻势的意愿大幅降低（出兵概率×0.3，约减七成）；何进势力达成“州郡合讨”后永久失效。',details:'只降低AI在既有安全检查之后决定是否发动攻势的随机门控概率，即最终出兵概率×0.3；不改变选目标倾向、集结兵力门槛、前线守军预留、钱粮与武将要求，也不改变部队强度、行军与战斗数值。玩家亲自指挥公孙瓒时没有实际效果。失效按“任意势力完成州郡合讨”判定，一经触发永久失效、不再恢复。无需研究前置、不耗资源、不占研究队列，读档重复载入不重复授予。'},
+      {id:'gs_guardCapital',name:'拱卫京师',requires:[],acquisition:'event',trigger:{type:'factionTechCompleted',profile:'hanCourt',tech:'han_luoyangPact',once:true},conditionText:'何进势力达成功业“京师告急”时自动获得',cost:0,moneyCost:0,duration:0,windowEffects:{duration:800,effects:{movementSpeed:.6,recruit:.3,attack:.3,yellowAttackChance:.1}},description:'何进势力触发“京师告急”后自动获得：800游戏秒内，本势力全部部队移动速度提高60%、自动征兵速度提高30%、普通攻击伤害提高30%，且AI对黄巾势力目标发动攻势的概率额外提高10个百分点。',details:'“京师告急”指洛阳第一次被任一势力攻下，攻下者不限，黄巾同样触发；授予时何进须已完成该功业。加速作用于本势力所有行军，包括进攻、增援、调遣与撤回，按移动速度×1.6换算（行军时间×1/1.6，约缩短37.5%），与驿道、轻军疾进及兵种速度等效果相乘；征兵与普攻分别与同类科技相加，普攻不提高技能直接伤害、冲撞与城防损耗；那10个百分点是加算，写在windowEffects.effects.yellowAttackChance，只加在AI通过既有安全检查后的出兵概率上、与州郡合讨和京师告急的倍率通道互不覆盖，封顶100%，不改变集结兵力门槛、前线守军预留、钱粮与武将要求，玩家亲自指挥时没有实际效果。四项同时随窗口到期恢复常值，不追扣已走完的行程。无研究前置、不耗资源、不占队列，只触发一次。'}
+    ].map(t=>deepFreeze({branch:'faction',profile:'youzhou',implementation:'runtime',acquisition:'research',cost:null,moneyCost:null,duration:null,...t})))
+    ,liuyan:Object.freeze([
+      {id:'ly_zongshi',cost:520,moneyCost:240,duration:90,name:'宗室名望',requires:['office'],effects:{support:.15},description:'和平民心自然恢复速度提高15%；汉室宗亲的名分更易安定州郡。只加快正向恢复，不减轻占城、攻城或城防受损造成的民心下降。'},
+      {id:'ly_jizhou',cost:480,moneyCost:240,duration:90,name:'冀州刺史',requires:['households'],effects:{recruit:.1,grain:.1},description:'本势力自动征兵速度提高10%，城市基础产粮提高10%；州部总揽兵民后募兵与田租更顺。不增加带兵上限，不减征兵粮草门槛或驻扎耗粮，也不提高粮仓容量。',details:'征兵与同类征兵科技相加；产粮与井田、河北积谷等同类产粮科技相加，不补发库存，交战与整备减产照常生效。与君主性格技能立牧镇州（有内政官的普通城市征兵、税收各+10%）来源不同，二者相加。'},
+      {id:'ly_baojing',cost:720,moneyCost:280,duration:120,name:'保境自守',requires:['ly_jizhou','works'],effects:{wear:.3,repair:.2},description:'己方据点城防耐久损耗降低30%，和平城防修复速度提高20%；不减免普通攻击伤害，交战期间仍不修复城防。',details:'城市与关口均生效；与营缮司、木厂、工坊等同类效果相加，不改变耐久上限。'},
+      {id:'ly_hebei',cost:720,moneyCost:240,duration:120,name:'河北积谷',requires:['wellfields'],effects:{grain:.1,grainCapacity:.2},description:'本势力城市基础产粮提高10%，粮仓容量提高20%；不减出兵或驻扎耗粮，也不立即补发库存。',details:'产粮与井田、冀州刺史等同类产粮科技相加；粮仓容量与仓廪、社仓等同类容量科技相加，已有库存不变、超出上限部分停止新增。'},
+      {id:'ly_saojing',name:'扫清州境',requires:[],acquisition:'event',conditionText:'累计攻下3座不同的非己方普通城市（敌方或中立空城，关口不计）',trigger:{type:'distinctEnemyCitiesCaptured',cityKind:'city',count:3,once:true},cost:0,moneyCost:0,duration:0,effects:{recruitWindow:.2,grainWindow:.4,dispatchMorale:10,benefitDuration:1200},description:'一次性功业，持续一年（1200游戏秒）：触发时本势力基础征兵速度提高20%，基础产粮提高40%，新出征部队初始士气提高10。',details:'只计由本势力攻下的非己方普通城市（敌方城市与中立空城都算），己方城市、盟友城市与关口不计；同城反复易主只计一次，无须同时持有三城。征兵与产粮加成在全势力生效，各自与同类科技相加，产粮不补发库存、交战与整备减产照常；失城不提前结束，期限内夺回照常；士气包括进攻与增援，不影响在外部队、源城驻军或单独调遣，到期不追扣。无需研究前置、不耗资源、不占研究队列，不重复触发或刷新。'},
+      {id:'ly_peace',name:'州境无事',requires:[],acquisition:'event',conditionText:'控制至少3座普通城市，且己方所有普通城市民心≥85、城防耐久≥85%',trigger:{type:'stableProvince',minimumCities:3,support:85,durabilityRatio:.85,once:true},cost:0,moneyCost:0,duration:0,effects:{minimumCities:3,supportThreshold:85,durabilityThreshold:.85,grainAura:.1,supportRecoveryAura:.1},description:'达到州境安定条件时自动获得。此后只要己方普通城市不少于3座，且全部民心≥85、城防耐久≥85%，全势力产粮+10%，民心自然恢复+10%。',details:'状态即时开关：任一城市民心或耐久跌破门槛、或普通城市少于3座时暂停，恢复后重新生效，不重复获得。只检查己方普通城市，关口不计；只加快和平民心自然恢复，不减轻占城、围攻或城防受损造成的下降。不增加粮仓容量、不补发库存。无研究前置、不耗资源、不占队列。'},
+      {id:'ly_buildWalls',name:'筑城高垒',requires:[],acquisition:'event',conditionText:'184年黄巾战局刘焉开局自动达成',trigger:{type:'scenarioStart',once:true},cost:0,moneyCost:0,duration:0,effects:{defenseReduction:.3,aiOffenseMultiplier:.7,untilCompleted:'ly_saojing'},description:'开局自动获得：本势力据点守城战斗时，守军受到的普通攻击伤害降低30%；本势力由AI指挥时发动攻势的概率×0.7（约减三成）。达成“扫清州境”后这两项加成一并永久失效。',details:'守城减伤只在本势力城市或关口被敌军围攻的攻城战斗生效，按最终普通攻击伤害乘算；不降低城防耐久损耗，不影响野战、技能伤害、冲撞与守军打出的伤害。出兵倍率只降低AI在既有安全检查之后决定是否发动攻势的随机门控概率，即最终出兵概率×0.7；不改变选目标倾向、集结兵力门槛、前线守军预留、钱粮与武将要求，也不改变部队强度、行军与战斗数值，玩家亲自指挥刘焉时没有实际效果。无需研究前置、不耗资源、不占研究队列；扫清州境一旦达成，两项加成立即永久失效，此后不重新开启。'},
+      {id:'ly_hold',name:'州郡固守',requires:[],acquisition:'event',conditionText:'首次在己方普通城市击退黄巾攻城，且战后该城民心仍≥40、城防仍≥20%',trigger:{type:'siegeDefenseVictory',besiegerProfile:'yellowTurbans',cityKind:'city',minimumSupport:40,minimumDurabilityRatio:.2,once:true},cost:0,moneyCost:0,duration:0,effects:{supportInstant:10,supportRecoveryWindow:.1,benefitDuration:600,durabilityGrant:30,troopsGrant:200,grainGrant:400},description:'触发时该城立即恢复10点民心、30点城防耐久、200兵力与400粮草；此后600游戏秒内，全势力民心自然恢复速度提高10%。',details:'须在回合开始时被黄巾围攻、回合结束时城下已无敌军且仍属己方；城防按最大耐久比例判定，门槛为民心≥40、耐久≥最大耐久的20%。立即恢复的民心不超过100，耐久受本城最大耐久、兵力受本城驻军容量、粮草受本城粮仓容量截断，超出部分不发；恢复加成只加快自然恢复，不减轻攻城、占城或城防受损造成的民心下降。无研究前置、不耗资源、不占队列，只触发一次。'}
+    ].map(t=>deepFreeze({branch:'faction',profile:'liuyan',implementation:'runtime',acquisition:'research',cost:null,moneyCost:null,duration:null,...t})))
+    ,sunjian:Object.freeze([
+      {id:'sj_zhaomu',name:'招集劲卒',requires:['households'],effects:{recruit:.15},description:'自动征兵速度提高15%；孙坚在下邳招募商旅、淮泗精兵与随行乡里子弟，募兵更顺。不增加带兵上限，不减征兵粮草门槛或驻扎耗粮。',details:'与同类征兵加成相加，不改变征兵粮草门槛、驻扎耗粮和入城补粮。'},
+      {id:'sj_shenxian',name:'身先士卒',requires:['drillground'],effects:{combatMoraleLossReduction:.3},description:'部队与驻军交战中的自然士气流失降低30%；不减免技能直接扣士气，也不改变初始士气或和平恢复。'},
+      {id:'sj_xiandeng',name:'先登陷阵',requires:['sj_shenxian','training'],effects:{siegeAssault:.2},description:'攻取城池或关口时，本势力普通攻击伤害提高20%；野战与守城不生效，不提高技能直接伤害或城防损耗。',details:'与兵种及同类科技普攻加成相乘，按当前可战人数折算；未参与攻城的部队不享受。'},
+      {id:'sj_zhuanzhan',name:'转战江淮',requires:['sj_zhaomu','relief'],effects:{friendlyReinforcementSpeed:.12},description:'最终目的地仍属己方的增援部队行军速度提高12%；与兵种速度倍率相乘。',details:'逐段检查最终目标归属，失守后停止加成；己方中转城不使进攻军令获得加速。不作用于单独调遣、败退归队、容量溢出返程或解盟撤离，同一部队仅计算一次。道路地形与渡河减速照常生效。'},
+      {id:'sj_buqu',name:'部曲同心',requires:['office'],effects:{support:.2,repair:.3,woundedRecoveryRatio:.06},description:'和平民心自然恢复速度提高20%，和平城防修复速度提高30%；和平驻城或主动驻扎时，每6秒恢复现有伤兵的比例提至6%，与同类科技相加。仍受城市容量、供粮及禁止治疗的既有约束。',details:'只加快正向民心恢复，不减轻占城、攻城或城防受损造成的下降；修城加成只在和平结算生效、不改变耐久上限与损耗；行军与交战期间不恢复伤兵，也不额外生成伤兵。'},
+      {id:'sj_pobai',name:'破贼先登',requires:[],acquisition:'event',conditionText:'首次以己方部队攻下非己方的普通城市（敌方或中立空城），且攻城主将存活、造成实际兵损',trigger:{type:'firstAssaultCityCapture',cityKind:'city',snapshot:'engagementStart',requiresSurvival:true,requiresDamageContribution:true,once:true},cost:0,moneyCost:0,duration:0,effects:{attackWindow:.1,dispatchMorale:5,benefitDuration:1200},description:'一次性功业：首次攻下非己方普通城市（含中立空城）且攻城主将存活、造成实际兵损时，1200游戏秒内本势力普通攻击伤害提高10%，新出征部队初始士气提高5。',details:'只计非己方普通城市：敌方城市与中立空城都算，己方城市、盟友城市与关口不计，这些不合格目标也不消耗首次机会；主将须在攻城时存活并造成实际兵损，友军协同可计入，旁观、守城及双方同归于尽不计。这10%只在这1200秒内生效，与永久普攻科技相加而不重复计入；士气包括进攻与增援，不影响在外部队、源城驻军或单独调遣，到期不追扣。无需研究前置、免费即时取得、不占研究队列，不重复触发或刷新。'},
+      {id:'sj_veterans',name:'百战之师',requires:[],acquisition:'event',conditionText:'首次在野战中击溃开战兵力不少于本队的敌军；累计5次',trigger:{type:'outnumberedFieldVictory',minimumEnemyRatio:1,victories:5,once:true},cost:0,moneyCost:0,duration:0,effects:{victories:5,moraleAt:3,attackPerWin:.01,attackMax:.05,dispatchMorale:5,benefitDuration:600},description:'首次以少击多（敌军开战兵力不少于本队）获胜时自动获得，本势力普通攻击伤害永久+1%；之后每次同类胜利再+1%，最多+5%。累计第3次胜利时，额外获得600游戏秒新出征部队士气+5。',details:'兵力按双方开始本次交战时快照；本队须存活并对被击溃敌队造成实际兵损，攻守城、双方同归于尽及友军单独击溃不计。每次同一敌军只计一次；达到5次后不再增加攻击。第3次胜利的士气窗口与原来一致，第4、5次只提高普攻，不再刷新该窗口。攻击加成与普攻科技、破贼先登等相加；士气包括进攻与增援，不影响在外、驻城或调遣，到期不追扣。无研究前置、不耗资源、不占队列。'},
+      {id:'sj_twoCities',name:'江淮破贼',requires:[],acquisition:'event',conditionText:'由孙坚势力连续攻下两座不同的黄巾普通城市',trigger:{type:'consecutiveEnemyCityCaptures',targetProfile:'yellowTurbans',count:2,cityKind:'city',once:true},cost:0,moneyCost:0,duration:0,effects:{attackWindow:.1,benefitDuration:600,requiredCities:2},windowEffects:{duration:600,atKey:'sjTwoAt',effects:{yellowAttackChance:.2}},description:'达成后600游戏秒内，孙坚势力新出征部队普通攻击伤害提高10%，且AI对黄巾势力目标发动攻势的概率额外提高20个百分点。',details:'两城须不同且都由孙坚攻下，关口不计；本势力失去己方普通城市不再清空未完成的进度。普攻加成只作用于窗口内新出征的部队，随部队保留至解散或被消灭，不提高技能伤害、冲撞或城防损耗。那20个百分点是加算，写在windowEffects.effects.yellowAttackChance（窗口时间戳沿用旧档字段sjTwoAt），只加在AI通过既有安全检查后的出兵概率上、与州郡合讨和京师告急的倍率通道互不覆盖，封顶100%，不改变集结兵力门槛、前线守军预留、钱粮与武将要求，玩家亲自指挥时没有实际效果。无研究前置、不耗资源、不占队列，只触发一次。'},
+      {id:'sj_riverTiger',name:'虎踞江东',requires:[],acquisition:'event',trigger:{type:'scenarioStart',once:true},conditionText:'孙坚战局开局自动达成，基础持续400游戏秒；窗口内每攻下一座扬州城市（寿春、庐江、建业、吴、会稽、柴桑、建安，同城只算一次）窗口延长10秒、该城民心+60、城防耐久+40',cost:0,moneyCost:0,duration:0,effects:{targetBias:{city:'jianye',weight:2,duration:400},captureRelief:{region:'yang',troops:350,grain:1200,money:150,support:60,durability:40}},windowEffects:{duration:400,captureDuration:10,effects:{}},description:'开局自动获得，基础持续400游戏秒：本势力对建业的AI进攻权重×2；这段时间内每攻下一座扬州城市（同一座只算一次，关口与其他州不计），该城立即结束占领整备、补350兵力1200粮食150金钱、民心提升60点、城防耐久提升40，并把整个窗口延长10秒。延长按累计攻下的扬州城市数计算、不设上限；窗口一到，建业权重与攻下奖励同时结束，已发的兵粮钱、已涨的民心、已补的耐久与已免的整备不回收。',details:'扬州按地图州属判定，即寿春、庐江、建业、吴、会稽、柴桑、建安七座普通城市。进攻权重只提高AI选定目标时的评分（×2），不改部队强度、伤害与城防，玩家侧无实际效果；权重期限跟着窗口走，每记录一座新的扬州城市就同步推到新的窗口末端，到期后按中性1计算，攻下建业也不提前清除。奖励按城发放一次：兵力受本城驻军容量截断，粮钱受本城粮仓与金库上限截断，民心最高100、耐久最多补到本城最大耐久，超出部分不发也不追扣；民心在占城民心下降之后、耐久在攻城期间的损耗之后结算，同一座城窗口内只发一次；窗口外攻下既不发放也不再延长，读档与重复达成不重复计。'}
+    ].map(t=>factionTech('sunjian',t)))
+  });
+  // Each scenario owns an independent physical tree. The five 190 profiles keep
+  // their 184 names only as unit-binding keys; entries are copied, not referenced.
+  const factionTrees190=Object.freeze({
+    liangzhou:Object.freeze([
+      {id:'dz_allies',name:'凉州豪帅',requires:['households'],effects:{recruit:.1,unitTrainingDiscount:{cavalry:.1,flyingBears:.1}},description:'自动征兵速度提高10%；普通骑兵与飞熊军新增配属费用降低10%，不降低出兵军费。'},
+      {id:'dz_bears',name:'飞熊军',requires:['dz_allies','drillground'],effects:{unlockUnit:'flyingBears'},description:'解锁独立兵种飞熊军，由普通兵付费转换；不额外增加兵力，不叠加普通骑、弓、盾效果。'},
+      {id:'dz_charge',name:'骁骑冲阵',requires:['dz_bears','training'],effects:{unitSortieImpact:{unit:'flyingBears',ratio:.15,base:'minCurrentTroops',scaling:'currentTroopShare',once:'sortie',timing:'beforeFirstNormalAttack',requiresRoad:true,blockedTerrain:['mountain','gorge'],blockedWater:true,shieldAbsorbable:true,woundedRatio:.35,ignoreNormalModifiers:true}},description:'终极科技：每次出征首次进入有效地形野战时，对当前目标额外造成冲击兵损＝双方当前可战兵力较小值×15%×本队飞熊军占比。普通冲撞保持+90%，行军保持+25%，普攻与减伤不变。',details:'山路、峡谷、渡河及攻守城不触发也不消耗机会；换目标、再次接战或读档不刷新。先于首轮普通攻击结算，多队依次按目标剩余可战兵力计算；不受普攻增伤、暴击、士气或普通减伤影响，护盾可以吸收，实际兵损35%转为伤兵。满400飞熊对400敌军额外造成60兵损。'},
+      {id:'dz_rewards',name:'厚赏养士',requires:['dz_allies','bazaar'],effects:{dispatchMorale:5,dispatchAttack:.1,marchMoneyIncrease:.2},description:'新出征部队初始士气提高5、普通攻击伤害提高10%（加成随该队保留，部队覆灭或解散后消失），本次基础军费增加20%；不提高新增配属费用。包括进攻和增援，不改变在外部队、源城驻军或单独调遣。'},
+      {id:'dz_stores',name:'郿坞积储',requires:['granary','treasury'],effects:{grainCapacity:.2,moneyCapacity:.2},description:'粮仓与金库容量各提高20%，与同类容量科技相加；不增加产量、不立即补发资源。'},
+      {id:'dz_xijing',name:'西京营缮',requires:['works'],cost:640,moneyCost:280,duration:120,effects:{wear:.1,repair:.15},description:'本势力城防耐久损耗降低10%，和平城防修复速度提高15%；不减免普通攻击伤害，交战期间仍不修复城防。',details:'城市与关口均生效；与营缮司、木厂、工坊等同类效果相加，不改变耐久上限。'},
+      {id:'dz_defendCapital',name:'京师却敌',requires:[],acquisition:'event',conditionText:'首次在洛阳、虎牢关或函谷关击溃至少300人的关东攻城部队，且据点未失守',trigger:{type:'siegeDefense',cities:['luoyang','hulao','hangu'],minimumEnemyTroops:300,once:true},cost:0,moneyCost:0,duration:0,effects:{repairInstant:.15},windowEffects:{duration:600,effects:{repair:.15,recruit:.1}},description:'首次达成时该据点立即恢复15%最大城防；此后600游戏秒内，本势力和平城防修复速度提高15%，自动征兵速度提高10%。',details:'人数按本次围攻开始时敌队兵力判定；据点须仍属董卓且驻军存活。立即修复按最大耐久计算并受上限限制；和平修复只在无敌军围城时生效。无需研究前置、不耗资源、不占队列，只触发一次。'},
+      {id:'dz_breakCoalition',name:'关东破盟',requires:[],acquisition:'event',conditionText:'首次攻灭一个关东诸侯势力（攻占其最后一座据点）',trigger:{type:'captureLastFactionCity',once:true},cost:0,moneyCost:0,duration:0,effects:{moneyGrant:800,moneyGrantPriority:'luoyang'},windowEffects:{duration:1200,effects:{recruit:.1,supportRecovery:.1}},description:'首次攻灭一个关东诸侯势力时自动获得：立即获得800钱，优先存入洛阳，余款分入己方金库，超过总空位部分不保留；此后1200游戏秒内，本势力自动征兵速度与民心自然恢复速度各提高10%。',details:'仅统计董卓以外、且因最后一座据点被董卓攻占而灭亡的势力；关口同样计入其据点，随行在途部队不影响灭亡判定。钱款优先洛阳，洛阳不在手中时依次分入己方金库；只加快民心自然恢复，不减轻占城或攻城造成的下降。无需研究前置、不耗资源、不占队列，只触发一次。'},
+      {id:'dz_swallowEast',name:'并吞关东',requires:[],acquisition:'event',conditionText:'同时控制至少8座普通城市（关口不计）',trigger:{type:'simultaneousCityOwnership',cityKind:'city',count:8,once:true},cost:0,moneyCost:0,duration:0,effects:{minimumCities:8},windowEffects:{duration:1200,effects:{recruit:.1,attack:.03}},description:'同时控制8座普通城市时自动获得；此后1200游戏秒内，本势力自动征兵速度提高10%，普通攻击伤害提高3%。',details:'只计普通城市，关口、盟友城市不计。限时效果不随城市数变化：失去城市不提前结束，到期后自动失效，不重复触发或刷新。不提高技能直接伤害、冲撞或城防损耗；无需研究前置、不耗资源、不占队列。'}
+    ].map(t=>factionTech('liangzhou',t))),
+    xiliang:Object.freeze([
+      {id:'mt_pastures',name:'凉州牧马',requires:['colonies'],effects:{unitTrainingDiscount:{cavalry:.15,xiliangCavalry:.15}},description:'普通骑兵及西凉铁骑新增配属费用降低15%，不降低出兵军费、不增加产粮。'},
+      {id:'mt_cavalry',name:'西凉铁骑',requires:['mt_pastures','drillground'],effects:{unlockUnit:'xiliangCavalry'},description:'解锁独立西凉铁骑，由普通兵付费转换；满编有15%概率格挡普通攻击，混编按当前可战人数占比折算。'},
+      {id:'mt_relief',name:'长驱驰援',requires:['mt_cavalry','training'],effects:{unitEffects:{xiliangCavalry:{speed:.45,charge:1}}},description:'西凉铁骑满编行军加成由35%提高至45%，首次普通冲撞由70%提高至100%；地形限制不变，不增加格挡或常规减伤。'},
+      {id:'mt_frontier',name:'抚羌安边',requires:['office'],effects:{supportRecovery:.2,recruitAtSupport80:.15},description:'和平民心自然恢复效率提高20%；民心达到80的普通城市自动征兵速度提高15%，仍受粮草和容量限制。'},
+      {id:'mt_rest',name:'休兵养锐',requires:['mt_cavalry','granary'],effects:{unitCampGrainReduction:{xiliangCavalry:.3},unitCampMoraleRecovery:{xiliangCavalry:.25}},description:'主动驻扎时，按西凉铁骑占当前可战兵力比例，驻扎总耗粮最多降低30%、士气恢复效率最多提高25%。不加快伤兵治疗。',details:'满编铁骑减耗30%，半编减耗15%；减耗应用于含伤兵的原驻扎粮耗，不额外消除伤兵粮耗。可战兵力为0时不提供加成，缺粮仍按实际供给比例限制恢复，威慑等禁恢复效果照常生效。'},
+      {id:'mt_farmland',name:'河陇屯田',requires:['mt_frontier','colonies'],effects:{grain:.1},description:'本势力城市基础产粮提高10%；不增加粮仓容量、不减出兵或驻扎耗粮。',details:'与同类产粮科技相加，不补发库存；交战与占领整备减产照常生效。'},
+      {id:'mt_sanfu',name:'关陇归心',requires:[],acquisition:'event',conditionText:'首次同时控制武威、天水、安定三座普通城市',trigger:{type:'simultaneousCityOwnership',cities:['wuwei','tianshui','anding'],once:true},cost:0,moneyCost:0,duration:0,effects:{minimumCities:3},windowEffects:{duration:1200,effects:{recruit:.1,supportRecovery:.1}},description:'同时控制武威、天水、安定后自动获得；此后1200游戏秒内，本势力自动征兵速度与民心自然恢复速度各提高10%。',details:'只计这三座普通城市，关口与盟友城市不计。窗口不随城市数变化：失去城市不提前结束，到期后自动失效，不重复触发或刷新。只加快民心自然恢复，不减轻占城或攻城造成的下降，也不补发库存。无需研究前置、不耗资源、不占队列。'},
+      {id:'mt_qiangyi',name:'羌胡归义',requires:[],acquisition:'event',conditionText:'首次以不超过敌军80%的开战兵力，且骑兵与西凉铁骑合计至少200人，在野战中击溃敌军',trigger:{type:'outnumberedFieldVictory',maxTroopRatio:.8,minimumCavalry:200,once:true},cost:0,moneyCost:0,duration:0,effects:{armyMorale:20},windowEffects:{duration:600,effects:{attack:.04}},description:'达成时触发本队士气+20（上限110）；此后600游戏秒内，本势力普通攻击伤害提高4%。',details:'兵力按双方开始本次交战时快照；本队须存活并对被击溃敌队造成实际兵损，攻守城、双方同归于尽及友军单独击溃不计。骑兵合计包含普通骑兵与西凉铁骑，不含其他专属骑兵。士气只加触发队；攻击窗口与普攻科技相加，不提高技能伤害、冲撞或城防损耗，到期不追扣。无需研究前置、不耗资源、不占队列，只触发一次。'},
+      {id:'mt_ironGate',name:'铁骑入关',requires:[],acquisition:'event',conditionText:'首次以至少150名西凉铁骑攻下长安或潼关',trigger:{type:'captureWithUnit',cities:['changan','tongguan'],unit:'xiliangCavalry',minimumTroops:150,once:true},cost:0,moneyCost:0,duration:0,effects:{minimumCavalry:150},windowEffects:{duration:1200,effects:{marchSpeed:.08,recruit:.1}},description:'此后1200游戏秒内，本势力沿道路行军时间缩短8%，自动征兵速度提高10%。',details:'按攻占时参与攻城的马腾部队中西凉铁骑合计判定；长安或潼关其一即可，关口同样计入。失城不撤销已获得的窗口，到期后自动失效，不重复触发或刷新。不降低出兵军费或粮草，行军加速与驿道等同类效果相加。无需研究前置、不耗资源、不占队列。'}
+    ].map(t=>factionTech('xiliang',t))),
+    youzhou:Object.freeze([
+      {id:'gs_pastures',name:'边郡牧养',requires:['drillground'],effects:{unitTrainingDiscount:{cavalry:.1,whiteHorse:.1}},description:'普通骑兵与白马义从新增配属费用降低10%，不降低出兵军费、不赠送士兵。'},
+      {id:'gs_whiteHorse',name:'白马义从',requires:['gs_pastures'],effects:{unlockUnit:'whiteHorse'},description:'解锁独立骑射兵白马义从，由普通兵付费转换；重视机动与持续作战，不叠加普通骑兵、弓兵或盾兵效果。'},
+      {id:'gs_archery',name:'游骑袭扰',requires:['gs_whiteHorse','training'],effects:{unitConditionalAttack:{unit:'whiteHorse',bonus:.15,battle:'field',terrain:['plain','hill'],blockedWater:true}},description:'干燥平原或丘陵野战中，白马义从按当前可战人数占比额外提供最多15%普通攻击加成，满编总加成40%→55%。',details:'与本兵种基础增伤加法累计，其他独立倍率照常相乘；山路、峡谷、渡河及攻守城不生效。不生成额外射击、不增加射程，不提高冲撞、减伤或格挡。'},
+      {id:'gs_relief',name:'驰援边塞',requires:['gs_pastures'],effects:{friendlyReinforcementSpeed:.1},description:'最终目的地仍属己方的增援部队，行军速度额外提高10%；与兵种速度倍率相乘。',details:'逐段检查最终目标归属，失守后停止加成；己方中转城不使进攻军令获得加速。不作用于单独调遣、败退归队、容量溢出返程或解盟撤离；同一部队仅计算一次，救主若满足条件也只计算一次。道路地形与渡河减速照常生效。'},
+      {id:'gs_supply',name:'塞上军屯',requires:['colonies'],effects:{grain:.08,campGrainReduction:.15},description:'基础产粮提高8%，主动驻扎总耗粮降低15%；不增加粮仓容量、不减出兵粮耗，不加快伤兵或士气恢复。'},
+      {id:'gs_strikers',name:'幽州突骑',requires:['gs_whiteHorse','training'],effects:{unitEffects:{whiteHorse:{speed:.6,charge:.25}},marchMoney:.05},description:'白马义从行军加成由50%提高至60%，普通首击冲撞由20%提高至25%；本势力出兵行军费降低5%。',details:'只改写白马义从的行军与首击冲撞倍率，山地与渡河失效、攻守城无冲撞等规则不变；军费减免与辎重营等同类效果相加，不降低配属费，也不减少出兵粮草。'},
+      {id:'gs_hezhong',name:'幽州合众',requires:[],acquisition:'event',conditionText:'首次同时控制北平、蓟、晋阳三座普通城市',trigger:{type:'simultaneousCityOwnership',cities:['beiping','ji','jinyang'],once:true},cost:0,moneyCost:0,duration:0,effects:{minimumCities:3},windowEffects:{duration:1200,effects:{recruit:.1,supportRecovery:.1}},description:'同时控制北平、蓟、晋阳后自动获得；此后1200游戏秒内，本势力自动征兵速度与民心自然恢复速度各提高10%。',details:'只计这三座普通城市，关口与盟友城市不计。窗口不随城市数变化：失去城市不提前结束，到期后自动失效，不重复触发或刷新。只加快民心自然恢复，不减轻占城或攻城造成的下降，也不补发库存。无需研究前置、不耗资源、不占队列。'},
+      {id:'gs_breakLine',name:'白马破阵',requires:[],acquisition:'event',conditionText:'首次以至少150名白马义从、且开战兵力不超过敌军85%，在野战中击溃敌军',trigger:{type:'outnumberedFieldVictory',maxTroopRatio:.85,minimumWhiteHorse:150,once:true},cost:0,moneyCost:0,duration:0,effects:{armyMorale:15},windowEffects:{duration:600,effects:{attack:.03}},description:'达成时触发本队士气+15（上限110）；此后600游戏秒内，本势力普通攻击伤害提高3%。',details:'兵力按双方开始本次交战时快照，白马义从人数同样按接战开始时计算；本队须存活并对被击溃敌队造成实际兵损，攻守城、双方同归于尽及友军单独击溃不计。士气只加触发队；攻击窗口与普攻科技相加，不提高技能伤害、冲撞或城防损耗，到期不追扣。无需研究前置、不耗资源、不占队列，只触发一次。'},
+      {id:'gs_holdNorth',name:'燕北守成',requires:[],acquisition:'event',conditionText:'首次在北平或蓟击溃至少300人的敌军攻城队，且据点未失守',trigger:{type:'siegeDefense',cities:['beiping','ji'],minimumEnemyTroops:300,once:true},cost:0,moneyCost:0,duration:0,effects:{repairInstant:.15},windowEffects:{duration:1200,effects:{wear:.1,repair:.1}},description:'首次达成时该据点立即恢复15%最大城防；此后1200游戏秒内，本势力城防耐久损耗降低10%，和平城防修复速度提高10%。',details:'人数按本次围攻开始时攻城队兵力判定；据点须仍属公孙瓒且驻军存活，友军协同可计入，攻守城双方同归于尽、旁观与据点失守不计。立即修复按最大耐久计算并受上限限制，和平修复只在无敌军围城时生效；各项加成与营缮司、木厂等同类效果相加，不减免普通攻击伤害。无需研究前置、不耗资源、不占队列，只触发一次。'},
+      {id:'gs_hebei',name:'河北一统',requires:[],acquisition:'event',conditionText:'首次同时控制南皮、邺、平原三座普通城市',trigger:{type:'simultaneousCityOwnership',cities:['nanpi','ye','pingyuan'],once:true},cost:0,moneyCost:0,duration:0,effects:{minimumCities:3,moneyGrant:800,moneyGrantPriority:'ye',grain:.05},windowEffects:{duration:1200,effects:{recruit:.1}},description:'同时控制南皮、邺、平原后自动获得：立即获得800钱，优先存入邺城，余款分入己方金库；本势力基础产粮永久提高5%；此后1200游戏秒内自动征兵速度提高10%。',details:'只计这三座普通城市，关口与盟友城市不计；北平、蓟为开局城，不列入条件。钱款优先邺城，邺城不在手中时依次分入己方其他城市金库，超过总空位部分不保留。限时征兵窗口不随城市数变化，失去城市不提前结束也不撤销已发钱粮，到期后自动失效，不重复触发或刷新；产粮加成与同类科技相加，不补发库存。无需研究前置、不耗资源、不占队列。'}
+    ].map(t=>factionTech('youzhou',t))),
+    liuyan:Object.freeze([
+      {id:'ly_zongshi',cost:520,moneyCost:240,duration:90,name:'宗室名望',requires:['office'],effects:{support:.15},description:'和平民心自然恢复速度提高15%；汉室宗亲的名分更易安定州郡。只加快正向恢复，不减轻占城、攻城或城防受损造成的民心下降。'},
+      {id:'ly_jizhou',cost:480,moneyCost:240,duration:90,name:'州牧总揽',requires:['households'],effects:{recruit:.1},description:'本势力自动征兵速度提高10%；州牧总揽兵民后募兵更顺。不增加带兵上限，不减征兵粮草门槛或驻扎耗粮。',details:'与君主性格技能立牧镇州（有内政官的普通城市征兵、税收各+10%）来源不同，二者相加。'},
+      {id:'ly_baojing',cost:720,moneyCost:280,duration:120,name:'保境自守',requires:['ly_jizhou','works'],effects:{wear:.1,repair:.15},description:'己方据点城防耐久损耗降低10%，和平城防修复速度提高15%；不减免普通攻击伤害，交战期间仍不修复城防。',details:'城市与关口均生效；与营缮司、木厂、工坊等同类效果相加，不改变耐久上限。'},
+      {id:'ly_hebei',cost:800,moneyCost:400,duration:150,name:'天府积谷',requires:['colonies','granary','treasury'],effects:{grainCapacity:.2,moneyCapacity:.2},description:'本势力城市粮仓与金库容量各提高20%，与同类容量科技相加；不增加产量、不立即补发资源。',details:'城市与关口均生效；与仓廪、府库、郿坞积储等同类容量效果相加，不改变征兵规模、产出或已有库存。'},
+      {id:'ly_yantie',cost:720,moneyCost:360,duration:120,name:'益州盐铁',requires:['market'],effects:{money:.1},description:'本势力城市税收提高10%；盐铁之利归入官库。不提高产粮、征兵或民心恢复。',details:'与市肆、商馆等同类税收科技相加，不改变城市基础税收或金库容量。'},
+      {id:'ly_dongzhou',cost:900,moneyCost:450,duration:150,name:'东州募兵',requires:['ly_jizhou','drillground'],effects:{recruit:.15},description:'本势力自动征兵速度再提高15%；南阳、三辅流民编为东州兵。不增加带兵上限，不减征兵粮草门槛或驻扎耗粮。',details:'与州牧总揽等同类征兵效果相加，不改变征兵粮草门槛、驻扎耗粮和入城补粮。'},
+      {id:'ly_yizhou',name:'益州全境',requires:[],acquisition:'event',conditionText:'首次同时控制至少7座普通城市（关口不计）',trigger:{type:'simultaneousCityOwnership',cityKind:'city',count:7,once:true},cost:0,moneyCost:0,duration:0,effects:{minimumCities:7},windowEffects:{duration:1200,effects:{recruit:.1,grain:.1}},description:'同时控制7座普通城市后自动获得；此后1200游戏秒内，本势力自动征兵速度与基础产粮各提高10%。',details:'只计普通城市，关口、盟友城市不计。窗口不随城市数变化：失去城市不提前结束，到期后自动失效，不重复触发或刷新。产粮加成与同类科技相加，不补发库存；征兵加成不改变粮草门槛。无需研究前置、不耗资源、不占队列。'},
+      {id:'ly_hanzhong',name:'汉中归附',requires:[],acquisition:'event',conditionText:'首次攻占汉中（张鲁所据普通城市）',trigger:{type:'captureCity',cityKind:'city',cities:['hanzhong'],once:true},cost:0,moneyCost:0,duration:0,effects:{moneyGrant:800,moneyGrantPriority:'chengdu'},windowEffects:{duration:1200,effects:{researchTime:.15,supportRecovery:.1}},description:'首次攻占汉中时立即获得800钱，优先存入成都，余款分入己方金库；此后1200游戏秒内，本势力新立项研究耗时缩短15%，民心自然恢复速度提高10%。',details:'只计己方攻占汉中，关口不计；钱款优先成都，成都不在手中时依次分入己方其他城市金库，超过总空位部分不保留。研究加速只作用于窗口内新立项的研究，已立项研究到期时间不变；只加快民心自然恢复，不减轻占城或攻城造成的下降。无需研究前置、不耗资源、不占队列，只触发一次。'},
+      {id:'ly_shoucheng',name:'据险守境',requires:[],acquisition:'event',conditionText:'首次在成都、梓潼、剑阁或白水关击溃至少300人的敌军攻城队，且据点未失守',trigger:{type:'siegeDefense',cities:['chengdu','zitong','jiange','baishui'],minimumEnemyTroops:300,once:true},cost:0,moneyCost:0,duration:0,effects:{repairInstant:.15},windowEffects:{duration:600,effects:{wear:.1,repair:.15}},description:'首次达成时该据点立即恢复15%最大城防；此后600游戏秒内，本势力城防耐久损耗降低10%，和平城防修复速度提高15%。',details:'人数按本次围攻开始时攻城队兵力判定；据点须仍属刘焉且驻军存活，友军协同可计入，攻守城双方同归于尽、旁观与据点失守不计。立即修复按最大耐久计算并受上限限制，和平修复只在无敌军围城时生效；各项加成与保境自守、营缮司等同类效果相加，不减免普通攻击伤害。无需研究前置、不耗资源、不占队列，只触发一次。'}
+    ].map(t=>factionTech('liuyan',t))),
+    sunjian:Object.freeze([
+      {id:'sj_zhaomu',name:'招集劲卒',requires:['households'],effects:{recruit:.15},description:'本势力自动征兵速度提高15%；孙坚在长沙招募商旅、淮泗精兵与随行乡里子弟，募兵更顺。不增加带兵上限，不减征兵粮草门槛或驻扎耗粮。',details:'与同类征兵加成相加，不改变征兵粮草门槛、驻扎耗粮和入城补粮。'},
+      {id:'sj_shenxian',name:'身先士卒',requires:['drillground'],effects:{combatMoraleLossReduction:.3},description:'部队与驻军交战中的自然士气流失降低30%；不减免技能直接扣士气，也不改变初始士气或和平恢复。'},
+      {id:'sj_xiandeng',name:'先登陷阵',requires:['sj_shenxian','training'],effects:{siegeAssault:.2},description:'攻取城池或关口时，本势力普通攻击伤害提高20%；野战与守城不生效，不提高技能直接伤害或城防损耗。',details:'与兵种及同类科技普攻加成相乘，按当前可战人数折算；未参与攻城的部队不享受。'},
+      {id:'sj_zhuanzhan',name:'转战湘洛',requires:['sj_zhaomu','relief'],effects:{friendlyReinforcementSpeed:.12},description:'最终目的地仍属己方的增援部队行军速度提高12%；自长沙北上鲁阳、洛阳的援军行动更迅速。与兵种速度倍率相乘。',details:'逐段检查最终目标归属，失守后停止加成；己方中转城不使进攻军令获得加速。不作用于单独调遣、败退归队、容量溢出返程或解盟撤离，同一部队仅计算一次。道路地形与渡河减速照常生效。'},
+      {id:'sj_buqu',name:'部曲同心',requires:['office'],effects:{support:.2,repair:.3,woundedRecoveryRatio:.06},description:'和平民心自然恢复速度提高20%，和平城防修复速度提高30%；和平驻城或主动驻扎时，每6秒恢复现有伤兵的比例提至6%，与同类科技相加。仍受城市容量、供粮及禁止治疗的既有约束。',details:'只加快正向民心恢复，不减轻占城、攻城或城防受损造成的下降；修城加成只在和平结算生效、不改变耐久上限与损耗；行军与交战期间不恢复伤兵，也不额外生成伤兵。'},
+      {id:'sj_qingjun',name:'轻军疾进',requires:['postRoad'],cost:720,moneyCost:360,duration:120,effects:{marchSpeed:.08},description:'本势力沿道路行军所需时间缩短8%，与驿道等同类效果相加；轻装疾进，不改变地形与渡河的减速比例，也不影响冲撞与增援专属加成。',details:'逐段作用于实际道路行程，城下解围、撤回与调遣同样受益；不提高部队速度倍率，不减少出兵粮草或军费。'},
+      {id:'sj_jingnan',name:'荆南平定',requires:[],acquisition:'event',conditionText:'首次同时控制长沙、桂阳、武陵三座普通城市（关口不计）',trigger:{type:'simultaneousCityOwnership',cities:['changsha','guiyang','wuling'],once:true},cost:0,moneyCost:0,duration:0,effects:{minimumCities:3},windowEffects:{duration:1200,effects:{recruit:.1,money:.1}},description:'同时控制长沙、桂阳、武陵后自动获得；此后1200游戏秒内，本势力自动征兵速度与税收各提高10%。',details:'只计这三座普通城市，关口与盟友城市不计。窗口不随城市数变化：失去城市不提前结束，到期后自动失效，不重复触发或刷新。只提高税收，不改变城市基础税收或金库容量，也不补发库存。无需研究前置、不耗资源、不占队列。'},
+      {id:'sj_pojun',name:'破军斩将',requires:[],acquisition:'event',conditionText:'首次以不超过敌军80%的开战兵力，在野战中击溃敌军',trigger:{type:'outnumberedFieldVictory',maxTroopRatio:.8,once:true},cost:0,moneyCost:0,duration:0,effects:{armyMorale:20},windowEffects:{duration:600,effects:{attack:.04}},description:'达成时触发本队士气+20（上限110）；此后600游戏秒内，本势力普通攻击伤害提高4%。',details:'兵力按双方开始本次交战时快照；本队须存活并对被击溃敌队造成实际兵损，攻守城、双方同归于尽及友军单独击溃不计。士气只加触发队；攻击窗口与普攻科技相加，不提高技能伤害、冲撞或城防损耗，到期不追扣。无需研究前置、不耗资源、不占队列，只触发一次。'},
+      {id:'sj_yuxi',name:'传国玉玺',requires:[],acquisition:'event',conditionText:'首次由孙坚势力攻占洛阳',trigger:{type:'captureCity',cityKind:'city',cities:['luoyang'],once:true},cost:0,moneyCost:0,duration:0,effects:{moneyGrant:800,moneyGrantPriority:'luoyang',supportRecovery:.05},windowEffects:{duration:1200,effects:{researchTime:.15}},description:'首次攻占洛阳时立即获得800钱，优先存入洛阳，余款分入己方金库；本势力民心自然恢复永久提高5%；此后1200游戏秒内，本势力新立项研究耗时缩短15%。',details:'只计己方攻占洛阳，关口不计；钱款优先洛阳，洛阳不在手中时依次分入己方其他城市金库，超过总空位部分不保留。研究加速只作用于窗口内新立项的研究，已立项研究到期时间不变；永久民心恢复只加快正向恢复，不减轻占城或攻城造成的下降。无需研究前置、不耗资源、不占队列，只触发一次。'},
+      {id:'sj_riverTiger',name:'虎踞江东',requires:[],acquisition:'event',trigger:{type:'scenarioStart',once:true},conditionText:'190年孙坚战局开局自动达成，基础持续400游戏秒；窗口内每攻下一座扬州城市（寿春、庐江、建业、吴、会稽、柴桑、建安，同城只算一次）窗口延长10秒、该城民心+60、城防耐久+40',cost:0,moneyCost:0,duration:0,effects:{targetBias:{city:'jianye',weight:2,duration:400},captureRelief:{region:'yang',troops:350,grain:1200,money:150,support:60,durability:40}},windowEffects:{duration:400,captureDuration:10,effects:{}},description:'开局自动获得，基础持续400游戏秒：本势力对建业的AI进攻权重×2；这段时间内每攻下一座扬州城市（同一座只算一次，关口与其他州不计），该城立即结束占领整备、补350兵力1200粮食150金钱、民心提升60点、城防耐久提升40，并把整个窗口延长10秒。延长按累计攻下的扬州城市数计算、不设上限；窗口一到，建业权重与攻下奖励同时结束，已发的兵粮钱、已涨的民心、已补的耐久与已免的整备不回收。',details:'扬州按地图州属判定，即寿春、庐江、建业、吴、会稽、柴桑、建安七座普通城市。进攻权重只提高AI选定目标时的评分（×2），不改部队强度、伤害与城防，玩家侧无实际效果；权重期限跟着窗口走，每记录一座新的扬州城市就同步推到新的窗口末端，到期后按中性1计算，攻下建业也不提前清除。奖励按城发放一次：兵力受本城驻军容量截断，粮钱受本城粮仓与金库上限截断，民心最高100、耐久最多补到本城最大耐久，超出部分不发也不追扣；民心在占城民心下降之后、耐久在攻城期间的损耗之后结算，同一座城窗口内只发一次；窗口外攻下既不发放也不再延长，读档与重复达成不重复计。'}
+    ].map(t=>factionTech('sunjian',t)))
+  });
+  const factionTreeInfo190=Object.freeze({
+    liangzhou:deepFreeze({profile:'liangzhou',scenarioId:'coalition-190',scenarioName:'190年反董卓联盟',factionName:'董卓'}),
+    xiliang:deepFreeze({profile:'xiliang',scenarioId:'coalition-190',scenarioName:'190年反董卓联盟',factionName:'马腾'}),
+    youzhou:deepFreeze({profile:'youzhou',scenarioId:'coalition-190',scenarioName:'190年反董卓联盟',factionName:'公孙瓒'}),
+    liuyan:deepFreeze({profile:'liuyan',scenarioId:'coalition-190',scenarioName:'190年反董卓联盟',factionName:'刘焉'}),
+    sunjian:deepFreeze({profile:'sunjian',scenarioId:'coalition-190',scenarioName:'190年反董卓联盟',factionName:'孙坚'})
+  });
+  function deepFreeze(value){if(value&&typeof value==='object'){Object.values(value).forEach(deepFreeze);Object.freeze(value);}return value;}
+  const jiufaYearsAtWar=(profile,id)=>factionTech(profile,{id,name:'连年征战',requires:[],acquisition:'research',autoCompleteOnStart:true,improvable:true,cost:0,moneyCost:0,duration:0,effects:{recruit:-.2},description:'自动征兵速度降低20个百分点。',details:'九伐中原魏蜀两国各自于开局自动完成，旧档读入时补登记。修正与同类型征兵修正按百分点相加。'});
+  const jiufaFatigue=(profile,id)=>factionTech(profile,{id,name:'兵困马乏',requires:[],acquisition:'research',autoCompleteOnStart:true,improvable:true,cost:0,moneyCost:0,duration:0,effects:{recruit:-.25,grain:-.25,attack:-.3,movementSpeed:-.35},description:'征兵速度−25%、征粮速度−25%、普通攻击伤害−30%、移动速度−35%。',details:'魏蜀两国开局自动完成，不消耗钱粮、不占研究队列。疲敝持续生效，暂不随时间解除；后续专属科技将逐步解除。四项与同类科技修正同键相加，再与功业等独立修正相乘：征兵与征粮速度各降至75%、普通攻击伤害降至70%、行军移动速度降至65%（同一段路程耗时约为1.54倍）。不再降低税收，也不改变初始库存与出兵粮草报价。'});
+  const jiufaExpedition=(profile,id)=>factionTech(profile,{id,name:'远征',improvable:true,requires:[],acquisition:'research',autoCompleteOnStart:true,cost:0,moneyCost:0,duration:0,effects:{sortieGrainReduction:-2.8,marchMoneyIncrease:1},description:'出兵粮草消耗提高280%（每人2粮→7.6粮）、出征行军费提高100%（每人0.2钱→0.4钱）；400人出兵由800粮、80钱增至3040粮、160钱。',details:'魏蜀两国开局自动完成，不消耗钱粮、不占研究队列、不弹功业窗口。两项都走既有出兵通道与同类科技同键相加：'+(profile==='jiufaShu'?'择定西向之策后本项实际为粮耗×3.75（每人7.5粮）、行军费×1.9（每人0.38钱）':'达成魏国功业「氐众来附」后本项实际为粮耗×3.6（每人7.2粮）、行军费×1.9（每人0.38钱）')+'，河运等出兵减耗照常抵扣。只改新出征部队的出兵报价，不提高新增配属费、驻扎耗粮、入城补粮与征兵粮草门槛，也不改行军时间、初始库存与战斗伤害。旧九伐档读取时补登记一次，重复读档不叠加、不改资源。'});
+  const jiamengAftermath=[
+    '撤出的蜀军退到山道上，仍能听见关内的厮杀声。带队的军吏回望葭萌，几次想派人回去接应，都被守在路口的士卒拦下：魏军已经进入关城，再回去只会让更多人陷在里面。',
+    '前往剑阁的路上，伤兵和粮车走得很慢。军吏取出带出的名册，一边扶着车辕，一边核对车上的粮袋与随行的人数。有些名字叫了几遍，没有人应，身旁的士卒才低声告诉他，那人留在关里了。',
+    '军吏在名字旁做了记号，又接着往下念。念到后来，能回答的声音越来越少。',
+    '稍后，留在葭萌附近的探马赶了上来。他在马上便喊着要见带队的军吏，下马时险些跌倒。众人围上前去，只见他衣袖上尽是血迹，马鞍旁还挂着一支折断的箭。',
+    '探马报称，魏军虽已占据关城，关内仍有零散蜀军据守巷道、营房，奋战不休。有几处守军被隔断退路，便守住入口，与进入城中的魏兵反复争夺；还有人趁魏军忙于收拢兵马，从暗处射箭，使魏军一时难以安定下来。',
+    '魏军为清理残余守军付出了不小的伤亡，原先准备继续向南追击的兵马，也有一部分被留在了关内。',
+    '军吏命人将探报记下，连同名册一并送往剑阁。',
+    '剑阁守军接到消息后，立刻派人清出道路，准备接应伤兵和粮车，又在北面增派斥候，探查魏军何时追来。关中医舍很快住满了人，后来送到的伤兵，只能暂时安置在廊下。兵士们提着水进进出出，替他们洗去身上的血和泥，等着医官腾出手来。',
+    '名册送到时，负责清点的官吏从头看了一遍。先前所记的粮数、车数都还清楚，后面新添的人名旁，却有许多刚刚落下的记号。',
+    '他让人依照名册安顿幸存者，又将阵亡者的姓名另抄一份，准备送往成都，按例抚恤家眷。',
+    '天快黑时，最后一队从葭萌撤出的人抵达剑阁。守门的兵士等到山路上再也看不见人影，才缓缓关上寨门。关外仍能望见葭萌方向的火光，夜色渐深，却没有熄灭。'
+  ];
+  const jiamengBoth=[
+    '葭萌关内，北面的喊杀声已传到官署。军吏抱着几卷竹简赶来，禀报说，运粮的车队已经准备出关，只是伤兵太多，还有几辆车腾不出来。',
+    '黄崇接过竹简，一面翻看，一面问：“城中的粮草还剩多少？”',
+    '军吏答道：“能带走的已装上车了。仓里还有些，车不够，来不及运。”',
+    '黄崇停了片刻，说：“先让伤兵上车。名册上的姓名、撤出的粮草，都要写明，到了剑阁还要清点。”',
+    '他说完，又摊开另一卷竹简，在上面记下关中剩余的粮数，命人取来火把。军吏一时没有动，他抬头看了一眼：“不能留给魏军。”',
+    '此时，罗宪从城上下来。甲上的箭尚未拔去，跟随他的士卒也已折损大半。他走到案前，查看了出关的次序，问南门还能通行多久。',
+    '守门军士答道：“魏军已经绕到南边，眼下还挡得住，再晚恐怕就难了。”',
+    '罗宪当即传令，让伤兵、运粮车队和城中百姓先走。他留下部分兵士守住南门，又调集还能作战的人，准备在关内阻敌。',
+    '黄崇将誊好的名册交给一名军吏，嘱他带往剑阁。军吏接过竹简，请二人同去。罗宪没有答应，只让他赶快出关；黄崇则又问了几句粮车的去向，确定有人接应后，才催他上路。',
+    '不久，北面寨墙被魏军攻破。罗宪率兵退守关内，借街巷和营垒节节抵抗。南门前人马拥挤，车轮陷在泥中，黄崇带着官吏、民夫将车辆推开，先送伤兵和百姓通过。',
+    '待最后几辆粮车离开时，魏军已逼近南门。罗宪带兵赶到，与守门将士合力抵挡，给撤出的人争取了片刻工夫。黄崇身边已无多少随从，仍留在门侧，帮助伤者登车，又催促军士带走余下的文书。',
+    '随后，魏军再度涌入。南门前的守军接连后退，罗宪带着余下的兵士挡在门内，让后队尽快上山。',
+    '黄崇身边只剩几名官吏。他们将一名负伤的军士扶上马车，又把散落在地的竹简收拢，交给车上的伤兵。有人喊他快走，他却见前面还有几名民夫推不动粮车，便过去与人一同扶住车辕。',
+    '车队终于沿山道离去。罗宪回头望了一眼，见南门外的人已走得差不多，便命身边的士卒退往山上。几名亲兵不肯离开，他喝令他们带走伤者，自己又转身迎向逼近的魏军。',
+    '混战之中，罗宪身中数创，倒在南门内。黄崇赶过去时，魏军已从两侧压来。他与留下的兵士护在罗宪身边，直到众人相继倒下，再也没有能够起身。',
+    jiamengAftermath[0],
+    '前往剑阁的路上，伤兵和粮车走得很慢。军吏取出黄崇交给他的名册，一边扶着车辕，一边核对车上的粮袋与随行的人数。有些名字叫了几遍，没有人应，身旁的士卒才低声告诉他，那人留在关里了。',
+    ...jiamengAftermath.slice(2,6),
+    '带队军吏听完，问探马：“可曾见到罗将军、黄大人？”探马低下头，答道：“小人退出来时，远远望见南门已经被围。后来又等了许久，只见魏兵往来，不见他们出来。”',
+    '军吏没有再问，只命人将探报记下，连同名册一并送往剑阁。',
+    jiamengAftermath[7],
+    '名册送到时，负责清点的官吏从头看了一遍。黄崇所记的粮数、车数都还清楚，后面新添的人名旁，却有许多刚刚落下的记号。',
+    jiamengAftermath[9],
+    '写到罗宪与黄崇时，笔在竹简上停了一会儿，最终还是写了下去。',jiamengAftermath[10]
+  ];
+  const jiamengSingle={
+    luoxian:['葭萌关的北面寨墙已被攻破。罗宪从城上下来，命人先送伤兵、粮车与百姓出南门，自己率剩余守军守住道路。','魏军逼近时，罗宪命亲兵带伤者上山，自己留在门内抵挡。撤军渐远，他与留下的士卒接连受创，最后倒在南门前。',...jiamengAftermath],
+    huangchong:['葭萌告急，黄崇清点出关的人和粮草，将名册交给军吏带往剑阁。南门车马拥挤，他留下帮助伤兵登车，催促民夫搬开堵路的辎重。','魏军攻入关城时，黄崇仍在门侧接应未及撤离的人。混战中他与留下的守军相继倒下，名册则随最后一辆车送出了关。',...jiamengAftermath],
+    none:['葭萌关破，守军退入关内。军吏清点伤兵与粮草，留下的人守住南门，让百姓和车队沿山道离开。','魏军逼近时，守门的将士仍在奋战。等最后一辆粮车离开，关门前已经倒下许多人。',...jiamengAftermath]
+  };
+  const jiamengDialog=body=>({caption:'葭萌 · 关城内外',effectText:'葭萌守军奋战，魏军占关后折损兵马。',confirmLabel:'接应伤兵，收拢余部',body});
+  const factionTreesJiufa=deepFreeze({jiufaShu:[factionTech('jiufaShu',{
+    id:'jf_chengxiang',name:'丞相，丞相！',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'开局自动完成',trigger:{type:'scenarioStart',once:true},
+    effects:{heroValleys:{heroId:'s_jiangwei',skillId:'s_jiangwei.jiufa',amount:1},heroAttributes:{heroId:'sima',attributes:{command:5,might:5,intelligence:5,politics:5}},factionSupportInstant:-30,siteSupportInstant:{chengdu:-20}},
+    windowEffects:{duration:600,effects:{dispatchMorale:-50,recruitSpeed:-.3,grainSpeed:-.3}},
+    openingEvent:{confirmLabel:'丞相！丞相！！！',poem:'为报君恩轻一死，奋不顾身今至此。尽忠以示真诚烈，呕来一片殷红血。\n五虎将军今可在？彼亦英才今可在？纶巾羽扇彻肤寒，面容憔悴病肢单。\n北据渭川堤岸守，又能仲达延多久？呜呼五丈原秋厉，夜半风狂寒露泣。\n天意茫茫谁可问？将星耿耿欲何依？成败功名谁复论，舍身一死至诚存。'},
+    description:'开局后600秒内，蜀军出征士气−50，蜀国全势力征兵、征粮速度−30%；开局当刻蜀汉全部有民心的城市与小据点民心−30，成都再额外−20；九伐孤忠｜姜维获得1层「伐」，司马懿四维永久各+5。',
+    details:'开局后600游戏秒内，蜀军新出征部队士气−50，蜀国全势力征兵、征粮速度×70%；开局当刻，蜀汉当前所属且有民心的城市与小据点民心−30，成都再额外−20、合计−50，关口与后方城市没有民心、不参与；民心最低到0，之后按正常恢复与损失规则变化，之后新占或失而复得的据点不补扣。开局时九伐孤忠｜姜维获得1层「伐」，司马懿统率、武力、智力、政治永久各+5。两项武将奖励只授予一次，不受600秒期限限制。'
+  }),factionTech('jiufaShu',{
+    id:'jf_zouzhongda',name:'死诸葛走生仲达',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'开局8秒后自动完成',trigger:{type:'scenarioSeconds',seconds:8,once:true},
+    windowEffects:{duration:200,effects:{},enemyOffenseStages:[{until:150,multiplier:.1},{until:200,multiplier:.3}]},
+    effects:{evacuate:{from:'wuzhangyuan',to:['yangping','hanzhong']}},
+    eventDialog:{effectText:'蜀军撤回汉中，魏军疑惧，暂缓进逼。',caption:'斜谷口 · 退兵',body:['杨仪按遗命反旗鸣鼓，司马懿疑有伏兵退走。'],quote:'后司马闻之：“吾能料生，不便料死也。”',confirmLabel:'遵丞相遗命，退军还蜀'},
+    description:'五丈原的兵、粮、钱各分一半装入两支运输队撤往阳平关与汉中，本城随即改为中立；此后前150秒魏国AI进攻欲望×0.1，随后50秒×0.3，200秒后恢复。',
+    details:'开局第8游戏秒自动授予，不消耗粮钱、不占研究队列、整局只一次。授予当刻五丈原把在城的兵、粮、钱各按整数一半分成两份，先后发出两支己方运输队，一支去阳平关、一支去汉中，装不下的奇数余额仍归最后一支，随后五丈原易主为中立据点：不再有归属势力、内政官与产出，城中未运走的零头和留守武将按失守口径败退。运输队按褒斜道—赤岸—褒中一线行军，发出后五丈原易主不再影响车队，只有前方赤岸、褒中或目的地易主才按道路失守损失；两队抵达后按目标城容量入账，容量满时在关口外候着。窗口与撤空彼此独立：授予起前150游戏秒，魏国每一次出兵判定乘0.1；随后50游戏秒改乘0.3，合计200秒后恢复正常的进攻概率倍率，与君主性格、科技与功业给出的其它出兵倍率相乘，只降低概率不改兵力、伤害与行军。倍率只作用魏国的新攻势：守城、增援与已在途部队不受影响。窗口按授予时刻起算，到期自动结束，不延长、不刷新、不重复触发；重复读档与后续 tick 都不会再发运输队或再度改归属。'
+  }),factionTech('jiufaShu',{
+    id:'jf_weiyan',name:'魏延抗命',requires:['jf_zouzhongda'],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'死诸葛走生仲达达成后20秒自动完成',trigger:{type:'afterTechSeconds',tech:'jf_zouzhongda',seconds:20,once:true},
+    effects:{removeHeroes:['weiyan'],garrisonDelta:{city:'baozhong',amount:-300,reason:'溃散'}},
+    eventDialog:{effectText:'魏延败亡，褒中兵众溃散。',caption:'南谷口 · 兵变',confirmLabel:'魏延伏诛，传首成都',body:[
+      '撤军令至，魏延不服：“何以一人死废天下之事耶！”',
+      '杨仪命其断后，魏延冷笑：“当为杨仪所部勒，作断后将乎！”',
+      '于是抢在杨仪之前南撤，烧栈道、占南谷口，并派兵攻击杨仪大军。',
+      '王平阵前斥道：“公亡，身尚未寒，汝辈何敢乃尔！”而后魏延军心瓦解，逃往汉中，途中被马岱斩杀。'
+    ]},
+    description:'魏延退出蜀国战局，褒中驻军减少300。',
+    details:'以「死诸葛走生仲达」的授予时刻为起点，20游戏秒后自动授予，不消耗粮钱、不占研究队列、整局只一次。授予当刻魏延退出蜀国战局：若他正在领兵，先由副将接掌，无副将则由随行武将接掌，军队不会因主将离场失去记录；内政官、调遣、败退、出使、流亡、军议与技能来源一并清除，名册中按阵亡记录保留。褒中驻军按整数扣减300，不足三百只扣到零、不出现负兵，褒中已易主或本图没有这座城时整条减兵效果跳过。读档与重复推进不重复移除、不重复扣兵。'
+  }),factionTech('jiufaShu',{
+    id:'jf_baqiu',name:'巴丘与永安',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'234年11月自动完成',trigger:{type:'scenarioCalendar',year:234,month:11,once:true},
+    effects:{garrisonDelta:{city:'zitong',amount:-300,to:'永安'},envoy:{hero:'zongyu',duration:30,label:'出使吴境',attributes:{intelligence:5}}},
+    eventDialog:{effectText:'调兵驰援永安，遣宗预使吴；归来后更谙邦交。',caption:'成都 · 吴报',confirmLabel:'遣右中郎将宗预使吴',body:[
+      '东吴传来消息：巴丘增兵一万。名义上，是怕魏国趁蜀丧入寇，发兵来救；可这一万人的驻地，离永安不过一水之隔。',
+      '永安城里，守将连夜修书入成都：吴人若真来救，为何不先遣使？',
+      '朝堂之上有人低声说了一句：“丞相在时，吴人不敢如此。”'
+    ]},
+    description:'梓潼驻军减300驰援永安，宗预出使吴境30秒，归国后智力永久+5。',
+    details:'按开局纪年换算，234年11月的第一场朝议自动授予，不消耗粮钱、不占研究队列、整局只一次。授予时梓潼驻军按整数扣减300（不足三百只扣到零，不出现负兵），本图没有永安据点，这支兵只作离境处理、不落到任何城；梓潼已易主或本图没有这座城时整条效果跳过。宗预随即离城出使吴境30游戏秒：出使期间他不占城、不随军、不受内政官任命与施技影响，城破也抓不到他，原本挂着内政官一并卸任；到期按出发时的城归国，该城若已失守则转投最近的己方据点，无城可归时与败退同一口径处理。归国当刻智力永久+5，只在首次归国时发放，读档不重复加。宗预此刻不在蜀方（已死、被俘或已在别处出使）时只授予功业、不派人。功业本身不设时限窗口。'
+  }),factionTech('jiufaShu',{
+    id:'jf_guobing',name:'谁执国柄？',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'234年12月自动完成',trigger:{type:'scenarioCalendar',year:234,month:12,once:true},
+    effects:{heroAttributes:{heroId:'jiangwan',attributes:{politics:5}}},
+    eventDialog:{effectText:'蒋琬总领国事，治政愈见娴熟。',caption:'成都 · 国柄',confirmLabel:'以蒋琬总领国事',body:[
+      '丞相府的公案上，文书堆了三尺高。蜀汉急需要下一个主心骨。',
+      '杨仪在朝中走动得更勤，逢人便说北伐撤军时是谁在维持大局。可成都的风向，比杨仪的话传的更快。',
+      '蒋琬被拜为尚书令，又加行都护，假节，领益州刺史，录尚书事。杨仪只得到一个中军师的闲职，每日到衙门点卯，案上无兵，手中无权'
+    ]},
+    description:'蒋琬政治永久+5。',
+    details:'按开局纪年换算，234年12月自动授予，不消耗粮钱、不占研究队列，整局只一次。蒋琬政治永久提高5点，重复读档与后续推进不重复增加。'
+  }),factionTech('jiufaShu',{
+    id:'jf_yangyi',name:'杨仪失势',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'235年1月自动完成',trigger:{type:'scenarioCalendar',year:235,month:1,once:true},
+    effects:{},improves:{jf_shu_mindlow:{supportRecovery:.2}},
+    eventDialog:{effectText:'杨仪离开朝堂，蜀汉政局暂受波动。待风波平息民心将逐渐安定。',caption:'成都 · 朝堂',confirmLabel:'遣杨仪往汉嘉',body:[
+      '北伐诸军归来后，成都的朝堂渐渐恢复了往日的秩序。',
+      '杨仪自恃筹划退军有功，又曾在丞相府中掌管军务多年，本以为诸事当由自己主持。可诏命下来，蒋琬总领国事，他却只得了中军师的官职，既无兵马，也无实权。',
+      '杨仪心中不平，怨言渐多，朝中同僚听闻后纷纷避让。消息传入宫中，后主遂下诏，将杨仪废为庶人，迁往汉嘉郡。',
+      '城门外，送行的人寥寥无几。曾经一同北上的旧臣各自散去，丞相府的纷争，至此似乎终于有了一个结果。'
+    ]},
+    description:'改善人心惶惶：民心自然恢复减益由−50%降至−30%，长期有效；与蜀方承接「北疆的刀」同键再减轻20个百分点，两条都达成时为−10%。',
+    details:'按开局纪年换算，235年1月授予蜀国，不消耗粮钱、不占研究队列、整局只一次，重复读档不重授予、不重复减轻。本条不写常驻`effects`，数值走目录的`improves`通道，直接改的是「人心惶惶」自身的民心恢复修正：−0.5＋0.2＝−0.3，人心惶惶未完成时本条不贡献任何数值；科技卡上「当前效果」那一行按改善后的读数显示。改善量与「北疆的刀」的蜀方承接（对本条同为＋0.2）以及「收拾旧山河」改善劳民伤财的民心项按同键相加：开局「人心惶惶」−0.5与「劳民伤财」−0.3合计−0.8，只领本条后为−0.6、自然恢复×0.4，再领蜀方承接后为−0.4、×0.6，长期有效、不随时间回退。只减轻和平期的正向恢复罚，不改变民心数值本身与初始库存，不加重占城、围攻与城防受损造成的民心下降，也不改征兵、征粮、税收、容量、行军与战斗，对魏国侧任何读数没有影响。弹窗沿用通用功业记事窗（抬头渲染为「成都 · 朝堂 · 蜀」），执掌蜀汉、执掌魏国与旁观三种视角都会看到这一条，功业栏把本条列在蜀国名下、已达成。不新增存档字段与随机数消耗点，184／190剧本不带本条。'
+  }),factionTech('jiufaShu',{
+    id:'jf_xixiang',name:'西向之议',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'235年2月自动完成，须在两条国策中择定其一',trigger:{type:'scenarioCalendar',year:235,month:2,once:true},
+    choice:{autoChoice:'west',options:[
+      {id:'west',label:'定西向之策，整军积粮。以姜维为凉州刺史',
+        effects:{heroAttributes:[{heroId:'s_jiangwei',attributes:{command:2}}],siteCapacity:{pass:{garrison:.2,grain:.1},city:{grain:.1}},recruitSpeed:.05,sortieGrainReduction:.05,marchMoney:.05},
+        description:'姜维统率永久+2；本方关隘驻军容量+20%、城池与关隘粮仓容量+10%；全势力自动征兵速度+5%；此后新出征部队出兵粮草−5%、行军费−5%。',
+        details:'择定当刻姜维统率永久提高2点，只加一次。容量加成本方在持有期间生效：关口驻军上限×1.2、关口与城池粮仓上限×1.1，易主的据点不再享受，小据点与后方城市不参与；征兵速度是全势力最终结算×1.05；出兵粮草与行军费只影响择定之后新出征的部队，已在途的部队不变。'},
+      {id:'build',label:'先保国治民，息兵劝农，充实府库，不宜轻动',
+        effects:{heroAttributes:[{heroId:'jiangwan',attributes:{politics:3}},{heroId:'feiyi',attributes:{politics:3}},{heroId:'dengzhi',attributes:{politics:3}},{heroId:'dongjue',attributes:{politics:3}},{heroId:'qiaozhou',attributes:{politics:3}}],siteCapacity:{city:{grain:.15,money:.15}},grainSpeed:.15,moneySpeed:.05,support:.25,repair:.25},
+        description:'蒋琬、费祎、邓芝、董厥、谯周政治永久各+3；本方城池粮仓与金库容量各+15%；全势力征粮速度+15%、税收+5%、和平民心与城防恢复速度各+25%。',
+        details:'择定当刻五人政治永久各提高3点，只加一次，已阵亡或已离队的武将不再加。容量加成只算城池：粮仓与金库上限各×1.15，本方持有期间生效，关口、小据点与后方城市不参与；征粮与税收是全势力最终结算×1.15、×1.05；民心与城防的×1.25只加快和平期的正向恢复，不减轻占城、攻城与耐久损耗造成的下降。'}
+    ]},
+    eventDialog:{effectText:'两条国策摆在案上，西进还是息兵，须定其一。',caption:'成都 · 大将军府',confirmLabel:'知道了',body:[
+      '成都，大将军府。案上铺着两张图。一张是汉中往东，汉水蜿蜒而下，穿过魏兴、上庸的群山，水路在图上画出一道弧线。另一张铺在西侧，祁山、陇西、凉州，山势一层压着一层，望不到头。姜维站在西边那张图前，没有看东边。',
+      '蒋琬开口：“丞相五次北伐，走的都是秦川。路险，运艰，每次都死在粮道上。”',
+      '“凉州胡塞之要，进退有据。羌胡思汉，不是一日两日了。若以伯约为凉州刺史，衔持河右，我在后面镇继。”',
+      '费祎道：“丞相在时，尚不能定中夏。今丞相新丧，国中新定——”他看了一眼蒋琬，“大将军。”',
+      '话没有说完，但意思已经落在了案上。',
+      '马忠从建宁还朝，本是为宣诏而来，此刻也站在一旁，没有急着接话。'
+    ]},
+    description:'择定西向：姜维统率永久+2，关隘驻军容量+20%、城池与关隘粮仓容量+10%，全势力征兵速度+5%，新出征部队粮草与行军费各−5%。择定息兵：蒋琬、费祎、邓芝、董厥、谯周政治永久各+3，城池粮仓与金库容量各+15%，征粮速度+15%、税收+5%、和平民心与城防恢复速度各+25%。',
+    details:'按开局纪年换算，235年2月的朝议自动授予，不消耗粮钱、不占研究队列、整局只一次。授予时两条国策都还没有生效：蜀方由玩家在大将军府记事窗里点选一条，AI执掌或旁观时按目录的 autoChoice 取「定西向之策」。择定之后不可改选、长期有效，只结算一次；记事窗的确认与择定同一条记录，重复读档不重复加属性、不重复刷新容量。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_route_choice',name:'山河抉择',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'239年2月起，长安尚未告急时选择路线',
+    trigger:{type:'scenarioCalendar',year:239,month:2,once:true,requiresRouteEnabled:true,unlessFactionTech:{owner:'wei',tech:'jf_wei_changan_alarm'}},
+    choice:{autoChoice:'normal',observerMayChoose:true,options:[
+      {id:'normal',label:'路线一：架空北伐',effects:{},description:'沿用现有战局与魏国数值。'},
+      {id:'alternate',label:'路线二：历史架空',effects:{grantFactionTechnology:{owner:'wei',tech:'jf_wei_branch_mobilization'}},description:'魏国立即完成「魏廷总动员」，生产与补给大幅加强，难度极高。'}
+    ]},
+    eventDialog:{caption:'成都 · 军议',effectText:'请选择战局路线；选择后不可更改。路线二难度极高，请谨慎选择。',confirmLabel:'确认',body:[
+      '汉中送来关中的军报。魏蜀之间仍隔着秦岭，未来的战事却尚无定数。',
+      '依照原有战局继续北伐，或迎接魏国大规模动员后的险局，由此定下。'
+    ]},
+    description:'选择原有北伐路线，或选择魏国生产与补给大幅加强的历史架空路线。',
+    details:'239年2月起，若长安尚未告急，由蜀国玩家或旁观者选择；魏国玩家视角由蜀国自动选择路线一。选择不可更改。路线一保留原有战局；路线二立即为魏国完成「魏廷总动员」。旧档按兼容规则保留原路线。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_branch_hanzhong_lost',name:'汉中失守',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'路线二选定时汉中属于蜀国，之后汉中失守',
+    trigger:{type:'jiufaBranchSiteLoss',site:'hanzhong',chosenOption:{owner:'shu',tech:'jf_shu_route_choice',option:'alternate'},once:true},
+    effects:{},improves:{jf_shu_mindlow:{supportRecovery:-.05}},
+    description:'「人心惶惶」的民心自然恢复修正降低5个百分点。',
+    eventDialog:{caption:'蜀汉 · 汉中急报',effectText:'汉中失守，人心不安，各处急查兵粮。',confirmLabel:'传令各处，收拢守军',body:[
+      '汉中急报送到军府时，天色尚未亮。送信的军士一路换马，甲上尽是泥血，进门时连佩刀都来不及解下。',
+      '“汉中……失守了。”他跪在堂前，双手将军报举过头顶。封绳被山路上的雨水浸透，拆开竹简，末尾几行字已经模糊。',
+      '军士喘过一口气，接着禀报：“城门被攻破时，城中仍有各营抵抗。街巷狭窄，后队一时退不出去，将士只得边战边退。”',
+      '“领兵的将军呢？”堂上有人急问。军士咬了咬牙：“末将离开时，将军还在后面。他带着人守住路口，叫伤兵和粮车先走。山道上都是箭，弟兄们回头时，还能看见那面旗。”',
+      '“后来呢？”军士低下头：“追兵赶得紧，末将奉命送信，没敢停。那面旗后来还在不在，将军又退到了哪里……末将没有亲眼看见。”',
+      '堂中一时无人说话。军吏展开地图，沿着通往汉中的道路逐处查点营寨与粮站。有人将笔压在阳平方向，问道：“关上的军报，可曾送来？”',
+      '掌簿官吏翻遍案头的文书，答道：“最近一封还是前日的。守军和存粮都需重新核实，沿途道路是否畅通，也得等斥候回报。”',
+      '有人提议立刻派兵北上接应，另一人却摇头：“各营消息未齐，若仓促入山，接应的人也可能被截住。先问清道路，再令沿途准备。”',
+      '军令随即发往各处：收拢退下的将士，给伤兵安排医治，核查各营人数和粮秣；若道路尚通，便派人探寻前线，设法接应仍在后方的军民。',
+      '又有官吏取来空白簿册，将失联营寨一一记下。旁边留了空格，预备等各处回报后填上人数；无论有人归来还是暂无线索，都要记得分明。',
+      '几名传令兵领着文书匆匆出门。那报信的军士被人扶起时，仍望着门外，问能否再派一队人沿着来路去找。',
+      '“先把伤口裹好。”堂上有人答道，“你带回来的路，我们会去查。只要还有消息，就不能让他们留在山里。”案上的地图一直没有收起，众人守着灯火，等下一封军报。'
+    ]},
+    details:'仅路线二有效。择定路线二时汉中须属于蜀国；若当时已不属蜀国，本局不再触发本功业。此后汉中实际从蜀国失守时授予一次，不要求阳平关已失守。通过improves将「人心惶惶」当前民心自然恢复修正降低5个百分点，与其他改善或恶化同键相加，长期生效；不直接扣减民心。既有「汉中得势」及其蜀方影响按原条件独立结算。重复读档、收复再失守均不重复加重。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_branch_yangping_lost',name:'阳平关失守',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'路线二选定时阳平关属于蜀国，之后阳平关失守',
+    trigger:{type:'jiufaBranchSiteLoss',site:'yangping',chosenOption:{owner:'shu',tech:'jf_shu_route_choice',option:'alternate'},once:true},
+    effects:{},improves:{jf_shu_mindlow:{supportRecovery:-.05}},
+    description:'「人心惶惶」的民心自然恢复修正降低5个百分点。',
+    eventDialog:{caption:'蜀汉 · 阳平关急报',effectText:'阳平关失守，人心不安，沿途急查军情。',confirmLabel:'传令沿途，整备关防',body:[
+      '阳平关的急报送来时，驿卒的衣甲已有多处破损。他扶着门框喘了许久，才将怀里的令书取出。竹简上沾着血，末端折断了一截。',
+      '“阳平关失守了。”他抬头说道，“关门遭攻破时，山道狭窄，各营一时难以退开。有人在前面开路，有人扶着伤兵，后面的箭一直追到道口。”',
+      '驿卒奉命离开前，看见一位将军带人守在道口。将军身边的旗手受了伤，旗杆几次倾倒，又被人重新托起来；他仍催促伤兵和后队先行。',
+      '“将军还在关前？”堂上有人追问。驿卒紧握着令书：“末将走时，喊杀声还在身后。将军叫我带话出去——路上若有援军，先接应退下来的弟兄。”',
+      '“那你可看见他脱身？”驿卒沉默片刻，摇了摇头：“后来山路转弯，关门就看不见了。将军和留下的将士去了哪里，末将不知。”',
+      '掌簿官吏展开关隘图，在阳平关旁落下一笔。堂上有人指向白水方向：“那边的守备如何？道路能否通行？”',
+      '军吏答道：“前一封报尚在这里，但关前战况已变，不能只凭旧报。须再派人查明沿途营寨和守军情形。”',
+      '众人商议片刻，下令清点后方能够征调的兵员，核对各处粮草、箭矢和修寨所需木石；若白水方向能够传令，便催促守军加紧准备。',
+      '又有军令发往沿途：退下来的将士先行收拢，伤员送往可安置之处；有人从关前归来，便问清各营去向，将消息立即送回。',
+      '一名年轻的书记提笔时停了停，问道：“殿后的那位将军，簿上如何记？”掌簿官吏看着他：“先记奉命断后，下落待查。不要凭传闻添上生死。”',
+      '入夜，军府门外仍有人等候军报。每有马蹄声传来，众人便走到门前；信使递来的文书，有的只记下一处营寨的消息，有的连落款都被雨水浸花。',
+      '灯下的关隘图一直摊到天明。阳平关旁，那一笔墨迹已经干了，旁边留着空白，等前线的人把未说完的消息带回来。'
+    ]},
+    details:'仅路线二有效。择定路线二时阳平关须属于蜀国；若当时已不属蜀国，本局不再触发本功业。此后阳平关实际从蜀国失守时授予一次，不要求汉中已失守。通过improves将「人心惶惶」当前民心自然恢复修正降低5个百分点，与其他改善或恶化同键相加，长期生效；不直接扣减民心。两项失守功业都达成时各自生效，合计降低10个百分点。重复读档、收复再失守均不重复加重。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_branch_baishui_lost',name:'白水关失守',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'路线二选定时白水关属于蜀国，之后白水关失守',
+    trigger:{type:'jiufaBranchSiteLoss',site:'baishui',chosenOption:{owner:'shu',tech:'jf_shu_route_choice',option:'alternate'},once:true},
+    effects:{},improves:{jf_shu_mindlow:{supportRecovery:-.05}},
+    description:'「人心惶惶」的民心自然恢复修正降低5个百分点。',
+    eventDialog:{caption:'蜀汉 · 白水关急报',effectText:'白水关失守，人心不安，后方急整关防。',confirmLabel:'传令葭萌，收拢将士',body:[
+      '白水关的急报送到军府时，送信的军士衣甲破损，怀中的文书被雨水浸透。他站在堂前喘了许久，才将竹简双手呈上。',
+      '“白水关……失守了。”军士低声禀道，“敌军逼近关前，数次攻打城墙。守军轮番上墙，箭矢快要用尽时，关门一带又起了火。”',
+      '“关上的将士呢？”堂上有人急问。军士答道：“关门被破后，各营仍在道口抵抗。有人守着路口，有人扶伤兵撤退，后面的喊杀声一直没有停。”',
+      '“末将奉命离开时，一位将军还带人在后面。他让我们先护着伤兵和粮车往南走，自己领兵掩护。山道狭窄，几辆车陷在路上，将士便合力把伤员背下来，扶着他们继续走。”',
+      '“后来可见将军退下来？”军士摇头：“末将领命送信，不敢耽搁。山道转了几道弯，便再也看不见关上了。后队有多少人脱身，末将不敢妄言。”',
+      '军吏摊开地图，在白水关处落下一笔。堂上众人围拢过来，有人问葭萌方向尚有多少兵粮，有人问退下的将士能否沿路收拢，又有人催问前方各处营寨的消息。',
+      '掌簿官吏翻开近日报册：“各处存粮和驻军都须重新核对。前线形势已变，旧日文书不能尽信；还请即刻遣人探路，向沿途营寨传令。”',
+      '军令随即发出：收拢退下的将士，安置伤病，核查兵器粮秣；葭萌方向加紧整备关防，沿途驿站留人接应，不得阻拦失散的军民。',
+      '又有人请调兵北上，接应仍在山中的后队。军府商议后，先令斥候探明道路，再依回报派人接应，以免仓促入山，又被追兵截断退路。',
+      '天色渐暗，送信的军士被扶到一旁包扎伤口。他仍不时望向门外，问同行的弟兄有没有回来。掌簿官吏将各营名册摊在灯下，已归者逐一记名，未至者暂留空白。',
+      '最后一道军令传出：“守住南下道路，也要接回能够接回的人。”门外马蹄声接连响起，传令兵带着新写的文书，奔向夜色中的山路。'
+    ]},
+    details:'仅路线二有效。择定路线二时白水关须属于蜀国；若当时已不属蜀国，本局不再触发本功业。此后白水关实际从蜀国失守时授予一次，不要求汉中或阳平关已经失守。通过improves将「人心惶惶」当前民心自然恢复修正降低5个百分点，与其他改善或恶化同键相加，长期生效；不直接扣减民心。旧档缺少选线时白水归属记录则不推断、不补发；重复读档、收复再失守均不重复加重。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_branch_jiameng_lost',name:'葭萌关失守',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'路线二选定时葭萌关属于蜀国，之后葭萌关失守',
+    trigger:{type:'jiufaBranchSiteLoss',site:'jiameng',chosenOption:{owner:'shu',tech:'jf_shu_route_choice',option:'alternate'},once:true},
+    effects:{},improves:{jf_shu_mindlow:{supportRecovery:-.05}},
+    description:'「人心惶惶」的民心自然恢复修正降低5个百分点。',
+    eventDialog:{caption:'蜀汉 · 葭萌危局',effectText:'葭萌关失守，前路愈危，蜀汉急查各处守备。',confirmLabel:'传令各处，谨备后事',body:[
+      '葭萌关的城门终于被攻破了。',
+      '关上的喊杀声一直持续到天色昏暗。守军退入关内，借着狭窄的街巷与敌军争夺道路；箭楼下堆着折断的旗杆，搬运箭矢的木车横在路中，已经没有人顾得上将它扶正。',
+      '守关的将领仍带人在后面抵挡，命各营分头撤离。有人回来禀报，说前面的山道拥挤，伤员走得太慢；将领听后沉默片刻，只让还能走的人扶住他们，不要争先。',
+      '夜色落下时，关内的火光仍照着山壁。撤下来的人回头望去，已经分不清哪里是守军的营寨，哪里又是敌军的火把。',
+      '……',
+      '葭萌失守的消息传到后方，军府中许久没有人开口。先前送往关中的文书还未收到回报，新的败报却又压在了案上。',
+      '刘禅问道：“葭萌也失了么？”',
+      '费祎站在一旁，低声答道：“军报已到。守军伤亡与各营去向，还要等后续消息。”',
+      '刘禅没有再问，只让人将那封文书放近些。灯下的字迹有些潦草，末尾几行写得尤其匆忙，像是执笔的人来不及把话说完。',
+      '“朕从前听人说，蜀道险峻，关隘足以拒敌。”他看了很久，声音低了下来，“如今葭萌也丢了。这样的险关，竟也守不住么？”',
+      '费祎一时没有回答。堂外传来脚步声，又停在门前；一个小吏抱着新的文书等候，望见殿中情形，却迟迟不敢进来。',
+      '刘禅抬起头：“费卿，如今还有办法么？”',
+      '费祎沉默良久，才说道：“陛下，臣不能说一定守得住。前方将士疲敝，后方的钱粮也并不宽裕。只是如今还有人守着，还有人愿意接应，朝廷便不能先放弃他们。”',
+      '他请军府尽快核实剑阁及沿途各处的兵粮，又命人查探从葭萌撤出的将士去向。能通行的道路仍须设法维持；若有城关告急，便依实际情形筹措援助。',
+      '刘禅应了，却没有立刻离开。堂上的灯火已经燃低，门外等候消息的人仍站在雨里。他望着那封葭萌败报，轻声说道：“盼他们还能回来。”',
+      '没有人敢回答这句话。'
+    ]},
+    details:'仅路线二有效。择定路线二时葭萌关须属于蜀国；若当时已不属蜀国，本局不再触发本功业。此后葭萌关实际从蜀国失守时授予一次，不要求白水关或剑阁已失守。通过improves将「人心惶惶」当前民心自然恢复修正降低5个百分点，与其他改善或恶化同键相加，长期生效；不直接扣减民心。旧档缺少选线时葭萌资格记录则不推断、不补发；重复读档、收复再失守均不重复加重。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_branch_jiameng_martyrs',name:'葭萌殉国',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'「山河抉择」选择路线二后葭萌关从蜀国失守',
+    trigger:{type:'jiufaJiamengMartyrs',site:'jiameng',chosenOption:{owner:'shu',tech:'jf_shu_route_choice',option:'alternate'},once:true},
+    effects:{},description:'葭萌失守前实际驻关的罗宪、黄崇殉国；魏军占关时关内驻军受到损失。',
+    eventDialog:jiamengDialog(jiamengBoth),eventDialogVariants:{both:jiamengDialog(jiamengBoth),luoxian:jiamengDialog(jiamengSingle.luoxian),huangchong:jiamengDialog(jiamengSingle.huangchong),none:jiamengDialog(jiamengSingle.none)},
+    details:'路线二选定后葭萌从蜀国失守时立即触发一次，不依赖选线时葭萌归属；失守前实际驻关且属蜀的罗宪、黄崇殉国，君主不参与。根据在场者显示不同记事。魏军占领时按入城后驻军一半向下取整，损失至少100、最多300且不超过现有人数；其他势力占领不减少驻军。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_branch_jiange_mobilization',name:'举国赴难',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'「山河抉择」选择路线二，白水关不属蜀且剑阁仍属蜀',
+    trigger:{type:'scenarioSeconds',seconds:0,requiresOwnedSite:'jiange',requiresSiteNotOwner:{site:'baishui',owner:'shu'},chosenOption:{owner:'shu',tech:'jf_shu_route_choice',option:'alternate'},once:true},
+    effects:{},description:'蜀汉将防守重心转向剑阁，为后续剑阁防线科技提供功业前置。',
+    eventDialog:{caption:'蜀汉 · 国难军议',effectText:'各郡筹备兵粮，蜀汉将守备重心转向剑阁。',confirmLabel:'传令各郡，死守剑阁',body:[
+      '白水关失守的消息传到后方，军府再次展开关隘图。北面的几处营寨已经被墨笔圈去，沿着山道向南望去，剑阁二字落在图中央。',
+      '堂上的人比往日少了些。有人仍在前线，有人正在途中；案上留着的军报与粮册，却一卷比一卷厚。',
+      '刘禅看着地图，许久没有说话，才问道：“白水之后，剑阁还能守多久？”',
+      '堂中一时无人应声。费祎将几本簿册推到案前：“关隘险固，尚可据守。只是守关不能只看城墙，还须有人、有粮，有人接应伤卒，也有道路能把粮草送上去。”',
+      '一名军吏俯身禀报：“各郡尚有可调之兵，只是去向分散；粮仓也须重新核查。若一时催得太急，恐怕簿册上的数目到了路上，又要折去许多。”',
+      '刘禅望着白水关旁的墨痕：“前面失了一道关，便退守下一道。若剑阁再失……后面还有多少地方可退？”',
+      '殿中静了片刻。费祎答道：“正因如此，更不能只等前线求援。请先传令各郡，清点兵员粮秣，核查通往剑阁的道路；凡能接应者，各守其地，依次转送。”',
+      '有人担忧，连年征调之下，地方已经疲敝；也有人提议抽调各处守军，尽快向北集结。几份簿册翻来覆去，能拨出的数字并不宽裕。',
+      '费祎停笔片刻，将一枚筹签放在剑阁旁：“兵粮要筹，百姓也要安顿。各处按实情征发，不可只在诏书上写一个数目。若粮车出不了城，将士到了关前却无粮可食，再多的数字也守不住剑阁。”',
+      '刘禅点了点头：“传令各郡，尽力筹备。伤兵、退散的将士，也都要有人收拢。剑阁尚在，就不能让守关的人独自支撑。”',
+      '诏令随即拟定：各郡清点可用兵粮，沿途核查道路，安排人员接应前线；军府另行议定剑阁的守备与转饷事宜。一封封文书封好后，由传令人员带往各处。',
+      '剑阁关上，姜维正查看北面山道。白水方向的消息陆续传来，关中的军吏核对各营兵员，城头的守具也在逐一检查。',
+      '他看了一眼关外，又回身吩咐：“先查清各营还有多少人，粮草够支撑多久。能守的地方都要守住，不能只等后方的援兵。”',
+      '山风穿过关城，吹得旗帜紧贴着旗杆。姜维站在城头许久，北面的山道仍隐在雾里，看不清有多少人正在向这里走来。',
+      '成都的军令尚在路上，剑阁的守备也才开始重新清点。前后两处都明白，接下来的每一日，恐怕都不会轻松。'
+    ]},
+    details:'仅路线二有效。白水关当前不属于蜀国且剑阁当前仍属于蜀国时授予一次；剑阁受围不妨碍触发。选择路线二前白水关已经失守也可触发，不要求「白水关失守」功业；已经达成后据点易主不撤销。作为后续新增剑阁防线科技的功业前置，暂不直接增加兵粮或战斗数值；原有「死守剑阁」仍按原条件研究。剧情人物为固定叙事，不检查武将位置或归属。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_branch_nanzhong_revolt',name:'南中复叛',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'路线二选定后白水关失守约30秒，或选线时白水关已失守',
+    trigger:{type:'jiufaBranchLossOrSelected',site:'baishui',lossTech:'jf_shu_branch_baishui_lost',seconds:30,chosenOption:{owner:'shu',tech:'jf_shu_route_choice',option:'alternate'},once:true},
+    effects:{rearOutputMultiplier:-.1},
+    description:'蜀国后方城市的征兵、征粮和税收速度降低10%。',
+    eventDialog:{caption:'成都 · 南中急报',effectText:'南中生变，后方供给受阻。',confirmLabel:'传令南中，稳住后方',body:[
+      '白水关失守的消息传开后，成都军府连日没有安静过。北方送来的文书堆在案角，许多还未来得及拆封，门外又传来急促的脚步声：“南中急报——”',
+      '驿卒扑进堂中，肩上的雨水混着泥沙，顺着甲片滴在地上。他双手呈上一卷文书：“南中数处起兵反叛，道路被截，押粮的队伍迟迟未到。沿途有驿站遣人求援，也有几处……再没有消息了。”',
+      '掌簿官吏展开竹简，灯火映着上面的字迹。几封求援书辗转多手，末尾的姓名与日期都被水浸模糊。有人试着辨认，念到一半，声音渐渐低了下去。',
+      '“北面的关口已经失了，南边也守不住了吗？”堂上一名年轻军吏忍不住问。没有人立刻回答。窗外传来马匹的嘶鸣，过了很久，才有人将那卷竹简轻轻合上。',
+      '案旁的旧粮册里，还夹着费祎署名的调度文书；另一卷关防图上，留有姜维早年送来的批注。官吏将它们并排摊开，一处处核对粮道与军屯，所能调拨的数字却比旧册上少了一截。',
+      '“前线还在等粮。”有人指着账册说道，“若把人都调往南边，北面的将士如何支撑？若只顾北边，南中的郡县又该怎么办？”他反复看着两份文书，提起的笔悬在半空，迟迟没有落下。',
+      '一位老吏从卷柜中取出蒋琬当年留下的旧令。竹简已经泛黄，其中一条仍写着先安百姓、再核钱粮。他看了许久，低声说道：“从前总想着再熬过一季，仓里总能宽裕些。如今一处告急接着一处，连等各地回报的工夫都快没有了。”',
+      '堂上沉默片刻，军令还是一条条发了出去：各处先收拢百姓与散卒，核实仍可通行的道路；沿途驿站互传消息，能护送的粮秣尽力送往前线，不通之处另派人查探。',
+      '至于南中用兵，军府令斥候先行，查明叛乱所在与守军去向，再议调兵接应。有军吏问：“若援兵一时抽不出来，该如何回信？”掌簿官吏望着他，答得很轻：“先告诉他们，成都收到了。我们还在想办法。”',
+      '夜深了，送往北方和南方的军令先后封好。案上仍有几份求援书没有答复，灯芯燃得发短，堂中也没有人去添油。直到门外传来传令兵上马的声音，掌簿官吏才重新提起笔，在空白的竹简上写下各地的名字。'
+    ]},
+    details:'仅路线二有效。选线时白水关属蜀，其后首次失守约30游戏秒后授予；若选线时白水关已不属蜀，选定时直接授予。旧档缺少白水关选线资格记录时不推断；已记录选线时失守的旧档可在下一次结算补授。只授予一次，白水关收复不撤销。蜀国后方城市的征兵、征粮和税收最终速度分别乘0.9，不直接扣减库存，不改变其他据点与魏国；平定南中的后续规则尚未实装。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_branch_fuqian_fallen',name:'关山忠魂',requires:['jf_shu_branch_yangping_lost'],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'路线二选定后阳平关首次失守，且傅佥仍属蜀国',
+    trigger:{type:'jiufaBranchSiteLoss',site:'yangping',requiresHeroOwner:'fuqian',unlessPreviouslyCompleted:'jf_shu_branch_yangping_lost',chosenOption:{owner:'shu',tech:'jf_shu_route_choice',option:'alternate'},once:true},
+    effects:{removeHeroes:['fuqian']},
+    eventDialog:{caption:'蜀汉 · 前线军报',effectText:'阳平关失守，傅佥殉国。',confirmLabel:'厚恤将士，铭记忠魂',body:[
+      '阳平关失守的军报尚未收起，又有急信送到军府。送信的军士捧着一卷沾血的名册，站在堂前，几次张口都没能说出话来。',
+      '掌书记接过名册，问道：“前方各营如何？”军士低下头：“傅将军……战死了。”',
+      '堂中一时寂静。有人起身问他是否亲眼所见，军士点了点头，将前方战事一五一十地说了出来。',
+      '他说，局势危急时，将士伤亡渐多，退路也受到威胁。傅佥命人先护着伤员离开，自己留下收拢尚能作战的兵士。',
+      '有人劝他先退，再寻机会整军。傅佥望着还未撤出的将士，只道：“后队没有走完，如何把路让出去？”',
+      '军士记得，傅佥握着兵器站在前列，身边的人倒下，又有人补上。喊杀声中，傅佥仍命各营互相照应，不许丢下走不动的伤兵。',
+      '他奉命突围送信时，回头看见将旗尚在；后来前方传来确报，傅佥已力战而死。送回来的名册上，许多人的名字旁也留下了记号。',
+      '堂上有人低声说起傅佥的父亲傅肜：当年先帝征吴，傅肜亦为掩护退军战死。如今父子先后殉国，堂中听者无不动容。',
+      '军府下令查明随傅佥作战将士的去向，收拢归队兵卒，妥善安置伤员，并将阵亡者的姓名与籍贯逐一登记。',
+      '掌书记将傅佥的名字写入名册，搁下笔，又将那封沾血的军报收好。前方战事尚未平息，新的军令仍要连夜送出。'
+    ]},
+    description:'阳平关首次失守时，若傅佥仍属蜀国，傅佥战死。',
+    details:'参考史书所载傅佥守阳安关战死，改编为九伐路线二的架空剧情，不限定固定年份。仅在选择路线二时阳平关属于蜀国，且此后阳平关首次从蜀国被攻占时检查：若傅佥当时仍属蜀国，授予功业并将傅佥记为死亡；无论驻城、领军或调遣均会清理其关联。若傅佥已不属蜀国或已经死亡，则本次跳过，以后不补发。不附加其他数值效果；旧档缺失选线资格快照时不猜测或补发。'
+  }),factionTech('jiufaShu',{
+    id:'jf_dajiangjun',name:'大将军开府',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'235年4月自动完成',trigger:{type:'scenarioCalendar',year:235,month:4,once:true},
+    effects:{},improves:{jf_shu_fatigue:{attack:.1,movementSpeed:.1},jf_shu_laomin:{supportRecovery:.05,money:.1}},
+    eventDialog:{effectText:'蒋琬进位大将军，整饬军政。蜀国逐步恢复生产，边境守备也得到加强。',caption:'成都 · 大将军府',confirmLabel:'以公琰总领军政',body:[
+      '春雨初歇，成都街市渐渐热闹起来，半年的休整，成都已恢复些许繁荣。自五丈原撤回的将士已经归营，前线的军报仍源源不断地送进城中。',
+      '诏书送到府中时，案上正摊着各郡的钱粮簿册，另一边压着汉中送来的边防急报。',
+      '但核心问题只有一件：如今丞相已逝，北伐之事是否就此作罢，复兴汉室是否只是一句空谈。',
+      '蒋琬看了许久地图，才将手落在汉中一带：“边备不可废，百姓亦须休养。先使仓廪有积、将士得息，往后才有余力图事。”',
+      '府门外，传令的吏卒重新上马，分别向郡县与北方关隘驰去。蜀汉的朝政与军务，仍要一件一件地继续下去。'
+    ]},
+    description:'蜀军普攻伤害、移动速度减益各减轻10个百分点；「劳民伤财」的民心恢复减益减轻5个百分点、税收减益减轻10个百分点。',
+    details:'按开局纪年，235年4月自动授予蜀国，整局只一次，不消耗粮钱、不占研究队列。通过既有 `improves` 通道，在目标科技当前数值上分别加减：蜀国「兵困马乏」的普攻伤害修正+0.1、移动速度修正+0.1；「劳民伤财」的民心恢复修正+0.05、税收修正+0.1。以当前目录数值计，四项由−30%、−35%、−30%、−30%缓解为−20%、−25%、−25%、−20%；数值仍由目标科技和本条改善量合并计算，后续调整目标科技基准时无需在本条重写目标值。永久生效、不改基础产量或库存，魏国不受影响；重复读档不重复加成，不新增存档字段或随机数消耗。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_frontworks',name:'前线修筑',displayStage:0,requires:['jf_guobing'],acquisition:'research',cost:1000,moneyCost:500,duration:40,
+    effects:{siteSiegeDefenseReduction:{hanzhong:.1,yangping:.1}},improves:{jf_shu_laomin:{grain:-.1}},
+    description:'「劳民伤财」的征粮减益加重10个百分点；汉中、阳平关守城免伤各提高10个百分点。',
+    details:'须先达成功业「谁执国柄？」才能研究：在本方普通城市投入1000粮，由势力统筹支付500钱，占用研究队列40游戏秒。完成后通过既有科技改善机制，给「劳民伤财」当前征粮修正减0.1，即惩罚加重10个百分点：例如−20%变为−30%；按当前目录−25%计则变为−35%。若「收拾旧山河」的征粮改善+0.1也已完成，两项相抵，劳民伤财保持当前−25%。同时在该势力守汉中、阳平关时，将相应据点的守城普攻免伤提高10个百分点：汉中0%→10%，阳平关20%→30%。只作用于守方承受的攻城普通攻击伤害，其他据点、野战、主动攻击伤害与城防耐久不变；据点易主后不再享受。粮钱、时间、前置和效果均由目录声明，不新增存档字段。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_hanzhong_repair',name:'汉中营修',displayStage:1,requires:['jf_shu_frontworks'],acquisition:'research',cost:1200,moneyCost:800,duration:60,
+    effects:{siteRepair:{hanzhong:.2,yangping:.2}},
+    description:'持有汉中、阳平关期间，两处和平城防恢复速度提高20%。',
+    details:'完成「前线修筑」后可研究。只在对应据点属于本势力且和平修复时生效，易主暂停、收复恢复；不提高城防上限、不影响围攻伤害。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_qinling_garrisons',name:'秦岭营垒',displayStage:0,requires:['jf_guobing'],acquisition:'research',cost:1200,moneyCost:700,duration:50,
+    researchGate:{calendar:{year:235,month:1}},conditionText:'235年1月起开放，须完成「谁执国柄？」',
+    effects:{siteSiegeDefenseReduction:{hanzhong:.05,yangping:.1,baishui:.1,jiange:.1}},
+    description:'汉中守城免伤提高5个百分点；阳平关、白水关、剑阁各提高10个百分点。',
+    details:'235年1月起且完成「谁执国柄？」后可研究，基础费用1200粮、700钱，基础时长50游戏秒。只增强本方控制这些据点时的守城普攻免伤：汉中+5个百分点，阳平关、白水关、剑阁各+10个百分点；与「前线修筑」等加成按百分点累加。易主后由新控制方的科技决定；不影响守城方主动出击、野战、城防耐久和行军。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_baishui_defense',name:'白水设防',displayStage:3,requires:['jf_shu_qinling_garrisons'],cost:1300,moneyCost:1000,duration:90,
+    researchGate:{calendar:{year:242,month:1}},conditionText:'242年1月起开放，须完成「秦岭营垒」',
+    effects:{siteSiegeDefenseReduction:{baishui:.1}},
+    description:'白水关属于蜀国时，守城普攻免伤额外提高10个百分点。',
+    details:'蜀国持有白水关时生效，与「秦岭营垒」按百分点相加。白水关失守期间停止生效，蜀军收复后恢复。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_branch_baishui_defense',name:'白水固守',displayStage:2,requires:[],cost:1300,moneyCost:1000,duration:60,legacyDuration:70,
+    researchGate:{chosenOption:{owner:'shu',tech:'jf_shu_route_choice',option:'alternate'},siteOwner:{site:'baishui',owner:'shu'}},
+    conditionText:'「山河抉择」选择路线二且蜀国控制白水关时可研究',
+    effects:{siteSiegeDefenseReduction:{baishui:.1}},improves:{jf_shu_laomin:{grain:-.05,money:-.05}},
+    description:'白水关守城普攻免伤提高10个百分点；「劳民伤财」征粮和税收修正各降低5个百分点。',
+    details:'选择路线二且立项时白水关属蜀国即可研究，基础费用1300粮、1000钱，基础耗时60游戏秒。白水关属蜀时，守城普攻免伤提高10个百分点，与「秦岭营垒」「白水设防」等同类免伤按百分点相加；易主时停止生效，蜀军收复后恢复。完成研究后「劳民伤财」征粮与税收当前修正各降低5个百分点，与其他改善按百分点相加；这项全势力代价不因白水关失守而暂停。失守不会取消已经立项或完成的研究；不影响野战、守城反击或城防耐久损耗。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_branch_burn_plank',name:'烧毁栈道',displayStage:2,requires:[],cost:1200,moneyCost:900,duration:60,
+    researchGate:{chosenOption:{owner:'shu',tech:'jf_shu_route_choice',option:'alternate'}},
+    conditionText:'「山河抉择」选择路线二后可研究',
+    effects:{enemyRoadDisruption:{affectedProfile:'jiufaWei',roads:[['yangping','baishui'],['baishui','jiameng'],['jiameng','jiange']],speedPenalty:.2,grainIncrease:.2}},
+    description:'魏军经过阳平关—白水关、白水关—葭萌关及葭萌关—剑阁时，移动速度降低20%，粮草消耗增加20%。',
+    details:'选择路线二后可研究，基础费用1200粮、900钱，基础耗时60游戏秒。魏军经过指定三段道路时双向生效，包括增援与撤退；移动速度降低20%，与其他行军速度修正分开计算。经指定道路出兵的粮草消耗增加20%。研究完成后在途部队经过指定道路时立即减速；不影响蜀军、其他道路、运输队或武将调遣。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_jiange_last_stand',name:'死守剑阁',displayStage:3,requires:[],acquisition:'research',cost:1200,moneyCost:700,duration:50,
+    researchGate:{siteOwner:{site:'jiameng',owner:'wei'}},conditionText:'葭萌关属于魏国时可研究',
+    resetOnCapture:'baishui',
+    effects:{siteSiegeDefenseReduction:{jiange:.25}},improves:{jf_shu_laomin:{grain:-.15,money:-.15}},
+    description:'「劳民伤财」的征粮、税收减益各加重15个百分点。剑阁守城普攻免伤提高25个百分点。',
+    details:'葭萌关由魏国控制时可立项，基础费用1200粮、700钱，基础耗时50游戏秒。征粮与税收减益加在「劳民伤财」的当前修正上。剑阁由蜀国控制时获得守城普攻免伤，与其他据点科技按百分点相加。蜀军收复白水关时重置本科技，已完成则撤销效果，研究中则取消且已投入钱粮不退。葭萌关由魏国控制时可再次立项。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_yangping_fortress',name:'阳平深垒',displayStage:1,requires:['jf_shu_qinling_garrisons'],acquisition:'research',cost:1500,moneyCost:900,duration:70,
+    researchGate:{calendar:{year:236,month:1}},conditionText:'236年1月起开放，须完成「秦岭营垒」',
+    effects:{siteSiegeDefenseReduction:{yangping:.1}},
+    description:'阳平关守城免伤额外提高10个百分点。',
+    details:'236年1月起、完成「秦岭营垒」后可研究，基础费用1500粮、900钱，基础时长70游戏秒。阳平关由蜀国控制时，守城普攻免伤再提高10个百分点，与既有据点加成按百分点累加；不提高主动攻击伤害、不影响野战或城防耐久，失守后停止生效。'
+  }),factionTech('jiufaShu',{
+    id:'jf_hanzhong_tuntian',name:'汉中屯田',displayStage:0,requires:[],acquisition:'research',cost:1000,moneyCost:800,duration:50,
+    researchGate:{calendar:{year:235,month:3},ownedSite:'hanzhong'},conditionText:'235年3月起开放，且汉中须属于本方',
+    effects:{},improves:{jf_shu_laomin:{grain:.05}},
+    description:'改善劳民伤财：其当前征粮减益减轻5个百分点，长期有效。',
+    details:'235年3月（按开局纪年234年10月＝第500游戏秒）起、且汉中当前属于蜀国时才可立项：由所选本方普通城市投入1000粮，另从势力金钱统筹拨付800（先扣该城，不足由同势力其余城市补足），占用研究队列50游戏秒，到点完成并长期生效，整局只结算一次。不是自动完成：旧档不补发、不代玩家决定，也不自动立项。闸门只在按下立项的那一刻判定，两条都由目录 `researchGate` 声明、引擎现读，不写存档字段、不消耗随机数；汉中若在研究途中或完成后易主、中立，都不回退这份改善，已立项的研究照常完成。完成后走既有 `improves` 通道给「劳民伤财」当前征粮修正加0.05，同键相加、不叠乘，也不回到目录基准重算：按基础值−25%计为−20%；若「收拾旧山河」的+0.1、「汉中议粮·留粮劝农」的+0.1、「后主观汶」的+0.05已生效，本条继续加在改善后的现值上（择劝农时由+5%升到+10%，即征粮惩罚抵完转为小幅加成）。只减轻征粮速度罚，不改税收与民心恢复、不改民心数值本身与初始库存、不改据点基础 `grainRate` 字段，征兵、容量、行军与战斗一律不动，魏国侧任何读数不受影响。科技卡「当前效果」一行按 `technologyEffects` 实测读数显示「劳民伤财」，界面自动跟随；未到期或汉中不属本方时研究面板按 `researchQuote` 的拒绝原因显示「须到235年3月才可研究」「须本方控制汉中」，AI 走同一入口，不会提前立项。184／190 剧本不带本条。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_longyou_victory',name:'陇右得捷',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    trigger:{type:'jiufaLongyouVictory',year:243,month:1},
+    conditionText:'243年起，姜维同次出兵在陇右击败两支魏军，或夺取指定魏属据点；段谷之失后100秒内暂缓',
+    effects:{factionSupportInstant:5},improves:{jf_shu_fatigue:{attack:.05}},
+    description:'蜀国所属有民心据点的民心提高5点；兵困马乏的普通攻击伤害减益减轻5个百分点。',
+    eventDialog:{caption:'陇右 · 蜀军营中',effectText:'蜀军在陇右取得胜利，军心振奋。姜维整顿各营，准备应对接下来的战事。',confirmLabel:'犒赏将士，整顿军备',body:[
+      '战事结束后，蜀军的旗帜仍立在山道之上。',
+      '诸营陆续送来战报：魏军已退，沿途要地暂时安定，粮车与伤兵也开始向后方转运。将士们奔走相告，营中连日来紧绷的气氛终于缓和了些。',
+      '姜维召集诸将，先命人清点伤亡、安置伤兵，又派斥候向北探查魏军动向。',
+      '有将领请乘胜追击。姜维看着地图，问道：“前方道路可曾探明？后续粮草何时能到？”',
+      '将领一时答不上来。姜维说道：“今日得胜，将士用命不可忘；但魏军尚在，粮道也长。先守住所得，待各营整顿妥当，再议进退。”',
+      '数日后，捷报送抵成都。朝中闻讯，议论北方战事的人多了起来；汉中各处也依照军令，继续筹备粮草，接应前军。',
+      '姜维在营外巡视时，将士们正修补兵甲，整理箭矢。远处群山重叠，通往北方的道路仍藏在山谷之间。'
+    ]}
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_longyou_first',name:'陇右初捷',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'姜维为主将，从魏军手中攻占祁山或上邽；「陇右得捷」尚未触发',
+    trigger:{type:'captureByHeroBeforeTech',hero:'s_jiangwei',enemy:'wei',sites:['qishan','shanggui'],unlessTech:'jf_shu_longyou_victory',once:true},
+    effects:{captureSiteSupport:10},improves:{jf_shu_fatigue:{movementSpeed:.05}},
+    eventDialog:{caption:'陇右 · 蜀军营中',effectText:'姜维率军在陇右取得初捷。蜀军安置守备、整顿行伍，为后续行动做好准备。',confirmLabel:'安置守军，传报成都',body:[
+      '战事结束后，蜀军在新占的据点外重新列队。山道上仍有斥候往来，各营正清点兵甲、粮草与伤员，准备接管守备。',
+      '姜维召集诸将，先询问附近道路和魏军退去的方向，又命人查看据点中的仓储。几名将领送来战报，说守军已经退走，周边道路暂时安定。',
+      '有将领见军心振奋，请求乘胜继续北进。',
+      '姜维看过地图，说道：“今日得胜，将士用命，理当嘉奖。但新得之地尚未安定，魏军也可能从附近调兵。先查明道路，安置守军，再议进退。”',
+      '他随后命各营修整驻地，安抚当地百姓，又派人沿来路核对粮站，将前军所需一一记下，送往汉中。',
+      '数日后，捷报传回成都。朝中官员将新占据点的位置标在地图上，汉中各处也依照军令筹措粮草，准备接应前军。',
+      '陇右群山之间，蜀军旗帜已立在新的营寨上。通往北方的道路仍很漫长，这场胜利只是往后战事的开始。'
+    ]},
+    description:'攻占的祁山或上邽民心提高10点；「兵困马乏」移动速度修正提高5个百分点。',
+    details:'姜维担任主将率蜀军从魏国手中攻占祁山或上邽时授予一次，不设日期门槛；中立、其他势力及副将不计。若同次攻占触发「陇右得捷」，则优先该功业且不再补发「陇右初捷」。新占据点正常占领民心损失结算后获得10点民心（最高100）；通过improves将「兵困马乏」当前移动速度修正提高5个百分点，可越过零转正，不改变征兵、征粮或普攻修正。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_drill',name:'整饬军伍',displayStage:1,requires:['jf_dajiangjun'],acquisition:'research',cost:1500,moneyCost:1000,duration:80,
+    researchGate:{calendar:{year:236,month:9}},conditionText:'236年9月起开放，须达成「大将军开府」',
+    effects:{},improves:{jf_shu_fatigue:{attack:.1,movementSpeed:.1}},
+    description:'改善蜀国「兵困马乏」：普通攻击伤害与移动速度减益各减轻10个百分点。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_plank_transport',name:'栈道转输',displayStage:1,requires:['jf_shu_supply_road','jf_jiangwan_hanzhong'],acquisition:'research',cost:1000,moneyCost:1500,duration:70,
+    effects:{},improves:{jf_shu_expedition:{sortieGrainReduction:.15}},
+    description:'改善蜀国「远征」，出兵粮草消耗惩罚减轻15个百分点。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_supply_road',name:'修整粮道',displayStage:1,requires:['jf_hanzhong_tuntian'],acquisition:'research',cost:1000,moneyCost:1500,duration:60,
+    researchGate:{calendar:{year:235,month:8}},conditionText:'235年8月起开放，须完成「汉中屯田」',
+    effects:{},improves:{jf_shu_expedition:{sortieGrainReduction:.25}},
+    description:'改善蜀国「远征」：出兵粮草消耗惩罚减轻25个百分点。',
+    details:'完成后，在蜀国「远征」当前出兵粮草修正上加0.25，与已有改善相加，长期生效。'
+  }),factionTech('jiufaShu',{
+    id:'jf_hanzhong_grain',name:'汉中议粮',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'235年10月自动触发，须控制汉中',trigger:{type:'scenarioCalendar',year:235,month:10,once:true,requiresOwnedSite:'hanzhong'},
+    choice:{autoChoice:'farming',options:[
+      {id:'expedition',label:'拨粮北运，筹备远征',effects:{resourceCost:{city:'hanzhong',grain:800,money:300},improves:{jf_shu_expedition:{sortieGrainReduction:.3}}},description:'汉中扣除800粮、300钱；「远征」的出兵粮草消耗惩罚减轻30个百分点，长期有效。'},
+      {id:'farming',label:'留粮劝农，休养百姓',effects:{improves:{jf_shu_laomin:{grain:.1}}},description:'不扣除资源；「劳民伤财」当前征粮惩罚减轻10个百分点，长期有效。'}
+    ]},
+    eventDialog:{effectText:'汉中粮草有限。优先筹备北进，还是留粮休养百姓，须择定其一。',caption:'汉中 · 都督府',confirmLabel:'议粮已定',body:[
+      '入秋以后，汉中各处粮仓陆续送来簿册。去岁北伐余下的粮草已经不多，守关将士的衣粮、修缮栈道的人手，也都要从中拨付。',
+      '府中的官吏将账目铺开：若要重新筹备北进，就须先从现有存粮中拨出一批，运往北方沿路的屯所；若先顾及百姓和田地，今年便不宜再动用太多粮草。',
+      '有人望着地图说道：“丞相在时，粮道尚且艰难。如今府库未实，若等大军出发才开始筹措，只怕又要走回头路。”',
+      '也有人却摇头：“汉中守军要粮，蜀中百姓也要粮。若眼下把粮草都送往前线，来年春耕，又该从哪里筹措？”',
+      '争论许久，众人的目光落在案上那两份簿册之间。一份记着北方各处屯所的缺额，另一份记着蜀中各郡等待发放的粮种。'
+    ]},
+    description:'择定北运：汉中扣除800粮、300钱，「远征」的出兵粮草消耗惩罚减轻30个百分点。择定劝农：不扣资源，「劳民伤财」当前征粮惩罚减轻10个百分点。两项均长期有效。',
+    details:'235年10月到期后，仅当蜀国仍控制汉中时授予；失守期间不会错过，收复后下一次引擎结算再触发。蜀国玩家在记事窗择一：北运选项仅检查并扣除汉中本地800粮、300钱，任一不足即不能择定，不从其他据点补足；劝农不扣资源。两项分别通过既有 improves 增量改善「远征」的 sortieGrainReduction +0.3（将粮耗惩罚减轻30个百分点）或「劳民伤财」的 grain +0.1（征粮惩罚减轻10个百分点），影响该目标科技当前修正、长期有效。AI执掌与旁观按目录自动选劝农，不消耗资源。选择与已读记录使用现有 eventChoices／eventDialogAcknowledged 存档字段，不能重复择定，不新增存档字段或随机数消耗。'
+  }),factionTech('jiufaShu',{
+    id:'jf_diji_migration',name:'氐民入蜀',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'236年3月自动完成',trigger:{type:'scenarioCalendar',year:236,month:3,once:true},
+    effects:{siteGrainGrant:{city:'chengdu',amount:600},siteProductionWindow:{city:'chengdu',duration:100,effects:{grainProduction:.2}}},
+    improves:{jf_shu_laomin:{money:.05}},
+    eventDialog:{effectText:'武都百姓迁入蜀中，官府拨粮安置。待田地开垦、百姓安居，蜀中生计将逐渐恢复。',caption:'成都 · 城外',confirmLabel:'分田拨粮，安置百姓',body:[
+      '春雨过后，成都北门外的道路上来了一支长长的队伍。车上装着锅釜和行囊，老人坐在车旁，年轻人牵着牛马，孩子们跟在父母身边。',
+      '他们来自武都。氐王苻健带着四百余户百姓迁入蜀中，一路翻山越岭，到了成都近郊，才终于停下来歇脚。',
+      '接待的官吏清点完人数，将簿册送入城中。有人担心城外田地有限，又要分出粮食安置新来的百姓；也有人说，这些人既然已经来到蜀中，就不能让他们无田可耕、无处安身。',
+      '蒋琬看过簿册，下令先从官仓拨粮，安置老幼，再由郡县查验空闲田地，分给愿意耕种的人家。',
+      '数日后，城外渐渐升起炊烟。等到雨水过去，新来的百姓便带着农具走向田间，在蜀中开始新的生活。'
+    ]},
+    description:'成都若仍属蜀国，立即获得600粮（不超过粮仓容量）；成都征粮速度提高20%，持续100秒。「劳民伤财」税收惩罚减轻5个百分点，长期有效。',
+    details:'236年3月自动授予蜀国，只结算一次。授予时若成都仍属蜀国，立即增加600粮并按当前粮仓容量封顶；若已易主，跳过这笔粮草。无论成都当前归属，成都据点获得100游戏秒的粮食生产+20%临时修正；该状态附着在城市现有statuses记录中，正常存档、读档与到期清理，不新增存档字段。永久数值通过既有 improves 将「劳民伤财」当前 money 修正加0.05，即税收惩罚减轻5个百分点：按当前基础值−30%变为−25%；若「大将军开府」的+0.1已生效，则−20%变为−15%。不改初始资源、基础 moneyRate 或其他城市税收，魏国科技不受改善。'
+  }),factionTech('jiufaShu',{
+    id:'jf_guanwen',name:'后主观汶',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'236年5月自动完成',trigger:{type:'scenarioCalendar',year:236,month:5,once:true},
+    effects:{},improves:{jf_shu_laomin:{grain:.05,supportRecovery:.05}},
+    improvesIfChosen:{tech:'jf_hanzhong_grain',option:'farming',improves:{jf_shu_laomin:{grain:.05}}},
+    eventDialog:{effectText:'后主观汶而归，命官员留意各郡春耕。随着田地渐复，蜀中粮食生产将有所恢复。',caption:'湔县 · 观阪',confirmLabel:'传令各郡，勿误农时',body:[
+      '春日初晴，后主离开成都，往湔县而来。车驾沿山路缓行，越过村舍田畴，抵达观阪时，随行的官员已能听见山下的水声。',
+      '刘禅登上高处，向远处望去。汶水穿山而下，水流湍急；两岸已有百姓在田间忙碌，点点人影散在新翻的土地上。',
+      '随行官员说，入春以来，各郡正忙着分发粮种、修整沟渠。此前从武都迁入的百姓也渐渐安顿下来，有人领到了田地，有人仍在等待官府安排。',
+      '刘禅看了许久，问道：“今年春耕，粮种可还够用？”',
+      '官员答道，各郡都已尽力筹措，只是连年用兵之后，府库与百姓家中都不算宽裕，仍须仔细调拨。',
+      '刘禅命随行官员将沿途所见记下，交由朝中商议。山下水声依旧，田间的人们弯下身去，将粮种一粒粒撒进土里。'
+    ]},
+    description:'改善劳民伤财：其当前征粮减益减轻5个百分点、民心自然恢复减益减轻5个百分点，长期有效；若「汉中议粮」已择定「留粮劝农」，征粮一项再多减轻5个百分点（本条合计减轻10个百分点）。',
+    details:'236年5月自动授予蜀国，不消耗粮钱、不占研究队列、整局只一次，重复读档不重授予、不重复减轻；旧档缺记录时在下一次推进按当时时刻补授一次。本条不写常驻`effects`，数值走目录的`improves`通道，直接改「劳民伤财」自身的当前修正：征粮+0.05、民心恢复+0.05，按现值−25%、−30%计为−20%、−25%；若「收拾旧山河」的征粮+0.1、民心+0.2与「大将军开府」的民心+0.05已经生效，本条同样加在改善后的读数上，不回到基准重算。「汉中议粮」择定「留粮劝农」时征粮再多减轻5个百分点，由`improvesIfChosen`声明：只有蜀国的择定记录为该项时才计入这一份+0.05，择「拨粮北运」或尚未择定都不加，本条自身未达成时两份改善都不生效。科技卡「当前效果」一行按`technologyEffects`的实测读数显示，界面自动跟随。只减轻蜀国的征粮速度罚与和平期民心正向恢复罚，不改民心数值本身与初始库存、不改据点基础`grainRate`／`moneyRate`字段、不加重占城与围攻造成的民心下降，征兵、税收、容量、行军与战斗一律不动，魏国侧任何读数不受影响。弹窗沿用通用功业记事窗（抬头渲染为「湔县 · 观阪 · 蜀」），执掌蜀汉、执掌魏国与旁观三种视角都会看到这一条，功业栏把本条列在蜀国名下、已达成。不新增存档字段与随机数消耗点，184／190剧本不带本条。'
+  }),factionTech('jiufaShu',{
+    id:'jf_liaohua_command',name:'元俭督军',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'236年10月起，廖化仍属蜀汉时自动完成',
+    trigger:{type:'scenarioCalendar',year:236,month:10,once:true,requiresHero:{id:'liaohua',owner:'shu'}},
+    heroZhengGain:1,effects:{},
+    eventDialog:{caption:'汉中 · 都督府',confirmLabel:'归营的弟兄，先给粮。',effectText:'廖化奉命整顿前军，收拢归营将士。',body:[
+      '入秋后，汉中接连下了几场雨。天将擦黑，一支从山道撤回来的队伍才进了营门。点卯的军吏照着旧册唱名，喊到第三队时，队伍里只应了一声。',
+      '廖化让人把伤兵抬进营帐，又叫那名军吏把册子拿来。几个人还有力气说话，他便挨个问清姓名、原属哪一队、在哪一段路上失散。问到一半，帐外又有担架抬进来。廖化搁下笔，让军吏先给新到的人腾地方。',
+      '次日，都督府命廖化督理前军收拢之事。他领命回来，先把粮吏叫到帐前。',
+      '「往后见了撤回来的弟兄，先给粮，后点名。旧册上寻不见的，到我这儿来查。」'
+    ]},
+    description:'廖化奉命督理前军，收拢归营将士。',
+    details:'达成后，廖化获得「整」，可在归军时用来为据点补充粮草。'
+  }),factionTech('jiufaShu',{
+    id:'jf_jiangwan_hanzhong',name:'蒋琬驻汉中',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'237年3月起，蜀国控制汉中且蒋琬仍属蜀国时触发',
+    trigger:{type:'scenarioCalendar',year:237,month:3,once:true,requiresOwnedSite:'hanzhong',requiresHero:{id:'jiangwan',owner:'shu'}},
+    effects:{siteSupportInstant:{hanzhong:10},siteRepair:{hanzhong:.1},siteDurability:{hanzhong:10}},
+    improves:{jf_shu_laomin:{grain:.05}},
+    eventDialog:{caption:'汉中 · 大将军府',effectText:'蒋琬进驻汉中，整顿军务，筹措粮草。蜀中生产将逐渐恢复，汉中军民也可稍安。',confirmLabel:'驻守汉中，整顿军务',body:[
+      '成都各处送来粮草簿册。朝廷议定，由蒋琬率官属前往汉中，统筹北方军务。',
+      '行前，姜维将汉中一带的地图铺在案上。自诸军退回以来，山口营寨仍有将士驻守，只是沿途粮草转运不易，各处仓廪都须重新清点。',
+      '蒋琬看过地图，对随行官吏说道：“汉中是北方门户，兵不可废，粮不可缺。但蜀中百姓也需要休养，沿路征调，须按各郡实际情形办理。”',
+      '车马抵达汉中后，蒋琬先召见守将，询问关隘道路与军粮储备，又派人察看城外田地和沿途粮仓。往来的文书，渐渐在府中案上堆了起来。'
+    ]},
+    description:'「劳民伤财」征粮减益减轻5个百分点；汉中当前民心一次性+10（最高100），蜀国控制汉中时城防恢复速度永久+10%、最大城防+10点。',
+    details:'237年3月起检查汉中与蒋琬归属，未满足则等待，之后满足再授予一次。征粮改善通过既有improves通道长期生效。汉中民心仅授予当刻增加；城防加成按完成记录和当前归属派生，失守不惠及敌方，收复后恢复。最大城防增加不立即补充当前城防；剧情不强制调动蒋琬，不新增存档字段。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_liangzhou',name:'遥望凉州',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'238年1月起，蜀国控制武都或陈仓至少一处',
+    trigger:{type:'scenarioCalendar',year:238,month:1,once:true,requiresAnyOwnedSite:['wudu','chencang']},
+    effects:{},improves:{jf_shu_expedition:{sortieGrainReduction:.15}},
+    eventDialog:{caption:'汉中 · 军议',effectText:'姜维留意西北局势，蜀军重新筹划陇右粮道。日后出兵的粮草负担有所减轻。',confirmLabel:'探查陇右，筹备粮道',body:[
+      '从西北而来的消息送到汉中：陇右各地局势仍在变化，边地部众与魏军的动向都值得留意。',
+      '姜维召集诸将，将地图铺开，指着通往陇右的山道说道：“若要向西北用兵，须先探明各处道路，也要知道当地百姓与部众的处境。”',
+      '有人提议派兵接应可能归附的部众，也有人担心道路遥远，前军走得太快，后方粮草难以及时跟上。',
+      '费祎看过呈来的粮册，嘱咐道：“前方有机会固然可贵，但兵马所到之处，退路和粮道都须提前安排。”',
+      '姜维命人继续探听消息，分别核查通往前方的道路和沿途粮草。帐中地图上的山川密密相连，凉州仍在更远的西北方。'
+    ]},
+    description:'永久改善蜀国「远征」：出兵粮草消耗惩罚减轻15个百分点。',
+    details:'238年1月起检查武都、陈仓当前归属，任意一处属于蜀国即可授予一次；两处均不属于蜀国时等待，之后取得任意一处再触发。通过improves给蜀国「远征」当前sortieGrainReduction加0.15，与已有改善相加、长期生效；据点再失守不撤销。不扣资源、不改变行军费或魏国效果，读档不重复授予。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_longyou_scout',name:'陇右察防',displayStage:1,requires:['jf_shu_longyou_liaison'],acquisition:'research',cost:1200,moneyCost:1000,duration:60,
+    researchGate:{calendar:{year:239,month:1},ownedSite:'qishan'},conditionText:'239年1月起，完成「陇右联络」且蜀国控制祁山',
+    effects:{siteSiegeAttackBonusAgainstProfile:{jiufaWei:{tianshui:.1}}},
+    description:'蜀军攻打魏国控制的天水时，攻城普通攻击伤害提高10%。',
+    details:'239年1月起，完成「陇右联络」且蜀国控制祁山时可研究；只在立项时检查祁山归属。完成后，蜀军攻打魏国持有的天水时，攻城普通攻击伤害提高10%；与同类据点攻城加成相加，不影响野战、守城反击或城防耐久。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_longyou_liaison',name:'陇右联络',displayStage:1,requires:['jf_shu_liangzhou'],acquisition:'research',cost:800,moneyCost:1500,duration:70,
+    effects:{},improves:{jf_shu_expedition:{marchMoneyIncrease:-.1}},
+    description:'改善蜀国「远征」：出征行军费惩罚减轻10个百分点。',
+    details:'完成「遥望凉州」后可研究。将「远征」当前行军费修正减0.1，与同项改善相加；西向之策等独立行军费减免仍按其原有规则计算。不影响出兵粮耗。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_tianshui_assault',name:'天水攻坚',displayStage:2,requires:['jf_shu_longyou_scout'],acquisition:'research',cost:1800,moneyCost:1500,duration:80,
+    researchGate:{completedEvent:{owner:'wei',tech:'jf_wei_gaopingling',name:'高平陵之变'}},conditionText:'完成「陇右察防」，且魏国功业「高平陵之变」已达成',
+    effects:{siteSiegeAttackBonusAgainstProfile:{jiufaWei:{tianshui:.15}}},
+    description:'蜀军攻打魏国控制的天水时，攻城普通攻击伤害额外提高15%。',
+    details:'完成「陇右察防」并待魏国「高平陵之变」平乱结算后可研究。与「陇右察防」同类相加，合计提高25%；仅作用于蜀军进攻魏属天水的攻城普通攻击。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_longyou_settlement',name:'陇右安集',displayStage:2,requires:[],acquisition:'research',cost:1000,moneyCost:1200,duration:60,
+    researchGate:{ownedSite:'tianshui'},conditionText:'蜀国控制天水时可研究',
+    effects:{siteSupportRecovery:{tianshui:.2},siteRepair:{tianshui:.2}},
+    description:'蜀国持有天水期间，天水和平民心自然恢复修正提高20个百分点，和平城防修复速度提高20%。',
+    details:'研究立项时须控制天水。完成后两项加成仅在本势力持有天水时生效，失守时暂停，收复后恢复。民心和修复各与同类据点修正相加。城防在围城期间暂停自然修复。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_tianshui_taken',name:'天水初定',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'蜀军首次从魏国手中攻下天水时完成，须择定一项方略',
+    trigger:{type:'captureFromProfile',city:'tianshui',fromProfile:'jiufaWei',once:true},
+    choice:{autoChoice:'guard',options:[
+      {id:'guard',label:'先固天水，安置军民',effects:{},description:'开放「陇右戍备」研究。'},
+      {id:'supply',label:'就地积粮，接济前军',effects:{},description:'开放「天水转饷」研究。'}
+    ]},
+    description:'择定天水方略，开放「陇右戍备」或「天水转饷」。',
+    eventDialog:{caption:'天水 · 郡署',effectText:'各营等候军令，须先定下天水的守备与转饷方略。',confirmLabel:'依议施行',body:[
+      '天水城门才换过旗号，郡署里便送来了两份簿册。一份记着各门缺多少守卒，另一份记着几座旧仓还剩多少粮。',
+      '守将把驻军簿推到案前：“魏军若回头，北门还得添人。”军中管粮的官吏却算了算路程：“若从此处分粮，前军便可少等一趟汉中的粮车。”',
+      '院里来请令的人还未散。是先拨人修垒守城，还是先开仓接济前军，要在下一道军令里定下来。'
+    ]}
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_longyou_garrison',name:'陇右戍备',displayStage:2,requires:['jf_shu_tianshui_taken','jf_shu_longyou_settlement'],cost:1400,moneyCost:1000,duration:50,
+    researchGate:{ownedSite:'tianshui',chosenOption:{tech:'jf_shu_tianshui_taken',option:'guard'}},
+    conditionText:'完成「陇右安集」，控制天水并择定「先固天水，安置军民」',
+    effects:{siteSiegeDefenseReduction:{tianshui:.1},siteCapacityById:{tianshui:{garrison:.15}}},
+    description:'蜀国持有天水期间，天水守城普攻免伤提高10个百分点，驻军容量提高15%。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_tianshui_rations',name:'天水转饷',displayStage:2,requires:['jf_shu_tianshui_taken','jf_shu_longyou_settlement'],cost:1200,moneyCost:1000,duration:70,
+    researchGate:{ownedSite:'tianshui',chosenOption:{tech:'jf_shu_tianshui_taken',option:'supply'}},
+    conditionText:'完成「陇右安集」，控制天水并择定「就地积粮，接济前军」',
+    effects:{siteCapacityById:{tianshui:{grain:.25}},siteSortieGrainReduction:{tianshui:.15}},
+    description:'蜀国持有天水期间，天水粮仓容量提高25%，从天水新出征的部队粮耗降低15%。',
+    details:'天水发兵时，按本局「远征」等效果算出的粮耗再乘85%，最后取整。失守时暂停，收复后恢复。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_jieting_camp',name:'街亭立营',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'蜀国同时控制天水、上邽、街亭，且街亭驻军达到350',
+    trigger:{type:'scenarioSeconds',seconds:0,once:true,requiresOwnedSites:['tianshui','shanggui'],requiresSiteTroops:{jieting:350}},
+    effects:{},description:'解锁「陇山转饷」。',
+    eventDialog:{caption:'街亭 · 蜀军营中',effectText:'街亭营寨已立，可筹设陇山转饷。',confirmLabel:'安营点粮',body:[
+      '上邽来的粮车赶在天黑前到了街亭。军吏在寨门点过车数，叫人把粮卸进新搭的仓棚。守山口的几营也已点齐兵卒。',
+      '斥候把两条路指给营中诸将看：“北去是安定，东过陇山是隃麋。魏军若有动静，多半也从这两头来。”',
+      '军中随即传令，明日先查各营存粮，再派人查验两路转运的驿站。'
+    ]}
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_longshan_rations',name:'陇山转饷',displayStage:3,requires:['jf_shu_jieting_camp'],cost:1200,moneyCost:1000,duration:50,
+    researchGate:{ownedSite:'jieting'},conditionText:'达成「街亭立营」且蜀国控制街亭',
+    effects:{siteCapacityById:{jieting:{grain:.25}},siteSortieGrainReductionByRoute:{jiufaWei:{jieting:{yumi:.2,anding:.2}}}},
+    description:'蜀属街亭粮仓容量提高25%。从街亭出征，最终目标为魏属隃麋或安定时，出兵粮耗降低20%。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_longbei_advance',name:'陇北进兵',requires:['jf_shu_longshan_rations'],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'完成「陇山转饷」，蜀属街亭存粮达到2500，且安定属魏',
+    trigger:{type:'scenarioSeconds',seconds:0,once:true,requiresSiteGrain:{jieting:2500},requiresSiteOwner:{site:'anding',owner:'wei'}},
+    effects:{},description:'解锁「安定攻具」。',
+    eventDialog:{caption:'街亭 · 蜀军营中',effectText:'街亭军粮已备，可着手准备攻打安定。',confirmLabel:'传令，整备攻具。',body:[
+      '斥候从安定回来，说魏军正在北门搬运木石，阴盘来的粮车昨日也进了城。',
+      '街亭的仓吏报说，各营的军粮已经备齐。姜维合上粮册，吩咐道：“让工匠先试攻车。再派人去看看，阴盘的粮车几日来一趟。”'
+    ]}
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_anding_siege_tools',name:'安定攻具',displayStage:3,requires:['jf_shu_longbei_advance'],cost:1400,moneyCost:1100,duration:60,
+    researchGate:{ownedSite:'jieting'},conditionText:'达成「陇北进兵」，且蜀国仍控制街亭',
+    effects:{siteSiegeAttackBonusByOrigin:{jiufaWei:{jieting:{anding:.15}}},siteSiegeWearBonusByOrigin:{jiufaWei:{jieting:{anding:.2}}}},
+    description:'蜀军从街亭出发攻打魏属安定时，攻城普攻伤害提高15%，城防耐久损耗贡献提高20%。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_wei_river_engines',name:'渭上攻具',displayStage:3,requires:['jf_shu_longyou_scout'],cost:1500,moneyCost:1200,duration:60,
+    researchGate:{anyOwnedSite:['mei','huaili']},conditionText:'完成「陇右察防」，蜀国控制郿或槐里',
+    effects:{changanSiege:{origins:['mei','huaili'],attack:.1,wear:.15}},
+    description:'蜀军从郿或槐里出发攻打魏属长安时，攻城普攻伤害提高10%，城防耐久损耗贡献提高15%。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_changan_encirclement',name:'合围长安',displayStage:3,requires:['jf_shu_wei_river_engines'],cost:1900,moneyCost:1500,duration:75,
+    researchGate:{siteOwners:[{site:'mei',owner:'shu'},{site:'huaili',owner:'shu'}]},conditionText:'完成「渭上攻具」，蜀国同时控制郿和槐里',
+    effects:{changanSiege:{requiresSites:['mei','huaili'],routeSites:['mei','huaili','qi','chencang'],wear:.25,ignore:.05}},
+    description:'蜀国同时控制郿和槐里时，从郿、槐里、漆、陈仓任一处出征或经由其一攻打魏属长安的部队，城防耐久损耗贡献额外提高25%，并无视守城普攻免伤5个百分点。',
+    details:'按实际出征起点和已经经过的据点判定。郿或槐里易手时暂停，从子午谷入城的部队不享受这项加成。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_wei_west_supply',name:'渭西转饷',displayStage:3,requires:['jf_shu_wei_river_engines'],cost:1200,moneyCost:850,duration:40,
+    researchGate:{anyOwnedSite:['mei','huaili']},conditionText:'完成「渭上攻具」，蜀国控制郿或槐里',
+    effects:{siteCapacityById:{mei:{grain:.2},huaili:{grain:.2}},siteSortieGrainReductionByRoute:{jiufaWei:{mei:{changan:.12},huaili:{changan:.12}}}},
+    description:'蜀属郿、槐里粮仓容量提高20%。从郿或槐里出兵攻打魏属长安时，出兵粮耗降低12%，与「久攻不下」叠加。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_changan_joint_assault',name:'迫垒继攻',displayStage:3,requires:['jf_shu_changan_encirclement'],cost:1400,moneyCost:1000,duration:45,
+    researchGate:{siteOwners:[{site:'mei',owner:'shu'},{site:'huaili',owner:'shu'}],completedEvent:{owner:'wei',tech:'jf_wei_changan_alarm',name:'长安告急'}},
+    conditionText:'完成「合围长安」，蜀国控制郿与槐里，魏国已达成「长安告急」',
+    effects:{changanSiege:{requiresSites:['mei','huaili'],origins:['mei','huaili'],simultaneous:true,maxDurability:30,attack:.12,ignore:.05}},
+    description:'魏属长安的城防耐久不高于30，且同时受到从蜀属郿、槐里出发的部队围攻时，这两路攻城普攻增伤12%，额外无视5个百分点的守城普攻免伤。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_changan_lull',name:'久攻不下',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'魏国已达成「长安告急」，长安仍属魏，且连续20游戏秒未受到蜀军攻城',
+    trigger:{type:'jiufaChanganLull',site:'changan',sourceOwner:'wei',sourceTech:'jf_wei_changan_alarm',quietSeconds:20,once:true},
+    windowEffects:{duration:60,effects:{}},
+    effects:{reassault:{from:['mei','huaili'],maximum:2,morale:10,grainReduction:.1}},
+    description:'60游戏秒内，从蜀属郿或槐里出发攻打魏属长安的前两支部队，初始士气提高10点，出兵粮耗降低10%。',
+    eventDialog:{caption:'长安城外 · 蜀军中军帐',effectText:'蜀军撤换疲卒，从郿、槐里调兵接替前营。',confirmLabel:'传令，更番再攻',body:[
+      '围长安日久，西垣虽崩，城犹未下。守军于缺口内横木填石，另筑短垒。前队渡壕，才至颓垣之下，城上便以强弩俯射。后队拥在壕边，进退不得。至暮鸣金，攻城之具多弃于壕中。',
+      '夜半，诸营各报所失。军吏执牍立在帐下，报至前营，停了一停，道：「能执兵的，已不足半营。」',
+      '帐中有人请乘夜再攻。中军问：「壕中还有几架梯？」',
+      '答道：「两架。皆已折损。」',
+      '中军合上兵簿，命后营换下前队，又遣人往郿、槐里催粮。将散帐时，他指着图上的西垣说：「墙是破了。城，要一营一营地取。」'
+    ]}
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_changan_taken',name:'汉旗入关',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'蜀军首次从魏国手中攻下长安',
+    trigger:{type:'captureFromProfile',city:'changan',fromProfile:'jiufaWei',once:true},
+    effects:{},description:'记下蜀军首次攻克长安的时刻。',
+    eventDialog:{caption:'长安西门',effectText:'蜀军攻入长安，诸营分守城门。',confirmLabel:'传报成都，长安已下。',body:[
+      '前营昨夜从西垣的缺口入城，才过短垒，便被魏军截在巷口。几条街挨着打过去，直到天色发白，最后一队魏卒才在府门前放下兵刃。',
+      '中军自西门入城时，传令兵正从各处赶来。东门、南门先后报定，末一骑从北门来，说门闩已落，守卒已换作蜀军。中军听罢，抬头看见门楼上新挂的汉旗，叫住了那名传令兵。',
+      '「报成都。长安已下。」'
+    ]}
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_changan_secured',name:'长安守定',requires:['jf_shu_changan_taken'],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'「关东集兵」达成满170游戏秒，蜀国连续控制长安超过250游戏秒，城内可战守军超过1000，且长安未遭围攻',
+    trigger:{type:'jiufaCapitalHold',site:'changan',afterTech:{owner:'wei',tech:'jf_wei_guandong_levies',seconds:170},
+      heldSeconds:250,legacyHeldSeconds:200,garrison:1000,once:true},
+    effects:{scenarioVictory:'shu'},description:'蜀军守定长安，北伐告成。',
+    eventDialog:{caption:'长安 · 城中军府',effectText:'长安守定，丞相遗志得成。北伐告成，蜀军获胜。',confirmLabel:'丞相，伯约复命。',body:[
+      '天将明，北门报城外又见魏骑。值夜的校尉在簿上记了一笔，吩咐弩手照旧换防。西垣缺口处，长安的石匠领着蜀军垒石。他拿木尺量过，叫两个年轻军士把刚抬上去的石料翻个面。石头落稳，两人才松了手。',
+      '军府的仓门也开了。头一回发粮，是军士提着米袋，挨家去敲门。今日各坊已有户册，坊吏自己来领，末尾还留了几户，是昨夜才寻回家人的。仓吏添上名字，让他们也照数领粮。',
+      '姜维在堂上等齐了各门的守簿。军吏收走城防图，换上一卷阵亡名册。他念一处籍贯，旁边的书记便在另一张纸上记一笔。有些人在西门外倒下，有些人的名字早在祁山就已记下。纸翻到末尾，书记问这卷册子是否随捷报同送成都。',
+      '「一同送去。到了成都，先让各郡把消息送到他们家里。」',
+      '捷报是姜维亲笔写的。城外尚有魏军，哪一门须加弩，哪一仓的粮还能支应多久，他一一写明。写罢公事，他又另取一纸，请朝廷将此捷告于丞相灵前。',
+      '「五丈原撤军之日，臣随诸营南归。此后几度出汉中，所念仍是丞相未竟之事。今汉旗已立长安，诸门有备，军粮可继，百姓渐归其业。丞相所志，将士今日成之。」',
+      '传令兵领了文书出府，西门正换过一班守卒。队里有个从五丈原回来的老兵，正教新卒怎样把旗索系牢。他见传令兵怀里抱着两封文书、一卷名册，便取下自己的油布，替他把名册裹严了些。',
+      '「路上怕有雨。这个也要送到。」',
+      '姜维立在门楼上，看那骑出了城，沿西道往成都去。身后有人来报，西垣新垒的那一段已经合拢。城头换防的军士应了声，各自回到垛口。晨光照进坊巷，修墙的、领粮的、下值的，都有各自要去的地方。',
+      '自五丈原归来之后，姜维在许多地方写过军报。这一封，终于可以请丞相亲听了。'
+    ]}
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_changan_restoration',name:'修垣安坊',displayStage:3,requires:['jf_shu_changan_taken'],cost:1100,moneyCost:800,duration:20,
+    researchGate:{ownedSite:'changan'},conditionText:'达成「汉旗入关」，蜀国控制长安',
+    effects:{siteRepair:{changan:.6},siteSupportRecovery:{changan:.4}},
+    description:'蜀属长安和平城防修复速度提高60%，民心自然恢复速度提高40%。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_wei_river_transport',name:'渭上转输',displayStage:3,requires:['jf_shu_wei_west_supply'],cost:1350,moneyCost:950,duration:30,
+    researchGate:{ownedSite:'changan'},conditionText:'完成「渭西转饷」，蜀国控制长安',
+    effects:{siteSupplySpeedByRoute:Object.fromEntries([
+      'hanzhong','baozhong','chian','wuzhangyuan','yangping','chencang','mei','anding','yinpan','qi','huaili'
+    ].map(origin=>[origin,{changan:.3}])),siteCapacityById:{changan:{garrison:.15}}},
+    description:'从汉中、安定、陈仓及沿线据点发往蜀属长安的运输队速度提高30%，蜀属长安驻军容量提高15%。',
+    details:'沿线起点包括褒中、赤岸、五丈原、阳平关、郿、阴盘、漆、槐里。运输的最终目的地须为长安，且道路仍须通行。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_tianshui_foothold',name:'陇右立足',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'243年1月起，同时控制汉中、天水，且天水本地粮草达到3500',
+    trigger:{type:'scenarioCalendar',year:243,month:1,requiresOwnedSite:'hanzhong',requiresSiteGrain:{tianshui:3500},once:true},
+    effects:{},description:'开通「陇右粮台」的功业前置。',
+    eventDialog:{caption:'天水 · 军府',effectText:'天水已有军粮积储，可以筹设陇右粮台。',confirmLabel:'清点各仓，筹设粮台',body:[
+      '天水的仓吏把新簿摊在案上。旧日魏军留下的仓名还在，下面已经添了几行新字，记着各营本月可领的军粮。',
+      '军中有人请趁粮足再发一军。也有人指着簿上几处空栏：“天水眼下有粮，来月的粮却还在路上。先定下各营如何领饷、何时转运，前军才走得远。”',
+      '军府于是命人修整仓舍，核查通往汉中的转运路。夜里各营来领军粮，仓门前第一次排出了整齐的队列。'
+    ]}
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_longyou_depot',name:'陇右粮台',displayStage:3,requires:['jf_shu_tianshui_foothold','jf_shu_longyou_settlement'],cost:1800,moneyCost:1300,duration:85,
+    researchGate:{ownedSite:'tianshui'},conditionText:'达成「陇右立足」、完成「陇右安集」且蜀国控制天水',
+    effects:{},improves:{jf_shu_expedition:{sortieGrainReduction:.2}},
+    description:'永久减轻蜀国「远征」当前出兵粮耗惩罚20个百分点。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_hanzhong_recovered',name:'汉中重归',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'蜀军首次从魏国手中收复汉中时完成',
+    trigger:{type:'captureFromProfile',city:'hanzhong',fromProfile:'jiufaWei',once:true},
+    effects:{siteSupportInstant:{hanzhong:10},siteDurabilityInstant:{hanzhong:20}},
+    description:'收复汉中时，汉中民心恢复10点、城防恢复20点，分别不超过上限。',
+    eventDialog:{caption:'汉中 · 城中',effectText:'蜀军收复汉中，着手安顿百姓、修复城防。',confirmLabel:'安置百姓，重整汉中',body:[
+      '汉中城门重新打开时，街上还没有几个人。守军沿墙查勘，一处门轴已折，两段女墙也塌了。几名躲在城外的百姓认出蜀军旗号，才敢上前问何时可以回家。',
+      '军吏取出旧簿，先登记归来的百姓，又把尚能用的木石划给守城各营。等到入夜，街巷渐渐有了炊烟，城门下仍响着修门的斧声。'
+    ]}
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_watch_wei',name:'静观魏廷',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'238年2月触发后择定一项',trigger:{type:'scenarioCalendar',year:238,month:2,once:true},
+    effects:{},choice:{autoChoice:'rest',options:[
+      {id:'scout',label:'派出斥候，探查关中',effects:{improves:{jf_shu_fatigue:{attack:.05}}},description:'独立临时效果：出兵粮草消耗惩罚减少20个百分点，持续200游戏秒；「兵困马乏」普攻伤害修正永久增加5个百分点。'},
+      {id:'rest',label:'暂缓用兵，积蓄粮草',effects:{improves:{jf_shu_laomin:{grain:.05,money:.05}}},description:'「劳民伤财」征粮、税收减益永久各减轻5个百分点。'}
+    ]},
+    windowEffects:{duration:200,choiceOption:'scout',startsOnChoice:true,effects:{sortieGrainReduction:.2}},
+    eventDialog:{caption:'成都 · 大将军府',effectText:'魏廷新定，蜀汉可派人探查关中，也可暂缓用兵、积蓄粮草。',confirmLabel:'议定方略',body:[
+      '魏廷更立新君的消息传到成都后，关中的军报也陆续送入府中。有人说魏国正在调换官员，也有人说边境守备一如往常，几份消息并不完全相同。',
+      '姜维将军报放在地图旁：“洛阳朝局初定，各处或有调动。若能查明虚实，便可知道关中有无可乘之机。”',
+      '蒋琬答道：“魏国疆土广大，朝堂更替未必立刻影响边军。汉中粮草也须积蓄，若仓促行事，恐怕前方未有所得，后方先受其累。”',
+      '府中官员分列两旁。一边是派人探查关中的提议，一边是继续储粮休养的簿册。大将军府须定下接下来一段时日的安排。'
+    ]},
+    description:'择斥候：出兵粮耗惩罚临时减少20个百分点，持续200秒，「兵困马乏」普攻伤害修正永久+5个百分点。择休养：「劳民伤财」征粮、税收减益永久各减轻5个百分点。',
+    details:'238年2月授予蜀国一次，玩家择一，AI与旁观默认休养。未择定时两项均不生效。斥候粮耗优惠是独立窗口，不改「远征」自身当前数值；从实际选择时起计200游戏秒，eventAt在选择当刻更新为窗口起点，到期后仅粮耗优惠消失，普攻改善保留。休养改善通过既有improves通道长期相加。择定不可更改，读档不重复选择、不刷新窗口，不新增存档字段。'
+  }),factionTech('jiufaShu',{
+    id:'jf_qinling_autumn_defense',name:'秦岭秋防',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'236年3月起，蜀国控制的赤岸、褒中或汉中首次遭敌军进攻',
+    trigger:{type:'firstSiteAttack',sites:['chian','baozhong','hanzhong'],year:236,month:3,once:true},
+    effects:{},improves:{jf_shu_fatigue:{attack:.1}},
+    eventDialog:{effectText:'敌军进犯，蜀汉整顿秦岭沿线守备，调度兵马粮草，以备后续战事。',caption:'成都 · 军情',confirmLabel:'整顿守备，策应前线',body:[
+      '北方军报送抵成都时，朝中的议事尚未结束。',
+      '来使解下背上的竹筒，禀报道：“敌军已至边境，我军守备将士正在迎敌。”',
+      '秦岭山路险峻，谷道曲折，守军虽可凭险据守，但若敌军沿路推进，前方营寨与后方粮道都可能受到威胁。',
+      '姜维仔细看过军报，说道：“丞相北伐时，曾在汉中各处留下营寨与粮道。如今敌军来犯，正当查明沿途守备，调度兵马，互相接应。”',
+      '蒋琬点了点头：“边境有警，成都也当早作准备。粮草、军械各依道路远近运送，不可只顾前方，误了后方。”',
+      '诏令随即发出，传往汉中各处。山道上的驿骑往来不绝，守军加紧修整营寨，清点粮械；各处将领也派出斥候，留意敌军的动向。',
+      '成都城外，北去的道路逐渐安静下来。山中战事如何，尚须等待下一封军报。'
+    ]},
+    description:'改善蜀国「兵困马乏」：普通攻击伤害减益由−20%缓解至−10%，长期有效。',
+    details:'236年3月（开局纪年下1700游戏秒）起，蜀国仍控制赤岸、褒中或汉中时，敌军新抵达其中任一据点即授予一次；236年3月前已形成的围城不会在到期时追认，敌军撤离或据点易主后若之后重新由蜀国控制并再次遇袭，仍可触发。触发检查位于途中野战后、围城伤害与易主结算前。通过既有`improves`通道把蜀国「兵困马乏」自身的`attack`在当前值上加0.1：前置功业「大将军开府」已将−0.3改善为−0.2，本条后为−0.1；征兵、征粮、移速与其他势力不变。功业归蜀国，记事窗沿用通用展示，蜀国玩家、魏国玩家与旁观都可见；不新增存档字段或随机数消耗点，184／190剧本不带本条。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_liaodong',name:'辽东用兵',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'魏国达成「辽东用兵」时本方一并获得',trigger:{type:'factionTechCompleted',profile:'jiufaWei',tech:'jf_wei_liaodong',once:true},
+    effects:{},improves:{jf_shu_mindlow:{supportRecovery:.1}},meritHidden:true,
+    description:'「人心惶惶」民心自然恢复修正永久增加10个百分点，可转为正向加成。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_hanlong',name:'北疆的刀',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'魏国达成「北疆的刀」时本方一并获得',trigger:{type:'factionTechCompleted',profile:'jiufaWei',tech:'jf_wei_hanlong',once:true},
+    effects:{},improves:{jf_shu_mindlow:{supportRecovery:.2}},meritHidden:true,
+    description:'改善人心惶惶：民心自然恢复减益由−50%降至−30%。',
+    details:'魏国功业「北疆的刀」授予当刻随来源势力的完成记录一并发放，不弹窗、不消耗粮钱、不占研究队列、整局只一次；本局没有魏国势力时不发放。这条只是魏国功业在蜀方数值账本上的承接，功业本身归魏国，因此带 `meritHidden` 标记，界面不在蜀国功业列表里重复列名（达成提示与旁观功业名单同样跳过），民心读数仍按本项生效。数值用于改善人心惶惶自身的民心恢复修正：开局「人心惶惶」−0.5与「劳民伤财」−0.3合计−0.8，再加本项+0.2后按×0.4结算，长期有效、不随魏国的出兵窗口到期回退。只减轻和平期的正向恢复罚，不改变民心数值本身与初始库存，不加重占城、围攻与城防受损造成的民心下降，也不改魏国侧任何效果与行军、战斗。重复读档不重复加。'
+  }),factionTech('jiufaShu',{
+    id:'jf_duangu_loss',name:'段谷之失',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'243年内，姜维主将率蜀军在陇右败于魏军，且本次出征击溃魏军少于两队',
+    trigger:{type:'jiufaFieldDefeat',year:243,month:1,endYear:244,endMonth:1,hero:'s_jiangwei',enemy:'wei',sites:['tianshui','shanggui','qishan','jieting','xiangwu'],protectedBy:'陇右得捷',protectionSeconds:100,once:true},
+    effects:{factionSupportInstant:-10},improves:{jf_shu_fatigue:{attack:-.05}},
+    eventDialog:{caption:'汉中 · 军中',confirmLabel:'收拢余部，上表请罪',effectText:'蜀军在陇右失利，将士离散，朝野震动。姜维收拢余部，上表承担战败之责。',body:[
+      '山间的道路上，败退的将士陆续归来。',
+      '有人丢失了兵甲，有人搀扶着伤兵，一路从北方退回。沿途营寨点起火把，接应离散的兵卒，又派人向汉中传递军报。',
+      '姜维回营时，诸将已经等在帐中。清点兵马的簿册摆在案上，许多人的名字旁尚未记下归期。',
+      '有将领说道：“山路曲折，各军未能及时会合，魏军又据险而守，以致我军进退失据。”',
+      '姜维沉默片刻，提笔写下军令：各营收拢将士，安置伤兵，清点剩余粮械；未归的兵卒仍须沿路接应，不得轻易放弃。',
+      '军报送往成都后，朝中议论渐起。有人忧心边境守备，也有人追问此次出兵的得失。姜维随即上表，自陈用兵失利，请朝廷降罪。',
+      '帐外夜色渐深，山道上仍不时有火光移动。守在营门的将士抬头望去，盼着还有同袍能够归来。'
+    ]},
+    description:'姜维率军在陇右失利：蜀国当前有民心的据点民心−10，兵困马乏的普攻减益加重5个百分点。',
+    details:'仅九伐中原243年1月至12月。姜维为蜀军主将，在目录所列陇右道路上被魏军击溃时触发一次；本次出征若已击溃两支魏军则不触发。陇右得捷达成后100游戏秒内免触发。计数随新出征部队建立并写入部队状态；旧档中没有计数的在外部队不推断历史胜场。'
+  }),factionTech('jiufaShu',{
+    id:'jf_jiangwei_general',name:'姜维督军',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'239年1月起，姜维仍在蜀国时完成',
+    trigger:{type:'scenarioCalendar',year:239,month:1,once:true,requiresHero:{id:'s_jiangwei',owner:'shu'}},
+    effects:{heroAttributes:{heroId:'s_jiangwei',attributes:{command:2}}},
+    improves:{jf_shu_fatigue:{attack:.05}},
+    eventDialog:{effectText:'姜维受命督理北方军务，蜀军整军备粮，北面军务渐有统属。',caption:'成都 · 大将军府',confirmLabel:'谨奉军令，整军备战',body:[
+      '汉中送来的军报，连日摆在大将军府案上。',
+      '自蒋琬驻军汉中，姜维数次率偏军西进。陇右山川险远，沿途粮道与营垒都须预先筹划。朝中议论多时，决定命姜维总理北方军务，整顿诸军，留意魏境动向。',
+      '蒋琬将北方地图推到姜维面前，叮嘱道：“军务既交于你，先要查明道路与粮储。不可因一时得失，轻动全军。”',
+      '姜维接过军令，逐一核对各处营寨与运粮路线。眼下尚未到出兵之时，汉中与陇右之间的准备，却不能再耽搁了。'
+    ]},
+    description:'改善蜀国「兵困马乏」：普通攻击伤害减益减轻5个百分点；姜维仍在蜀国时，统率永久+2。',
+    details:'239年1月起（开局纪年下6300游戏秒），蜀国持有特殊武将「九伐孤忠｜姜维」时授予一次；若姜维当时不属蜀国，功业继续等待，之后归蜀再授予。本时间为九伐剧本的架空编排，参照史实中姜维逐步承担北方军务的经历提前安排，不代表史实官职晋升年份。通过`improves`把蜀国「兵困马乏」自身的`attack`当前值增加0.05，普通攻击伤害减益相应减少5个百分点，不回到目录基准重算。授予时若姜维仍属蜀国，按既有一次性武将属性通道令其统率（`command`）永久+2。AI、旁观与玩家方共用同一触发和结算，不新增存档字段或随机数消耗点；不改魏国数据，184／190剧本不带本条。'
+  }),jiufaFatigue('jiufaShu','jf_shu_fatigue'),jiufaExpedition('jiufaShu','jf_shu_expedition'),jiufaYearsAtWar('jiufaShu','jf_shu_years_at_war'),factionTech('jiufaShu',{id:'jf_shu_mindlow',improvable:true,name:'人心惶惶',requires:[],acquisition:'research',autoCompleteOnStart:true,cost:0,moneyCost:0,duration:0,effects:{supportRecovery:-.5},description:'民心自然恢复速度−50%。',details:'蜀国开局自动完成，不消耗钱粮、不占研究队列。和平期民心自然恢复速度−50%，只影响正向恢复；与「劳民伤财」相加后开局合计−80%，自然恢复为基准的两成。占城、围攻与城防受损造成的民心下降不变，也不改民心数值本身、初始库存与其他势力。'}),factionTech('jiufaShu',{id:'jf_shu_laomin',improvable:true,name:'劳民伤财',requires:[],acquisition:'research',autoCompleteOnStart:true,cost:0,moneyCost:0,duration:0,effects:{grain:-.25,money:-.3,supportRecovery:-.3},description:'征粮速度−25%，税收−30%，民心恢复速度−30个百分点。',details:'蜀国开局自动完成，不消耗钱粮、不占研究队列。长期降低全势力征粮与税收速度，并在民心恢复修正中扣除30个百分点；与「兵困马乏」「人心惶惶」等同类科技加法叠加，开局征粮合计−50%、税收−30%、民心自然恢复合计−80%。不改初始库存、基础产量字段、行军与战斗，也不影响魏国。'}),factionTech('jiufaShu',{
+    id:'jf_shu_rest_people',name:'养士息民',displayStage:2,requires:['canals','terraces','jf_shu_shoushi'],acquisition:'research',cost:1000,moneyCost:1200,duration:60,
+    researchGate:{calendar:{year:241,month:1}},conditionText:'241年1月起开放，须完成「引水渠」「梯田」和「收拾旧山河」',
+    effects:{},improves:{jf_shu_laomin:{supportRecovery:.1,money:.1}},
+    description:'改善蜀国「劳民伤财」：民心自然恢复与税收减益各减轻10个百分点。',
+    details:'从241年1月起，完成「引水渠」「梯田」和「收拾旧山河」后可研究。两项改善加在「劳民伤财」的当前修正上，永久生效。旧档已立项的研究继续进行，已完成的记录按现行数值生效。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_shoushi',name:'收拾旧山河',displayStage:0,requires:['jf_guobing'],cost:1000,moneyCost:1500,duration:30,
+    effects:{},improves:{jf_shu_laomin:{supportRecovery:.2,grain:.1}},
+    description:'改善「劳民伤财」：民心自然恢复速度惩罚减轻20个百分点，征粮速度惩罚减轻10个百分点；税收惩罚不变。',
+    details:'须先达成功业「谁执国柄？」才能开始研究：由所选的本方普通城市投入1000粮，另从势力金钱统筹拨付1500（先扣该城，不足时由同势力其余城市补足），占用研究队列30游戏秒，期间不能另开第二项研究。完成后长期有效、整局只结算一次。两项改善都作用于劳民伤财自身的运行时数值（民心恢复−0.5−0.3＋0.2、征粮−0.25−0.25＋0.1），与「北疆的刀」「西向之议」等按同键相加后再乘 (1+Σ)，不与功业的独立倍率叠乘；完成本项并获得「北疆的刀」伴生科技后，民心恢复合计为−0.5−0.3＋0.2＋0.2＝−0.4。只改蜀国自身的和平民心恢复与产粮读数，不改民心数值本身、初始库存、容量、征兵、税收与战斗行军，也不改魏国侧任何效果。重复读档不重复扣资源、不重复完成。'
+  }),factionTech('jiufaShu',{
+    id:'jf_wangping_hanzhong',name:'王平督汉中',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'239年1月起，蜀国控制汉中时自动完成',trigger:{type:'scenarioCalendar',year:239,month:1,once:true,requiresOwnedSite:'hanzhong'},
+    heroGuardGain:1,
+    effects:{siteSiegeDefenseReduction:{hanzhong:.05,yangping:.05}},
+    eventDialog:{effectText:'汉中与阳平关守备加强。王平若仍属蜀，可亲守关城、接援固防。',caption:'汉中 · 守军营寨',confirmLabel:'令王平督守汉中',body:[
+      '蒋琬因病移驻涪后，汉中的军务须有人继续主持。朝廷下令，由王平负责汉中防务。',
+      '王平接到诏令，先向各处营寨索取名册，又派人查验关口守军、道路和粮仓。几日后，他带着随行将士出城，沿山道巡视。',
+      '山口的寨墙有些地方已经破损，守军见将军到来，连忙禀报修缮所需的木石和人手。王平逐一记下，又询问附近营寨遇警时如何传递消息。',
+      '他将诸将召集起来：“汉中门户众多，各营须清楚彼此的道路，敌军若至，才可互相接应。”',
+      '军令传出后，修整寨墙、运送粮械的队伍陆续上路，秦岭南麓的守备也重新安排起来。'
+    ]},
+    description:'蜀属汉中、阳平关守城普通攻击免伤各提高5个百分点。授予时王平仍属蜀国，则获得1层「守」。',
+    details:'239年1月起，汉中属于蜀国时授予一次。汉中、阳平关的免伤与同类科技相加，随据点归属生效。「守」记录在王平身上，按「据险待援」结算。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_xingshi_defense',name:'兴势拒敌',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'曹爽伐蜀已触发，蜀国仍控制汉中，汉中一线击退进攻魏军或守住围攻据点',
+    trigger:{type:'defendAfterFactionTech',sourceOwner:'wei',sourceTech:'jf_wei_caoshuang_shu',sites:['chian','baozhong','hanzhong','yangping'],once:true},
+    effects:{siteSupportInstant:{hanzhong:5},siteDurabilityInstant:{hanzhong:20}},
+    improves:{jf_shu_fatigue:{attack:.05,movementSpeed:.05}},
+    eventDialog:{effectText:'蜀军在汉中一线击退来犯之敌。捷报传回，军民稍安，将士的疲敝也有所缓解。',caption:'汉中 · 守军营中',confirmLabel:'犒赏守军，修整营寨',body:[
+      '汉中前方传回消息：来犯的一支魏军已被击退，守军仍据守原有营寨。',
+      '各处将士下山检查道路，扶回受伤的同袍，又清点箭矢和剩余的粮草。寨墙上留下的痕迹还未修补，新的值守名单已送到营门。',
+      '守将召集诸军，命人继续留意北方动静：“眼前的敌军虽退，各处关隘仍须谨守。”',
+      '捷报送抵成都，朝堂稍稍安定。费祎看过军报后，下令慰劳守军，另拨粮械送往汉中，以备后续防守。',
+      '山间的烽烟渐渐散去，通往北方的道路上，蜀军斥候仍在往来。'
+    ]},
+    description:'汉中民心一次提高5点、城防修复20点；蜀国「兵困马乏」普通攻击与移动速度减益各减轻5个百分点，改善后的修正可转为正值。',
+    details:'仅在魏国已达成「曹爽伐蜀」、蜀国仍控制汉中时，蜀军在赤岸、褒中、汉中、阳平关一线击败正在进攻蜀国据点的魏军，或魏军围攻这些据点结束且蜀军守住时授予一次。汉中民心与城防一次性增加，分别封顶100点与当前最大耐久；兵困马乏的两项当前修正各直接加0.05，不截断为零。功业仅凭现有战斗与围城快照判定，不增加存档字段或随机数消耗。'
+  }),factionTech('jiufaShu',{
+    id:'jf_jiangwan_illness',name:'蒋琬病笃',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'239年6月自动触发',trigger:{type:'scenarioCalendar',year:239,month:6,once:true},
+    effects:{removeHeroes:['jiangwan']},windowEffects:{duration:100,effects:{supportRecovery:-.2}},
+    eventDialog:{effectText:'蒋琬病重，蜀汉军政交接',caption:'成都 · 朝堂',confirmLabel:'安顿军政，静候消息',body:[
+      '蒋琬病重的消息传到成都，朝廷派人前去问候，并将近来的军政文书一并送去。',
+      '来使归来时，带回了蒋琬对各处事务的嘱托。边境守备、郡县钱粮和官员任用，仍有许多事情需要逐一安排。',
+      '朝中有人忧心：“丞相去后，军国之事多赖公琰主持。如今他身体欠安，往后诸事该如何处置？”',
+      '费祎接过送来的簿册，说道：“大将军所嘱，当先仔细办理。前方军粮不可耽搁，各郡春耕也须照看，前线战事交给伯约自行处理。”',
+      '朝议结束后，官员分头整理文书。成都街市依旧有人往来，而府中烛火直到夜深仍未熄灭。'
+    ]},
+    description:'蒋琬离开蜀国战局；蜀国和平期民心自然恢复修正降低20个百分点，持续100游戏秒。',
+    details:'九伐中原239年6月自动授予一次。授予时按现有移除武将通道处理蒋琬及其内政官、部队与调遣关联；100秒窗口只改变和平期民心正向自然恢复速度，不改变民心直接数值、围攻下降或其他生产。窗口到期自动恢复，重复读档不重置。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_feiyi_hanzhong',name:'费祎驻汉中',requires:['jf_jiangwan_illness'],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'239年10月起，「蒋琬病笃」已触发、汉中属蜀，且「高平陵之变」尚未触发',
+    trigger:{type:'scenarioCalendar',year:239,month:10,once:true,requiresOwnedSite:'hanzhong',unlessFactionTech:{owner:'wei',tech:'jf_wei_gaopingling'}},
+    effects:{siteDurabilityInstant:{hanzhong:10}},improves:{jf_shu_laomin:{grain:.05}},
+    eventDialog:{caption:'汉中 · 军府',effectText:'费祎主持汉中军务，清点粮草，修整城防。随着各处事务逐渐理顺，蜀中征粮将有所恢复。',confirmLabel:'清点军粮，修整城防',body:[
+      '蒋琬病笃后，汉中的军政事务仍需有人主持。朝廷商议过后，命费祎料理北方军务，统筹汉中守备与粮草转运。',
+      '费祎抵达汉中先召集各营官吏，查看守军名册、仓储簿册和沿途转运的记录。几卷竹简摊开在案上，有的记着各营现存军粮，有的记着道路修缮所需的钱物。',
+      '军议之中，有将领提起陇右的动静，认为魏国边地兵马调动，蜀军应当及早筹备，寻找北进的机会。',
+      '费祎听后，没有立刻作答。他翻看粮册，问道：“若要出兵，沿途粮草能接应几日？汉中守军所需，又该从何处补足？”',
+      '众人商议许久，各营所报并不完全一致。费祎下令先重新核查仓储，清点沿途粮站，再将各处缺额送入军府；汉中田地与百姓的负担，也要一并查明。',
+      '随后，又巡视城防，询问修缮所需，命官吏依轻重缓急拨付木石钱粮，不得耽误守备，也不得过度征调百姓。',
+      '数日后，新的簿册陆续送到军府。城外运粮的车队往来不绝，墙上的损处也开始修补。北方战事尚无定论，汉中的粮草与守备，却已重新安排起来。'
+    ]},
+    description:'「劳民伤财」征粮修正提高5个百分点；汉中城防立即恢复10点，最高不超过当前上限。',
+    details:'239年10月起，蒋琬病笃已达成且蜀国控制汉中时授予一次；魏国高平陵之变已达成则不再补发。不检查费祎归属或驻地，也不强制调动武将。通过improves改善「劳民伤财」当前征粮修正5个百分点，可越过零转正；汉中城防即时恢复10点并按当前上限封顶，围城期间亦可结算这一次即时恢复，不改变和平自然修复规则。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_hanzhong_shock',name:'汉中失守影响',requires:[],acquisition:'event',meritHidden:true,cost:0,moneyCost:0,duration:0,
+    trigger:{type:'factionTechCompleted',profile:'jiufaWei',tech:'jf_wei_hanzhong_advantage',once:true},
+    effects:{factionSupportInstant:-25},improves:{jf_shu_mindlow:{supportRecovery:-.2}},
+    description:'汉中失守时，蜀国当前有民心的据点民心−25点；人心惶惶的民心自然恢复修正再降低20个百分点。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_outer_redoubts',name:'汉中外垒',displayStage:1,requires:['jf_shu_qinling_garrisons'],cost:950,moneyCost:700,duration:55,
+    effects:{siteSiegeDefenseReduction:{baozhong:.12,dingjunshan:.12,shiying:.12}},
+    description:'蜀国持有褒中、定军山、石营时，各处守城普攻免伤提高12个百分点。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_pass_granaries',name:'关寨积储',displayStage:1,requires:['jf_hanzhong_tuntian'],cost:1100,moneyCost:850,duration:65,
+    effects:{siteCapacity:{pass:{grain:.35},place:{grain:.25}}},
+    improves:{jf_shu_laomin:{grain:.05}},
+    description:'本方关隘粮仓容量提高35%，小据点粮仓容量提高25%；「劳民伤财」当前征粮减益减轻5个百分点。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_field_infirmaries',name:'军寨医舍',displayStage:1,requires:['infirmary','jf_dajiangjun'],cost:1400,moneyCost:950,duration:80,
+    effects:{woundedRecoveryRatio:.06},
+    description:'和平驻城或主动驻扎时，每轮伤兵恢复比例额外提高6个百分点。与「军医所」合计每轮恢复12%，仍受容量与战场状态限制。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_frontier_relays',name:'汉中传驿',displayStage:1,requires:['jf_shu_supply_road','inn'],cost:1000,moneyCost:800,duration:75,
+    effects:{transferTime:.2},
+    improves:{jf_shu_expedition:{marchMoneyIncrease:-.15}},
+    description:'武将单独调遣时间额外缩短20个百分点，与「客栈」合计缩短40%；「远征」当前出征行军费惩罚减轻15个百分点。'
+  }),factionTech('jiufaShu',{
+    id:'jf_shu_qishan_settlement',name:'祁山安军',displayStage:2,requires:['jf_shu_longyou_liaison'],cost:1600,moneyCost:1400,duration:90,
+    researchGate:{calendar:{year:241,month:1},ownedSite:'qishan'},conditionText:'241年1月起，完成「陇右联络」且蜀国控制祁山',
+    effects:{siteSupportRecovery:{qishan:.35,shanggui:.35},siteRepair:{qishan:.3,shanggui:.3}},
+    description:'蜀国持有祁山或上邽时，对应据点和平民心恢复修正提高35个百分点，和平城防修复速度提高30%。'
+  })],jiufaWei:[factionTech('jiufaWei',{
+    id:'jf_fangwu',name:'防吴',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'蜀国「巴丘与永安」达成30秒后完成',trigger:{type:'afterTechSeconds',owner:'shu',tech:'jf_baqiu',seconds:30,once:true},
+    effects:{resourceCost:{city:'wei-rear',troops:1000,grain:3000,money:800}},
+    windowEffects:{duration:100,effects:{recruitSpeed:-.4,grainSpeed:-.3,moneySpeed:-.2}},
+    eventDialog:{effectText:'魏国调兵筹饷，防备东吴，后方征发与生计暂受拖累。',caption:'成都 · 魏境急报',confirmLabel:'还好。。还好。。。',body:['急报！','自宗预使吴归来，巴丘、永安之备稍解。魏国闻孙权增兵巴丘，也恐东吴北进，急令后方郡县抽调守军、征调粮秣']},
+    description:'魏国后方城市兵力−1000、粮草−3000、金钱−800，各项最低扣至0；魏国全势力征兵速度−40%、征粮速度−30%、税收−20%，持续100秒。',
+    details:'以蜀国「巴丘与永安」实际授予时刻起算30游戏秒，只完成一次，不依赖宗预本人当时是否可出使。魏国后方城市资源不足时各项独立扣至0；授予起100秒内全势力最终征兵、征粮、税收速度分别×0.6、×0.7、×0.8，到期恢复。剧情由蜀汉与旁观界面展示。重复读档不重扣资源、不刷新窗口。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_hanlong',name:'北疆的刀',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'235年6月自动完成',trigger:{type:'scenarioCalendar',year:235,month:6,once:true},
+    effects:{},improves:{jf_wei_beijiang:{rearProduction:.15}},
+    windowEffects:{duration:200,againstProfile:'jiufaShu',effects:{offenseAgainstFactor:.6}},
+    eventDialog:{effectText:'北疆烽燧暂熄，洛阳的目光一时离开了南边。',caption:'洛阳 · 北疆急报',confirmLabel:'北疆暂安，魏势未休……',body:[
+      '魏使传来的消息说，并州以北，鲜卑大人轲比能已死于幽州刺史王雄派出的勇士韩龙之手，其弟继而统领部众。鲜卑诸部离散，彼此侵伐，强者远遁，弱者请服。北边的烽燧，似乎终于消散了',
+      '又有消息传入成都：正月里，曹叡已拜司马懿为太尉。自五丈原退兵之后，司马懿再没有主动提起伐蜀。魏廷忙于北疆，洛阳也在观望——他们暂时没有南下的意思',
+      '只是，司马懿究竟是在等什么？'
+    ]},
+    description:'改善北疆未定：魏国后方城市征兵、产粮、税收减益由−30%降至−15%；魏国对蜀国据点的出兵概率×0.6，持续200秒。',
+    details:'按开局纪年换算，235年6月授予魏国，不消耗粮钱、不占研究队列、整局只一次，重复读档不刷新窗口。北疆暂安改善本方「北疆未定」自身的运行时数值：后方城市征兵、产粮、税收三项生产修正由−0.3缓解为−0.15（三项合计各×0.85），与「兵困马乏」同层相加、长期有效不随时间回退；前方城市、关口与小据点仍不参与，也不改库存、容量与`rate`／`grainRate`／`moneyRate`基础字段。出兵意愿只在授予起200游戏秒（两个月）内变化：魏国AI对蜀国据点的出兵概率×0.6，与君主性格、既有恐敌型功业倍率相乘，到期恢复常值；对中立据点、对蜀国以外的势力与玩家亲自指挥都没有差别，也不改集结兵力门槛、兵力、伤害与行军。剧情由蜀汉与旁观界面展示，蜀国同时获得本功业的伴生条目。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_palace',name:'洛阳·宫室营建',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'235年4月自动完成',trigger:{type:'scenarioCalendar',year:235,month:4,once:true},
+    effects:{},
+    windowEffects:{duration:300,effects:{grainSpeed:-.2,recruitSpeed:-.1}},
+    eventDialog:{effectText:'宫阙一日日壮丽起来，田里的农时却被工役占走了。',caption:'洛阳 · 宫室营建',confirmLabel:'宫阙虽新，仓廪未实',body:[
+      '魏国的消息传到成都时，已是春日。曹叡下令大治洛阳宫室，昭阳殿、太极殿相继兴建，总章观也在营造之中。',
+      '宫阙日渐壮丽，征发的百姓却误了农时。',
+      '杨阜、高堂隆等人屡次进谏，担忧营建太急，劳民伤农。曹叡虽不采纳，仍宽容直言之臣；可宫中的工役，终究没有因此停下。'
+    ]},
+    description:'魏国全势力征粮速度−20%、征兵速度−10%，持续300秒。',
+    details:'按开局纪年换算，235年4月授予魏国，不消耗粮钱、不占研究队列、整局只一次，重复读档不刷新窗口。本条不写常驻`effects`，授予当刻没有长期数值；变化只在授予起300游戏秒（三个月）的窗口内：魏国全势力最终征粮速度×0.8、征兵速度×0.9，走`grainSpeed`／`recruitSpeed`这两个最终倍率键，与本方「防吴」的窗口同键相加后一起乘(1+Σ)，两条魏国窗口同时开着时征粮是−0.3−0.2＝−0.5而不是叠乘，到期恢复常值。税收不参与，民心、库存、容量、`rate`／`grainRate`基础字段、行军与战斗都不改，对蜀国、第三方势力与玩家亲自指挥没有任何影响，也不改魏国AI的出兵概率与集结门槛。弹窗由通用功业记事队列向蜀汉玩家与旁观界面展示（抬头渲染为「洛阳 · 宫室营建 · 魏」，与防吴、北疆的刀同一口径）；功业归属仍是魏国，蜀国功业栏目按本方科技树过滤，不会挂名，蜀方也没有伴生条目。不新增存档字段与随机数消耗点，184／190剧本不带本条。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_dizhong',name:'氐众来附',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'235年12月自动完成',trigger:{type:'scenarioCalendar',year:235,month:12,once:true},
+    effects:{siteNeutralize:{city:'wudu',reason:'氐众北归魏国，兵粮钱清空'}},
+    improves:{jf_wei_expedition:{sortieGrainReduction:.2,marchMoneyIncrease:-.1}},
+    eventDialog:{effectText:'氐众归魏，陇右生变',caption:'成都 · 陇右急报',confirmLabel:'陇右有变，先稳军心为上',body:[
+      '急报自陇右来。',
+      '武都氐王苻双、强端率部众六千余人归附魏国。消息传至成都，府中一时无人言语。武都与陇右相接，边地部众向背，往往牵动数郡安危。',
+      '蒋琬接过急报，目光停在武都一带。魏国方经北疆之事，如今又得氐众归附，西线声势渐长。若任其安抚整编，日后或成陇右之患；若仓促用兵，蜀中方定，粮道与民力都经不起再度耗损。',
+      '案上地图摊开，汉中以北山川重叠，道路曲折，如同蜀汉的未来。'
+    ]},
+    description:'武都不在魏国手中时，其兵力、粮草、金钱一次清空并改为中立；改善魏国「远征」：出兵粮草消耗惩罚减轻20个百分点、出征行军费惩罚减轻10个百分点。',
+    details:'按开局纪年换算，235年12月授予魏国，不消耗粮钱、不占研究队列、整局只一次，重复读档不重授予、不重复减轻。清空只在授予当刻结算一次：授予时武都已属魏国就整条跳过，不改归属也不动库存；否则本城驻军、存粮、金钱一律归零，留守武将按失守同一条败退口径离场，城池改为中立，城防耐久、道路与其他据点都不受影响，此后易主也不恢复成中立前的库存。改善走既有`improves`通道，在魏国「远征」当前数值上同键相加：出兵粮草惩罚−2.8→−2.6，即每人7.6粮降至7.2粮（×3.8→×3.6）；出征行军费惩罚+1→+0.9，即每人0.4钱降至0.38钱（×2→×1.9），河运等出兵减耗照常抵扣。两项都只改魏国新出征部队的出兵报价，不改新增配属费、驻扎耗粮、入城补粮、征兵粮草门槛、行军时间与战斗伤害，也不改蜀国的「远征」。剧情由通用功业记事队列向蜀汉玩家与旁观界面展示（抬头渲染为「成都 · 陇右急报 · 魏」，与防吴、北疆的刀、宫室营建同一口径）；功业归属仍是魏国，蜀国功业栏目按本方科技树过滤，不会挂名，蜀方也没有伴生条目。不新增存档字段与随机数消耗点，184／190剧本不带本条。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_chongwenguan',name:'崇文观',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'236年4月自动完成',trigger:{type:'scenarioCalendar',year:236,month:4,once:true},
+    effects:{researchTime:.1},improves:{jf_wei_fatigue:{recruit:.05}},
+    eventDialog:{effectText:'魏廷设置崇文观，征召文士',caption:'成都 · 魏境消息',confirmLabel:'知晓了',body:[
+      '从北方回来的商旅带来消息：魏主曹叡下诏设置崇文观，征召善于文章的人入观。洛阳城中，前来应召的文士陆续抵达，官吏也开始整理典籍与旧日文章。',
+      '朝会上，有人听后说道：“去年洛阳大兴宫室，如今又设崇文观。魏主倒有闲心，顾及这些事情。”',
+      '蒋琬翻看着一同送来的关中军报，摇了摇头：“宫室与文事虽耗钱粮，魏国的州郡仍在运转，关中的守备也没有放松。”',
+      '费祎接过军报。信中说，魏国仍在核查各地上报的钱粮和兵员，西边诸郡的军务一如往常。',
+      '魏廷在洛阳安排何事，蜀汉无法左右，但边境的粮道与守军，却须时刻留心。'
+    ]},
+    description:'改善魏国「兵困马乏」：自动征兵减益由−25%缓解至−20%；魏国后续新立项研究耗时缩短10%，长期有效。',
+    details:'按开局纪年换算，236年4月授予魏国，不消耗粮钱、不占研究队列、整局只一次。通过既有`improves`通道把魏国「兵困马乏」自身的`recruit`由−0.25改为−0.20，征兵速度由基准的75%提高到80%，不改变征粮、普攻与移速减益；常驻`researchTime:+0.1`使魏国此后新立项研究耗时乘0.9，已立项研究的到期时间不变。效果长期有效。剧情由通用功业记事队列向蜀汉玩家与旁观界面展示，抬头渲染为「成都 · 魏境消息 · 魏」；功业归属仍是魏国，蜀国功业栏目按本方科技树过滤，不会挂名。无存档格式或随机数消耗变化，184／190剧本不带本条。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_branch_mobilization',name:'魏廷总动员',requires:[],acquisition:'research',eventOnly:true,cost:0,moneyCost:0,duration:0,
+    researchGate:{chosenOption:{owner:'shu',tech:'jf_shu_route_choice',option:'alternate'}},
+    conditionText:'「山河抉择」选择路线二后立即完成',
+    effects:{recruitSpeed:.5,grainSpeed:.4,moneySpeed:.3},
+    improves:{jf_wei_fatigue:{recruit:.15,grain:.15},jf_wei_expedition:{sortieGrainReduction:.5,marchMoneyIncrease:-.15},jf_wei_beijiang:{rearProduction:.1}},
+    description:'魏国征兵速度提高50%、征粮速度提高40%、税收速度提高30%；缓解兵困马乏、远征与北疆未定的相关减益。',
+    details:'选择路线二时立即完成，不占研究队列。征兵、征粮与税收分别乘以1.5、1.4、1.3；兵困马乏的征兵与征粮修正各加15个百分点，远征的出兵粮耗修正加50个百分点、行军费修正减15个百分点，北疆未定的后方产出修正加10个百分点。改善在现有修正上相加，可能越过零成为正加成；不直接增加库存、武将属性或战斗伤害。蜀汉投降后停止效果的规则待后续接入。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_branch_logistics',name:'河洛征储',displayStage:2,aiResearchPriority:3,requires:[],cost:2000,moneyCost:1800,duration:80,
+    researchGate:{chosenOption:{owner:'shu',tech:'jf_shu_route_choice',option:'alternate'}},
+    conditionText:'「山河抉择」选择路线二后可研究',
+    effects:{},improves:{jf_wei_fatigue:{recruit:.1,grain:.1},jf_wei_beijiang:{rearProduction:.1}},
+    description:'改善魏国「兵困马乏」：征兵、征粮修正各提高10个百分点；「北疆未定」后方产出修正提高10个百分点。',
+    details:'仅「山河抉择」选择路线二后可研究。基础费用2000粮、1800钱，基础时间80游戏秒；魏国AI按常规资源与安全条件研究。完成后按现有改善规则与其他来源相加，减益可以转为正加成。后方产出改善只作用魏国后方据点；不直接增加兵粮钱库存。科技以路线选择为前提，不依赖「魏廷总动员」的完成记录。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_branch_gate_assault',name:'破关进军',displayStage:2,aiResearchPriority:3,requires:[],cost:2500,moneyCost:1800,duration:90,
+    researchGate:{chosenOption:{owner:'shu',tech:'jf_shu_route_choice',option:'alternate'}},
+    conditionText:'「山河抉择」选择路线二后可研究',
+    effects:{siteSiegeAttackBonusAgainstProfileByKind:{jiufaShu:{pass:.2}}},
+    description:'魏军攻打蜀国关隘时，攻城普通攻击伤害提高20%。',
+    details:'仅「山河抉择」选择路线二后可研究，基础费用2500粮、1800钱，基础研究时间90游戏秒。完成后，魏军进攻当前属于蜀国的关隘时，攻城普通攻击伤害提高20%，与其他同类攻城普攻加成按百分点相加。关隘易主后按当前归属判断；不影响普通城池、小据点、野战、守城反击、技能伤害或城防耐久损耗。魏国AI按常规资源与安全条件研究；不依赖「魏廷总动员」的完成记录。'
+  }),jiufaFatigue('jiufaWei','jf_wei_fatigue'),jiufaExpedition('jiufaWei','jf_wei_expedition'),jiufaYearsAtWar('jiufaWei','jf_wei_years_at_war'),factionTech('jiufaWei',{
+    id:'jf_wei_dengai_tuntian',name:'邓艾督屯',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'237年8月起，邓艾属魏并驻守魏国城池时完成',
+    trigger:{type:'scenarioCalendar',year:237,month:8,once:true,requiresHero:{id:'dengai',owner:'wei',stationedInCity:true}},
+    effects:{},
+    eventDialog:{caption:'汉中 · 都督府',effectText:'魏将邓艾督理屯田。陇右粮秣渐足，须防魏军由险道进兵。',confirmLabel:'传令各关，留意山道。',body:[
+      '从陇右回来的斥候说，魏军在天水城外新辟了屯田。往日运粮的车队多从东边来，如今附近几处屯田收了粮，也一车一车往城里送。',
+      '军吏问：“是谁在管？”',
+      '“邓艾。前几日他还亲自带人量过粮道，有两处车过不去的山口，改叫人用骡马驮。”',
+      '蒋琬听罢，将斥候报来的几处山口圈在图上：“以后查魏军动静，粮车走不到的路，也派人去看看。”'
+    ]},
+    description:'解锁邓艾驻城屯粮与耗储进兵。具体效果见邓艾的「屯田」「渡阴平」。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_liaodong',name:'辽东用兵',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,heroRenGain:1,
+    conditionText:'238年3月触发',trigger:{type:'scenarioCalendar',year:238,month:3,once:true},
+    effects:{garrisonCap:{city:'wei-rear',troops:500},resourceCost:{city:'wei-rear',grain:8000,money:2000}},
+    windowEffects:{duration:300,effects:{rearProduction:-.5}},
+    eventDialog:{caption:'成都 · 魏境消息',effectText:'魏国远征辽东，蜀汉继续留意关中动向。',confirmLabel:'留意魏境军情',body:[
+      '从北方归来的商旅带来一则消息：魏国调集兵马，遣太尉司马懿东征辽东。',
+      '成都朝堂上，官员将来使所述一一记下。辽东远在东北，行军、转运都要经过许多州郡，魏国各处也因此忙于筹备。',
+      '姜维看过军报：“司马懿远行，关中兵马或有调动。当遣人留意，不可只凭一封消息便断定虚实。”',
+      '蒋琬命人继续探听魏境军情，又叮嘱汉中守将照常巡视关隘。朝议散后，北方送来的几份军报仍留在案上。'
+    ]},
+    description:'魏后方驻军降至500（不足不补），粮草减少8000、金钱减少2000（最低0）；魏国后方征兵、征粮、税收修正降低50个百分点，持续300秒。蜀国「人心惶惶」恢复修正永久+10个百分点。',
+    details:'238年3月授予一次。兵粮钱仅扣魏国仍控制的魏后方，调出兵力按兵种占比缩减、不产生伤兵；不影响在外部队与运输队。临时生产减益从实际授予时刻起计300秒，与既有rearProduction修正相加，到期恢复；蜀方改善通过隐藏伴生功业承接，不重复弹窗，允许改善后的修正为正。读档不重复扣款或刷新窗口，不新增存档字段。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_ruler_death',name:'魏主过世',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,heroRenGain:1,
+    conditionText:'238年1月触发',trigger:{type:'scenarioCalendar',year:238,month:1,once:true},
+    effects:{rulerSuccession:{previousHeroId:'caorui',heroId:'caofang',city:'luoyang'},factionSupportInstant:-10,heroAttributes:[{heroId:'caoshuang',attributes:{politics:3,command:2}},{heroId:'sima',attributes:{politics:3,command:2}}]},
+    windowEffects:{duration:200,effects:{recruit:-.1}},
+    eventDialog:{caption:'成都 · 消息',effectText:'魏主去世，新君继位，魏廷由曹爽与司马懿辅政。魏国征兵暂受影响，待朝局稳定后将有所恢复。',confirmLabel:'继续探听魏廷消息',body:[
+      '洛阳急报传入成都时，魏主曹叡已经病重，魏廷上下都在安排身后之事。',
+      '没过多久，第二道消息接踵而至：曹叡已故，年幼的曹芳继位，曹爽与司马懿一同受命辅政。消息辗转送到成都，关中各处仍按号令行事，边境上看不出多少变动。',
+      '朝中有人低声议论：“新君年幼，曹爽以宗室受顾托，司马懿历事三朝、久掌兵权。两人同受遗诏，魏国朝堂往后怕是不会太平。”',
+      '蒋琬看完军报，递给身旁官员，只说：“曹爽年少，司马懿老成。还须多加探听。边境的守备，一切照旧。”',
+      '传令吏卒领了文书，出成都，往汉中去了。地图上的魏蜀边界还是原样，但洛阳传来的消息，已经让成都朝堂多了一层议论——曹爽与司马懿并受顾命，但魏国往后由谁做主，恐怕不是一道遗诏说得清的'
+    ]},
+    description:'曹叡退出战局，曹芳继任魏国君主。魏国自动征兵修正降低10个百分点，持续200游戏秒；魏国有民心的据点当前民心一次性−10（最低0）；曹爽、司马懿政治永久各+3、统率永久各+2。',
+    details:'238年1月授予魏国一次。曹叡按已有退出逻辑清理驻城、军队与调遣引用，保留死亡记录；曹芳此时加入魏国并继位，优先驻洛阳，洛阳失守则驻本方其他非后方据点，无据点时不驻城。征兵减益从实际授予时刻起计200游戏秒，与既有征兵修正相加，到期恢复；有民心据点一次性减10，关口、后方不受影响。两位辅政武将的属性只增加一次。已达成本功业但缺曹芳的旧档只补交接，不重发数值奖励或刷新窗口。不新增存档字段或随机数消耗。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_mingzun',name:'名尊权移',requires:['jf_wei_ruler_death'],acquisition:'event',cost:0,moneyCost:0,duration:0,heroRenGain:1,
+    conditionText:'238年4月起，魏主过世已触发，曹爽与司马懿均属魏国，且高平陵之变尚未触发',
+    trigger:{type:'scenarioCalendar',year:238,month:4,once:true,requiresHeroes:[{id:'caoshuang',owner:'wei'},{id:'sima',owner:'wei'}],unlessFactionTech:{owner:'wei',tech:'jf_wei_gaopingling'}},
+    effects:{heroAttributes:{heroId:'sima',attributes:{politics:2}}},improves:{jf_wei_expedition:{sortieGrainReduction:.05}},
+    eventDialog:{caption:'成都 · 魏境消息',effectText:'司马懿进位太傅，奏事与任命渐由曹爽经手。成都开始核对魏廷人事与关中军令。',confirmLabel:'记下魏廷动向',body:[
+      '汉中送来一份魏廷任命的抄件：司马懿进位太傅。随件附来的消息说，洛阳百官多往太傅府道贺，曹爽也遣人送去了贺礼。',
+      '朝中有人读罢说道：“两人同受顾命，如今又加尊位，魏廷或可安定些。”',
+      '掌书记却将另一份来报放在旁边。报上说，尚书台近日呈送的奏事，多先送入曹爽的大将军府；几位与曹爽相熟的官员，也陆续接到了入朝的任命。',
+      '姜维问：“太傅府可也过问这些奏事？”官吏答道，商旅只见府前仍有车马，却说不清送去的是朝中文书，还是旧人往来的名帖。',
+      '蒋琬将两份文书并在案上：“尊位已经写进诏书，朝事经过谁的手，还得看往后的任命。将这些名字记下，后报来了，再逐一核对。”',
+      '姜维又问起关中各营。新到的军报中，守将、粮站和巡关的军令仍与前报相同，尚未见随洛阳任命一起更动。',
+      '蒋琬命汉中留存抄件，往后报送官员调任时，一并附上各营奉行的军令。掌书记在新册首页写下「太傅」，又在旁边另列一栏，记大将军府经手的奏事。'
+    ]},
+    description:'司马懿政治永久提高2；魏国「远征」出兵粮耗惩罚减少5个百分点。',
+    details:'238年4月起，魏主过世已达成、曹爽与司马懿均属魏国且高平陵之变尚未触发时授予一次；条件不满足时等待，政变后不补发。司马懿政治永久+2；通过improves将远征当前出兵粮耗惩罚减轻5个百分点。旧档符合条件时于推进后补授，读档不重复加点或改善。',
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_luoyang_court',name:'洛阳议政',requires:['jf_wei_mingzun'],acquisition:'event',cost:0,moneyCost:0,duration:0,heroRenGain:1,
+    conditionText:'238年6月起，名尊权移已达成，曹爽属于魏国且高平陵之变尚未触发',
+    trigger:{type:'scenarioCalendar',year:238,month:6,once:true,requiresHero:{id:'caoshuang',owner:'wei'},unlessFactionTech:{owner:'wei',tech:'jf_wei_gaopingling'}},
+    effects:{},windowEffects:{duration:200,effects:{moneySpeed:.1}},
+    eventDialog:{caption:'成都 · 魏境消息',effectText:'魏廷重新安排朝政，税收暂有增长。司马懿留意朝中变化，积蓄力量。',confirmLabel:'继续留意洛阳',body:[
+      '汉中送来的几份文书，在成都朝堂上摆了多日。',
+      '最早的一份说，洛阳近来更换了一些官员。几名原先在地方任职的人接到诏命，陆续入朝；也有人奉命离开京城，前往州郡任事。文书后面附着一张名单，有几个名字被汉中官吏用笔圈了出来。',
+      '后来送到的消息，又提起了魏国大将军曹爽。',
+      '据往来关中的商人说，曹爽府上宾客比从前多了。每日清晨，尚书台的官吏捧着文书出入府门，有时直到傍晚，门前的车马还没有散去。曹爽身边几位官员也常参与议事，朝廷的任命与章程，不少都要经过大将军府。',
+      '朝堂上，有人看过名单，说道：“这些人中，有几位早与曹爽相熟。如今他们一同在洛阳任职，往后魏廷朝事，恐怕更要由曹爽做主了。”',
+      '另一人问：“司马懿受封太傅，难道对此不闻不问？”',
+      '送信的官吏答道：“汉中那边也曾打听过。有人说太傅仍会上朝，有人说他近来很少过问这些事。两种说法都有，尚未查实。”',
+      '蒋琬将几份文书依次看过，把那张名单留在案上。',
+      '“官员任免，原是朝廷常事。若只是换了几个人，还看不出什么。只是这些消息前后送来，都说曹爽府中议事的人多了，尚书台的文书也常往大将军府去，想来洛阳的政事，确实有些变化。”',
+      '姜维问道：“魏廷任用新人，关中诸郡可有动静？”',
+      '官吏答道：“长安、天水的官吏仍在照常收粮、核验军需。商队经过时，沿途关卡都有人盘查，没听说守军有什么大的调动。”',
+      '姜维听后，将目光落在地图的关中一带，没有再说话。',
+      '蒋琬道：“洛阳朝中如何议事，我们只能从旁探听；汉中守军有多少粮草，各处关隘还缺什么，却是眼下就该查明的。把这几份文书抄送汉中，也请当地继续留意关中官吏的调动。”',
+      '数日后，新的消息又到了成都。文书里添了几个名字，有人升任，有人外调；曹爽府上的车马，仍旧往来不绝。'
+    ]},
+    description:'魏国税收速度提高10%，持续200游戏秒；司马懿在魏时获得1层「忍」。',
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_changan_review',name:'长安校阅',requires:['jf_wei_luoyang_court'],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'239年7月起，洛阳议政已达成且长安属于魏国',
+    trigger:{type:'scenarioCalendar',year:239,month:7,requiresOwnedSite:'changan',once:true},
+    effects:{},windowEffects:{duration:100,effects:{sortieGrainReduction:.15}},
+    eventDialog:{caption:'成都 · 关中边报',effectText:'魏军在长安校阅各营、整备车马，出兵粮耗暂时减轻。成都命汉中再探粮车去向。',confirmLabel:'查探关中粮道',body:[
+      '汉中送来一封边报，说长安西门近来开得很早。天还没亮，城里便响起鼓声。往来商旅在城门外等候，看见几营魏兵依次出城，在城西列阵。',
+      '起初都说是秋前校阅。可这一次，连平日守仓、护送粮车的兵也点了名。一队报足了人数，主簿却从册上划去十几个名字，说这几人有伤，走不得远路。校阅过后，别营回城，那队人还留在场上，等着从别处调兵补足。',
+      '边报末尾附了一桩小事。长安有几个车户，原约好秋后替商人往天水运货，这两日却退回了定钱。官府要他们留下牲口和大车，哪天来领，还没有说。',
+      '成都有人问：“照这样看，魏军是要往南来了？”',
+      '蒋琬把边报翻回第一页：“点的是能走远路的兵，留的是能载重粮的车。要去哪里，这封信上还没有。”',
+      '他提笔在边报旁批了一行：再探粮车出城后走哪条路。'
+    ]},
+    description:'魏国新出兵的粮耗惩罚减少15个百分点，持续100游戏秒。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_xingshi_stand_down',name:'兴势罢兵',requires:['jf_wei_caoshuang_shu'],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'曹爽伐蜀结束，魏军已撤离汉中一线、汉中仍属蜀且本次未结算其他战果',
+    trigger:{type:'jiufaCampaignStandDown',tech:'jf_wei_caoshuang_shu',seconds:.25,requiresSiteOwner:{site:'hanzhong',owner:'shu'},outcomes:[{owner:'shu',tech:'jf_shu_xingshi_defense'},{owner:'wei',tech:'jf_wei_hanzhong_advantage'}],once:true},
+    effects:{},
+    eventDialog:{caption:'成都 · 汉中军报',effectText:'魏军撤出山道，汉中解围。成都整修桥道、转运伤兵，仍在等候洛阳的消息。',confirmLabel:'收下汉中军报',body:[
+      '汉中送来的第一封军报说，山外的魏军正在拆营。守将疑是诱兵出关，仍令各营坚守，连夜添派斥候。',
+      '又过两日，第二封军报到了。魏军已沿来路北撤，道旁还留着几辆坏掉的粮车。一处营地里的灶火早熄了，运粮的车辙却一路向北，直出谷口。',
+      '成都朝堂上，有人读罢军报，问道：“汉中解围，可要遣人告捷？”',
+      '掌军报的官吏答道：“王将军只报了退兵。末尾还附着一张清单，要补关上的箭矢、修褒中通往汉中的桥。清单比军报长些。”',
+      '席间有人笑了一声。蒋琬接过清单，见几处桥道后面都注着「通车不得」，便叫人取来汉中粮册。',
+      '“魏军既退，先把伤兵送回来。粮车过不去的地方，便换小车分送。至于洛阳那边，”他指了指案上的军报，“替我问问汉中，曹爽回朝之后，这趟出兵是怎么向魏主交代的。”',
+      '几日后，修桥的木料运到了褒中。洛阳的消息却迟迟未至。直到月底，才有一名从关中回来的商人说，大将军府已重新开门议事，北归各营的名册和粮账，还在一卷一卷往府里送。'
+    ]},
+    description:'结算曹爽伐蜀，解除「太傅称病」的战役等待。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_taifu_illness',name:'太傅称病',requires:['jf_wei_mingzun'],acquisition:'event',cost:0,moneyCost:0,duration:0,heroRenGain:1,
+    conditionText:'239年10月起，名尊权移已达成，曹爽和司马懿均属魏，曹爽伐蜀若已开始须先结算',
+    trigger:{type:'scenarioCalendar',year:239,month:10,once:true,requiresHeroes:[{id:'caoshuang',owner:'wei'},{id:'sima',owner:'wei'}],unlessFactionTech:{owner:'wei',tech:'jf_wei_gaopingling'},waitForFactionTechOutcome:{sourceOwner:'wei',sourceTech:'jf_wei_caoshuang_shu',outcomes:[{owner:'shu',tech:'jf_shu_xingshi_defense'},{owner:'wei',tech:'jf_wei_hanzhong_advantage'},{owner:'wei',tech:'jf_wei_xingshi_stand_down'}]}},
+    effects:{},windowEffects:{duration:200,effects:{},recruitmentMultiplier:.9},
+    eventDialog:{caption:'成都 · 大将军府',effectText:'太傅闭门称病，探病传闻尚未查实。成都命汉中核查旧部动向，关中守备照旧。',confirmLabel:'再探太傅府消息',body:[
+      '汉中转来一则探病的传闻。来报说，司马懿已多日不赴朝会，太傅府以养病为由谢客；一名曾入府的使者回去后，也向人说起他起居须人扶持，答话时常听不清楚。',
+      '报上没有探病者的确切姓名。掌书记在末尾注了一行：消息来自关中商旅，尚待复核。',
+      '有人听后说道：“他多年统军，如今年老，病重也不奇怪。”另一人却翻出旧册，指着几个名字问：“这些太傅旧属，如今还在原任上么？”',
+      '官吏答道，几人已调出洛阳，也有人仍留京任职。至于他们是否还与太傅府往来，各封消息说法不一。',
+      '费祎将探病传闻与官员名册分开放好：“先记所见，不必替洛阳的人断病。能不能上朝是一回事，旧部还听不听他的，又是一回事。”',
+      '姜维关心的是西边各营。汉中所报的巡关、收粮和换防仍在照常办理，尚未见因太傅停朝而中断的军令。',
+      '府中随后发出回信：关中守备照旧查验；再有太傅府的消息，须注明何人所见、何时传来。新册上「称病」二字写得很清楚，旁边的病情一栏，却仍留着空白。'
+    ]},
+    description:'司马懿获得1层「忍」；魏国自动征兵速度降低10%，持续200游戏秒。',
+    details:'239年10月起，名尊权移已达成且曹爽与司马懿均属魏国时授予一次；高平陵之变达成后不补发。曹爽伐蜀若已开始，需等待兴势拒敌、汉中得势或兴势罢兵；若战役未开始则不等待。司马懿获得一层忍，上限9；魏国自动征兵最终速度乘0.9，持续200游戏秒。魏国由AI控制时，司马懿赴洛阳并留守至政变开始。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_gaopingling_start',name:'高平陵之变 · 太傅起兵',requires:['jf_wei_taifu_illness'],acquisition:'event',meritHidden:true,cost:0,moneyCost:0,duration:0,
+    trigger:{type:'jiufaCoupReport'},
+    eventDialog:{caption:'成都 · 大将军府',effectText:'司马懿接管洛阳。魏主尚在城外，曹爽召兵迎驾。',confirmLabel:'查探关中军令',body:[
+      '汉中送来一封急报。驿卒进门时，费祎还在灯下看各关送来的粮簿。',
+      '报上说，魏主曹芳出洛阳谒陵，大将军曹爽随驾。车驾出城后，太傅司马懿忽然起身入宫。未到晌午，洛阳诸门尽闭，武库和禁军诸营都换了守将。',
+      '有人脱口问道：“司马懿反了？”',
+      '堂上静了一阵。送信的官吏从怀中又取出一张纸，说是从洛阳抄来的告示。上面列着曹爽的罪状，末尾写明，太傅奉的是太后敕命。',
+      '“曹爽呢？”费祎问。',
+      '“还在城外。魏主也在他那里。”',
+      '案上还压着前些日子送来的旧报，说司马懿病重，太傅府连来访的故交都不见。方才发问的人翻到那一页，把它和新到的告示并在一起。两张纸的日期，隔得并不远。',
+      '费祎把春粮簿合上：“回信汉中。先查关中各营奉谁的军令，再报洛阳的事。”'
+    ],gateAddendum:'驿卒临出门时，汉中又到一报。函谷关扣下了洛阳来的使者，放行的却是大将军府的人。京畿几处军营中，也已有兵打着迎驾的旗号，向洛阳去了。'},
+    description:'洛阳闭门，曹爽召兵，司马懿的「忍」进入激活阶段。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_gaopingling_oath',name:'高平陵之变 · 以洛水为誓',requires:['jf_wei_gaopingling_start'],acquisition:'event',meritHidden:true,cost:0,moneyCost:0,duration:0,
+    trigger:{type:'jiufaCoupReport'},
+    eventDialog:{caption:'汉中 · 军府',effectText:'太傅遣人以洛水为誓，劝曹爽交出兵权。',confirmLabel:'静候洛阳后报',body:[
+      '关中回来的斥候说，曹爽部曲赶到洛阳城下时，城门开了一道缝。出来的是个持节的使者。使者单骑穿过两军之间，直往曹爽营中去了。',
+      '到次日，汉中才探得他的姓名。是尹大目，曹爽信得过的人。',
+      '尹大目带去的话也渐渐传了出来。太傅要曹爽交出兵权，护送魏主还宫。事情到免官为止，曹爽兄弟仍可回自己的宅第。曹爽若疑心，便以洛水为誓。',
+      '王平听完，问道：“曹爽手底下还有多少兵？”',
+      '“城外还有。后头也有人说，关中会再发兵来。只是各营问起来，都想先知道大将军到底接不接这句话。”',
+      '王平命人将原话抄进军报。写到「以洛水为誓」时，掌书记停了一下，问要不要把尹大目的名字也写进去。',
+      '“写上。”王平道，“哪一天传的，谁传的，都记清楚。”'
+    ]},
+    description:'成都得知太傅遣尹大目劝曹爽交印。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_gaopingling_tongguan',name:'高平陵之变 · 潼关应令',requires:['jf_wei_gaopingling_start'],acquisition:'event',meritHidden:true,cost:0,moneyCost:0,duration:0,
+    trigger:{type:'jiufaCoupReport'},
+    eventDialog:{caption:'汉中 · 关中急报',effectText:'潼关响应曹爽，点兵备粮，声称要东讨司马懿、迎奉魏主。',confirmLabel:'传报成都',body:[
+      '一支原要东去的商队折回汉中，说潼关换了守令。掌书记问换了什么，商人从行囊里摸出一张皱纸，说关门内外都贴着这张告示，他等着验货时，托识字的人抄了一份。',
+      '告示上说，太傅司马懿擅闭京门，发禁兵阻隔车驾。大将军曹爽令关中诸营备兵东进，讨司马懿，迎魏主还宫。',
+      '汉中守将问：“潼关的人马已经出关了？”',
+      '“我走时还在点兵。守将把商队的大车留下了几辆，叫车户往东门去，说要备着给讨太傅的兵运粮。”',
+      '守将让人把告示抄送成都。抄到「讨司马懿」四字，掌书记抬头问：“原文真是这么写的？”',
+      '商人把皱纸往前推了推：“关门上贴着他的名字。我在门下等了半日，听人念过不止一回。”'
+    ]},
+    description:'函谷仍在保皇军手中，潼关响应曹爽。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_gaopingling',name:'高平陵之变',requires:['jf_wei_gaopingling_start','jf_wei_gaopingling_oath'],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'240年1月起，太傅称病已达成、司马懿驻魏属洛阳，随后完成平乱',
+    trigger:{type:'jiufaCoup',year:240,month:1,capital:'luoyang',rear:'wei-rear',firstGate:'hangu',secondGate:'tongguan',ruler:'caofang',regent:'sima',opponent:'caoshuang',
+      reports:{start:'jf_wei_gaopingling_start',oath:'jf_wei_gaopingling_oath',gate:'jf_wei_gaopingling_tongguan'},
+      waves:[{at:0,troops:250},{at:35,troops:250},{at:75,troops:200},{at:100,troops:200}],waveMarchSeconds:30,hanguSortieAt:12,hanguSortieRatio:.6,secondGateAt:60,garrisonMin:200,garrisonMax:700,duration:160,
+      tongguanRelief:{delay:30,ratio:.3},extendedDuration:220,extendedWave:{at:175,troops:200}},
+    effects:{heroAttributes:{heroId:'sima',attributes:{politics:5,intelligence:5}}},
+    eventDialog:{title:'高平陵之变 · 洛水空誓',caption:'成都 · 朝堂',effectText:'曹爽交印，旧属遭捕。司马懿执掌魏廷，蜀汉重新核查关中军令与粮道。',confirmLabel:'传报诸关，重审魏情',
+      outcomeBody:{
+        defeated:[
+          '洛阳来的后报说，迎驾各营已被击散。曹爽派去催援的人空手而回，沿路散兵失了旗号，连本营校尉也难以收拢。',
+          '失去军队接应后，曹爽遣人送出大将军印，护送曹芳还宫。汉中将几次交战的地点逐一标在图上：京畿道路已由太傅的人马控制。'
+        ],
+        deadline:[
+          '洛阳城外尚有人马，曹爽营中却先传出了罢兵令。各营等候的援军未能合力，传令骑吏只说，大将军已接受免官归第的条件。',
+          '天明时，曹爽交出大将军印，曹芳的车驾从营间还宫。费祎命人查清各营奉谁的命令撤回：兵还在，军令却已无人坚持。'
+        ]
+      },body:[
+        '数日后的消息却与免官归第的承诺不同：曹爽兄弟的宅第被围，大将军府旧属陆续遭捕。探听的人进不了府门，只抄回了城中收捕的名单。',
+        '掌书记翻出尹大目传话的旧报，将「只免官」三字与新名单并在一处。有人低声说道：“洛水之誓，终究还是一句空谈。”',
+        '费祎取来曹芳即位时的诏命抄件。那时写的是曹爽、司马懿共同辅政，如今新到文书上的任命与调兵，却都出自太傅一方。',
+        '“把旧报留着。再查长安的军令由谁签发，粮站向哪一营交割。洛阳的事既有了结果，边军往后如何听令，更须弄清。”',
+        '汉中随后收到新的查验文书。守将仍按原部署巡关，掌书记另开一册，将魏军新任将吏、关口放行的凭据和粮车去向逐项登记。'
+      ]},
+    description:'反击分四批：0秒250兵、35秒250兵、75秒200兵、100秒200兵。全部批次出完、反击部队消失且响应关口收复后可提前平乱；否则持续160秒，洛阳仍在交战时等待脱战再结算。司马懿政治与智力永久各+5，解锁政变后研究。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_guanzhong_grain',name:'关中转粮',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'241年1月起，同时控制长安、天水；两城本地粮草分别至少5000、4500，魏后方粮草至少2000',
+    trigger:{type:'scenarioCalendar',year:241,month:1,once:true,requiresSiteGrain:{changan:5000,tianshui:4500,'wei-rear':2000}},
+    effects:{resourceCost:{city:'wei-rear',grain:1500}},improves:{jf_wei_expedition:{sortieGrainReduction:.15}},
+    eventDialog:{caption:'成都 · 魏境消息',effectText:'魏国从后方调拨粮草，改善远征准备；魏军此后出兵的粮草消耗有所减轻。',confirmLabel:'留意关中粮道',body:[
+      '北方送来的消息说，魏国正在重新安排关中军粮。几支运粮队从后方出发，将粮草送往关中各处驻军附近。',
+      '商旅经过长安时，见城外车马往来频繁，官吏在道路旁核对名册。消息传至汉中后，守军又将所见送往成都。',
+      '朝中有人说道：“魏国将粮草向前转运，往后关中兵马出动，筹备或许会比从前容易。”',
+      '蒋琬命官员记下消息，并要求汉中继续核对各处军粮。魏军何时出兵尚未可知，粮道的变化却不能不留意。'
+    ]},
+    description:'魏后方一次性扣除1500粮；永久减轻魏国「远征」出兵粮耗惩罚15个百分点。',
+    details:'241年1月起逐次检查当前归属与本地库存，三处须同时属于魏国且粮草分别达到5000、4500、2000；不累计历史达标，不计势力总粮、在途运输或其他据点粮草。不满足时等待，满足后整局只授予一次。只从魏后方扣1500粮，长安与天水不扣粮，不生成额外运输队或库存。永久改善通过既有improves通道与其他改善相加；失去据点或粮草回落不取消，读档不重复扣粮或改善。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_yongliang_farming',name:'雍凉屯垦',displayStage:1,requires:['terraces'],acquisition:'research',cost:2000,moneyCost:1200,duration:60,
+    researchGate:{calendar:{year:236,month:1}},conditionText:'236年1月起开放，须完成「梯田」',
+    effects:{},improves:{jf_wei_fatigue:{grain:.1},jf_wei_expedition:{sortieGrainReduction:.1,marchMoneyIncrease:-.05}},
+    description:'改善魏国「兵困马乏」：征粮减益减轻10个百分点；改善魏国「远征」：出兵粮耗惩罚减轻10个百分点、行军费惩罚减轻5个百分点。',
+    details:'236年1月起，已完成通用科技「梯田」的魏国可研究。基础费用2000粮、1200钱，基础耗时60游戏秒，沿用已有研究优惠。完成后通过improves在两项目标科技的当前修正上相加，长期生效，不改写基础收入或初始资源。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_grain_reserve',name:'关中积粮',displayStage:1,requires:['jf_wei_dizhong','jf_wei_yongliang_farming'],acquisition:'research',cost:2000,moneyCost:1200,duration:70,
+    researchGate:{calendar:{year:236,month:4}},conditionText:'236年4月起开放，须完成「氐众来附」和「雍凉屯垦」',
+    effects:{},improves:{jf_wei_expedition:{sortieGrainReduction:.3}},
+    description:'改善魏国「远征」：出兵粮耗惩罚减轻30个百分点。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_grain_transport',name:'关中转运',displayStage:1,requires:['jf_wei_grain_reserve'],acquisition:'research',cost:2200,moneyCost:1500,duration:80,
+    researchGate:{calendar:{year:237,month:4}},conditionText:'237年4月起开放，须完成「关中积粮」',
+    effects:{},improves:{jf_wei_expedition:{sortieGrainReduction:.25}},
+    description:'改善魏国「远征」：出兵粮耗惩罚减轻25个百分点。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_guanlong_supply',name:'关陇粮道',displayStage:1,requires:['jf_wei_grain_transport','jf_wei_liaodong'],acquisition:'research',cost:2500,moneyCost:1800,duration:90,
+    researchGate:{calendar:{year:238,month:4}},conditionText:'238年4月起开放，须完成「关中转运」和「辽东用兵」',
+    effects:{},improves:{jf_wei_expedition:{sortieGrainReduction:.25}},
+    description:'改善魏国「远征」：出兵粮耗惩罚减轻25个百分点。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_western_rations',name:'西线转饷',displayStage:1,requires:['jf_wei_guanlong_supply','jf_wei_ruler_death'],acquisition:'research',cost:2800,moneyCost:2000,duration:90,
+    researchGate:{calendar:{year:239,month:1}},conditionText:'239年1月起，完成「关陇粮道」及「魏主过世」',
+    effects:{},improves:{jf_wei_expedition:{sortieGrainReduction:.15}},
+    description:'改善魏国「远征」：出兵粮耗惩罚减轻15个百分点。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_court_coordination',name:'朝廷统筹',displayStage:2,requires:['jf_wei_western_rations'],acquisition:'research',cost:3000,moneyCost:2200,duration:100,
+    researchGate:{completedEvent:{owner:'wei',tech:'jf_wei_gaopingling',name:'高平陵之变'}},conditionText:'完成「西线转饷」，且「高平陵之变」已达成',
+    effects:{},improves:{jf_wei_expedition:{sortieGrainReduction:.1,marchMoneyIncrease:-.1}},
+    description:'改善魏国「远征」：出兵粮耗与行军费惩罚各减轻10个百分点。',
+    details:'完成「西线转饷」并待「高平陵之变」平乱结算后可研究。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_guanlong_corridor',name:'关陇通衢',displayStage:2,requires:['jf_wei_court_coordination'],acquisition:'research',cost:3200,moneyCost:2500,duration:100,
+    effects:{},improves:{jf_wei_expedition:{sortieGrainReduction:.2}},
+    description:'改善魏国「远征」：出兵粮耗惩罚再减轻20个百分点。',
+    details:'完成「朝廷统筹」后可研究；前置研究需先达成「高平陵之变」。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_border_rotation',name:'边军轮戍',displayStage:1,requires:['jf_wei_yongliang_farming'],acquisition:'research',cost:2000,moneyCost:1500,duration:80,
+    effects:{},improves:{jf_wei_fatigue:{movementSpeed:.1},jf_wei_expedition:{sortieGrainReduction:.1,marchMoneyIncrease:-.05}},
+    description:'改善魏国「兵困马乏」：移动速度减益减轻10个百分点；改善魏国「远征」：出兵粮耗惩罚减轻10个百分点、行军费惩罚减轻5个百分点。',
+    details:'须完成「雍凉屯垦」后研究。基础费用2000粮、1500钱，基础耗时80游戏秒，沿用现有研究优惠。三项改善通过improves在目标科技当前修正上相加，长期生效，与雍凉屯垦及其他改善叠加；不改变基础行军时间、初始资源或其他势力。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_guanxi_drill',name:'关西练兵',displayStage:3,requires:['jf_wei_border_rotation'],cost:1700,moneyCost:1400,duration:100,
+    researchGate:{calendar:{year:243,month:1}},conditionText:'243年1月起开放，须完成「边军轮戍」',
+    effects:{},improves:{jf_wei_fatigue:{attack:.1,movementSpeed:.05}},
+    description:'改善魏国「兵困马乏」：普通攻击伤害减益减轻10个百分点，移动速度减益减轻5个百分点。',
+    details:'两项改善加在「兵困马乏」的当前修正上，永久生效。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_border_consolidation',name:'边军整备',displayStage:1,requires:['jf_wei_border_rotation'],acquisition:'research',cost:1400,moneyCost:1600,duration:70,
+    effects:{occupationRecoveryReduction:15},
+    description:'魏军此后攻占据点的占领整备时间减少15游戏秒，最低为0秒。',
+    details:'完成「边军轮戍」后研究。仅对完成研究后魏军新攻占据点的占领整备生效，最低为0秒；已经开始的整备不追溯改变。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_city_repairs',name:'城池缮修',displayStage:0,requires:['lumber'],acquisition:'research',cost:1200,moneyCost:1500,duration:60,
+    effects:{siteRepairByKind:{city:.15,pass:.15}},
+    description:'魏国持有的城市和关口和平城防恢复速度提高15%。',
+    details:'完成通用科技「木厂」后研究。只对魏国持有的城市与关口生效，与其他据点修复加成相加，再与木厂等全势力修复加成相乘；小地名与后方不受影响，失守后停止、收复后恢复。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_longyou_transport',name:'陇右转运',displayStage:3,requires:['jf_wei_guanzhong_grain'],acquisition:'research',cost:1200,moneyCost:1000,duration:60,
+    researchGate:{ownedSite:'tianshui'},conditionText:'完成「关中转粮」且魏国控制天水',
+    effects:{},improves:{jf_wei_expedition:{sortieGrainReduction:.05}},
+    description:'改善魏国「远征」：出兵粮耗惩罚减轻5个百分点。',
+    details:'完成「关中转粮」且魏国控制天水时可研究，天水归属只在立项时检查。完成后将「远征」当前粮耗惩罚减轻5个百分点，与已有改善相加；为后续功业保留粮耗调整空间。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_luoyang_reform',name:'洛阳整饬',displayStage:1,requires:[],acquisition:'research',cost:1000,moneyCost:1300,duration:80,
+    researchGate:{calendar:{year:238,month:1}},conditionText:'238年1月起开放',
+    effects:{},improves:{jf_wei_beijiang:{rearProduction:.05}},
+    description:'改善魏国「北疆未定」：后方征兵、征粮、税收减益各减轻5个百分点。',
+    details:'238年1月起开放，无额外前置。基础费用1000粮、1300钱，基础研究时长80游戏秒，沿用现有研究优惠。完成后通过improves给「北疆未定」当前rearProduction修正加0.05，统一改善魏国后方征兵、征粮、税收，与已有改善相加并永久生效；前线及其他势力不受影响，旧档未研究时不补发。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_luoyang_registry',name:'洛阳整籍',displayStage:2,requires:['jf_wei_luoyang_reform'],cost:1600,moneyCost:1600,duration:120,
+    researchGate:{calendar:{year:241,month:1}},conditionText:'241年1月起开放，须完成「洛阳整饬」',
+    effects:{},improves:{jf_wei_fatigue:{recruit:.1}},
+    description:'改善魏国「兵困马乏」：自动征兵减益减轻10个百分点。',
+    details:'征兵改善加在「兵困马乏」的当前修正上，永久生效。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_guanzhong_transport',name:'关中转输',displayStage:1,requires:['jf_wei_dizhong'],acquisition:'research',cost:2000,moneyCost:1500,duration:70,
+    effects:{},improves:{jf_wei_expedition:{marchMoneyIncrease:-.25}},
+    description:'改善魏国「远征」：出征行军费惩罚减轻25个百分点。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_guanzhong_supply',name:'关中转饷',displayStage:1,requires:['postRoad'],acquisition:'research',cost:1300,moneyCost:1800,duration:60,
+    effects:{},improves:{jf_wei_expedition:{marchMoneyIncrease:-.15}},
+    description:'改善魏国「远征」：出征行军费惩罚减轻15个百分点。',
+    details:'须完成通用科技「驿道」后研究，无额外年份门槛。基础费用1300粮、1800钱，基础研究时长60游戏秒，沿用现有研究优惠。完成后通过improves给魏国「远征」当前marchMoneyIncrease修正减0.15，与关中转输及其他改善相加，长期生效；不减少出兵粮耗或新增配属费，不影响其他势力，旧档未研究时不补发。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_guanzhong_drill',name:'关中整军',displayStage:0,requires:[],acquisition:'research',cost:1600,moneyCost:1000,duration:90,
+    researchGate:{calendar:{year:235,month:4}},conditionText:'235年4月起开放',
+    effects:{},improves:{jf_wei_fatigue:{attack:.1,movementSpeed:.05}},
+    description:'改善魏国「兵困马乏」：普通攻击伤害减益减轻10个百分点，移动速度减益减轻5个百分点。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_guanzhong_defense',name:'关中守备',displayStage:1,requires:['jf_wei_guanzhong_drill'],acquisition:'research',cost:1500,moneyCost:1200,duration:70,
+    researchGate:{ownedSite:'changan'},conditionText:'完成「关中整军」且魏国控制长安',
+    effects:{siteSiegeDefenseReduction:{changan:.1}},
+    description:'长安属魏时，守军承受的攻城普通攻击伤害减免提高10个百分点。',
+    details:'完成「关中整军」且控制长安时可研究。只在魏国持有长安期间生效，失守暂停、收复恢复；不影响野战、技能伤害、城防耐久或其他据点。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_changan_alarm',name:'长安告急',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'魏属长安遭到围攻，城防耐久降至50或以下',
+    trigger:{type:'firstSiteAttack',sites:['changan'],year:234,month:10,once:true,actualSiege:true,maxDurability:50,reinforceFrom:['tongguan','hangu','wuguan']},
+    effects:{},windowEffects:{duration:100,atKey:'changanAlarmAt',requireAtKey:true,effects:{'siteSiegeDefenseReduction:changan':.1}},
+    description:'潼关、函谷关和武关调可出动兵力增援长安；魏属长安的守城普攻免伤暂时提高。',
+    details:'达成后，仍属魏且有通路的关口使用实有驻军与军费，按正常出兵规则尽可能分队赴援。魏属长安在授予后的100游戏秒内，守城普攻免伤额外提高10个百分点。',
+    eventDialog:{perspective:'shu',caption:'长安城西 · 蜀军前营',effectText:'长安外墙已有缺口，魏军仍在内侧固守。',confirmLabel:'前军整队，准备登城。',body:[
+      '入夜前，攻城槌撞塌了西门旁的一段外墙。尘土散后，斥候趴在壕沿往里看，旧墙后露出几排新钉的木栅。魏军已经退到木栅后，把还能用的弩一架架搬了过去。',
+      '前营校尉回来报信，甲上还沾着白灰。中军问：「缺口有多宽？」',
+      '「够三人并肩进去。只是头一拨过去，不能停。后队得跟上。」',
+      '帐中军吏把西门旁原先画下的那道粗线擦掉，在图上留了一个缺口。围城这些日子，长安的城墙终于有一处可以进人了。'
+    ]}
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_heluo_mobilization',name:'河洛总征',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'「长安告急」达成满30游戏秒，魏属长安城防耐久不高于50，且正遭蜀军围攻',
+    trigger:{type:'firstSiteAttack',sites:['changan'],afterTech:{tech:'jf_wei_changan_alarm',seconds:30},once:true,actualSiege:true,attacker:'shu',maxDurability:50},
+    windowEffects:{duration:210,effects:{'rearMobilization:recruitSpeed':2.2,'rearMobilization:grainSpeed':2,'rearMobilization:moneySpeed':1.4,
+      'rearMobilization:recruitLimit':.2,'rearMobilization:garrison':.2,'rearMobilization:grain':.1,'rearMobilization:money':.1}},
+    effects:{supplyPriority:{rear:'wei-rear',hub:'luoyang',front:'changan'}},
+    description:'魏国后方城市在210游戏秒内征兵速度提高220%、征粮速度提高200%、税收提高140%，征兵上限与驻军容量各提高20%，粮仓与金库容量各提高10%。',
+    details:'生产加成乘在原有结算之后。魏国后方城市照常征收入库，AI 优先将富余兵粮运往洛阳，再经魏属道路转运长安。长安失守不缩短动员期。',
+    eventDialog:{perspective:'shu',caption:'长安城外 · 蜀军中军帐',effectText:'魏国征发河洛兵粮，关东驰援日紧。',confirmLabel:'传令诸营，莫误攻期。',body:[
+      '斥候自东面归来，将一张湿透的驿券呈到案上。纸上所记，皆是车数、粮数，末尾催各县于限日前输至洛阳。',
+      '「过关的车马有多少？」中军问。',
+      '「在关外看了两夜。头一夜过的是粮车，昨夜又见一队新卒，衣甲尚不齐整。今日天未亮，东边驿道上又起了尘。」',
+      '中军将驿券压在围城图上，唤前营校尉近前。',
+      '「西垣还能进几队？今夜便去量清。」'
+    ]}
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_guandong_levies',name:'关东集兵',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'蜀国「汉旗入关」达成20游戏秒后',
+    trigger:{type:'afterTechSeconds',owner:'shu',tech:'jf_shu_changan_taken',seconds:20,once:true},
+    effects:{reinforcements:{from:'wei-rear',via:'luoyang',destination:'changan',interval:10,waves:[
+      {name:'兖州军',count:2,troops:300,attachment:{shields:150}},
+      {name:'青州军',count:3,troops:250,attachment:{archers:125}},
+      {name:'冀州军',count:2,troops:400,attachment:{cavalry:200}}
+    ]}},
+    description:'关东诸州分批集兵，经洛阳西援长安。',
+    details:'首波随功业出发，之后每隔10游戏秒发出下一州的全部部队。兖州两队各300人，半数盾兵；青州三队各250人，半数弓兵；冀州两队各400人，半数骑兵。援军由魏后方调入，不扣本地库存。',
+    eventDialog:{perspective:'shu',caption:'长安 · 西门城楼',effectText:'探报洛阳增兵，已有车马沿官道西行。',confirmLabel:'传令，修垣增哨。',body:[
+      '长安初定，府中遣吏晓谕诸坊，令百姓各归其业。西门旁的缺口还敞着，军士从街巷里抬回木石，先填壕边，再立木栅。城楼上日夜有人值守。',
+      '入暮，一名探子自关东回来。他说洛阳西郭近来添了营灶，几处原先空着的营地都住进了兵。昨夜他借宿驿旁，三更过后，仍听得车马往西。',
+      '中军问：「可曾看清旗号？」',
+      '「隔得远，只见几拨人马先后入营。今早出城时，西门外还在点粮。」',
+      '中军走到栏边。城下修墙的军士正趁着天光搬最后一车石料。他叫住传令兵。',
+      '「西垣添人，今夜接着修。东门多放斥候，每更一报。」'
+    ]}
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_guanzhong_counterattack',name:'关中再举',displayStage:3,aiResearchPriority:3,requires:['jf_wei_guandong_levies'],cost:1200,moneyCost:850,duration:35,
+    researchGate:{siteOwner:{site:'changan',owner:'shu'},anyOwnedSite:['tongguan','wuguan']},
+    conditionText:'达成「关东集兵」，长安属蜀，魏国控制潼关或武关',
+    effects:{siteSortieGrainReductionByRoute:{jiufaShu:{tongguan:{changan:.15},wuguan:{changan:.15}}},
+      changanSiege:{routeSites:['tongguan','wuguan'],attack:.15}},
+    description:'从魏属潼关或武关出征攻打蜀属长安时，出兵粮耗降低15%。从两关出征或实际经过其中一座魏属关口的部队，攻打蜀属长安时普攻伤害提高15%。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_east_relief',name:'关东续援',displayStage:3,aiResearchPriority:3,requires:['jf_wei_heluo_mobilization'],cost:1250,moneyCost:800,duration:35,
+    researchGate:{siteOwners:[{site:'luoyang',owner:'wei'},{site:'changan',owner:'wei'}]},conditionText:'完成「河洛总征」，魏国控制洛阳与长安',
+    effects:{siteSupplySpeedByRoute:{luoyang:{changan:.25}}},
+    description:'魏军由洛阳发往长安的运输队速度提高25%。沿途道路仍须通行。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_guanzhong_consolidation',name:'关中收防',displayStage:3,aiResearchPriority:3,requires:[],cost:1400,moneyCost:1100,duration:45,
+    researchGate:{ownedSite:'changan',siteOwners:[{site:'tianshui',owner:'shu'},{site:'anding',owner:'shu'}]},
+    conditionText:'魏国控制长安，蜀国同时控制天水和安定',
+    effects:{siteCapacityById:{changan:{garrison:.2}},siteRepair:{changan:.25},siteSiegeWearReduction:{changan:.2}},
+    description:'魏属长安驻军容量提高20%，和平城防修复速度提高25%，受围攻时城防耐久损耗减少20个百分点。',
+    details:'只在立项时检查天水、安定和长安的归属。耐久损耗减免与通用科技的同类减免相加。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_changan_redoubts',name:'长安增垒',displayStage:3,aiResearchPriority:3,requires:['jf_wei_guanzhong_consolidation','jf_wei_guanzhong_defense'],cost:1800,moneyCost:1500,duration:60,
+    researchGate:{ownedSite:'changan'},conditionText:'完成「关中收防」「关中守备」，且魏国控制长安',
+    effects:{siteSiegeDefenseReduction:{changan:.1},siteDurability:{changan:10}},
+    description:'魏国持有长安时，守城普攻免伤额外提高10个百分点，城防耐久上限增加10点。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_breach_engines',name:'攻关器械',displayStage:1,requires:['jf_wei_guanzhong_drill'],acquisition:'research',cost:1800,moneyCost:1200,duration:70,
+    researchGate:{calendar:{year:237,month:1}},conditionText:'237年1月起开放，须完成「关中整军」',
+    effects:{siteSiegeAttackBonus:{yangping:.1,baishui:.1,jiange:.1}},
+    description:'魏军攻打阳平关、白水关、剑阁时，攻城普攻伤害提高10%。',
+    details:'237年1月起、完成「关中整军」后可研究，基础费用1800粮、1200钱，基础时长70游戏秒。魏军作为攻方围攻阳平关、白水关或剑阁时，普通攻击伤害提高10%；仅在攻城战生效，不影响野战、守城反击或其他据点。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_hanzhong_assault',name:'汉中攻势',displayStage:1,requires:['jf_wei_breach_engines'],acquisition:'research',cost:2200,moneyCost:1500,duration:90,
+    researchGate:{calendar:{year:238,month:1}},conditionText:'238年1月起开放，须完成「攻关器械」',
+    effects:{siteSiegeAttackBonus:{hanzhong:.1,yangping:.1}},
+    description:'魏军攻打汉中、阳平关时，攻城普攻伤害额外提高10%。',
+    details:'238年1月起、完成「攻关器械」后可研究，基础费用2200粮、1500钱，基础时长90游戏秒。魏军围攻汉中或阳平关时，普通攻击伤害额外提高10%；与「攻关器械」的阳平关加成相加，合计提高20%。仅作用于魏军攻方的攻城普攻，不影响野战、守城反击或其他据点。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_gate_survey',name:'察关测垒',displayStage:1,requires:['jf_wei_breach_engines'],acquisition:'research',cost:2000,moneyCost:1600,duration:80,
+    researchGate:{calendar:{year:238,month:1}},conditionText:'238年1月起，须完成「攻关器械」',
+    effects:{siteSiegeIgnoreReduction:{jiufaShu:{yangping:.1,baishui:.1,jiange:.1}}},
+    description:'魏军攻打蜀国阳平关、白水关或剑阁时，无视10个百分点守城普攻免伤。',
+    details:'魏军围攻蜀国持有的指定关隘时，对守城免伤合计值减去10个百分点，最低为0%；不改蜀国科技数值，不影响野战、守城反击、技能伤害或城防耐久。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_hanzhong_breach',name:'汉中破防',displayStage:1,requires:['jf_wei_gate_survey','jf_wei_hanzhong_assault'],acquisition:'research',cost:2200,moneyCost:1800,duration:80,
+    effects:{siteSiegeIgnoreReduction:{jiufaShu:{hanzhong:.1}}},
+    description:'魏军攻打蜀国汉中时，无视10个百分点守城普攻免伤。',
+    details:'完成「察关测垒」和「汉中攻势」后可研究。仅魏军进攻蜀国汉中时，对守城免伤合计值减去10个百分点，最低为0%；不改蜀国科技数值，不影响野战、守城反击、技能伤害或城防耐久。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_shu_breach',name:'伐蜀破垒',displayStage:1,requires:['jf_wei_caoshuang_shu','jf_wei_gate_survey'],acquisition:'research',cost:2500,moneyCost:2000,duration:90,
+    effects:{siteSiegeIgnoreReduction:{jiufaShu:{yangping:.1}}},
+    description:'魏军攻打蜀国阳平关时，额外无视10个百分点守城普攻免伤。',
+    details:'达成「曹爽伐蜀」并完成「察关测垒」后可研究。魏军进攻蜀国阳平关时，与「察关测垒」同类相加，合计无视20个百分点守城普攻免伤，免伤最低为0%。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_qinling_breach',name:'秦岭破阵',displayStage:2,requires:['jf_wei_gate_survey'],acquisition:'research',cost:2800,moneyCost:2200,duration:90,
+    researchGate:{completedEvent:{owner:'wei',tech:'jf_wei_gaopingling',name:'高平陵之变'}},conditionText:'完成「察关测垒」，且「高平陵之变」已达成',
+    effects:{siteSiegeIgnoreReduction:{jiufaShu:{yangping:.1,baishui:.1,jiange:.1}}},
+    description:'魏军攻打蜀国阳平关、白水关、剑阁时，额外无视10个百分点守城普攻免伤。',
+    details:'完成「察关测垒」并待「高平陵之变」平乱结算后可研究。与同据点无视免伤相加，目标守城免伤最低为0%；不改守方科技数值。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_caoshuang_shu',name:'曹爽伐蜀',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'239年4月起，曹爽仍属魏国且魏军向蜀国汉中一线出兵；魏国由AI控制时须先备齐联合攻势；高平陵之变开始后不再触发',
+    trigger:{type:'firstOffensiveDispatch',year:239,month:4,sites:['chian','baozhong','hanzhong','yangping'],requiresHeroOwner:'caoshuang',targetProfile:'jiufaShu',once:true,unlessFactionTech:{owner:'wei',tech:'jf_wei_gaopingling_start'}},
+    aiCampaign:{prepareSeconds:100,minimumCommitment:900,commitmentRatio:1.2,minimumSupport:500,flankSites:['shiying']},
+    effects:{siteResourceGrant:{city:'changan',troops:600,grain:2500,money:100}},
+    improves:{jf_wei_fatigue:{movementSpeed:.05},jf_wei_expedition:{sortieGrainReduction:.1}},
+    windowEffects:{duration:100,effects:{offenseChance:.1,sortieGrainReduction:.3,marchMoneyIncrease:-.2}},
+    eventDialog:{effectText:'曹爽调兵伐蜀，魏军向汉中进发。魏军整顿行伍，行进能力有所恢复。',caption:'成都 · 汉中急报',confirmLabel:'传令汉中，准备迎敌',body:[
+      '汉中急报送入成都：魏国大将军曹爽调集兵马，魏军已向汉中方向进发。',
+      '前方守将报称，山道狭窄，敌军行进虽受地形所阻，却仍不可轻视。汉中各处已开始加紧戒备，斥候也沿途查探魏军动向。',
+      '费祎展开地图，询问各营粮草和道路情形。有人担心魏军人数众多，主张尽快派兵增援；也有人提出，先凭险守住要地，待查明敌军去向再作调度。',
+      '军令从成都接连发出，沿途驿站换马不停。汉中守军整备器械，山道上不时有传令的骑士往来。'
+    ]},
+    description:'兵困马乏的移动减益减轻5个百分点，远征出兵粮耗减轻10个百分点；100秒内进攻概率再提高10个百分点、出兵粮耗额外减轻30个百分点、行军费减轻20个百分点。长安若属魏国，一次获得600兵、2500粮、100钱（不超过容量）。',
+    details:'魏国由AI控制时，开战前先筹兵运粮，必须同时备齐主攻和至少一路侧翼。主攻选蜀属汉中、阳平关、褒中或赤岸，至少900人，且达到目标常规攻势需求的120%。侧翼可打另一个汉中据点或石营，每路至少500人，且达到常规攻势需求。通过整批出兵校验后，各路部队按功业生效后的数值结算。长安资源按各自容量封顶，限时效果持续100秒。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_xingshi_advance',name:'兴势进兵',requires:['jf_wei_caoshuang_shu'],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'曹爽伐蜀达成时立即完成',
+    trigger:{type:'factionTechCompleted',profile:'jiufaWei',tech:'jf_wei_caoshuang_shu',once:true},
+    effects:{xingshiSortie:{movementSpeed:.1,siegeWear:.15,normalDamage:.1,damageReduction:.05}},
+    windowEffects:{duration:100,effects:{}},
+    description:'首批和发起后100秒内出征汉中一线的魏军，行军移动速度提高10%，对战役目标造成的城防损耗提高15%。执行本次战役军令时，普攻伤害加10个百分点，承受的战斗伤害减5个百分点。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_hanzhong_advantage',name:'汉中得势',requires:[],acquisition:'event',cost:0,moneyCost:0,duration:0,
+    conditionText:'曹爽伐蜀已触发，魏军从蜀国手中攻下汉中',trigger:{type:'captureAfterTech',tech:'jf_wei_caoshuang_shu',city:'hanzhong',fromProfile:'jiufaShu',once:true},
+    effects:{},improves:{jf_wei_expedition:{sortieGrainReduction:.15}},
+    eventDialog:{effectText:'魏军在汉中一线取得进展，蜀汉军民为之震动；魏军得到汉中，出兵消耗有所缓解。',caption:'成都 · 汉中急报',confirmLabel:'稳住后方，收拢守军',body:[
+      '汉中方向的急报接连送到成都：魏军攻破蜀军一处重要防线，守军正向后方收拢。',
+      '朝堂上的地图重新摊开，官员依照来报标出敌军所在。沿途粮仓、山道和留守兵马的情况尚未完全查清，下一封军报仍在途中。',
+      '费祎命各郡准备接应伤兵，又派人核查通往汉中的道路。姜维看着地图说道：“前方失利，后方更不能乱。先稳住各处要道，查明敌军去向，再作计较。”',
+      '城门外，传令的骑士再度出发。成都官署清点钱粮，附近守军也接到命令，准备随时驰援。',
+      '前方战局未定，案上的地图仍留着一片空白，等待后续军报填上。'
+    ]},
+    description:'魏国「远征」出兵粮耗惩罚减轻15个百分点；蜀国有民心的据点民心一次降低25点，「人心惶惶」民心自然恢复修正降低20个百分点。',
+    details:'架空胜利分支：魏国达成「曹爽伐蜀」后，从蜀国手中实际攻下汉中时授予一次。魏国远征的当前出兵粮耗修正加0.15；同时授予蜀国不可见的伴生效果，使当前有民心的蜀国据点民心一次降低25点，并把「人心惶惶」自身的民心自然恢复修正减0.2，即加重20个百分点。均不重复结算，不新增存档字段或随机数。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_frontier_storehouses',name:'雍凉边仓',displayStage:1,requires:['jf_wei_yongliang_farming'],cost:1500,moneyCost:1000,duration:75,
+    effects:{siteCapacity:{place:{grain:.2,garrison:.1}}},
+    improves:{jf_wei_fatigue:{grain:.1}},
+    description:'本方小据点粮仓容量提高20%，驻军容量提高10%；「兵困马乏」当前征粮减益减轻10个百分点。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_chencang_walls',name:'陈仓修垒',displayStage:1,requires:['jf_wei_guanzhong_drill','lumber'],cost:1300,moneyCost:1200,duration:75,
+    effects:{siteDurability:{chencang:15,shanggui:15},siteRepair:{chencang:.25,shanggui:.25}},
+    description:'魏国持有陈仓或上邽时，对应据点城防上限提高15点，和平城防修复速度提高25%。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_longyou_supply_posts',name:'陇右转储',displayStage:1,requires:['jf_wei_yongliang_farming'],cost:900,moneyCost:700,duration:45,
+    researchGate:{calendar:{year:236,month:7},ownedSite:'tianshui',siteOwner:{site:'qishan',owner:'wei'}},
+    conditionText:'236年7月起，完成「雍凉屯垦」，且魏国控制天水与祁山',
+    effects:{siteSupplySpeedByRoute:{xiangwu:{tianshui:.25},tianshui:{qishan:.25}}},
+    description:'魏国从襄武向天水、从天水向祁山派出的运输队，行军速度提高25%。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_guanzhong_infirmaries',name:'关中养伤',displayStage:1,requires:['infirmary','jf_wei_yongliang_farming'],cost:1150,moneyCost:950,duration:60,
+    researchGate:{calendar:{year:237,month:1}},conditionText:'237年1月起，完成「军医所」和「雍凉屯垦」',
+    effects:{woundedRecoveryRatio:.03},
+    description:'魏军和平驻城或主动驻扎时，每轮伤兵恢复比例额外提高3个百分点。与「军医所」合计为9%，仍受容量、供粮与封疗限制。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_chencang_advance',name:'陈仓备攻',displayStage:1,requires:['jf_wei_chencang_walls','jf_wei_breach_engines'],cost:1500,moneyCost:1200,duration:70,
+    researchGate:{calendar:{year:238,month:7},ownedSite:'chencang'},
+    conditionText:'238年7月起，完成「陈仓修垒」和「攻关器械」，且魏国控制陈仓',
+    effects:{siteSortieGrainReductionByRoute:{jiufaShu:{chencang:{yangping:.12}}},
+      siteSiegeWearBonusByOrigin:{jiufaShu:{chencang:{yangping:.10}}}},
+    description:'魏军从陈仓出征、目标为蜀属阳平关时，出兵粮耗降低12%，攻城时对阳平关造成的城防损耗提高10%。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_frontier_muster',name:'关西阅武',displayStage:1,requires:['jf_wei_border_rotation','militaryLaw'],cost:1850,moneyCost:1500,duration:95,
+    researchGate:{calendar:{year:238,month:1}},conditionText:'238年1月起，完成「边军轮戍」和「军法」',
+    effects:{dispatchMorale:5},
+    improves:{jf_wei_years_at_war:{recruit:.1}},
+    description:'魏军新出征部队初始士气提高5点；「连年征战」当前自动征兵减益减轻10个百分点。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_longyou_counterattack',name:'陇右争险',displayStage:2,requires:['jf_wei_chencang_walls'],cost:1700,moneyCost:1450,duration:90,
+    researchGate:{calendar:{year:241,month:1}},conditionText:'241年1月起，完成「陈仓修垒」',
+    effects:{siteSiegeAttackBonusAgainstProfile:{jiufaShu:{qishan:.2,shanggui:.2}}},
+    description:'魏军攻打蜀国控制的祁山或上邽时，攻城普攻伤害提高20%。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_shanggui_defense',name:'上邽整防',displayStage:2,requires:[],cost:1200,moneyCost:1000,duration:40,
+    researchGate:{ownedSite:'shanggui',completedEvent:{owner:'shu',tech:'jf_shu_tianshui_taken',name:'天水初定'}},
+    conditionText:'蜀军已从魏国手中夺取天水，且魏国控制上邽',
+    effects:{siteSiegeDefenseReduction:{shanggui:.1},siteCapacityById:{shanggui:{grain:.2}}},
+    description:'魏国持有上邽时，上邽守城普攻免伤提高10个百分点，粮仓容量提高20%。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_longyou_retake',name:'陇右回师',displayStage:2,requires:['jf_wei_longyou_counterattack'],cost:1600,moneyCost:1300,duration:70,
+    researchGate:{anyOwnedSite:['shanggui','qishan'],siteOwner:{site:'tianshui',owner:'shu'},completedEvent:{owner:'shu',tech:'jf_shu_tianshui_taken',name:'天水初定'}},
+    conditionText:'完成「陇右争险」，天水属蜀，魏国控制上邽或祁山至少一处，且蜀军已从魏国手中夺取天水',
+    effects:{siteSiegeIgnoreReduction:{jiufaShu:{tianshui:.1}}},
+    description:'魏军攻打蜀国控制的天水时，无视10个百分点守城普攻免伤。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_anding_relief',name:'安定回援',displayStage:3,requires:[],cost:1200,moneyCost:1000,duration:40,
+    researchGate:{ownedSite:'anding',siteOwner:{site:'jieting',owner:'shu'}},
+    conditionText:'街亭属蜀，且魏国控制安定',
+    effects:{siteSiegeAttackBonusByOrigin:{jiufaShu:{anding:{jieting:.2}}}},
+    description:'魏军从安定出发攻打蜀属街亭时，攻城普攻伤害提高20%。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_anding_forts',name:'安定缮垒',displayStage:3,requires:[],cost:1200,moneyCost:1000,duration:45,
+    researchGate:{ownedSite:'anding',siteOwner:{site:'jieting',owner:'shu',heldSeconds:30}},
+    conditionText:'安定属魏，且蜀国连续控制街亭满30游戏秒',
+    effects:{siteDurability:{anding:25},siteSiegeDefenseReduction:{anding:.1}},
+    description:'魏属安定最大城防提高25点，守城普攻免伤提高10个百分点。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_anding_siege_seen',name:'安定受围',requires:[],acquisition:'event',meritHidden:true,cost:0,moneyCost:0,duration:0,
+    trigger:{type:'firstSiteAttack',sites:['anding'],year:234,month:10,actualSiege:true,once:true},
+    effects:{},description:'记录魏属安定首次遭到围城。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_jing_supply',name:'泾上输粮',displayStage:3,requires:['jf_wei_anding_siege_seen'],cost:1000,moneyCost:800,duration:50,
+    researchGate:{ownedSite:'anding',siteOwner:{site:'yinpan',owner:'wei'}},
+    conditionText:'魏属安定曾实际遭到围城，且魏国控制安定、阴盘',
+    effects:{siteSupplySpeedByRoute:{yinpan:{anding:.3}},siteCapacityById:{anding:{grain:.2}}},
+    description:'魏属安定粮仓容量提高20%，魏国从阴盘向安定派出的运输队行军速度提高30%。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_yumi_forts',name:'隃麋列寨',displayStage:3,requires:[],cost:1200,moneyCost:1000,duration:40,
+    researchGate:{ownedSite:'yumi',siteOwner:{site:'jieting',owner:'shu'}},
+    conditionText:'街亭属蜀，且魏国控制隃麋',
+    effects:{siteSiegeDefenseReduction:{yumi:.1},siteCapacityById:{yumi:{garrison:.15}}},
+    description:'魏属隃麋守城普攻免伤提高10个百分点，驻军容量提高15%。'
+  }),factionTech('jiufaWei',{
+    id:'jf_wei_rear_recovery',name:'京畿复业',displayStage:3,requires:['jf_wei_luoyang_registry'],cost:1800,moneyCost:1600,duration:120,
+    researchGate:{calendar:{year:243,month:1},ownedSite:'luoyang'},conditionText:'243年1月起，完成「洛阳整籍」且魏国控制洛阳',
+    effects:{},improves:{jf_wei_beijiang:{rearProduction:.1}},
+    description:'改善「北疆未定」：魏后方征兵、征粮与税收的减益各再减轻10个百分点。'
+  }),factionTech('jiufaWei',{id:'jf_wei_beijiang',improvable:true,name:'北疆未定',requires:[],acquisition:'research',autoCompleteOnStart:true,cost:0,moneyCost:0,duration:0,effects:{rearProduction:-.3},description:'魏国后方城市征兵、产粮、税收产出−30%。',details:'魏国开局自动完成，不消耗钱粮、不占研究队列。只作用于魏国后方城市自身的自动征兵、产粮与税收三项产出，与同类生产修正（本方「兵困马乏」的征兵−25%、征粮−25%，以及「连年征战」的征兵−20个百分点）按同键相加后一起乘 (1+Σ)，开局合计为征兵×0.25、产粮×0.45、税收×0.7；前方城市、关口与小据点都不参与，也不改库存、容量、基础产量字段、行军与战斗，不影响蜀国后方。'})]});
+  function treeFor(profile,scenarioId){
+    if(scenarioId==='jiufa-253')return factionTreesJiufa[profile]??null;
+    if(scenarioId==='coalition-190'&&Object.hasOwn(factionTrees190,profile))return factionTrees190[profile];
+    return Object.hasOwn(factionTrees,profile)?factionTrees[profile]:null;
+  }
+  function treeInfoFor(profile,scenarioId){
+    if(scenarioId==='jiufa-253')return ['jiufaShu','jiufaWei'].includes(profile)?{profile,scenarioId,scenarioName:'九伐中原',factionName:profile==='jiufaShu'?'蜀':'魏'}:null;
+    if(scenarioId==='coalition-190'&&Object.hasOwn(factionTreeInfo190,profile))return factionTreeInfo190[profile];
+    return factionTreeInfo[profile]??null;
+  }
+  function forFaction(faction,scenarioId){return [...commonFor(scenarioId),...(treeFor(faction?.technologyProfile,scenarioId)??[])];}
+  function find(id){return common.find(t=>t.id===id)||Object.values(factionTrees).flat().find(t=>t.id===id)||Object.values(factionTrees190).flat().find(t=>t.id===id)||Object.values(factionTreesJiufa).flat().find(t=>t.id===id)||null;}
+  // 界面可见的功业条目：跨势力伴生承接（蜀国「北疆的刀」）只负责把数值记到本方账上，
+  // 功业本身归来源势力，带 `meritHidden` 的条目不在本方功业列表、达成提示与旁观名单里重复出现。
+  function visibleMerit(t){return t?.acquisition==='event'&&t.meritHidden!==true;}
+  function prerequisitesMet(t,completed,legacy=()=>false){return t.requires[t.requiresMode==='any'?'some':'every'](id=>completed.includes(id)||legacy(id));}
+  function prerequisiteText(t,name=id=>id){return t.requires.map(name).join(t.requiresMode==='any'?' 或 ':'、');}
+  // Compatibility alias; canonical unit definitions live in units.js.
+  const UNIT_CATALOGUE=typeof module!=='undefined'?require('./units.js'):root.UnitCatalogue;
+  const units=Object.freeze({yellowFollowers:UNIT_CATALOGUE.byId.yellowFollowers,imperialGuards:UNIT_CATALOGUE.byId.imperialGuards,flyingBears:UNIT_CATALOGUE.byId.flyingBears,xiliangCavalry:UNIT_CATALOGUE.byId.xiliangCavalry,whiteHorse:UNIT_CATALOGUE.byId.whiteHorse,bingzhouVeterans:UNIT_CATALOGUE.byId.bingzhouVeterans});
+  // A faction can have different technology trees in different scenarios.
+  // Keep scenario identity on the profile rather than inferring it from faction name.
+  const factionTreeInfo=deepFreeze({
+    yellowTurbans:{profile:'yellowTurbans',scenarioId:'yellow-184',scenarioName:'184年黄巾剧本',factionName:'张角'},
+    hanCourt:{profile:'hanCourt',scenarioId:'yellow-184',scenarioName:'184年黄巾剧本',factionName:'何进'},
+    liangzhou:{profile:'liangzhou',scenarioId:'yellow-184',scenarioName:'184年黄巾剧本',factionName:'董卓'},
+    xiliang:{profile:'xiliang',scenarioId:'yellow-184',scenarioName:'184年黄巾剧本',factionName:'马腾'},
+    youzhou:{profile:'youzhou',scenarioId:'yellow-184',scenarioName:'184年黄巾剧本',factionName:'公孙瓒'},
+    bingzhou:{profile:'bingzhou',scenarioId:'yellow-184',scenarioName:'184年黄巾剧本',factionName:'丁原'},
+    liuyan:{profile:'liuyan',scenarioId:'yellow-184',scenarioName:'184年黄巾剧本',factionName:'刘焉'},
+    sunjian:{profile:'sunjian',scenarioId:'yellow-184',scenarioName:'184年黄巾剧本',factionName:'孙坚'}
+  });
+  const api=Object.freeze({common,commonFor,factionTrees,factionTrees190,factionTreesJiufa,factionTreeInfo,factionTreeInfo190,units,treeFor,treeInfoFor,forFaction,find,visibleMerit,prerequisitesMet,prerequisiteText});
+  if(typeof module!=='undefined')module.exports=api;
+  root.TechnologyCatalogue=api;
+})(typeof globalThis!=='undefined'?globalThis:this);

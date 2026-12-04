@@ -1,0 +1,24 @@
+/* 全国战局舆图控件：压低视觉噪音，为地图内容留白。 */
+#scenario-184-screen:not(:has(.jiufa-region-layer)) .scenario-play-map{border-color:#c8bca4;border-radius:5px;background:#eae4d2;box-shadow:0 4px 16px #3d42331a}
+#scenario-184-screen:not(:has(.jiufa-region-layer)) .scenario-map-caption{left:12px;top:12px;gap:3px;padding:7px 11px;border:1px solid #d5c9ae;border-left:3px solid #6c8067;border-radius:3px;background:#faf7eced;box-shadow:0 3px 9px #4b453518}
+#scenario-184-screen:not(:has(.jiufa-region-layer)) .scenario-map-caption strong{color:#385748;font-size:16px;letter-spacing:.1em}
+#scenario-184-screen:not(:has(.jiufa-region-layer)) .scenario-map-caption span{color:#777b6b;font-size:10px}
+#scenario-184-screen:not(:has(.jiufa-region-layer)) .scenario-map-layer-controls{gap:1px;padding:3px;border:1px solid #d4c9b1;border-radius:4px;background:#fbf8eef2;box-shadow:0 3px 10px #4b45351c}
+#scenario-184-screen:not(:has(.jiufa-region-layer)) .scenario-map-layer-controls label{gap:4px;padding:5px 7px;border-radius:3px;color:#4c6250;font-size:11px}
+#scenario-184-screen:not(:has(.jiufa-region-layer)) .scenario-map-layer-controls label:has(input:checked){background:#e8eee0;color:#305c42}
+#scenario-184-screen:not(:has(.jiufa-region-layer)) .scenario-map-controls{gap:0;padding:3px;border:1px solid #d4c9b1;border-radius:4px;background:#fbf8eef2;box-shadow:0 3px 10px #4b45351c}
+#scenario-184-screen:not(:has(.jiufa-region-layer)) .scenario-map-controls button{min-width:32px;min-height:30px;border-radius:3px;color:#395c47;font-size:13px}
+#scenario-184-screen:not(:has(.jiufa-region-layer)) .scenario-map-controls button:disabled{opacity:.38}
+#scenario-184-screen:not(:has(.jiufa-region-layer)) .scenario-map-controls>span{min-width:38px;color:#6f7966;font-size:10px}
+#scenario-184-screen:not(:has(.jiufa-region-layer)) .scenario-map-compass{color:#6b745b;text-shadow:0 1px #f8f3e6}
+#scenario-184-screen:not(:has(.jiufa-region-layer)) .scenario-quick-dispatch{border:1px solid #c4ceba;border-top:2px solid #6e8e70;background:#faf9eff5;box-shadow:0 5px 16px #38483926}
+#scenario-184-screen:not(:has(.jiufa-region-layer)) .scenario-available-skills .scenario-context-skills{border-color:#c4ceba;background:#faf9eff5}
+#scenario-184-screen:not(:has(.jiufa-region-layer)) .scenario-map-layer-controls input:focus-visible,#scenario-184-screen:not(:has(.jiufa-region-layer)) .scenario-map-controls button:focus-visible{outline:2px solid #a87c3d;outline-offset:2px}
+@media(max-width:600px){
+  #scenario-184-screen:not(:has(.jiufa-region-layer)) .scenario-map-caption{left:7px;top:7px;padding:4px 7px}
+  #scenario-184-screen:not(:has(.jiufa-region-layer)) .scenario-map-caption strong{font-size:14px}
+  #scenario-184-screen:not(:has(.jiufa-region-layer)) .scenario-map-layer-controls{top:7px;right:7px;padding:2px}
+  #scenario-184-screen:not(:has(.jiufa-region-layer)) .scenario-map-layer-controls label{gap:2px;padding:3px;font-size:10px}
+  #scenario-184-screen:not(:has(.jiufa-region-layer)) .scenario-map-controls{left:7px;bottom:7px;padding:2px}
+  #scenario-184-screen:not(:has(.jiufa-region-layer)) .scenario-map-controls button{min-width:27px;min-height:27px;font-size:12px}
+}

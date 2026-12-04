@@ -1,0 +1,251 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1292 1288">
+  <defs>
+    <!-- 小屋用正面、侧墙和两面屋顶形成轻微斜视感。 -->
+    <g id="rural-farmhouse" stroke="#7c7767" stroke-opacity=".78" stroke-width=".42" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx=".3" cy="3.3" rx="4.3" ry="1.05" fill="#746c58" fill-opacity=".13" stroke="none"/>
+      <path d="M-3-.5 L-.1-2.8 2.3-1 V2.1 L-.1 3.4-3 2Z" fill="#e5ddc4"/>
+      <path d="M2.3-1 L4-1.9 V.9 L2.3 2.1Z" fill="#b9b197"/>
+      <path d="M-3.8-.8 L-.2-4.2 3-1 2.4-.55 0-2.4-3 .1Z" fill="#718677"/>
+      <path d="M-.2-4.2 L1.45-5 4.7-2 3-1Z" fill="#87998a"/>
+      <path d="M-1.3 2.7 V.65 L-.25 .3 V3.1Z" fill="#82745e" stroke="none"/>
+      <path d="M1-.65 l.65-.35 v.85 L1 .2Z M2.9-.65 l.55-.3 v.75 l-.55.3Z" fill="#8b806a" stroke="none"/>
+      <path d="M-3.2-.9 L-.2-3.6 M.15-4 L1.35-4.5" fill="none" stroke="#d5ddc9" stroke-opacity=".5" stroke-width=".3"/>
+    </g>
+    <!-- 独立的垂柳轮廓：细干、弯枝和下垂叶束，减少团状树冠感。 -->
+    <g id="rural-willow" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-.2 2.6 Q.15-.8-.3-3 M-.2-.2 Q-1.1-2.3-2.4-2.8 M-.1-.8 Q1-2.8 2.2-3" fill="none" stroke="#8b7d65" stroke-width=".8"/>
+      <path d="M-3.9-2.9 Q-3.3-5.2-1.4-5.4 Q.4-6.6 1.9-5.2 Q3.9-5.1 4-2.6 Q3.5-1.2 2.8-.7 Q2.9-2.2 2.1-2.3 Q1.7-.8 1 0 Q.7-1.4 .2-2 Q-.3-.5-1.1.1 Q-1.3-1.3-1.9-2.2 Q-2.4-.8-3.2-.5 Q-3.1-2-3.9-2.9Z" fill="#9eae84" stroke="#7d9878" stroke-opacity=".7" stroke-width=".4"/>
+      <path d="M-2.4-3.9 Q-3-2.5-3-.9 M-1-4.9 Q-1.8-3.3-1.6-1.4 M.4-5.2 Q-.4-3.6-.5-1.8 M1.6-4.8 Q.9-3.1 1.1-1.5 M2.8-3.8 Q2.4-2.6 2.7-1.3" fill="none" stroke="#79977a" stroke-opacity=".7" stroke-width=".45"/>
+      <path d="M-2.8-4 Q-2.2-4.9-1.5-5 M.2-5.5 Q.9-5.5 1.4-5" fill="none" stroke="#e0e8cb" stroke-opacity=".65" stroke-width=".4"/>
+    </g>
+    <!-- 江南点景：田边疏树、渔舟与荷塘；西凉点景：驿道土堡。 -->
+    <g id="rural-tree" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 0v3" stroke="#7f8b6f" stroke-width=".6"/>
+      <path d="M-2.8-.4Q-2.6-2.6-.8-3Q-.2-4.6 1.4-3.4Q3.2-3 2.8-.6Q1.6.8 0 .4Q-1.6 1-2.8-.4Z" fill="#93aa85" stroke="#7b957a" stroke-width=".4"/>
+    </g>
+    <g id="rural-boat" stroke="#7a6d58" stroke-width=".55" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-4 0Q-2 2.2 4 0Q2 2.8-4 0Z" fill="#c9b795"/>
+      <path d="M-1.4-.2v-3.2M-1.4-3.4l2.6 1-2.6 1Z" fill="#e2d8bf"/>
+    </g>
+    <g id="rural-watchtower" stroke="#7c7767" stroke-opacity=".78" stroke-width=".42" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="0" cy="3" rx="3.2" ry=".9" fill="#746c58" fill-opacity=".12" stroke="none"/>
+      <path d="M-1.8 3V-1.6L0-2.6 1.8-1.6V3Z" fill="#d8cdb2"/>
+      <path d="M-2.4-1.6L0-3.4 2.4-1.6Z" fill="#8a7a63"/>
+      <path d="M-1 3V.5H1V3" fill="#8d7f68" stroke="none"/>
+      <path d="M0-3.4V-5" stroke-width=".5"/>
+      <path d="M0-5l1.6.7-1.6.7Z" fill="#a06c56" stroke="none"/>
+    </g>
+    <!-- 中原旱田：大小不同的田块顺着缓坡拼接，土色与作物交错。 -->
+    <g id="rural-dry-field" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-14 1 L-9-3.1 L-2-3.5 L-5 .5 Z" fill="#caba91" fill-opacity=".48" stroke="#a59470" stroke-opacity=".55" stroke-width=".45"/>
+      <path d="M-5 .5 L-2-3.5 L5-2.8 L3.5 1.1 Z" fill="#bbc4a0" fill-opacity=".43" stroke="#9c9d7e" stroke-opacity=".5" stroke-width=".45"/>
+      <path d="M3.5 1.1 L5-2.8 L12-2 L14 1.2 L7 2.5 Z" fill="#d6c69e" fill-opacity=".48" stroke="#a89977" stroke-opacity=".5" stroke-width=".45"/>
+      <path d="M-14 1 L-5 .5 L3.5 1.1 L7 2.5 L1 4.1 L-8 3.7 Z" fill="#d7c9a4" fill-opacity=".44" stroke="#ac9b7b" stroke-opacity=".44" stroke-width=".4"/>
+      <g fill="none" stroke="#9e9270" stroke-opacity=".48" stroke-width=".38">
+        <path d="M-12 .6 L-8-2.6 M-9 .5 L-5.7-3 M-6.5 .4 L-3.8-3.1 M-3.7 .6 L-.8-3.1 M-1 .7 L1.6-3 M1.6 .8 L3.6-2.8 M5 1 L6.4-2.4 M7.6 1.4 L8.9-2.1 M10 1.3 L11-1.8"/>
+        <path d="M-10 2 L-6 2.4 M-5 2 L-1 2.5 M0 2.1 L4 2.7" stroke="#f0e8cd" stroke-opacity=".55"/>
+      </g>
+    </g>
+    <!-- 单独的小田：地块轮廓和垄向与连片田不同，适合零星分布。 -->
+    <g id="zhongyuan-small-field" stroke-linejoin="round">
+      <path d="M-5.5 1 L-2.7-1.8 L3.8-1.5 L5.7 1 L1.8 2.4 L-3 2.2Z" fill="#c7bd96" fill-opacity=".48" stroke="#a89b79" stroke-opacity=".48" stroke-width=".42"/>
+      <path d="M-3.8 .7L-1.6-1.4 M-1.7 1.4L.4-1.3 M.5 1.7L2.4-1.2 M2.7 1.6L4-.7" fill="none" stroke="#988e6c" stroke-opacity=".46" stroke-width=".38"/>
+    </g>
+    <!-- 中原田边草垛：圆锥草堆，草纹顺锥面收拢，不立杆、不做帐篷形。 -->
+    <g id="rural-haystack" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="0" cy="2.9" rx="4.5" ry=".85" fill="#746c58" fill-opacity=".08" stroke="none"/>
+      <path d="M-4.3 2.3 Q-4-.5-2.8-2.2 Q-1.4-3.7 0-4 Q1.8-3.7 2.9-2.1 Q4-.4 4.2 2.3 Q.4 3.5-4.3 2.3Z" fill="#c9b17e" stroke="#9d8966" stroke-opacity=".65" stroke-width=".45"/>
+      <path d="M.2-3.6 Q2-2 2.2 1.9 Q1.3 2.6 0 2.8 Q1-.1.2-3.6Z" fill="#aa966e" fill-opacity=".34" stroke="none"/>
+      <path d="M-2.4-2 Q-1.5 0-1.6 2.4 M-.5-3 Q-.1-.1-.4 2.8 M1.4-2.5 Q1.9-.4 1.8 1.8 M-3.8 1.3 Q0 2.3 3.8 1.3" fill="none" stroke="#f0dfb0" stroke-opacity=".66" stroke-width=".4"/>
+    </g>
+    <!-- 中原农舍与场院棚：同一斜俯视方向，灰褐屋面、暖土墙与细小地影。 -->
+    <g id="rural-house" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx=".5" cy="4.1" rx="7.4" ry="1.25" fill="#776b55" fill-opacity=".12" stroke="none"/>
+      <path d="M-6.3-.6 L3.7-1.2 L3.7 3.2 L-6.3 3.9Z" fill="#e7d9ba" stroke="#93846f" stroke-opacity=".65" stroke-width=".45"/>
+      <path d="M3.7-1.2 L6-2.4 L6 2 L3.7 3.2Z" fill="#c2b194" stroke="#93846f" stroke-opacity=".65" stroke-width=".45"/>
+      <path d="M-7.5-.8 L-4.2-4.5 L5.5-5 L7-2.5 L3.8-1.1Z" fill="#9a8a71" stroke="#796e5d" stroke-opacity=".7" stroke-width=".5"/>
+      <path d="M-4.2-4.5 L5.5-5 L7-2.5 L-1.2-2Z" fill="#b2a38a" fill-opacity=".74" stroke="none"/>
+      <path d="M-1.4 3.5 V.8 L.2 .7 V3.4Z M-4.8 .4 L-3.4 .3 V1.5 L-4.8 1.6Z" fill="#86765e" stroke="none"/>
+      <path d="M-3.8-4.2 L5.2-4.6 M-6.4-.9 L3.4-1.5" fill="none" stroke="#e2d3b6" stroke-opacity=".7" stroke-width=".4"/>
+    </g>
+    <g id="rural-shed" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-5.9 3.5 V-1 M4.8 3 V-1.6 M6.8 2 V-2.5" fill="none" stroke="#8d7b60" stroke-opacity=".8" stroke-width=".65"/>
+      <path d="M-7.4-1.2 L-4.7-4.1 L5.4-4.6 L7.7-2.5 L4.8-1.3Z" fill="#aa9a7b" stroke="#877b67" stroke-opacity=".66" stroke-width=".45"/>
+      <path d="M-4.5 2.7 Q-3 1-1.4 2.5 L-1.3 3.4 L-4.5 3.5Z M.5 2.6 Q2 1.1 3.5 2.5 L3.5 3.2 L.5 3.4Z" fill="#c2a975" stroke="#9b8868" stroke-opacity=".55" stroke-width=".4"/>
+      <path d="M-4.5-3.8 L5.1-4.2" fill="none" stroke="#e6d7ba" stroke-opacity=".65" stroke-width=".4"/>
+    </g>
+    <g id="zhongyuan-farm-tree" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx=".4" cy="3.1" rx="3.4" ry=".75" fill="#778968" fill-opacity=".15"/>
+      <path d="M0 3 L-.2-1.4 M-.1.2 L-1.5-1.9 M-.1-.3 L1.5-2.2" fill="none" stroke="#897a60" stroke-width=".65"/>
+      <path d="M-3.3-2 Q-3.8-3.5-2.3-4.2 Q-2.1-5.5-.5-5.3 Q.5-6.2 1.6-5.1 Q3.3-5 3.5-3.4 Q4.2-2.2 3.1-1.5 Q1.9-.7.6-1.2 Q-.7-.5-1.8-1.3 Q-3-1.1-3.3-2Z" fill="#91a982" stroke="#738c70" stroke-opacity=".75" stroke-width=".4"/>
+      <path d="M.6-4.7 Q2-4.7 2.5-3.6 Q3.4-2.5 2.4-1.9 Q1.5-1.3.5-1.7 Q1.4-2.7.6-4.7Z" fill="#718f73" fill-opacity=".3"/>
+      <path d="M-2.1-3.9 Q-1.5-4.8-.6-4.7" fill="none" stroke="#e0e8ce" stroke-opacity=".65" stroke-width=".4"/>
+    </g>
+  </defs>
+  <g pointer-events="none">
+    <!-- 田埂顺地势弯曲，水田、旱田以淡色区分；不再画重复方格。 -->
+    <g id="jiangnan-farmland" stroke="#92a17d" stroke-opacity=".56" stroke-width=".55" stroke-linecap="round" stroke-linejoin="round">
+      <!-- 低矮的田埂侧面先绘在水田下方，增加一点厚度而不做悬浮底座。 -->
+      <g fill="#a69978" fill-opacity=".24" stroke="none">
+        <path d="M868 681 Q875 675 884 676 Q892 674 898 679 L896 685 Q890 689 882 688 Q876 690 872 688Z"/>
+        <path d="M812 705 Q819 699 826 701 Q832 701 839 707 L838 710 Q832 713 826 713 Q820 715 817 712Z"/>
+        <path d="M890 708 Q896 701 903 703 Q910 700 918 705 L917 711 Q911 715 905 715 Q899 717 895 715Z"/>
+        <path d="M880 766 Q886 761 892 763 Q897 763 899 766 L899 770 Q893 772 887 772 L880 770Z"/>
+      </g>
+      <path d="M869 681 Q873 676 880 676 Q884 677 886 680 Q879 679 873 684 Q870 684 869 681Z" fill="#b7ccb3" fill-opacity=".58"/>
+      <path d="M873 685 Q879 681 886 681 Q891 682 893 685 Q888 688 881 687 Q877 689 873 687Z" fill="#a9c5b3" fill-opacity=".52"/>
+      <path d="M886 676 Q892 675 897 679 Q897 682 894 684 Q891 681 887 680Z" fill="#bdc89c" fill-opacity=".55"/>
+      <path d="M813 705 Q818 700 824 701 Q828 701 830 704 Q823 704 818 708 Q814 709 813 705Z" fill="#afc7b3" fill-opacity=".56"/>
+      <path d="M819 709 Q824 705 830 705 Q835 705 838 708 Q834 711 828 711 Q823 713 819 711Z" fill="#c0caa5" fill-opacity=".55"/>
+      <path d="M891 708 Q894 703 900 703 Q904 703 906 706 Q900 706 895 711 Q892 711 891 708Z" fill="#b1c8b5" fill-opacity=".56"/>
+      <path d="M896 712 Q901 707 907 707 Q912 707 915 710 Q911 713 905 714 Q900 716 896 714Z" fill="#a9c1a7" fill-opacity=".54"/>
+      <path d="M905 703 Q910 701 915 704 Q917 705 917 708 Q912 707 907 706Z" fill="#bec8a0" fill-opacity=".52"/>
+      <path d="M881 766 Q885 762 891 763 Q895 763 898 766 Q894 769 888 769 Q884 771 881 769Z" fill="#b7c7a6" fill-opacity=".45"/>
+      <!-- 稀疏稻苗保留两片叶子的轮廓，水面只点少量反光。 -->
+      <g fill="none" stroke="#718b69" stroke-opacity=".72" stroke-width=".6">
+        <path d="M874.5 679.3 l.8 1.4 .8-1.3 M878.6 678.6 l.6 1.4 .8-1.2 M878.5 684.1 l.8 1.4 .7-1.3 M883.4 683.2 l.7 1.3 .9-1.2 M888.4 677.6 l.7 1.3 .8-1.1"/>
+        <path d="M817.5 704.4 l.8 1.4 .8-1.3 M821.5 703.4 l.7 1.3 .8-1.1 M823.5 708.3 l.8 1.4 .8-1.3 M828.4 706.5 l.8 1.3 .8-1.2"/>
+        <path d="M895.5 707.2 l.8 1.4 .8-1.3 M899.5 705.5 l.7 1.4 .8-1.2 M901.5 711.1 l.8 1.4 .8-1.3 M906.4 709.4 l.8 1.3 .8-1.2 M911.4 704.6 l.7 1.3 .8-1.1"/>
+      </g>
+      <g fill="none" stroke="#eff1dd" stroke-opacity=".60" stroke-width=".45">
+        <path d="M871 681 q1.2-.8 2.5-1 M886.5 685 q1.4-.6 2.7-.4 M815.5 705 q1.1-.7 2.2-.8 M893 708 q1.3-.8 2.3-.8 M909 711 q1.2-.5 2.2-.4"/>
+      </g>
+      <g fill="none" stroke="#bdad88" stroke-opacity=".65" stroke-width=".8">
+        <path d="M868 682 Q873 684 877 689 M886 680 Q892 681 895 685 M813 708 Q817 709 820 713 M891 710 Q895 712 897 715"/>
+        <path d="M874 688 Q879 689 883 688 M821 712 Q826 713 830 711 M898 715 Q904 716 908 714" stroke="#817b63" stroke-opacity=".35" stroke-width=".55"/>
+      </g>
+    </g>
+    <!-- 零散垂柳放在屋旁，颜色与原有江南林地接近。 -->
+    <g id="jiangnan-farm-willows" opacity=".75">
+      <use href="#rural-willow" transform="translate(856 674) scale(.9)"/>
+      <use href="#rural-willow" transform="translate(931 728) scale(.76)"/>
+      <use href="#rural-willow" transform="translate(884 716) scale(.84)"/>
+    </g>
+    <!-- 田边小屋小于城池图标，互相错开，不改变设施的位置数据。 -->
+    <g id="jiangnan-farm-houses">
+      <use href="#rural-farmhouse" transform="translate(866 673) scale(.95)"/>
+      <use href="#rural-farmhouse" transform="translate(860 679) scale(.72)"/>
+      <use href="#rural-farmhouse" transform="translate(938 728) scale(.9)"/>
+    </g>
+  <!-- 太湖西岸的灌溉水车：仅为视觉点缀，随田园设施图层开关。 -->
+  <g id="jiangnan-waterwheel" pointer-events="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M906 670 Q910 668 915 670 Q919 671 921 673 Q914 674 908 673Z" fill="#8ca180" fill-opacity=".24" stroke="none"/>
+    <use href="#rural-farmhouse" transform="translate(910 665) scale(.86)"/>
+    <!-- 轮面前后错开，短横木和轮轴显示厚度。 -->
+    <path d="M913.2 670 L916.1 665.7 919.3 670.2 M914 670 H920 M915 666.3 L919.1 665.4" fill="none" stroke="#786a55" stroke-width=".75"/>
+    <ellipse cx="917.4" cy="665.6" rx="2.9" ry="3.5" fill="#baa989" fill-opacity=".30" stroke="#9a8668" stroke-width=".75"/>
+    <ellipse cx="916.2" cy="665.8" rx="2.9" ry="3.5" fill="#d4c9ac" fill-opacity=".28" stroke="#76634c" stroke-width=".9"/>
+    <path d="M916.2 662.3 V669.3 M913.3 665.8 H919.1 M914.1 663.3 L918.3 668.3 M914.1 668.3 L918.3 663.3" fill="none" stroke="#79664d" stroke-width=".62"/>
+    <path d="M916.2 662.3 l1.2-.2 M919.1 665.8 l1.2-.2 M916.2 669.3 l1.2-.2 M914.1 668.3 l1.2-.2" fill="none" stroke="#a18b6b" stroke-width=".65"/>
+    <ellipse cx="916.2" cy="665.8" rx=".65" ry=".7" fill="#725e46" stroke="none"/>
+    <path d="M917.5 670.6 q1.8-.5 3.5 0 M920 672 q1.5-.4 2.8.1" fill="none" stroke="#e7eee1" stroke-opacity=".65" stroke-width=".5"/>
+  </g>
+  <!-- 江南东部水田：放在吴与会稽之间的空隙，补足水乡密度。 -->
+  <g id="jiangnan-east-fields" stroke="#92a17d" stroke-opacity=".52" stroke-width=".5" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="#a9c5b3" fill-opacity=".5" stroke="none">
+      <path d="M902 742q5-3 11-1 4 1 5 4-6 2-11 1-4 0-5-4Z"/>
+      <path d="M912 749q5-3 12-1 4 1 5 4-6 2-12 1-4 0-5-4Z"/>
+      <path d="M906 757q5-3 11-1 4 1 5 4-6 2-11 1-4 0-5-4Z"/>
+    </g>
+    <g fill="none" stroke="#718b69" stroke-opacity=".65" stroke-width=".55">
+      <path d="M905 744l.7 1.3.7-1.2M913 747l.7 1.3.7-1.2M916 754l.7 1.3.7-1.2M909 759l.7 1.3.7-1.2"/>
+    </g>
+    <g fill="none" stroke="#bdad88" stroke-opacity=".6" stroke-width=".7">
+      <path d="M902 745q5 1 10 0M912 752q6 1 11 0M906 760q5 1 10 0"/>
+    </g>
+  </g>
+  <g id="jiangnan-east-grove">
+    <use href="#rural-tree" transform="translate(900 738) scale(.8)"/>
+    <use href="#rural-tree" transform="translate(926 735) scale(.62)"/>
+    <use href="#rural-willow" transform="translate(895 765) scale(.7)"/>
+  </g>
+  <!-- 太湖西侧的荷塘，点出水乡的另一种水面。 -->
+  <g id="jiangnan-lotus" pointer-events="none">
+    <path d="M888 683q6-4 13-2 6 1 8 5-4 5-11 5-8 1-11-3-2-3 1-5Z" fill="#9dbcae" fill-opacity=".42" stroke="#85a99b" stroke-opacity=".35" stroke-width=".45"/>
+    <g fill="#8fb08c" fill-opacity=".5" stroke="none">
+      <ellipse cx="893" cy="685" rx="1.4" ry=".8"/>
+      <ellipse cx="898" cy="687" rx="1.2" ry=".7"/>
+      <ellipse cx="902" cy="684" rx="1" ry=".6"/>
+      <ellipse cx="896" cy="690" rx=".9" ry=".55"/>
+    </g>
+    <g fill="none" stroke="#7f9f7f" stroke-opacity=".7" stroke-width=".45">
+      <path d="M894 683q.3-.9 1-1.2M900 682q.2-.8.8-1.1"/>
+    </g>
+  </g>
+  <!-- 太湖与鄱阳湖上的小渔舟，尺寸远小于城池图标。 -->
+  <g id="jiangnan-boats">
+    <use href="#rural-boat" transform="translate(743 724) rotate(4) scale(.72)"/>
+  </g>
+  <!-- 西凉：河西驿道旁的土堡，只作点缀，不代表新的据点。 -->
+  <g id="xiliang-watchtower">
+    <use href="#rural-watchtower" transform="translate(388 316) scale(.95)"/>
+  </g>
+  <!-- 长沙东南的田畴与小屋，沿用吴会一带的水乡笔法，避开长沙三条道路。 -->
+  <g id="changsha-farmland" stroke="#92a17d" stroke-opacity=".52" stroke-width=".5" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="#a9c5b3" fill-opacity=".5" stroke="none">
+      <path d="M728 844q5-3 11-1 4 1 5 4-6 2-11 1-4 0-5-4Z"/>
+      <path d="M738 851q5-3 12-1 4 1 5 4-6 2-12 1-4 0-5-4Z"/>
+      <path d="M731 859q5-3 11-1 4 1 5 4-6 2-11 1-4 0-5-4Z"/>
+    </g>
+    <g fill="none" stroke="#718b69" stroke-opacity=".65" stroke-width=".55">
+      <path d="M731 846l.7 1.3.7-1.2M739 849l.7 1.3.7-1.2M742 856l.7 1.3.7-1.2M734 861l.7 1.3.7-1.2"/>
+    </g>
+    <g fill="none" stroke="#bdad88" stroke-opacity=".6" stroke-width=".7">
+      <path d="M728 847q5 1 10 0M738 854q6 1 11 0M731 862q5 1 10 0"/>
+    </g>
+  </g>
+  <g id="changsha-farm-house">
+    <use href="#rural-farmhouse" transform="translate(744 843) scale(.85)"/>
+  </g>
+  <g id="changsha-grove">
+    <use href="#rural-willow" transform="translate(754 849) scale(.72)"/>
+    <use href="#rural-tree" transform="translate(724 856) scale(.7)"/>
+  </g>
+  <!-- 荆南谷地的两小块水田与农舍，补在零陵—桂阳之间。 -->
+  <g id="jingnan-farmland" stroke="#92a17d" stroke-opacity=".52" stroke-width=".5" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="#a9c5b3" fill-opacity=".5" stroke="none">
+      <path d="M604 928q5-3 11-1 4 1 5 4-6 2-11 1-4 0-5-4Z"/>
+      <path d="M614 936q5-3 12-1 4 1 5 4-6 2-12 1-4 0-5-4Z"/>
+    </g>
+    <g fill="none" stroke="#718b69" stroke-opacity=".65" stroke-width=".55">
+      <path d="M607 930l.7 1.3.7-1.2M617 933l.7 1.3.7-1.2M619 940l.7 1.3.7-1.2"/>
+    </g>
+    <g fill="none" stroke="#bdad88" stroke-opacity=".6" stroke-width=".7">
+      <path d="M604 931q5 1 10 0M614 938q6 1 11 0"/>
+    </g>
+  </g>
+  <g id="jingnan-farm-house">
+    <use href="#rural-farmhouse" transform="translate(624 946) scale(.8)"/>
+  </g>
+  <!-- 西凉西段的小烽燧，与东侧土堡形成稀疏的驿道标识。 -->
+  <g id="xiliang-west-watchtower">
+    <use href="#rural-watchtower" transform="translate(170 330) scale(.7)"/>
+  </g>
+  <!-- 中原：洛阳—陈留—许昌之间的旱田与农舍，补在道路空隙。 -->
+    <g id="zhongyuan-dry-fields">
+    <g>
+      <use href="#rural-dry-field" transform="translate(628 512) scale(.95)"/>
+      <use href="#rural-haystack" transform="translate(639 501) scale(.85)"/>
+      <use href="#rural-house" transform="translate(652 509) scale(.9)"/>
+      <use href="#zhongyuan-small-field" transform="translate(615 519) scale(.8)"/>
+      <use href="#zhongyuan-farm-tree" transform="translate(660 513) scale(.8)"/>
+    </g>
+    <g>
+      <use href="#rural-shed" transform="translate(756 527) scale(.8)"/>
+      <use href="#rural-dry-field" transform="translate(778 533) scale(.9)"/>
+      <use href="#rural-haystack" transform="translate(789 524) scale(.8)"/>
+      <use href="#rural-house" transform="translate(800 530) scale(.85)"/>
+      <use href="#zhongyuan-small-field" transform="translate(778 541) scale(.75)"/>
+      <use href="#zhongyuan-farm-tree" transform="translate(808 535) scale(.75)"/>
+    </g>
+    <g>
+      <use href="#rural-dry-field" transform="translate(656 431) scale(.85)"/>
+      <use href="#rural-haystack" transform="translate(668 422) scale(.75)"/>
+      <use href="#rural-house" transform="translate(678 428) scale(.8)"/>
+      <use href="#zhongyuan-small-field" transform="translate(644 439) scale(.72)"/>
+      <use href="#zhongyuan-farm-tree" transform="translate(686 433) scale(.7)"/>
+    </g>
+  </g>
+
+  </g>
+</svg>

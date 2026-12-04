@@ -1,0 +1,118 @@
+PASS initial state and save round trip
+PASS send requires road and keeps troop total
+PASS equal armies lose equal troops and walls protect
+PASS normal damage caps attacker strength at 700 in field, siege and city defense
+PASS siege garrison counterattacks cap damage strength at 500 troops
+PASS troop damage curve accumulates three continuous bands and caps at 700
+PASS command outweighs personal might
+PASS Liu Bei conquest grants garrison without recovery
+PASS recovery reduces recruitment to forty percent and expires
+PASS recruitment costs token and refuses duplicate
+PASS recruitment tokens recover to five without banking progress above the cap
+PASS alliance prevents hostility and permits victory
+PASS opposing armies meet and both suffer loss
+PASS malformed saves rejected
+PASS ten minute simulation remains valid
+PASS combat tier marginal bonuses use 4.3 above 100
+PASS elite tier totals and fractional stats stay continuous without changing intelligence piercing
+PASS attributes above 100 survive saves and reduction stays bounded
+PASS low attributes grant no bonuses and early gains stay small
+PASS critical curve has dead zone, steep midrange and diminishing high-end gains
+PASS smarter general crits and multiplier applies before rounding in field and siege
+PASS defending commander can crit without changing attack-side wall penetration
+PASS saved random sequence resumes consistently, including legacy migration
+PASS seeded critical frequency matches the curve
+PASS old saves gain intelligence while custom values persist
+PASS city defense scales linearly with durability and still mitigates critical hits
+PASS siege sums each army contribution then applies qualifying army bonus once
+PASS siege bonus uses pre-loss 150 threshold, ignores small and en-route armies and stacks with politics
+PASS siege command and intelligence use piecewise capped weights and effective officers
+PASS siege evaluates each army attributes separately before summing contributions
+PASS peace and allied arrivals do not wear walls and conquest preserves damage
+PASS legacy saves initialize walls and new saves preserve damaged or zero walls
+PASS walls repair slowly up to maximum, including from zero
+PASS repair stops between siege damage rounds and resumes when attackers leave
+PASS ended games do not repair walls
+PASS each hit independently rolls using its own target intelligence
+PASS wall penetration and critical damage both apply to the same hit
+PASS 100 intelligence independently adds five percentage points with a total cap
+PASS both 100+ commanders get independent rolls even when tied
+PASS combat attribute adjustment does not alter intelligence wall penetration
+PASS hero dispatch takes a friendly multi-city route without moving troops
+PASS invalid hero dispatches are refused
+PASS a lost target makes a dispatched hero turn back without teleporting
+PASS an inaccessible later destination leaves hero in a friendly intermediate city
+PASS dispatch saves resume progress and reject incompatible hero states
+PASS trapped dispatched heroes retreat safely or become unaffiliated
+PASS zero troop order dispatches selected hero across friendly roads without creating an army
+PASS zero troop orders refuse generic generals, mismatched origin and hostile targets
+PASS positive five percent order sends exactly the displayed troops and never dispatches alone
+PASS politics is linear up to 110 then caps all three bonuses
+PASS economy uses appointed politics while walls keep highest resident politics
+PASS political recruitment stacks multiplicatively with occupation penalty
+PASS 110 politics halves siege wear and capture uses defending politics for that round
+PASS politics accelerates peaceful wall repair and survives legacy migration
+PASS political repair uses highest resident, stops under siege and caps durability
+PASS garrison combines commander combat stats with highest resident intelligence
+PASS global catalogue is separate from scenario membership and runtime state
+PASS version one recruitment migrates once without compounding base rates or changing walls
+PASS new scenario copies national city balance and applies pace without rewriting base recruitment
+PASS recruitment pace applies to every faction and survives repeated saves without multiplying city rates
+PASS new map expands city spacing and requires passing through Wuguan
+PASS passes without recruitment skills never recruit and share politics, repairs, battle and capture
+PASS friendly hero transfer uses gates and survives a saved journey
+PASS legacy layouts retain active armies, transfers, coordinates and roads
+PASS save validation rejects mismatched layouts and malformed gates
+PASS geographic movement is independent of visual coordinates and shared by armies and heroes
+PASS every national and legacy road has symmetric geographic travel costs and terrain penalties
+PASS friendly dispatch chooses minimum travel time among available routes
+PASS grain production uses appointed politics, caps at fifty percent and stops on departure
+PASS cities produce locally and occupation reduces production to forty percent without affecting other stocks
+PASS local grain charges exact soldiers and rejects orders atomically despite rich neighboring cities
+PASS zero grain permits hero transfer and gate reinforcement replenishes grain
+PASS capture transfers existing city grain and future production
+PASS AI skips locally unaffordable armies and chooses an affordable alternative
+PASS v1 v2 and v3 saves receive missing grain only once while retaining ongoing orders
+PASS v8 requires complete local grain and legacy pooled fields are strictly validated
+PASS two grain per soldier is paid only by each departing city
+PASS v7 pooled migration splits fractional reserves and is idempotent
+PASS occupation grain penalty stacks with politics, expires at the boundary and survives saves
+PASS siege halves final city output and stacks with forty-percent occupation recovery
+PASS deputy example boosts only the original weakest stat without editing officers
+PASS tied lowest stats choose only the greatest gain and never cascade
+PASS boosted stats feed attack defense critical chance and penetration
+PASS new orders reject multiple deputies without spending resources
+PASS all selected officers leave and arrive together without extra grain charges
+PASS capture uses real resident politics and Liu Bei removes recovery
+PASS deputies return from allied destinations and release on defeat or loss of all cities
+PASS invalid deputy orders fail atomically and zero troop dispatch stays single officer
+PASS v5 deputy saves resume and v4 single leader saves migrate once
+PASS invalid deputy save references are rejected
+PASS command limits cap actual troops and grain without stacking deputies
+PASS legacy limits migrate without deleting oversized armies and new limits are validated
+PASS field 2v2 distributes targets and resolves all attacks simultaneously
+PASS field focus fire grants no extra retaliation and preserves targets
+PASS reinforcements only join on arrival and field positions stay fixed
+PASS swept opposing armies stop at contact and allies pass without fighting
+PASS lethal field attacks still fire and excess damage does not transfer
+PASS field targets resume through saves and reject malformed metadata
+PASS morale damage tiers apply last after crit and defense before rounding and casualty cap
+PASS morale decreases once per two or three fighting seconds based only on attack attributes
+PASS morale counts actual arrival time and focus fire increases fatigue
+PASS morale can drop below fifty to zero without further damage penalties
+PASS siege morale uses one defender clock and inherited morale survives capture or reinforcement
+PASS morale save migration preserves partial fatigue and rejects invalid new saves
+PASS unattended new game progresses while commander-limited factions may wait for sufficient strength
+PASS AI probes with 120 soldiers and reserves the rest when only one commander is available
+PASS AI wave respects local grain, custom commander caps, tiny tails and bans
+PASS AI splits 700 troops across commanders and stops once a full column meets the goal
+PASS AI respects commander capacity and reserves the rest without unnamed squads
+PASS AI avoids unnecessary tiny squads, reserves garrison and excludes unavailable commanders
+PASS AI equal-cap squads conserve affordable manpower and avoid leftover micro squads
+PASS AI assigns complementary deputies across teams and preserves a useful administrator
+PASS AI compares effective combat quality rather than command alone
+PASS AI values Zhao deputy skill and does not consume the combat random stream
+PASS public support recovery preserves non-production mechanics and capture reduces support
+PASS public support migrates once and validates saved range
+PASS separate production paces apply to all factions and old saves without rewriting rates or inventories
+117 tests passed

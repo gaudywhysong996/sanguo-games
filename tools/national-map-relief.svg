@@ -1,0 +1,729 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1292 1288">
+  <defs>
+    <linearGradient id="ridge" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#bac3a1" stop-opacity=".50"/><stop offset=".52" stop-color="#899b7e" stop-opacity=".34"/><stop offset="1" stop-color="#d7d2af" stop-opacity=".16"/></linearGradient>
+    <radialGradient id="plain"><stop stop-color="#f5efd9" stop-opacity=".62"/><stop offset="1" stop-color="#f5efd9" stop-opacity="0"/></radialGradient>
+    <linearGradient id="ridge-shadow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e2e5cb" stop-opacity=".42"/><stop offset=".48" stop-color="#a6b79a" stop-opacity=".18"/><stop offset="1" stop-color="#526f5f" stop-opacity=".26"/></linearGradient>
+    <linearGradient id="foothill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9bac8b" stop-opacity=".18"/><stop offset="1" stop-color="#c3c9a9" stop-opacity=".04"/></linearGradient>
+    <radialGradient id="mist-mountain"><stop stop-color="#a99b7f" stop-opacity=".13"/><stop offset=".55" stop-color="#b7aa8d" stop-opacity=".07"/><stop offset="1" stop-color="#c7b99e" stop-opacity="0"/></radialGradient>
+    <linearGradient id="mountain-band" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#c4b79c" stop-opacity="0"/><stop offset=".26" stop-color="#b5a68a" stop-opacity=".12"/><stop offset=".52" stop-color="#a59679" stop-opacity=".20"/><stop offset=".78" stop-color="#b5a88d" stop-opacity=".10"/><stop offset="1" stop-color="#c4b79c" stop-opacity="0"/></linearGradient>
+    <filter id="mountain-soft-edge" x="-15%" y="-5%" width="130%" height="110%"><feGaussianBlur stdDeviation="4"/></filter>
+    <!-- 仅柔化植被底色的边缘，不影响上层山峰、树木、道路或水线。 -->
+    <filter id="vegetation-soft-edge" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="5"/></filter>
+    <pattern id="grain" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M1 10l4-3m4-5 3-2" fill="none" stroke="#72866d" stroke-width=".6" opacity=".16"/></pattern>
+    <!-- 山石以暖灰褐区分绿林；留白及弱轮廓便于道路和城名覆盖。 -->
+    <g id="stone-peaks" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-13 5 Q-10 4-8 1 L-5 2 Q-2-1 1-6 Q3-4 5-2 L7-3 Q10 1 14 5 Q8 4 3 5 Q-5 3-13 5Z" fill="#c0af90" fill-opacity=".32" stroke="#887d69" stroke-opacity=".37" stroke-width=".7"/>
+      <path d="M1-6 Q1-2 3 0 L6 2 Q7 4 13 5 Q8 4 3 5 Q5 2 1 0Z" fill="#93846d" fill-opacity=".16"/>
+      <path d="M-5 2 Q-3 3-2 4 M1-5 Q0-2-1 0 M7-2 Q8 0 10 1" fill="none" stroke="#f3ead5" stroke-opacity=".58" stroke-width=".65"/>
+    </g>
+    <g id="stone-ridge" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-12 4 Q-9 3-7 0 L-4 1 Q-1-1 2-4 Q4-2 6 0 L8-1 Q10 2 13 4 Q7 3 1 4 Q-6 3-12 4Z" fill="#b8aa8d" fill-opacity=".30" stroke="#8d806c" stroke-opacity=".34" stroke-width=".7"/>
+      <path d="M2-4 Q1-1 4 1 Q5 3 10 4 L2 4 Q4 2 1 0Z" fill="#8f806b" fill-opacity=".15"/>
+      <path d="M-7 1 Q-5 1-4 2 M2-3 Q0-1-1 1" fill="none" stroke="#f1ead8" stroke-opacity=".55" stroke-width=".6"/>
+    </g>
+    <!-- 侧峰轮廓错落，和主峰交叠组成山群，避免等距复制同一座山。 -->
+    <g id="stone-spur" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-12 4 Q-9 3-6 0 L-3 1 Q-1-3 2-5 L5-1 L8 0 Q11 2 14 4 Q8 4 2 5 Q-6 3-12 4Z" fill="#bcac90" fill-opacity=".27" stroke="#887c68" stroke-opacity=".31" stroke-width=".65"/>
+      <path d="M2-5 Q3-2 5 0 Q7 2 11 3 M-5 1 Q-4 2-2 2" fill="none" stroke="#f2e8d3" stroke-opacity=".5" stroke-width=".65"/>
+    </g>
+    <g id="stone-low-ridge" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-15 3 Q-10 2-8 0 L-5 1 Q-1-3 2-2 Q6-4 9 0 Q12 0 15 3 Q8 4 2 3 Q-5 4-15 3Z" fill="#b7a98d" fill-opacity=".26" stroke="#887c68" stroke-opacity=".29" stroke-width=".65"/>
+      <path d="M-5 1 Q-2 0 0 1 M6-1 L8 1" fill="none" stroke="#f2e8d3" stroke-opacity=".5" stroke-width=".6"/>
+    </g>
+    <mask id="yan-far-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1292" height="1288" style="mask-type:luminance"><rect width="1292" height="1288" fill="white"/><g fill="black"><path d="M-12 4 Q-9 3-7 0 L-4 1 Q-1-1 2-4 Q4-2 6 0 L8-1 Q10 2 13 4 Q7 3 1 4 Q-6 3-12 4Z" transform="translate(751 203) scale(.70)"/><path d="M-13 5 Q-10 4-8 1 L-5 2 Q-2-1 1-6 Q3-4 5-2 L7-3 Q10 1 14 5 Q8 4 3 5 Q-5 3-13 5Z" transform="translate(768 199) scale(.88)"/><path d="M-12 4 Q-9 3-6 0 L-3 1 Q-1-3 2-5 L5-1 L8 0 Q11 2 14 4 Q8 4 2 5 Q-6 3-12 4Z" transform="translate(782 203) scale(.68)"/><path d="M-15 3 Q-10 2-8 0 L-5 1 Q-1-3 2-2 Q6-4 9 0 Q12 0 15 3 Q8 4 2 3 Q-5 4-15 3Z" transform="translate(798 205) scale(.66)"/><path d="M-12 4 Q-9 3-7 0 L-4 1 Q-1-1 2-4 Q4-2 6 0 L8-1 Q10 2 13 4 Q7 3 1 4 Q-6 3-12 4Z" transform="translate(814 203) scale(.68)"/><path d="M-13 5 Q-10 4-8 1 L-5 2 Q-2-1 1-6 Q3-4 5-2 L7-3 Q10 1 14 5 Q8 4 3 5 Q-5 3-13 5Z" transform="translate(831 198) scale(.92)"/><path d="M-12 4 Q-9 3-6 0 L-3 1 Q-1-3 2-5 L5-1 L8 0 Q11 2 14 4 Q8 4 2 5 Q-6 3-12 4Z" transform="translate(847 202) scale(.72)"/><path d="M-15 3 Q-10 2-8 0 L-5 1 Q-1-3 2-2 Q6-4 9 0 Q12 0 15 3 Q8 4 2 3 Q-5 4-15 3Z" transform="translate(859 205) scale(.64)"/><path d="M-12 4 Q-9 3-7 0 L-4 1 Q-1-1 2-4 Q4-2 6 0 L8-1 Q10 2 13 4 Q7 3 1 4 Q-6 3-12 4Z" transform="translate(874 202) scale(.72)"/><path d="M-13 5 Q-10 4-8 1 L-5 2 Q-2-1 1-6 Q3-4 5-2 L7-3 Q10 1 14 5 Q8 4 3 5 Q-5 3-13 5Z" transform="translate(887 201) scale(.70)"/><path d="M-15 3 Q-10 2-8 0 L-5 1 Q-1-3 2-2 Q6-4 9 0 Q12 0 15 3 Q8 4 2 3 Q-5 4-15 3Z" transform="translate(899 205) scale(.56)"/></g></mask>
+    <mask id="qin-far-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1292" height="1288" style="mask-type:luminance"><rect width="1292" height="1288" fill="white"/><g fill="black"><path d="M-13 5 Q-10 4-8 1 L-5 2 Q-2-1 1-6 Q3-4 5-2 L7-3 Q10 1 14 5 Q8 4 3 5 Q-5 3-13 5Z" transform="translate(407 513) scale(.85)"/><path d="M-12 4 Q-9 3-7 0 L-4 1 Q-1-1 2-4 Q4-2 6 0 L8-1 Q10 2 13 4 Q7 3 1 4 Q-6 3-12 4Z" transform="translate(432 510) scale(.82)"/><path d="M-13 5 Q-10 4-8 1 L-5 2 Q-2-1 1-6 Q3-4 5-2 L7-3 Q10 1 14 5 Q8 4 3 5 Q-5 3-13 5Z" transform="translate(461 510) scale(.9)"/><path d="M-12 4 Q-9 3-7 0 L-4 1 Q-1-1 2-4 Q4-2 6 0 L8-1 Q10 2 13 4 Q7 3 1 4 Q-6 3-12 4Z" transform="translate(494 510) scale(.8)"/><path d="M-13 5 Q-10 4-8 1 L-5 2 Q-2-1 1-6 Q3-4 5-2 L7-3 Q10 1 14 5 Q8 4 3 5 Q-5 3-13 5Z" transform="translate(522 512) scale(.75)"/><path d="M-12 4 Q-9 3-7 0 L-4 1 Q-1-1 2-4 Q4-2 6 0 L8-1 Q10 2 13 4 Q7 3 1 4 Q-6 3-12 4Z" transform="translate(456 544) scale(.8)"/><path d="M-13 5 Q-10 4-8 1 L-5 2 Q-2-1 1-6 Q3-4 5-2 L7-3 Q10 1 14 5 Q8 4 3 5 Q-5 3-13 5Z" transform="translate(481 555) scale(.78)"/><path d="M-12 4 Q-9 3-7 0 L-4 1 Q-1-1 2-4 Q4-2 6 0 L8-1 Q10 2 13 4 Q7 3 1 4 Q-6 3-12 4Z" transform="translate(445 580) scale(.75)"/><path d="M-13 5 Q-10 4-8 1 L-5 2 Q-2-1 1-6 Q3-4 5-2 L7-3 Q10 1 14 5 Q8 4 3 5 Q-5 3-13 5Z" transform="translate(468 600) scale(.85)"/><path d="M-12 4 Q-9 3-7 0 L-4 1 Q-1-1 2-4 Q4-2 6 0 L8-1 Q10 2 13 4 Q7 3 1 4 Q-6 3-12 4Z" transform="translate(493 623) scale(.9)"/></g></mask>
+    <mask id="dabie-far-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1292" height="1288" style="mask-type:luminance"><rect width="1292" height="1288" fill="white"/><g fill="black"><path d="M-13 5 Q-10 4-8 1 L-5 2 Q-2-1 1-6 Q3-4 5-2 L7-3 Q10 1 14 5 Q8 4 3 5 Q-5 3-13 5Z" transform="translate(620 223) scale(.8)"/><path d="M-12 4 Q-9 3-7 0 L-4 1 Q-1-1 2-4 Q4-2 6 0 L8-1 Q10 2 13 4 Q7 3 1 4 Q-6 3-12 4Z" transform="translate(629 266) scale(.82)"/><path d="M-13 5 Q-10 4-8 1 L-5 2 Q-2-1 1-6 Q3-4 5-2 L7-3 Q10 1 14 5 Q8 4 3 5 Q-5 3-13 5Z" transform="translate(639 302) scale(.86)"/><path d="M-12 4 Q-9 3-7 0 L-4 1 Q-1-1 2-4 Q4-2 6 0 L8-1 Q10 2 13 4 Q7 3 1 4 Q-6 3-12 4Z" transform="translate(646 337) scale(.7)"/><path d="M-12 4 Q-9 3-7 0 L-4 1 Q-1-1 2-4 Q4-2 6 0 L8-1 Q10 2 13 4 Q7 3 1 4 Q-6 3-12 4Z" transform="translate(623 607) scale(.7)"/><path d="M-13 5 Q-10 4-8 1 L-5 2 Q-2-1 1-6 Q3-4 5-2 L7-3 Q10 1 14 5 Q8 4 3 5 Q-5 3-13 5Z" transform="translate(649 620) scale(.75)"/><path d="M-12 4 Q-9 3-7 0 L-4 1 Q-1-1 2-4 Q4-2 6 0 L8-1 Q10 2 13 4 Q7 3 1 4 Q-6 3-12 4Z" transform="translate(674 629) scale(.65)"/><path d="M-13 5 Q-10 4-8 1 L-5 2 Q-2-1 1-6 Q3-4 5-2 L7-3 Q10 1 14 5 Q8 4 3 5 Q-5 3-13 5Z" transform="translate(748 619) scale(.8)"/><path d="M-12 4 Q-9 3-7 0 L-4 1 Q-1-1 2-4 Q4-2 6 0 L8-1 Q10 2 13 4 Q7 3 1 4 Q-6 3-12 4Z" transform="translate(779 615) scale(.75)"/><path d="M-13 5 Q-10 4-8 1 L-5 2 Q-2-1 1-6 Q3-4 5-2 L7-3 Q10 1 14 5 Q8 4 3 5 Q-5 3-13 5Z" transform="translate(808 606) scale(.66)"/></g></mask>
+    <mask id="nan-far-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1292" height="1288" style="mask-type:luminance"><rect width="1292" height="1288" fill="white"/><g fill="black"><path d="M-13 5 Q-10 4-8 1 L-5 2 Q-2-1 1-6 Q3-4 5-2 L7-3 Q10 1 14 5 Q8 4 3 5 Q-5 3-13 5Z" transform="translate(433 919) rotate(-5) scale(.8)"/><path d="M-12 4 Q-9 3-6 0 L-3 1 Q-1-3 2-5 L5-1 L8 0 Q11 2 14 4 Q8 4 2 5 Q-6 3-12 4Z" transform="translate(450 925) rotate(6) scale(.6)"/><path d="M-15 3 Q-10 2-8 0 L-5 1 Q-1-3 2-2 Q6-4 9 0 Q12 0 15 3 Q8 4 2 3 Q-5 4-15 3Z" transform="translate(491 925) rotate(-4) scale(.7)"/><path d="M-13 5 Q-10 4-8 1 L-5 2 Q-2-1 1-6 Q3-4 5-2 L7-3 Q10 1 14 5 Q8 4 3 5 Q-5 3-13 5Z" transform="translate(509 929) rotate(5) scale(.75)"/><path d="M-12 4 Q-9 3-7 0 L-4 1 Q-1-1 2-4 Q4-2 6 0 L8-1 Q10 2 13 4 Q7 3 1 4 Q-6 3-12 4Z" transform="translate(555 938) scale(.68)"/><path d="M-13 5 Q-10 4-8 1 L-5 2 Q-2-1 1-6 Q3-4 5-2 L7-3 Q10 1 14 5 Q8 4 3 5 Q-5 3-13 5Z" transform="translate(608 950) scale(.73)"/><path d="M-13 5 Q-10 4-8 1 L-5 2 Q-2-1 1-6 Q3-4 5-2 L7-3 Q10 1 14 5 Q8 4 3 5 Q-5 3-13 5Z" transform="translate(654 936) rotate(-6) scale(.78)"/><path d="M-12 4 Q-9 3-6 0 L-3 1 Q-1-3 2-5 L5-1 L8 0 Q11 2 14 4 Q8 4 2 5 Q-6 3-12 4Z" transform="translate(673 940) rotate(5) scale(.6)"/><path d="M-15 3 Q-10 2-8 0 L-5 1 Q-1-3 2-2 Q6-4 9 0 Q12 0 15 3 Q8 4 2 3 Q-5 4-15 3Z" transform="translate(699 942) scale(.63)"/><path d="M-13 5 Q-10 4-8 1 L-5 2 Q-2-1 1-6 Q3-4 5-2 L7-3 Q10 1 14 5 Q8 4 3 5 Q-5 3-13 5Z" transform="translate(741 933) rotate(-5) scale(.8)"/><path d="M-12 4 Q-9 3-6 0 L-3 1 Q-1-3 2-5 L5-1 L8 0 Q11 2 14 4 Q8 4 2 5 Q-6 3-12 4Z" transform="translate(758 938) rotate(7) scale(.6)"/><path d="M-13 5 Q-10 4-8 1 L-5 2 Q-2-1 1-6 Q3-4 5-2 L7-3 Q10 1 14 5 Q8 4 3 5 Q-5 3-13 5Z" transform="translate(807 947) rotate(-5) scale(.75)"/><path d="M-15 3 Q-10 2-8 0 L-5 1 Q-1-3 2-2 Q6-4 9 0 Q12 0 15 3 Q8 4 2 3 Q-5 4-15 3Z" transform="translate(827 951) rotate(6) scale(.57)"/></g></mask>
+    <!-- 浅色林缘逐渐消散，树冠只点缀核心，避免远景出现硬边色块。 -->
+    <radialGradient id="forest-edge"><stop stop-color="#7e9d77" stop-opacity=".52"/><stop offset=".58" stop-color="#91a985" stop-opacity=".34"/><stop offset="1" stop-color="#a9b99a" stop-opacity="0"/></radialGradient>
+    <g id="forest-tree">
+      <path d="M0 -.6v3.4 M0 1l-1.1-.8" fill="none" stroke="#71846d" stroke-width=".65" stroke-linecap="round"/>
+      <path d="M-3.4-.7Q-4-2.5-2.3-3.3 Q-2.5-5.2-.6-5.6 Q.5-6.2 1.5-4.9 Q3.2-5.1 3.4-3.3 Q4.5-2.6 3.6-.7 Q2.6.7 1 .2 Q-.3 1-1.5.3 Q-2.8.8-3.4-.7Z" fill="#91a98b" stroke="#718b73" stroke-width=".45"/>
+      <path d="M.5-4.8Q2.3-4.6 2.3-3.2 Q3.2-2.4 2.6-.7 Q1.2.1 0-.5 Q1.5-2.1.5-4.8Z" fill="#6f8c76" opacity=".27"/>
+      <path d="M-2.5-3.2q.5-1 1.5-1 M-.9-4.8q.6-.4 1.3-.2" fill="none" stroke="#e1e8cf" stroke-opacity=".7" stroke-width=".48" stroke-linecap="round"/>
+    </g>
+    <g id="forest-tree-narrow">
+      <path d="M0 0v2.7" fill="none" stroke="#71886e" stroke-width=".6"/>
+      <path d="M-2.6-.3Q-2.6-2.1-1.4-3q0-2.1 1.4-2.7Q1.5-5.2 1.5-3 2.7-2 2.6-.3q-2.6 1-5.2 0Z" fill="#a0b397" stroke="#7c987f" stroke-width=".4"/>
+    </g>
+    <!-- 阔叶林中间的小树和灌丛：不同宽高让林缘不呈规则圆圈。 -->
+    <g id="forest-shrub">
+      <path d="M-2.8.2 Q-3.1-1.2-1.8-1.8 Q-1.4-3.2 0-2.8 Q1.2-3.8 2.1-2.2 Q3.4-1.9 3 .1 Q1.2.8 0 .4 Q-1.5.9-2.8.2Z" fill="#8da985" stroke="#789478" stroke-opacity=".7" stroke-width=".35"/>
+      <path d="M-1.7-1.6q.5-.6 1.2-.6" fill="none" stroke="#d9e4c8" stroke-opacity=".6" stroke-width=".4"/>
+    </g>
+    <g id="forest-grove-a">
+      <path d="M-9 6 Q-10-1-3-4 Q2-9 8-6 Q15-10 19-4 Q27-3 27 4 Q31 10 24 14 Q21 20 14 19 Q8 23 3 19 Q-5 20-7 14 Q-12 11-9 6Z" fill="url(#forest-edge)"/>
+      <g opacity=".55"><use href="#forest-tree" transform="translate(2 -1) scale(.58)"/><use href="#forest-shrub" transform="translate(19 -2) scale(.72)"/><use href="#forest-tree-narrow" transform="translate(23 4) scale(.52)"/></g>
+      <use href="#forest-tree" transform="translate(2 4) scale(.72)"/><use href="#forest-tree-narrow" transform="translate(8 0) scale(.9)"/><use href="#forest-tree" transform="translate(15 2) scale(.85)"/>
+      <use href="#forest-tree" transform="translate(7 9) scale(1.05)"/><use href="#forest-tree-narrow" transform="translate(13 7) scale(.75)"/><use href="#forest-tree" transform="translate(20 10) scale(.8)"/><use href="#forest-tree-narrow" transform="translate(3 14) scale(.65)"/><use href="#forest-tree" transform="translate(13 15) scale(.72)"/><use href="#forest-shrub" transform="translate(22 14) scale(.72)"/><use href="#forest-shrub" transform="translate(-3 9) scale(.55)"/>
+    </g>
+    <g id="forest-grove-b">
+      <path d="M-9 7 Q-10 0-3-2 Q1-7 7-5 Q13-9 18-5 Q25-6 28 0 Q33 4 29 9 Q30 15 23 16 Q18 21 12 18 Q6 21 2 18 Q-6 19-7 13 Q-12 11-9 7Z" fill="url(#forest-edge)"/>
+      <g opacity=".52"><use href="#forest-tree" transform="translate(3 0) scale(.52)"/><use href="#forest-shrub" transform="translate(17 -1) scale(.68)"/><use href="#forest-tree-narrow" transform="translate(26 4) scale(.5)"/></g>
+      <use href="#forest-tree-narrow" transform="translate(0 6) scale(.65)"/><use href="#forest-tree" transform="translate(7 2) scale(.78)"/><use href="#forest-tree" transform="translate(14 4) scale(1)"/><use href="#forest-tree-narrow" transform="translate(21 1) scale(.7)"/>
+      <use href="#forest-tree" transform="translate(3 12) scale(.8)"/><use href="#forest-tree-narrow" transform="translate(10 10) scale(.9)"/><use href="#forest-tree" transform="translate(18 11) scale(.72)"/><use href="#forest-tree-narrow" transform="translate(25 9) scale(.6)"/><use href="#forest-tree" transform="translate(12 16) scale(.62)"/>
+    </g>
+    <g id="forest-grove-c">
+      <path d="M-9 8 Q-10 2-4-2 Q-1-8 5-6 Q11-9 15-5 Q22-4 23 2 Q28 7 23 12 Q24 18 17 19 Q12 23 7 20 Q1 23-3 18 Q-9 18-9 12Z" fill="url(#forest-edge)"/>
+      <g opacity=".5"><use href="#forest-tree" transform="translate(-2 2) scale(.48)"/><use href="#forest-shrub" transform="translate(18 0) scale(.62)"/></g>
+      <use href="#forest-tree-narrow" transform="translate(4 1) scale(.7)"/><use href="#forest-tree" transform="translate(13 3) scale(.88)"/><use href="#forest-tree" transform="translate(1 8) scale(.78)"/><use href="#forest-tree-narrow" transform="translate(8 8) scale(1)"/>
+      <use href="#forest-tree" transform="translate(17 11) scale(.68)"/><use href="#forest-tree" transform="translate(6 15) scale(.85)"/><use href="#forest-tree-narrow" transform="translate(13 17) scale(.6)"/>
+    </g>
+    <!-- 北方山地以针叶和落叶树混交示意；南方采用更宽的阔叶树冠。 -->
+    <g id="north-conifer">
+      <path d="M0-7 L-2-3 L-1.2-3 L-3.1 .1 L-1.8 0 L-3.4 2.7 Q0 3.5 3.4 2.7 L1.8 0 L3.1 .1 L1.2-3 L2-3Z" fill="#819b84" stroke="#68866f" stroke-width=".42"/>
+      <path d="M0-6.3 L1.4-2.9 L.7-2.8 L2.7 .4 L1.6 .3 L3 2.6 Q1.6 3 0 3Z" fill="#66866f" opacity=".3"/>
+      <path d="M-1.5-2.8l1-.4 M-2.2.2l1.2-.4" fill="none" stroke="#d7e2ce" stroke-opacity=".52" stroke-width=".4"/>
+      <path d="M0 2v2.1" stroke="#82917b" stroke-width=".6"/>
+    </g>
+    <g id="south-broadleaf">
+      <path d="M0 0v3" stroke="#738970" stroke-width=".6"/>
+      <path d="M-3.9-.7 Q-4-3.2-2-3.9 Q-1.6-6 0-6.2 Q2.1-6 2.4-4 Q4.4-3.3 4.1-.7 Q2.7 1.2 0 .6 Q-2 1.3-3.9-.7Z" fill="#90ad89" stroke="#718e74" stroke-width=".42"/>
+      <path d="M1-5.4 Q3-4.8 2.8-3.3 Q4-2.4 3.3-.8 Q2.2.4.5.1 Q1.6-1.5 1-2.5 Q1.7-3.8 1-5.4Z" fill="#6e9173" opacity=".28"/>
+      <path d="M-2.4-3.2q.8-1 1.8-.9" fill="none" stroke="#d9e5ca" stroke-opacity=".6" stroke-width=".5"/>
+    </g>
+    <g id="north-mixed-grove">
+      <path d="M-8 3 Q-9-3-2-5 Q4-9 10-5 Q17-7 21-2 Q26 0 24 7 Q25 13 17 14 Q11 18 5 15 Q-2 17-6 12 Q-10 9-8 3Z" fill="url(#forest-edge)"/>
+      <g opacity=".5"><use href="#north-conifer" transform="translate(4 -3) scale(.55)"/><use href="#forest-tree-narrow" transform="translate(18 0) scale(.5)"/></g>
+      <use href="#north-conifer" transform="translate(0 1) scale(.88)"/><use href="#forest-tree-narrow" transform="translate(7 0) scale(.72)"/><use href="#north-conifer" transform="translate(14 2) scale(.9)"/><use href="#forest-tree" transform="translate(3 8) scale(.7)"/><use href="#north-conifer" transform="translate(10 8) scale(.75)"/><use href="#forest-tree-narrow" transform="translate(19 9) scale(.62)"/>
+    </g>
+    <g id="south-broad-grove">
+      <path d="M-9 5 Q-8-3-1-4 Q4-9 11-5 Q17-8 22-2 Q29 0 27 7 Q29 13 22 16 Q16 20 10 17 Q4 20-2 17 Q-9 16-9 10Z" fill="url(#forest-edge)"/>
+      <g opacity=".55"><use href="#south-broadleaf" transform="translate(2 -2) scale(.58)"/><use href="#forest-shrub" transform="translate(20 0) scale(.65)"/></g>
+      <use href="#south-broadleaf" transform="translate(0 2) scale(.82)"/><use href="#south-broadleaf" transform="translate(8 0) scale(.85)"/><use href="#forest-tree" transform="translate(16 3) scale(.78)"/><use href="#south-broadleaf" transform="translate(4 9) scale(.9)"/><use href="#south-broadleaf" transform="translate(12 8) scale(.72)"/><use href="#forest-tree" transform="translate(21 10) scale(.68)"/><use href="#south-broadleaf" transform="translate(10 15) scale(.65)"/>
+    </g>
+    <!-- 地域母题：西凉的干草与砾石，江南的茶园与竹丛。 -->
+    <g id="dry-grass-tuft" fill="none" stroke-linecap="round">
+      <path d="M0 0q-1.2-1.8-2.4-2.6M0 0q0-2.4.3-3.6M0 0q1.2-1.6 2.4-2.2" stroke="#a08a6b" stroke-opacity=".55" stroke-width=".55"/>
+    </g>
+    <g id="pebble-cluster" fill="#aa9274" fill-opacity=".32" stroke="none">
+      <ellipse cx="0" cy="0" rx="1.25" ry=".75"/>
+      <ellipse cx="2.3" cy=".55" rx=".85" ry=".55"/>
+      <ellipse cx="1.05" cy="1.15" rx=".65" ry=".45"/>
+    </g>
+    <g id="wind-ripple" fill="none" stroke="#b09a79" stroke-opacity=".24" stroke-width=".6" stroke-linecap="round">
+      <path d="M-4 0q2.8-1.2 6 0M-2.4 1.2q2.6-1 5 .2"/>
+    </g>
+    <g id="tea-row" fill="none" stroke="#7f9a76" stroke-opacity=".42" stroke-width=".5" stroke-linecap="round">
+      <path d="M-6 2q3-1.5 6-1M-6 0q3-1.5 6-1M-6-2q3-1.5 6-1"/>
+    </g>
+    <g id="bamboo-clump" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-2.2 2.4V-1.4M-.6 2.6V-2.8M1 2.5V-1.8M2.3 2.4V-1" fill="none" stroke="#7f9a76" stroke-width=".55"/>
+      <path d="M-2.2-1.4q-1.1-.6-1.5-1.7M-.6-2.8q-.8-1-1-2.1M1-1.8q1-.6 1.4-1.6M2.3-1q1-.5 1.5-1.4" fill="none" stroke="#86a47d" stroke-width=".45"/>
+      <path d="M-2.7-2.6q1.5.5 2.1 1.4M-1.1-4q1.3.6 1.7 1.8M1.9-2.7q-1.2.6-1.4 1.6M3.4-1.7q-1 .4-1.4 1.2" fill="none" stroke="#6f8f73" stroke-opacity=".75" stroke-width=".4"/>
+    </g>
+    <!-- P0 区域骨架：统一柔边与六区母题占位，具体纹理在 P1–P4 填充。 -->
+    <filter id="region-soft-edge" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="9"/></filter>
+    <g id="dry-field" fill="none" stroke="#b3a073" stroke-opacity=".46" stroke-width=".52" stroke-linecap="round">
+      <path d="M-10.4 2.2L-9.8-1.8Q-4-2.8 2-2.2Q7-2.6 11.6-1.8L11.4 2Q4 2.8-2 2.4Q-6 2.8-10.4 2.2Z" fill="#ddd2ab" fill-opacity=".16" stroke="none"/>
+      <path d="M-10 2Q-6 2.8-2 2.4Q2 2.8 6 2.2Q8.5 2.4 11 2M-9.6.8Q-5.8 1.6-1.8 1.2Q2.2 1.6 6.2 1Q8.7 1.2 11 .8M-9.2-.4Q-5.4.4-1.4 0Q2.6.4 6.6-.2Q9.1 0 11.4-.4M-8.8-1.6Q-5-.8-1-1.2Q3-.8 7-1.4Q9.5-1.2 11.8-1.6"/>
+      <path d="M-10 2Q-10.4.2-9.8-1.6" stroke="#c9b88c" stroke-opacity=".42"/>
+    </g>
+    <g id="terrace-line" fill="none" stroke="#a9b98d" stroke-opacity=".45" stroke-width=".6" stroke-linecap="round">
+      <path d="M-8 2q4-3 8-2.6Q4-2.8 8-1M-7 4q4-2.6 8-2.2Q4-.2 8 1.4"/>
+    </g>
+    <g id="subtropical-frond" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 2V-2.5" fill="none" stroke="#7f8f6d" stroke-width=".7"/>
+      <path d="M0-2.5Q-3-3.6-4.6-6M0-2.5Q-1.8-5-2.2-7M0-2.5Q1.8-5 2.4-7M0-2.5Q3-3.6 4.8-5.8M0-2.5Q-3.6-2-5.4-3M0-2.5Q3.6-2 5.6-3.2" fill="none" stroke="#86a077" stroke-width=".55"/>
+    </g>
+  </defs>
+  <!-- 地域底色仅作渐变的美术示意，不代表地形数值或行政边界。 -->
+  <g id="regional-ground-samples" pointer-events="none" stroke="none" filter="url(#vegetation-soft-edge)">
+    <!-- 西凉：沿河西走廊的干燥土色向东渐淡，保留平原。 -->
+    <g fill="#bb9c73" fill-opacity=".14">
+      <path d="M133 248 Q164 234 197 247 Q229 250 257 263 Q287 266 312 281 Q335 291 350 306 Q328 311 305 308 Q276 304 250 298 Q220 300 195 288 Q165 286 145 272 Q132 265 133 248Z"/>
+      <path d="M203 319 Q230 310 256 317 Q281 318 304 327 Q320 332 330 342 Q312 346 294 342 Q267 343 246 334 Q218 334 203 327Z"/>
+      <!-- 河西走廊东段与陇右的弱暖土，向东渐淡。 -->
+      <path d="M96 220 Q140 208 190 222 Q240 226 274 246 Q242 254 204 250 Q152 254 120 242 Q100 234 96 220Z" opacity=".7"/>
+      <path d="M330 350 Q360 340 396 352 Q422 360 434 380 Q420 396 394 392 Q364 396 346 382 Q330 370 330 350Z" opacity=".85"/>
+    </g>
+    <!-- 江南：水边及丘陵间留出疏朗的浅绿，不用整块绿色边界。 -->
+    <g fill="#91a984" fill-opacity=".16">
+      <path d="M831 680 Q851 669 875 675 Q893 677 906 689 Q918 701 911 713 Q896 719 880 712 Q861 715 844 704 Q830 698 831 680Z"/>
+      <path d="M915 713 Q931 701 948 706 Q968 704 981 717 Q987 730 980 743 Q965 749 951 740 Q934 744 920 734 Q910 726 915 713Z"/>
+      <path d="M812 738 Q830 728 846 733 Q862 738 864 750 Q855 761 840 758 Q823 759 813 749Z M884 760 Q899 749 913 753 Q926 755 929 766 Q920 776 905 774 Q891 774 884 766Z"/>
+      <!-- 会稽、鄱阳与洞庭一带的浅绿带，向四周渐隐。 -->
+      <path d="M900 790 Q925 778 950 788 Q970 798 968 815 Q950 828 925 822 Q905 824 895 810 Q892 798 900 790Z"/>
+      <path d="M760 760 Q785 750 805 760 Q818 770 812 784 Q795 794 772 788 Q755 788 750 774Z"/>
+      <path d="M640 760 Q670 748 700 758 Q720 768 716 786 Q695 798 668 792 Q645 794 634 780 Q632 768 640 760Z"/>
+    </g>
+  </g>
+  <g id="region-ground-layer" pointer-events="none">
+    <g id="region-xiliang-ground" filter="url(#region-soft-edge)"></g>
+    <g id="region-beifang-ground" filter="url(#region-soft-edge)"></g>
+    <g id="region-zhongyuan-ground" filter="url(#region-soft-edge)">
+      <ellipse cx="660" cy="505" rx="135" ry="78" fill="#c8b184" fill-opacity=".10"/>
+      <ellipse cx="480" cy="500" rx="70" ry="34" fill="#cbb68d" fill-opacity=".08"/>
+      <ellipse cx="760" cy="500" rx="70" ry="50" fill="#c8b184" fill-opacity=".07"/>
+    </g>
+    <g id="region-bashu-ground" filter="url(#region-soft-edge)"></g>
+    <g id="region-yunnan-ground" filter="url(#region-soft-edge)"></g>
+    <g id="region-jiangnan-ground" filter="url(#region-soft-edge)"></g>
+  </g>
+  <!-- 示意地貌，留出城市和行军走廊；不参与道路或地形规则。 -->
+  <g fill="url(#plain)" pointer-events="none">
+    <!-- 关中、成都盆地和中原使用渐隐留白，不绘边界或占用地名空间。 -->
+    <ellipse cx="491" cy="484" rx="92" ry="34"/>
+    <ellipse cx="307" cy="708" rx="103" ry="83"/>
+    <ellipse cx="696" cy="514" rx="145" ry="83"/>
+  </g>
+  <!-- 山麓使用渐淡的短段，不延伸进关中、成都平原和主要城关通道。 -->
+  <g fill="url(#foothill)" stroke="none" pointer-events="none">
+    <!-- 关中南缘采用渐隐山麓，避免形成硬边长条。 -->
+    <ellipse cx="453" cy="519" rx="63" ry="20" fill="url(#mist-mountain)"/>
+    <ellipse cx="514" cy="520" rx="48" ry="18" fill="url(#mist-mountain)"/>
+    <g fill="url(#mist-mountain)"><ellipse cx="616" cy="225" rx="15" ry="26"/><ellipse cx="625" cy="263" rx="17" ry="30"/><ellipse cx="636" cy="304" rx="18" ry="29"/><ellipse cx="647" cy="335" rx="14" ry="18"/></g>
+    <g fill="url(#mist-mountain)"><ellipse cx="198" cy="509" rx="20" ry="34"/><ellipse cx="214" cy="547" rx="22" ry="30"/></g>
+    <ellipse cx="451" cy="590" rx="28" ry="27" fill="url(#mist-mountain)"/>
+    <ellipse cx="489" cy="626" rx="29" ry="31" fill="url(#mist-mountain)"/>
+  </g>
+  <g fill="url(#ridge)" stroke="#899c82" stroke-opacity=".22" stroke-width="1">
+    <g fill="url(#mist-mountain)" stroke="none"><ellipse cx="142" cy="247" rx="64" ry="24"/><ellipse cx="214" cy="275" rx="53" ry="28"/><ellipse cx="278" cy="319" rx="42" ry="33"/><ellipse cx="345" cy="366" rx="52" ry="25"/></g>
+    <!-- 关中平原与长安—潼关的丘陵道路留在秦岭以北。 -->
+    <g fill="url(#mist-mountain)" stroke="none"><ellipse cx="420" cy="515" rx="32" ry="15"/><ellipse cx="458" cy="514" rx="38" ry="17"/><ellipse cx="500" cy="515" rx="40" ry="16"/><ellipse cx="539" cy="519" rx="27" ry="13"/></g>
+    <g fill="url(#mist-mountain)" stroke="none"><ellipse cx="620" cy="226" rx="17" ry="28"/><ellipse cx="629" cy="264" rx="18" ry="29"/><ellipse cx="639" cy="303" rx="19" ry="30"/><ellipse cx="650" cy="334" rx="15" ry="19"/></g>
+    <!-- 太行南缘逐渐降低并分出山麓，不把壶关及河北平原封闭。 -->
+    <g fill="url(#mist-mountain)" stroke="none"><ellipse cx="641" cy="354" rx="15" ry="20"/><ellipse cx="632" cy="373" rx="13" ry="17"/><ellipse cx="650" cy="379" rx="11" ry="13"/></g>
+    <!-- 汉中盆地保留空隙；两侧山地示意，不遮盖城池中心或河谷。 -->
+    <g fill="url(#mist-mountain)" stroke="none"><ellipse cx="331" cy="505" rx="28" ry="18"/><ellipse cx="356" cy="505" rx="24" ry="17"/></g>
+    <g fill="url(#mist-mountain)" stroke="none"><ellipse cx="457" cy="545" rx="23" ry="20"/><ellipse cx="484" cy="558" rx="27" ry="21"/><ellipse cx="445" cy="581" rx="22" ry="20"/><ellipse cx="467" cy="601" rx="24" ry="24"/><ellipse cx="493" cy="622" rx="24" ry="27"/><ellipse cx="514" cy="642" rx="17" ry="21"/></g>
+    <!-- 横断山以相连山体组成宽窄起伏的山群，山谷在组间展开。 -->
+    <g stroke="none" pointer-events="none">
+      <g fill="#9eae8d" fill-opacity=".20" filter="url(#vegetation-soft-edge)">
+        <path d="M50 399 Q78 379 105 393 Q130 389 149 406 Q174 416 181 444 Q181 466 164 478 Q149 481 136 501 Q126 524 105 532 Q84 533 75 554 Q66 565 50 558 Q39 547 47 527 Q43 507 58 492 Q71 475 61 455 Q40 438 50 399Z"/>
+        <path d="M102 514 Q127 502 149 516 Q165 525 173 544 Q190 556 186 575 Q198 588 191 610 Q195 630 182 646 Q178 671 155 677 Q133 675 123 655 Q111 644 96 650 Q75 657 62 640 Q53 627 65 611 Q63 591 82 578 Q97 567 96 547 Q90 529 102 514Z"/>
+        <path d="M62 664 Q82 650 105 661 Q120 667 129 685 Q145 692 148 711 Q165 718 169 738 Q174 755 157 768 Q142 774 133 793 Q129 815 109 825 Q91 824 80 808 Q64 803 59 785 Q44 775 48 755 Q38 738 49 720 Q45 688 62 664Z"/>
+        <path d="M108 804 Q126 790 145 800 Q158 798 172 810 Q187 821 186 838 Q196 849 190 867 Q201 878 198 894 Q214 904 210 923 Q211 941 196 951 Q187 963 188 979 Q183 995 164 1002 Q144 1002 135 984 Q120 974 121 956 Q107 946 109 929 Q91 916 96 899 Q83 881 93 863 Q91 845 101 833 Q98 817 108 804Z"/>
+      </g>
+      <g fill="#ab9d80" fill-opacity=".15" filter="url(#mountain-soft-edge)">
+        <path d="M58 409 Q79 394 96 403 Q116 402 126 416 Q150 422 159 444 Q159 458 143 472 Q127 481 119 503 Q107 518 91 519 Q82 525 76 537 Q67 541 58 533 Q55 514 70 495 Q82 477 72 457 Q54 439 58 409Z"/>
+        <path d="M113 527 Q129 517 146 528 Q162 540 164 555 Q178 570 176 590 Q184 605 172 622 Q172 642 156 654 Q144 655 137 642 Q131 626 116 614 Q109 598 102 581 Q110 560 104 548 Q103 536 113 527Z"/>
+        <path d="M64 679 Q78 664 96 675 Q110 683 114 699 Q131 706 134 721 Q149 729 150 745 Q143 759 126 766 Q114 779 112 795 Q102 808 88 803 Q78 793 68 782 Q57 769 63 754 Q52 740 58 726 Q52 703 64 679Z"/>
+        <path d="M114 818 Q130 809 143 820 Q160 823 165 839 Q180 850 176 865 Q189 877 186 893 Q199 904 195 923 Q184 929 178 944 Q167 952 172 971 Q167 984 157 987 Q144 983 143 969 Q133 958 135 943 Q119 933 124 918 Q110 908 114 890 Q101 878 111 861 Q104 847 114 835Z"/>
+      </g>
+    </g>
+    <!-- 蜀地西缘分段示意，保留盆地留白与山间通道。 -->
+    <g fill="url(#mist-mountain)" stroke="none"><ellipse cx="204" cy="506" rx="25" ry="35"/><ellipse cx="222" cy="547" rx="27" ry="29"/></g>
+    <g fill="url(#mist-mountain)" stroke="none"><ellipse cx="222" cy="588" rx="23" ry="29"/><ellipse cx="235" cy="627" rx="27" ry="29"/><ellipse cx="227" cy="654" rx="18" ry="18"/></g>
+    <g fill="url(#mist-mountain)" stroke="none"><ellipse cx="208" cy="690" rx="22" ry="28"/><ellipse cx="216" cy="724" rx="24" ry="28"/><ellipse cx="204" cy="762" rx="22" ry="32"/></g>
+    <g fill="url(#mist-mountain)" stroke="none"><ellipse cx="434" cy="724" rx="28" ry="19"/><ellipse cx="467" cy="737" rx="30" ry="23"/><ellipse cx="503" cy="762" rx="29" ry="27"/></g>
+    <!-- 江东南侧的丘陵分段：江汉平原和江南通道留白，山路穿行其间。 -->
+    <!-- 江南山地向东南疏朗展开，保留沿江、建安周边与城际道路空间。 -->
+    <!-- 湘赣山地：东北—西南向错列；洞庭、鄱阳湖盆及长沙城点保持开阔。 -->
+    <!-- 闽赣山系沿东北—西南向展开，在建安城点与江西河谷之间留出间隔。 -->
+    <!-- 南岭东段分岭错开，桂阳与南海之间保留山间通道。 -->
+    <!-- 洞庭湖以西的雪峰山脊，与湘中低地之间保留河谷。 -->
+    <!-- 淮水南岸的桐柏—大别山地：分段山麓、河谷及城市之间保留空间。 -->
+    <g id="tongbai-dabie-relief" fill="url(#mist-mountain)" stroke="none">
+      <ellipse cx="623" cy="609" rx="18" ry="13"/><ellipse cx="649" cy="622" rx="21" ry="13"/>
+      <ellipse cx="673" cy="631" rx="20" ry="14"/><ellipse cx="728" cy="627" rx="19" ry="13"/>
+      <ellipse cx="751" cy="620" rx="22" ry="15"/><ellipse cx="777" cy="616" rx="22" ry="16"/>
+      <ellipse cx="800" cy="608" rx="20" ry="14"/><ellipse cx="820" cy="603" rx="17" ry="12"/>
+      <ellipse cx="756" cy="639" rx="19" ry="13"/><ellipse cx="782" cy="637" rx="19" ry="13"/>
+    </g>
+    <!-- 泰山与沂蒙分段示意：北侧留出平原—北海，南侧留出徐州平原道路。 -->
+    <g fill="url(#mist-mountain)" stroke="none"><ellipse cx="795" cy="405" rx="20" ry="15"/><ellipse cx="811" cy="407" rx="16" ry="12"/></g>
+    <g fill="url(#mist-mountain)" stroke="none"><ellipse cx="838" cy="429" rx="16" ry="15"/><ellipse cx="850" cy="435" rx="15" ry="13"/></g>
+    <!-- 泰沂山地保留断续山谷，向徐州平原逐渐变淡。 -->
+    <g fill="url(#mist-mountain)" stroke="none"><ellipse cx="814" cy="421" rx="15" ry="14"/><ellipse cx="829" cy="442" rx="14" ry="11"/><ellipse cx="857" cy="450" rx="12" ry="9"/></g>
+  </g>
+  <!-- 山脊使用错位、长短不一的短笔，留出河谷和道路，不勾勒色带边界。 -->
+  <g fill="none" stroke="#8e806c" stroke-opacity=".30" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pointer-events="none">
+    <path d="M401 516 q8 -8 14 -3 q5 3 10 -1 M428 516 q7 -8 13 -4 q4 3 9 -1 M455 513 q8 -8 15 -3 q4 3 9 -1 M485 514 q8 -6 15 -2 q4 2 8 0 M516 515 q9 -5 16 0 q4 2 9 1"/>
+    <path d="M411 521 q5 -3 9 -1 M442 520 q5 -4 10 -1 M471 518 q4 -3 8 0 M504 520 q5 -3 9 0 M460 551 q5 -3 9 1 M472 607 q4 -2 7 2 M496 630 q4 -2 7 2" stroke-opacity=".18" stroke-width=".8"/>
+    <path d="M327 504 q6 -7 11 -3 q4 2 7 0 M350 506 q6 -6 12 -1 M447 544 q5 -5 10 0 q3 4 7 3 M477 555 q4 -5 9 0 q4 3 8 4 M439 580 q5 -4 9 2 M462 599 q6 -4 10 3 M486 621 q5 -3 9 4 M508 640 q4 -3 7 2"/>
+  </g>
+  <!-- 蜀道两侧山势由北向南渐疏，局部山坡向道路与关口靠近。 -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none">
+    <g stroke="#958671" stroke-opacity=".22" stroke-width="1.4">
+      <path d="M330 539 C339 536 345 538 353 542 C361 545 365 549 369 554 M323 548 C333 547 341 550 348 555 C352 558 355 561 358 565"/>
+      <path d="M425 544 C433 547 440 552 444 558 M425 555 C433 558 438 563 441 569 M422 582 C428 587 432 593 435 600"/>
+      <path d="M323 599 C330 595 338 596 344 600 M315 610 C322 607 329 608 335 612 M300 648 C306 645 312 646 318 649"/>
+    </g>
+    <g stroke="#f0f0de" stroke-opacity=".34" stroke-width=".8">
+      <path d="M335 540 l5 2 M345 544 l5 3 M425 549 l5 3 M430 560 l5 4 M327 602 l5 -1 M305 650 l5 -1"/>
+    </g>
+  </g>
+  <!-- 蜀道两侧以蜿蜒山脊和支脊串起地势，成都平原保持开阔。 -->
+  <g id="shudao-mountain-detail" pointer-events="none" stroke-linejoin="round" stroke-linecap="round">
+    <!-- 西侧远坡是一条宽窄起伏的山体，边缘渐淡而不圈出独立山块。 -->
+    <path d="M302 531 Q312 527 321 533 Q331 535 334 544 Q330 551 334 560 Q338 568 331 575 Q327 582 328 589 Q331 598 324 605 Q321 612 319 620 Q321 628 314 636 Q307 643 298 644 Q289 648 282 642 Q279 635 284 626 Q282 619 288 610 Q283 601 288 592 Q284 583 291 575 Q286 566 292 558 Q286 548 292 540 Q295 535 302 531Z" fill="#a89a7d" fill-opacity=".13" filter="url(#mountain-soft-edge)"/>
+    <!-- 石坡沿主脊不规则展开，谷地从坡面之间穿出。 -->
+    <g fill="#a6977d" fill-opacity=".19" stroke="none">
+      <path d="M292 550 Q303 541 307 536 L313 529 319 538 326 536 333 545 329 550 321 549 315 556 308 553 300 559 292 557Z"/>
+      <path d="M295 563 L305 558 313 552 318 561 325 563 330 572 326 580 320 576 314 581 306 575 299 578 291 572Z"/>
+      <path d="M286 592 L295 586 298 577 306 584 312 581 318 588 324 590 329 599 322 597 316 603 311 598 304 606 296 602 289 605Z"/>
+      <path d="M287 617 L295 609 302 608 309 599 313 609 320 613 318 622 311 625 305 621 298 628 292 625 284 629Z"/>
+      <path d="M278 635 L286 629 294 625 301 616 306 625 313 627 316 635 309 633 303 638 298 635 291 643 283 640Z"/>
+      <path d="M448 558 Q456 549 463 551 L469 557 475 559 478 565 470 562 463 567 456 563 449 566Z M446 596 L453 591 458 585 463 591 471 592 478 602 470 599 463 604 457 600 449 603Z"/>
+    </g>
+    <!-- 暗坡的方向和宽度逐段改变，避免等距重复的三角峰。 -->
+    <g fill="#877963" fill-opacity=".13" stroke="none">
+      <path d="M313 529 Q314 537 321 543 L326 536 333 545 329 550 321 546 317 550 313 541Z M313 552 Q314 560 321 566 L328 570 326 577 319 573 313 577 307 572Z M298 577 Q301 585 307 588 L312 581 319 591 326 595 322 597 316 601 309 593Z M309 599 Q310 609 317 613 L318 621 311 620 307 616 301 620Z M301 616 Q300 625 308 630 L316 635 309 633 303 637 297 631Z"/>
+      <path d="M458 585 Q458 593 466 596 L475 600 470 599 463 603 455 597Z"/>
+    </g>
+    <!-- 主脊连绵，支脊朝不同方向伸展；笔触留断口以表现山谷。 -->
+    <g fill="none" stroke="#807662" stroke-opacity=".36" stroke-width=".75">
+      <path d="M292 550 Q301 543 307 536 L313 530 319 538 326 536 Q331 542 333 545 M300 558 Q307 553 313 552 Q317 560 325 563 L330 572 M290 592 Q296 585 298 578 L306 584 312 581 Q317 587 324 590 M290 614 Q299 609 302 608 L309 600 Q312 608 320 613 M281 635 Q290 630 294 625 L301 617 Q304 625 313 627"/>
+      <path d="M313 531 Q309 540 305 544 L298 548 M319 539 Q318 546 323 550 M313 553 Q310 562 304 565 L299 569 M325 564 Q322 570 325 575 M298 579 Q297 588 291 592 M312 582 Q309 590 313 596 L309 600 M302 609 Q299 615 293 618 M309 601 Q308 611 314 615 M301 618 Q297 626 290 631 M306 626 Q305 632 309 635" stroke-opacity=".27" stroke-width=".6"/>
+      <path d="M449 558 Q456 554 460 549 L465 555 Q470 555 475 561 M448 595 Q455 590 458 585 L463 591 Q471 592 477 601 M460 550 Q458 557 454 560 M458 586 Q458 593 453 596"/>
+    </g>
+    <g fill="none" stroke="#efe7d3" stroke-opacity=".56" stroke-width=".65">
+      <path d="M302 542 L313 530 318 538 M306 558 L313 553 317 559 M293 586 L298 579 305 584 M304 606 L309 600 312 608 M289 628 L301 617 304 623 M455 554 L460 550 464 555 M453 591 L458 586 462 591"/>
+    </g>
+  </g>
+  <!-- 蜀道横向山系：按参考标注的走向连续起伏，山路和城关绘制在山脉上方。 -->
+  <g id="shudao-road-mountains" pointer-events="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 白水关至剑阁一带是一整段有高有低的横向主脊，不按道路逐段摆放。 -->
+    <path d="M340 587 Q344 581 348 574 Q351 579 354 583 Q358 588 361 587 L365 580 Q369 586 372 590 Q378 586 385 578 Q389 581 392 585 Q400 581 409 576 L416 573 Q419 577 422 580 L425 587 Q416 584 410 589 Q402 586 395 591 Q388 588 382 593 Q376 589 370 594 Q363 591 358 594 Q350 591 344 595 L338 593Z" fill="#ad9e82" fill-opacity=".19"/>
+    <!-- 剑阁南方的支岭与西侧短岭错落，连接山谷而非重复独立峰标。 -->
+    <path d="M363 609 Q367 603 374 599 L380 608 Q385 608 391 606 L400 605 405 609 Q399 612 393 612 Q385 615 379 613 Q372 616 366 614 L362 614Z M324 625 Q331 619 340 616 Q343 620 347 625 L350 627 Q343 626 339 629 Q332 627 325 631 L321 630Z" fill="#ae9f83" fill-opacity=".17"/>
+    <!-- 梓潼东南的两道远岭与北侧主脊错开，成都盆地保持开阔。 -->
+    <path d="M393 641 Q400 637 405 632 Q408 637 412 642 Q421 637 432 634 L438 633 Q440 638 442 643 Q434 640 427 644 Q419 643 412 648 Q404 644 397 647 L391 646Z M399 680 Q405 674 414 669 Q420 673 428 680 Q419 678 414 682 Q407 681 402 684 L398 683Z" fill="#b1a287" fill-opacity=".15"/>
+    <!-- 背阴坡只跟随部分峰脊，宽窄和方向随山势变化。 -->
+    <g fill="#897962" fill-opacity=".13" stroke="none">
+      <path d="M348 574 Q350 582 357 587 Q353 586 350 590 L343 591Z M365 580 Q366 587 372 590 L369 592 363 589Z M385 578 Q386 585 393 587 L388 590 382 587Z M416 573 Q416 580 422 583 L425 587 416 584 411 587Z"/>
+      <path d="M374 599 Q374 606 381 609 L379 613 373 611 368 613Z M340 616 Q341 623 347 625 L350 627 342 626 337 628Z M405 632 Q405 639 412 642 L410 646 403 643 397 645Z M414 669 Q417 676 425 679 L428 680 419 678 414 681 409 679Z"/>
+    </g>
+    <g fill="none" stroke="#867a66" stroke-opacity=".39" stroke-width=".9">
+      <path d="M340 587 Q344 581 348 574 Q351 580 354 583 Q358 588 361 587 L365 580 Q369 586 372 590 Q378 586 385 578 Q389 582 392 585 Q400 581 409 576 L416 573 Q419 577 422 580"/>
+      <path d="M363 609 Q367 603 374 599 L380 608 Q385 608 391 606 L400 605 405 609 M324 625 Q331 619 340 616 Q343 620 350 627 M393 641 Q400 637 405 632 Q408 637 412 642 Q421 637 432 634 L438 633 Q440 638 442 643 M399 680 Q405 674 414 669 Q420 673 428 680"/>
+      <!-- 支脊顺山坡分叉，笔触轻于主脊。 -->
+      <path d="M348 575 Q347 582 343 585 M365 581 Q363 586 360 589 M385 579 Q383 585 379 588 M416 574 Q414 580 410 582 M374 600 Q373 606 368 609 M340 617 Q338 623 334 625 M405 633 Q404 638 400 641 M414 670 Q412 676 407 679" stroke-opacity=".28" stroke-width=".65"/>
+    </g>
+    <g fill="none" stroke="#f1e8d5" stroke-opacity=".55" stroke-width=".65">
+      <path d="M343 581 L348 575 352 582 M361 586 L365 581 369 586 M379 585 L385 579 389 583 M409 577 L416 574 420 579 M367 604 L374 600 378 606 M332 620 L340 617 344 622 M399 638 L405 633 409 640 M407 675 L414 670 421 675"/>
+    </g>
+  </g>
+  <!-- 各山脉以不同长短和方向的淡色短脊表明走向；城关和河谷不加重纹理。 -->
+  <g fill="none" stroke="#8e806c" stroke-opacity=".29" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" pointer-events="none">
+    <!-- 河西与陇山，向东南舒展 -->
+    <path d="M108 243 q9 -7 17 -2 q5 3 11 1 M159 250 q8 -6 15 -1 M204 270 q8 -7 15 -1 q4 4 8 3 M264 308 q8 -5 14 1 M320 353 q7 -6 14 0 q5 4 10 3 M360 372 q6 -5 12 1"/>
+    <!-- 太行自北向南，错开河北平原 -->
+    <path d="M614 213 q7 3 6 10 q-1 4 3 8 M623 240 q6 4 5 11 M629 264 q6 4 6 11 M638 290 q6 5 6 12 M645 316 q6 5 5 13 M638 346 q5 4 4 11 M630 366 q5 2 6 9 M648 372 q4 2 4 6"/>
+    <!-- 蜀地西缘山势分段，成都平原保持留白 -->
+    <path d="M192 490 q7 1 9 9 q1 5 5 7 M207 517 q7 3 8 10 q0 5 5 8 M218 543 q7 3 10 10 M211 578 q7 2 9 9 M220 601 q7 4 8 12 M226 630 q6 4 5 13 M198 678 q7 2 9 11 M207 705 q7 3 8 12 M212 736 q5 5 2 14 M197 764 q6 -2 8 -9"/>
+    <!-- 连续主脊随山谷转折，短支脊向两侧散开。 -->
+    <path d="M67 424 Q77 416 85 422 Q93 425 99 432 Q105 438 113 438 Q125 443 130 454 Q136 464 128 471 Q117 477 112 488 Q105 498 96 504 M111 537 Q121 528 132 535 Q141 540 143 552 Q145 564 157 573 Q165 584 159 597 Q156 608 165 618 Q169 630 159 639 M67 691 Q77 680 87 689 Q95 697 99 708 Q104 718 116 722 Q129 729 133 741 Q138 752 126 761 Q117 768 111 783 M118 830 Q127 822 136 831 Q147 839 148 850 Q151 862 162 868 Q171 879 166 890 Q162 901 177 910 Q187 920 178 931 Q168 940 163 955 Q164 969 156 980"/>
+    <path d="M86 426 q-10 2 -15 12 M100 434 q9 -3 17 1 M122 451 q12 -1 17 8 M112 486 q-12 0 -18 9 M130 538 q-12 0 -18 11 M147 562 q12 0 18 9 M158 594 q-12 2 -17 12 M89 694 q-12 4 -16 14 M112 721 q12 -3 18 5 M126 756 q-12 1 -18 12 M136 836 q-12 3 -16 13 M161 867 q12 -2 17 7 M166 900 q-10 3 -14 12 M177 929 q9 0 12 7" stroke-opacity=".21" stroke-width=".85"/>
+    <!-- 江南丘陵和南岭，不铺满平原 -->
+    <path d="M421 720 q8 -4 14 1 M451 730 q7 -5 14 0 M487 751 q7 -4 13 3 M417 920 q8 -4 15 0 M459 923 q8 -5 15 -1 M506 929 q7 -4 14 1 M555 940 q7 -5 14 1 M612 952 q8 -4 15 1 M672 955 q7 -4 13 1 M817 714 q6 -4 11 0 M839 723 q5 -3 10 2 M783 798 q5 -4 10 0 M839 746 q5 -3 9 3 M862 770 q5 -5 10 1 M845 799 q6 -3 8 5 M825 839 q4 -3 8 1 M880 819 q5 -4 10 1 M900 842 q5 -2 6 5"/>
+    <!-- 山势以分段脊线连接，层次随山谷断开，不作为道路地形判定。 -->
+    <path d="M707 762 q8 -6 14 1 q5 2 9 0 M732 780 q7 -4 13 3 M719 801 q6 -5 12 0 M744 817 q7 -5 13 1 M758 839 q6 -4 11 2 M743 856 q6 -3 11 2 M774 882 q7 -5 13 1 M763 904 q6 -4 12 1"/>
+    <path d="M865 748 q7 -6 13 0 M885 764 q6 -4 11 2 M850 781 q7 -5 13 1 M867 804 q7 -5 12 2 M843 823 q6 -4 12 2 M855 846 q6 -4 11 1 M824 861 q7 -5 13 1 M839 890 q5 -3 10 1"/>
+    <path d="M645 936 q8 -5 15 -1 q5 3 10 0 M684 942 q7 -5 14 -1 M735 936 q7 -5 14 -1 M767 942 q8 -5 15 0 M801 949 q8 -4 15 0 M834 952 q6 -3 12 0"/>
+    <path d="M536 819 q8 -5 14 1 M553 836 q7 -4 12 2 M543 856 q5 -4 11 1 M564 873 q7 -5 12 1 M578 895 q6 -4 11 1"/>
+    <!-- 桐柏向大别延伸；短脊与淡山麓形成连贯走向。 -->
+    <path d="M615 607 q7 -5 13 0 M642 621 q8 -6 15 -1 M666 629 q6 -4 12 1 M720 626 q7 -5 13 0 M744 619 q8 -6 15 -1 M770 615 q8 -6 15 -1 M793 608 q7 -5 13 -1 M814 602 q6 -4 11 0 M749 638 q6 -4 12 0 M776 636 q7 -4 13 0"/>
+    <!-- 泰山与沂蒙 -->
+    <path d="M790 405 q6 -6 11 -1 q3 2 6 0 M809 419 q5 -4 9 1 M825 441 q4 -3 8 1 M834 428 q5 -6 10 0 q3 2 5 1 M853 448 q4 -2 7 1"/>
+  </g>
+  <!-- 受光与背阴坡分层，用不规则短面表现山体起伏；断开山谷和城关通道。 -->
+  <g pointer-events="none">
+    <g fill="#9b896f" opacity=".18">
+      <!-- 秦岭及巴山的短脊，向东逐渐降低。 -->
+      <path d="M397 517 l14 -9 8 4 7 -2 -5 9 -12 3Z M429 516 l11 -10 9 6 7 -2 -5 9 -12 2Z M457 513 l12 -10 9 6 8 -1 -7 9 -13 1Z M488 514 l11 -8 8 6 8 0 -7 7 -12 1Z M518 516 l10 -7 8 6 8 2 -8 4 -12 -1Z"/>
+      <path d="M447 545 l9 -7 8 10 5 4 -9 0 -8 -3Z M475 555 l9 -6 7 10 6 5 -10 -2 -8 -3Z M437 581 l9 -6 7 9 6 4 -10 -1 -8 -3Z M460 600 l8 -6 8 10 5 5 -9 -2 -7 -3Z M485 623 l8 -7 8 10 5 5 -9 -2 -8 -3Z"/>
+      <!-- 太行和蜀西山势纵向延展，分段保留山口。 -->
+      <path d="M612 211 l8 6 4 13 -4 7 -3 -11 -6 -7Z M626 259 l8 6 5 13 -3 8 -4 -11 -6 -6Z M636 286 l8 7 4 13 -3 8 -4 -12 -6 -7Z M643 312 l8 7 4 13 -3 8 -4 -12 -6 -7Z"/>
+      <path d="M191 488 l9 5 7 13 -2 8 -5 -12 -7 -5Z M205 515 l9 5 7 14 -2 8 -5 -12 -7 -6Z M216 541 l9 5 7 12 -2 8 -5 -11 -7 -6Z"/>
+      <!-- 湘赣、闽赣山地采用较轻的斜向坡面。 -->
+      <!-- 横断山局部背阴坡分散在不同山群中。 -->
+      <path d="M64 428 q8 -8 15 -3 l7 4 -10 3Z M98 488 q8 -8 16 -3 l7 4 -10 3Z M146 562 q9 -8 16 -1 l6 5 -10 2Z M92 643 q7 -7 15 -1 l6 4 -9 3Z M121 742 q9 -8 18 -1 l6 5 -10 3Z M157 808 q8 -7 16 -1 l7 5 -10 2Z M110 902 q8 -7 15 -1 l6 5 -9 2Z"/>
+      <path d="M641 622 q8 -8 16 -3 l7 4 -8 3 -10 -1Z M719 627 q6 -7 13 -2 l6 4 -8 2 -8 -1Z M768 616 q8 -7 15 -2 l5 3 -8 3 -9 -1Z M794 609 q6 -6 12 -2 l5 3 -7 2 -8 -1Z"/>
+    </g>
+    <g fill="none" stroke="#f4f1db" stroke-opacity=".48" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M401 516 l10 -7 5 3 M432 515 l8 -8 6 4 M460 512 l9 -8 6 4 M491 513 l8 -6 5 4 M520 515 l8 -5 5 4"/>
+      <path d="M449 544 l6 -5 6 7 M477 554 l7 -4 5 7 M439 580 l7 -4 5 6 M462 599 l6 -4 6 7 M487 622 l6 -5 6 7"/>
+      <path d="M614 213 l5 5 3 9 M628 261 l5 5 3 9 M638 288 l5 6 3 8 M645 314 l5 6 3 8 M193 490 l6 4 5 9 M207 517 l6 4 5 9 M218 543 l6 4 5 8"/>
+      <path d="M66 428 q5 -5 10 -3 M100 488 q5 -5 10 -3 M148 562 q5 -5 11 -2 M94 643 q5 -5 10 -2 M123 742 q6 -5 11 -2 M159 809 q5 -5 11 -2 M112 903 q5 -5 10 -2"/>
+      <path d="M643 621 q7 -5 12 -2 M721 626 q5 -4 10 -1 M770 615 q7 -5 12 -1 M795 608 q5 -4 10 -1"/>
+    </g>
+  </g>
+  <!-- 全国地形补笔：燕山位于河北平原北缘；胶东与川中用圆缓短弧示意丘陵。 -->
+  <g id="northern-ranges-and-hills" pointer-events="none">
+    <!-- 燕山：山麓渐隐，主脊与侧峰分层错落，山口留空。 -->
+    <g fill="#90a486" fill-opacity=".22" filter="url(#vegetation-soft-edge)">
+      <path d="M738 206 Q747 191 761 193 Q777 186 791 194 Q804 194 811 204 Q803 214 787 214 Q775 218 761 213 Q748 216 738 206Z"/>
+      <path d="M808 204 Q820 188 834 190 Q848 187 860 196 Q875 193 885 199 Q897 198 902 206 Q888 214 874 210 Q860 215 846 210 Q827 214 808 204Z"/>
+    </g>
+    <g fill="#b7a589" fill-opacity=".24" stroke="#8e806b" stroke-opacity=".33" stroke-width=".8" stroke-linejoin="round">
+      <path d="M741 207 L750 201 L756 194 L762 198 L770 190 L777 196 L782 194 L790 201 L798 200 L808 206 Q794 207 786 210 Q774 207 766 211 Q753 208 741 207Z"/>
+      <path d="M805 206 L814 201 L821 192 L827 197 L835 188 L841 194 L847 192 L854 198 L862 197 L869 203 Q857 205 848 208 Q836 206 827 210 Q815 208 805 206Z"/>
+      <path d="M862 206 L870 201 L878 194 L884 199 L890 196 L898 202 L904 204 Q893 207 882 208 Q872 207 862 206Z"/>
+    </g>
+    <!-- 远岭位于近峰之后，遮罩让近峰轮廓遮住远岭线条。 -->
+    <g opacity=".64" mask="url(#yan-far-mask)"><use href="#stone-ridge" transform="translate(758 194) scale(0.78)"/><use href="#stone-peaks" transform="translate(776 191) scale(0.83)"/><use href="#stone-low-ridge" transform="translate(791 197) scale(0.7)"/><use href="#stone-spur" transform="translate(820 193) scale(0.78)"/><use href="#stone-peaks" transform="translate(840 189) scale(0.88)"/><use href="#stone-ridge" transform="translate(854 195) scale(0.7)"/><use href="#stone-peaks" transform="translate(879 192) scale(0.76)"/><use href="#stone-spur" transform="translate(894 197) scale(0.66)"/></g>
+    <!-- 石峰前后交叠，与浅色高光、短侧脊共同塑造山势。 -->
+    <g>
+      <use href="#stone-ridge" transform="translate(751 203) scale(.70)"/><use href="#stone-peaks" transform="translate(768 199) scale(.88)"/><use href="#stone-spur" transform="translate(782 203) scale(.68)"/><use href="#stone-low-ridge" transform="translate(798 205) scale(.66)"/>
+      <use href="#stone-ridge" transform="translate(814 203) scale(.68)"/><use href="#stone-peaks" transform="translate(831 198) scale(.92)"/><use href="#stone-spur" transform="translate(847 202) scale(.72)"/><use href="#stone-low-ridge" transform="translate(859 205) scale(.64)"/>
+      <use href="#stone-ridge" transform="translate(874 202) scale(.72)"/><use href="#stone-peaks" transform="translate(887 201) scale(.70)"/><use href="#stone-low-ridge" transform="translate(899 205) scale(.56)"/>
+    </g>
+    <g fill="none" stroke="#8b806b" stroke-opacity=".30" stroke-width=".75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M746 205 L757 195 L763 198 L771 191 L778 197 L784 195 L792 202 M776 198 l3 5 5 3 M757 197 l-3 5 -5 3 M821 200 L828 194 L835 189 L842 195 L848 193 L857 200 M836 190 l-2 6 3 5 M848 195 l4 6 6 3 M870 203 L879 195 L884 200 L891 197 L899 203"/>
+    </g>
+    <g fill="none" stroke="#f5eedc" stroke-opacity=".60" stroke-width=".75" stroke-linecap="round"><path d="M752 201 l4 -6 4 3 M766 196 l4 -5 5 4 M815 200 l5 -7 4 3 M830 193 l5 -4 4 5 M873 200 l5 -5 4 4"/></g>
+    <!-- 胶东丘陵：圆顶起伏、疏密错落，避开海岸及北海城点。 -->
+    <g fill="none" stroke="#a8997d" stroke-opacity=".30" stroke-width="1.15" stroke-linecap="round">
+      <path d="M911 377 q7 -5 14 0 M931 369 q8 -5 16 0 M950 375 q7 -4 14 1 M916 390 q8 -4 16 1 M940 386 q9 -5 17 1 M960 391 q6 -4 12 1 M924 404 q7 -4 14 1 M948 401 q8 -4 15 1"/>
+    </g>
+    <!-- 川中浅丘：成都平原东侧的小弧线，保留谷地与城关空间。 -->
+    <g fill="none" stroke="#a8997d" stroke-opacity=".27" stroke-width="1.05" stroke-linecap="round">
+      <path d="M357 682 q6 -4 12 0 M380 680 q7 -4 14 0 M398 689 q6 -3 12 1 M349 701 q7 -4 14 1 M374 700 q8 -5 15 0 M396 709 q7 -4 13 1 M358 720 q7 -4 13 1 M381 720 q7 -4 14 1 M405 728 q6 -3 12 1 M368 738 q7 -4 13 0 M393 740 q7 -4 13 1"/>
+    </g>
+  </g>
+  <!-- 山脚与林缘的低矮植被沿坡势渐疏；谷口、城镇和道路保持留白。 -->
+  <g id="foothill-vegetation" fill="#93aa83" fill-opacity=".18" filter="url(#vegetation-soft-edge)" pointer-events="none">
+    <!-- 雪峰：分段绿坡，不连成遮挡通道的整条色带。 -->
+    <path d="M532 828 Q536 818 544 817 Q542 823 548 831 Q550 838 555 843 Q546 839 541 839 Q536 837 532 828Z M550 861 Q553 854 559 855 Q558 862 563 868 Q565 876 571 880 Q563 879 558 875 Q553 873 550 861Z M568 894 Q575 892 580 898 Q584 904 591 906 Q585 910 578 906 Q571 904 568 894Z"/>
+    <!-- 湘赣山脉西侧与树林周边。 -->
+    <path d="M707 765 Q711 757 719 758 Q716 766 722 776 Q723 782 729 787 Q720 786 716 781 Q709 778 707 765Z M722 807 Q726 801 734 803 Q731 810 737 817 Q741 825 743 833 Q735 828 730 826 Q723 821 722 807Z M740 866 Q743 858 751 859 Q750 868 756 874 Q758 882 765 887 Q754 886 748 881 Q742 878 740 866Z M761 906 Q766 901 772 905 Q778 912 787 915 Q784 920 775 919 Q766 916 761 906Z"/>
+    <!-- 闽赣西侧坡麓，林地向河谷逐渐变疏。 -->
+    <path d="M859 748 Q866 743 872 746 Q867 753 867 760 Q863 767 858 771 Q853 763 857 757Z M847 797 Q853 791 860 795 Q855 801 855 810 Q850 817 845 819 Q841 812 845 805Z M827 851 Q834 845 840 849 Q835 857 835 864 Q830 872 825 873 Q822 864 825 858Z M805 895 Q812 889 819 893 Q814 900 813 906 Q808 911 802 911 Q799 904 805 895Z"/>
+    <!-- 南岭沿坡脚散开，中间保留山口。 -->
+    <path d="M418 924 Q428 917 438 922 Q449 920 456 925 Q449 929 439 927 Q428 930 418 924Z M478 931 Q487 924 497 928 Q507 927 515 932 Q508 935 498 933 Q486 935 478 931Z M638 940 Q648 933 657 938 Q666 936 676 941 Q669 945 659 943 Q648 945 638 940Z M728 941 Q736 934 745 938 Q754 936 764 941 Q757 945 748 943 Q737 946 728 941Z M795 952 Q804 946 812 950 Q821 948 830 953 Q823 956 813 955 Q803 957 795 952Z"/>
+    <!-- 巴山林缘与蜀西坡脚，以短小草坡连接原有树群。 -->
+    <path d="M430 577 Q436 570 443 574 Q441 580 448 585 Q440 586 435 583 Q431 581 430 577Z M462 624 Q466 618 474 620 Q474 627 480 631 Q471 633 466 629 Q463 628 462 624Z M209 822 Q214 814 222 818 Q219 825 225 831 Q217 833 212 830 Q208 828 209 822Z M201 902 Q206 895 213 898 Q213 905 220 909 Q212 911 206 908 Q202 906 201 902Z"/>
+  </g>
+  <!-- 山间植被连接峰群，保留谷口；石脊和树林绘制于其上。 -->
+  <g id="mountain-interior-vegetation" fill="#89a477" fill-opacity=".26" filter="url(#vegetation-soft-edge)" pointer-events="none">
+    <!-- 桐柏与大别之间留出江夏北侧山口，寿春南侧的山体相连。 -->
+    <path d="M607 609 Q613 602 621 603 Q630 601 637 609 Q643 607 651 613 Q659 614 665 620 Q672 618 681 627 Q676 632 668 631 Q661 634 654 629 Q645 631 638 625 Q629 626 623 618 Q615 619 607 613Z"/>
+    <path d="M730 623 Q735 615 746 614 Q753 608 763 612 Q770 608 778 611 Q788 605 797 606 Q803 600 812 601 Q818 600 824 603 Q820 609 813 612 Q808 618 800 619 Q793 625 783 622 Q777 627 768 624 Q758 628 751 626 Q740 630 730 627Z"/>
+    <!-- 雪峰山与湘赣山峰间的山坡，绿意沿山势延展而不封闭河谷。 -->
+    <path d="M527 821 Q536 811 550 817 Q563 815 570 827 Q561 830 561 837 Q568 842 566 851 Q553 847 548 855 Q538 851 536 840 Q527 835 527 821Z M542 865 Q552 856 561 860 Q569 855 577 866 Q576 876 586 884 Q581 891 570 886 Q563 890 555 881 Q547 879 542 865Z M570 898 Q581 890 593 897 Q599 903 588 910 Q575 909 570 898Z"/>
+    <path d="M700 763 Q708 752 720 755 Q730 748 742 760 Q741 769 752 776 Q746 784 734 780 Q725 786 715 777 Q704 777 700 763Z M716 807 Q725 794 737 799 Q749 791 758 804 Q771 806 773 817 Q766 826 755 822 Q749 833 737 828 Q725 830 722 819 Q714 817 716 807Z M738 859 Q746 848 758 852 Q770 846 779 857 Q776 868 788 875 Q785 883 772 881 Q765 889 755 880 Q742 878 738 859Z M761 897 Q772 886 785 891 Q798 889 803 900 Q800 911 789 912 Q781 921 771 913 Q761 909 761 897Z"/>
+    <path d="M849 751 Q858 740 869 744 Q879 735 891 746 Q890 756 902 762 Q897 773 886 770 Q876 779 867 773 Q854 775 849 764Z M842 797 Q851 784 863 789 Q875 782 885 795 Q883 806 894 811 Q889 822 878 819 Q870 830 859 824 Q848 826 844 814 Q837 807 842 797Z M814 851 Q824 840 835 844 Q848 836 858 848 Q857 859 867 866 Q863 877 851 873 Q844 883 833 877 Q821 879 817 868 Q811 861 814 851Z"/>
+    <!-- 南岭分岭错开，保留桂阳及南海附近的山口。 -->
+    <path d="M417 921 Q427 914 438 918 Q449 915 459 919 Q469 917 477 922 Q488 921 498 925 Q510 922 522 928 Q513 933 501 931 Q490 934 478 929 Q465 931 455 926 Q441 930 430 925 Q422 927 417 924Z"/>
+    <path d="M637 937 Q646 930 658 933 Q669 930 680 936 Q691 934 704 941 Q694 945 682 941 Q670 944 660 940 Q648 944 637 940Z M727 935 Q738 928 749 932 Q760 929 772 936 Q784 934 795 942 Q784 945 773 941 Q762 943 749 938 Q738 941 727 938Z M797 948 Q806 943 817 945 Q827 942 840 949 Q831 953 820 951 Q807 954 797 951Z"/>
+  </g>
+  <!-- 分段石质山脊：峰群随山系转折和断续，山谷、城关与道路保持开阔。 -->
+  <g id="stone-mountain-ridges" pointer-events="none">
+    <!-- 低对比脊线顺山势连接峰群，在谷口和城际通道处断开。 -->
+    <g fill="none" stroke="#8f806b" stroke-opacity=".28" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M534 826 Q542 820 550 823 Q556 822 562 829 M543 859 Q550 855 558 860 M560 872 Q568 868 577 876 M579 899 Q585 895 591 900"/>
+      <path d="M705 765 Q713 758 721 763 Q729 759 737 765 M725 805 Q733 799 742 804 Q750 801 758 807 M744 862 Q752 855 760 860 Q768 857 776 864 M768 899 Q777 893 787 899"/>
+      <path d="M855 753 Q863 747 871 752 Q879 748 887 755 M847 800 Q855 793 864 798 Q872 794 880 801 M820 855 Q828 848 837 853 Q846 849 854 857"/>
+      <path d="M432 922 Q444 919 453 922 M465 924 Q476 923 489 927 M494 928 Q502 926 508 929 M647 938 Q654 934 662 938 Q668 937 676 940 M734 935 Q740 932 745 936 Q751 935 757 938 M803 948 Q811 945 817 949 Q823 948 830 950"/>
+    </g>
+    <!-- 次级山脊向山麓分叉，长短不一并留出谷地。 -->
+    <g fill="none" stroke="#93846d" stroke-opacity=".22" stroke-width=".8" stroke-linecap="round">
+      <path d="M540 824 q-6 1-9 6 M555 830 q6 3 9 8 M563 869 q-5 2-8 7 M578 880 q4 2 6 5"/>
+      <path d="M715 763 q-7 2-10 8 M732 770 q6 1 10 7 M733 806 q-7 2-9 8 M749 809 q8 3 11 8 M758 862 q-7 1-10 8 M772 870 q7 3 10 8 M779 900 q-6 3-8 8"/>
+      <path d="M862 752 q-7 2-10 7 M881 759 q6 3 9 8 M857 800 q-6 3-8 9 M874 806 q6 3 9 8 M829 855 q-5 2-8 7 M845 861 q6 3 8 8"/>
+      <path d="M433 920 q-6 2-9 6 M449 924 q5 1 9 5 M653 936 q-5 1-8 5 M673 941 q5 1 8 5 M741 934 q-5 1-8 5 M758 939 q6 1 9 5 M807 948 q-5 1-8 5"/>
+    </g>
+    <!-- 侧坡是不规则的窄面，沿主脊向外渐短，不用椭圆雾斑铺满山谷。 -->
+    <g fill="#ae9c80" fill-opacity=".15" stroke="#a18f75" stroke-opacity=".18" stroke-width=".65" stroke-linejoin="round">
+      <path d="M534 826 Q542 819 552 823 Q558 821 563 828 Q553 827 549 832 Q541 829 534 826Z M551 862 Q560 855 569 861 Q575 860 579 866 Q570 865 566 870 Q556 868 551 862Z"/>
+      <path d="M706 765 Q715 756 725 763 Q732 760 739 767 Q728 765 723 771 Q712 769 706 765Z M724 806 Q734 798 745 803 Q753 801 760 808 Q748 807 743 813 Q732 811 724 806Z M746 862 Q755 854 765 860 Q773 858 779 865 Q768 863 763 869 Q752 868 746 862Z"/>
+      <path d="M854 754 Q864 747 874 752 Q881 749 888 756 Q877 755 872 761 Q861 759 854 754Z M846 801 Q855 793 865 798 Q873 795 881 802 Q870 801 865 807 Q853 806 846 801Z M820 856 Q830 848 840 854 Q848 851 855 858 Q844 857 839 863 Q827 861 820 856Z"/>
+      <path d="M425 919 Q435 911 444 918 Q451 914 461 919 Q451 920 446 923 Q436 920 425 919Z M485 926 Q495 919 504 924 Q514 921 523 927 Q512 926 506 930 Q494 927 485 926Z M646 936 Q656 929 664 934 Q674 930 681 936 Q672 936 664 939 Q655 936 646 936Z M735 933 Q745 926 753 931 Q763 928 769 934 Q759 933 752 937 Q744 934 735 933Z M802 946 Q812 940 819 945 Q827 942 833 947 Q824 947 817 950 Q809 947 802 946Z"/>
+    </g>
+    <!-- 远岭位于近峰之后，遮罩让近峰轮廓遮住远岭线条。 -->
+    <g opacity=".64" mask="url(#qin-far-mask)"><use href="#stone-low-ridge" transform="translate(398 505) scale(0.7)"/><use href="#stone-peaks" transform="translate(418 503) scale(0.8)"/><use href="#stone-spur" transform="translate(443 503) scale(0.75)"/><use href="#stone-peaks" transform="translate(472 502) scale(0.85)"/><use href="#stone-ridge" transform="translate(502 504) scale(0.72)"/><use href="#stone-spur" transform="translate(529 506) scale(0.68)"/></g>
+    <!-- 秦岭和巴山 -->
+    <use href="#stone-peaks" transform="translate(407 513) scale(.85)"/><use href="#stone-ridge" transform="translate(432 510) scale(.82)"/><use href="#stone-peaks" transform="translate(461 510) scale(.9)"/><use href="#stone-ridge" transform="translate(494 510) scale(.8)"/><use href="#stone-peaks" transform="translate(522 512) scale(.75)"/>
+    <use href="#stone-ridge" transform="translate(456 544) scale(.8)"/><use href="#stone-peaks" transform="translate(481 555) scale(.78)"/><use href="#stone-ridge" transform="translate(445 580) scale(.75)"/><use href="#stone-peaks" transform="translate(468 600) scale(.85)"/><use href="#stone-ridge" transform="translate(493 623) scale(.9)"/>
+    <!-- 横断山：相邻峰群沿曲折主脊叠合，支岭错开河谷。 -->
+    <g id="hengduan-peak-groups">
+      <g fill="none" stroke="#8b7b65" stroke-opacity=".48" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M61 415 l6 -5 5 7 7 -2 7 8 6 -2 8 7 7 -1 8 9 7 -3 9 10 M130 446 l8 7 -3 8 -8 5 -2 9 -9 4 -4 8 -8 3 -7 10"/>
+        <path d="M108 529 l8 -5 8 5 5 -2 7 8 6 -2 7 8 5 10 8 5 -2 9 8 7 -4 8 3 8 -7 6 M158 587 l-9 5 -3 10 -8 2 -3 9 -9 5 -6 11"/>
+        <path d="M61 686 l7 -6 7 5 6 -1 7 8 4 -1 8 9 7 2 5 9 8 2 7 9 7 1 6 10 -5 8 M133 739 l-6 8 -8 2 -3 9 -8 4 -3 9 -8 5 M91 697 l-10 4 -5 8 M112 715 l8 -7 9 2"/>
+        <path d="M112 827 l8 -7 7 5 6 -1 7 8 7 1 4 10 8 6 1 9 9 6 -2 9 7 8 -3 9 8 7 -3 9 8 8 -6 8 M174 908 l-9 5 -3 8 -8 5 1 8 -7 8 M159 948 l8 7 -3 9 7 8 -5 9 M148 845 l-10 3 -6 8 M169 881 l10 -3 6 7"/>
+      </g>
+      <use href="#stone-low-ridge" transform="translate(58 411) rotate(-8) scale(.72)"/><use href="#stone-peaks" transform="translate(72 423) rotate(-5) scale(1)"/><use href="#stone-spur" transform="translate(86 429) scale(.72)"/><use href="#stone-ridge" transform="translate(101 436) rotate(8) scale(.8)"/><use href="#stone-peaks" transform="translate(120 445) rotate(4) scale(.9)"/><use href="#stone-spur" transform="translate(135 452) scale(.7)"/>
+      <use href="#stone-ridge" transform="translate(143 414) rotate(-7) scale(.76)"/><use href="#stone-low-ridge" transform="translate(155 421) scale(.65)"/><use href="#stone-peaks" transform="translate(113 466) scale(.87)"/><use href="#stone-ridge" transform="translate(128 473) rotate(8) scale(.8)"/><use href="#stone-peaks" transform="translate(106 488) scale(1)"/><use href="#stone-spur" transform="translate(121 494) rotate(8) scale(.7)"/><use href="#stone-low-ridge" transform="translate(89 502) scale(.7)"/><use href="#stone-ridge" transform="translate(176 468) scale(.72)"/>
+      <use href="#stone-low-ridge" transform="translate(111 526) scale(.72)"/><use href="#stone-peaks" transform="translate(127 535) rotate(-6) scale(.94)"/><use href="#stone-spur" transform="translate(141 541) scale(.67)"/><use href="#stone-peaks" transform="translate(153 556) scale(1)"/><use href="#stone-ridge" transform="translate(169 563) rotate(7) scale(.76)"/><use href="#stone-spur" transform="translate(145 577) scale(.7)"/><use href="#stone-peaks" transform="translate(157 589) rotate(-5) scale(.92)"/><use href="#stone-ridge" transform="translate(172 596) scale(.72)"/>
+      <use href="#stone-ridge" transform="translate(127 607) rotate(-5) scale(.72)"/><use href="#stone-peaks" transform="translate(143 616) scale(.88)"/><use href="#stone-spur" transform="translate(158 622) rotate(6) scale(.7)"/><use href="#stone-ridge" transform="translate(103 642) scale(.8)"/><use href="#stone-peaks" transform="translate(166 642) rotate(5) scale(.9)"/><use href="#stone-low-ridge" transform="translate(179 650) scale(.66)"/>
+      <use href="#stone-peaks" transform="translate(70 684) rotate(-6) scale(.9)"/><use href="#stone-spur" transform="translate(84 692) scale(.7)"/><use href="#stone-ridge" transform="translate(99 702) rotate(7) scale(.8)"/><use href="#stone-peaks" transform="translate(112 715) scale(.95)"/><use href="#stone-spur" transform="translate(127 723) rotate(5) scale(.65)"/><use href="#stone-ridge" transform="translate(78 716) scale(.7)"/><use href="#stone-peaks" transform="translate(132 740) scale(1)"/><use href="#stone-spur" transform="translate(146 746) scale(.7)"/><use href="#stone-ridge" transform="translate(118 761) rotate(-7) scale(.78)"/><use href="#stone-peaks" transform="translate(106 777) scale(.84)"/><use href="#stone-low-ridge" transform="translate(91 784) scale(.66)"/>
+      <use href="#stone-peaks" transform="translate(120 824) rotate(-7) scale(.88)"/><use href="#stone-spur" transform="translate(135 831) scale(.72)"/><use href="#stone-ridge" transform="translate(148 843) rotate(7) scale(.8)"/><use href="#stone-peaks" transform="translate(160 857) scale(.93)"/><use href="#stone-spur" transform="translate(173 864) scale(.7)"/><use href="#stone-ridge" transform="translate(140 869) rotate(-6) scale(.72)"/><use href="#stone-peaks" transform="translate(164 881) rotate(-4) scale(.9)"/><use href="#stone-spur" transform="translate(178 889) scale(.68)"/><use href="#stone-peaks" transform="translate(172 906) scale(.94)"/><use href="#stone-ridge" transform="translate(186 913) scale(.75)"/>
+      <use href="#stone-ridge" transform="translate(145 917) rotate(-5) scale(.72)"/><use href="#stone-peaks" transform="translate(164 932) scale(.9)"/><use href="#stone-spur" transform="translate(177 940) rotate(6) scale(.7)"/><use href="#stone-ridge" transform="translate(154 950) scale(.77)"/><use href="#stone-peaks" transform="translate(164 967) rotate(-5) scale(.85)"/><use href="#stone-low-ridge" transform="translate(178 975) scale(.65)"/><use href="#stone-ridge" transform="translate(159 987) scale(.72)"/>
+    </g>
+    <!-- 远岭位于近峰之后，遮罩让近峰轮廓遮住远岭线条。 -->
+    <g opacity=".64" mask="url(#dabie-far-mask)"><use href="#stone-spur" transform="translate(632 600) scale(0.65)"/><use href="#stone-peaks" transform="translate(657 610) scale(0.72)"/><use href="#stone-low-ridge" transform="translate(683 621) scale(0.6)"/><use href="#stone-ridge" transform="translate(739 611) scale(0.65)"/><use href="#stone-spur" transform="translate(758 608) scale(0.7)"/><use href="#stone-peaks" transform="translate(788 605) scale(0.72)"/><use href="#stone-low-ridge" transform="translate(816 600) scale(0.62)"/></g>
+    <!-- 太行、桐柏—大别 -->
+    <use href="#stone-peaks" transform="translate(620 223) scale(.8)"/><use href="#stone-ridge" transform="translate(629 266) scale(.82)"/><use href="#stone-peaks" transform="translate(639 302) scale(.86)"/><use href="#stone-ridge" transform="translate(646 337) scale(.7)"/>
+    <use href="#stone-ridge" transform="translate(623 607) scale(.7)"/><use href="#stone-peaks" transform="translate(649 620) scale(.75)"/><use href="#stone-ridge" transform="translate(674 629) scale(.65)"/><use href="#stone-peaks" transform="translate(748 619) scale(.8)"/><use href="#stone-ridge" transform="translate(779 615) scale(.75)"/><use href="#stone-peaks" transform="translate(808 606) scale(.66)"/>
+    <!-- 雪峰、湘赣与闽赣，山脊之间有断口和分支。 -->
+    <use href="#stone-peaks" transform="translate(542 823) rotate(-7) scale(.9)"/><use href="#stone-spur" transform="translate(559 830) rotate(8) scale(.6)"/><use href="#stone-low-ridge" transform="translate(550 861) scale(.68)"/><use href="#stone-peaks" transform="translate(569 870) rotate(5) scale(.83)"/><use href="#stone-low-ridge" transform="translate(585 900) scale(.6)"/>
+    <use href="#stone-peaks" transform="translate(715 762) rotate(-6) scale(.85)"/><use href="#stone-ridge" transform="translate(734 768) rotate(9) scale(.65)"/><use href="#stone-spur" transform="translate(725 805) rotate(-5) scale(.72)"/><use href="#stone-peaks" transform="translate(748 808) rotate(6) scale(.86)"/><use href="#stone-spur" transform="translate(758 822) scale(.57)"/><use href="#stone-peaks" transform="translate(752 861) rotate(-7) scale(.8)"/><use href="#stone-spur" transform="translate(772 868) rotate(7) scale(.67)"/><use href="#stone-peaks" transform="translate(779 899) scale(.75)"/><use href="#stone-low-ridge" transform="translate(795 904) rotate(6) scale(.55)"/>
+    <use href="#stone-peaks" transform="translate(863 751) rotate(-7) scale(.8)"/><use href="#stone-spur" transform="translate(882 758) rotate(6) scale(.62)"/><use href="#stone-spur" transform="translate(851 799) rotate(-5) scale(.68)"/><use href="#stone-peaks" transform="translate(874 804) rotate(6) scale(.82)"/><use href="#stone-low-ridge" transform="translate(880 816) scale(.57)"/><use href="#stone-peaks" transform="translate(827 854) rotate(-6) scale(.8)"/><use href="#stone-spur" transform="translate(846 860) rotate(8) scale(.65)"/><use href="#stone-low-ridge" transform="translate(835 875) scale(.56)"/>
+    <!-- 远岭位于近峰之后，遮罩让近峰轮廓遮住远岭线条。 -->
+    <g opacity=".64" mask="url(#nan-far-mask)"><use href="#stone-ridge" transform="translate(442 913) scale(0.68)"/><use href="#stone-spur" transform="translate(483 918) scale(0.68)"/><use href="#stone-peaks" transform="translate(501 920) scale(0.75)"/><use href="#stone-low-ridge" transform="translate(544 931) scale(0.65)"/><use href="#stone-ridge" transform="translate(599 944) scale(0.68)"/><use href="#stone-peaks" transform="translate(663 927) scale(0.72)"/><use href="#stone-spur" transform="translate(692 934) scale(0.64)"/><use href="#stone-ridge" transform="translate(750 926) scale(0.72)"/><use href="#stone-low-ridge" transform="translate(797 940) scale(0.7)"/><use href="#stone-spur" transform="translate(817 941) scale(0.65)"/></g>
+    <!-- 南岭分成数段，桂阳和南海附近保留道路间隙。 -->
+    <use href="#stone-peaks" transform="translate(433 919) rotate(-5) scale(.8)"/><use href="#stone-spur" transform="translate(450 925) rotate(6) scale(.6)"/><use href="#stone-low-ridge" transform="translate(491 925) rotate(-4) scale(.7)"/><use href="#stone-peaks" transform="translate(509 929) rotate(5) scale(.75)"/><use href="#stone-ridge" transform="translate(555 938) scale(.68)"/><use href="#stone-peaks" transform="translate(608 950) scale(.73)"/><use href="#stone-peaks" transform="translate(654 936) rotate(-6) scale(.78)"/><use href="#stone-spur" transform="translate(673 940) rotate(5) scale(.6)"/><use href="#stone-low-ridge" transform="translate(699 942) scale(.63)"/><use href="#stone-peaks" transform="translate(741 933) rotate(-5) scale(.8)"/><use href="#stone-spur" transform="translate(758 938) rotate(7) scale(.6)"/><use href="#stone-peaks" transform="translate(807 947) rotate(-5) scale(.75)"/><use href="#stone-low-ridge" transform="translate(827 951) rotate(6) scale(.57)"/>
+  </g>
+  <g id="region-texture-layer" pointer-events="none">
+    <g id="region-xiliang-texture"></g>
+    <g id="region-beifang-texture"></g>
+    <g id="region-zhongyuan-texture" pointer-events="none">
+      <!-- 低矮田埂和交错耕垄沿原有田块布置；只补中原，不改共享田地母题。 -->
+      <defs>
+        <g id="zhongyuan-field-detail" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-10.3 2.5 Q-4.6 3.4 1.2 2.8 Q6.5 3.1 11.3 2.3" fill="none" stroke="#f3e9cf" stroke-opacity=".65" stroke-width=".7"/>
+          <path d="M-10.1 2.4 Q-4.5 3.2 1.1 2.7 Q6.7 3 11.5 2.2" fill="none" stroke="#9f946e" stroke-opacity=".46" stroke-width=".35"/>
+          <path d="M-6.7-1.9 l-.1 3.8 M1.5-2.2 l.2 4.2 M7.7-1.9 l.1 3.5" fill="none" stroke="#a8a27e" stroke-opacity=".42" stroke-width=".32"/>
+          <path d="M-8.3-.9l1-.1 M-4.4.2l1-.1 M3.8-.9l1-.1 M8.9.4l.8-.1" fill="none" stroke="#9ba77e" stroke-opacity=".45" stroke-width=".4"/>
+        </g>
+      </defs>
+      <g opacity=".78">
+        <use href="#dry-field" transform="translate(588 516) rotate(-3) scale(.95)"/>
+        <use href="#dry-field" transform="translate(752 518) rotate(-3) scale(.95)"/>
+        <use href="#zhongyuan-field-detail" transform="translate(588 516) rotate(-3) scale(.95)"/>
+        <use href="#zhongyuan-field-detail" transform="translate(752 518) rotate(-3) scale(.95)"/>
+      </g>
+      <g opacity=".68">
+        <use href="#dry-field" transform="translate(620 430) rotate(-2) scale(.9)"/>
+        <use href="#dry-field" transform="translate(690 438) rotate(2) scale(.85)"/>
+        <use href="#zhongyuan-field-detail" transform="translate(620 430) rotate(-2) scale(.9)"/>
+        <use href="#zhongyuan-field-detail" transform="translate(690 438) rotate(2) scale(.85)"/>
+      </g>
+    </g>
+    <g id="region-bashu-texture"></g>
+    <g id="region-yunnan-texture"></g>
+    <g id="region-jiangnan-texture"></g>
+  </g>
+  <!-- 林地沿山麓成片而非整面铺纹，群落之间保留河谷和城际通道。 -->
+  <g id="forest-groves" opacity=".55" pointer-events="none">
+    <!-- 巴山山麓 -->
+    <use href="#forest-grove-a" transform="translate(439 570) scale(.9)"/>
+    <use href="#forest-grove-c" transform="translate(469 616) scale(.85)"/>
+    <!-- 蜀地西缘 -->
+    <use href="#forest-grove-b" transform="translate(219 814) scale(.9)"/>
+    <use href="#forest-grove-c" transform="translate(210 894) scale(.9)"/>
+    <!-- 江南丘陵 -->
+    <use href="#forest-grove-c" transform="translate(819 738) scale(.88)"/>
+    <use href="#forest-grove-b" transform="translate(840 765) scale(.9)"/>
+    <use href="#forest-grove-a" transform="translate(875 789) scale(.78)"/>
+    <use href="#forest-grove-c" transform="translate(810 864) scale(.85)"/>
+    <!-- 湘赣与闽赣山麓分簇，保留湖盆和主要城点的留白。 -->
+    <use href="#forest-grove-a" transform="translate(727 812) scale(.78)"/>
+    <use href="#forest-grove-c" transform="translate(755 879) scale(.8)"/>
+    <use href="#forest-grove-b" transform="translate(844 824) scale(.78)"/>
+    <use href="#forest-grove-c" transform="translate(806 892) scale(.72)"/>
+    <!-- 南岭坡麓 -->
+    <use href="#forest-grove-b" transform="translate(609 935) scale(.9)"/>
+    <use href="#forest-grove-a" transform="translate(765 938) scale(.7)"/>
+  </g>
+  <!-- 沿蜀西与江南山麓向外渐疏，零星树冠连接主林簇；保持干道附近留白。 -->
+  <g opacity=".34" pointer-events="none">
+    <use href="#forest-tree-narrow" transform="translate(226 841) scale(.64)"/>
+    <use href="#forest-tree" transform="translate(233 849) scale(.72)"/>
+    <use href="#forest-tree-narrow" transform="translate(225 859) scale(.48)"/>
+    <use href="#forest-tree" transform="translate(229 876) scale(.58)"/>
+    <use href="#forest-tree-narrow" transform="translate(216 884) scale(.48)"/>
+    <use href="#forest-tree" transform="translate(832 755) scale(.58)"/>
+    <use href="#forest-tree-narrow" transform="translate(836 760) scale(.48)"/>
+    <use href="#forest-tree" transform="translate(864 784) scale(.58)"/>
+    <use href="#forest-tree-narrow" transform="translate(872 792) scale(.46)"/>
+    <use href="#forest-tree" transform="translate(853 803) scale(.56)"/>
+    <use href="#forest-tree-narrow" transform="translate(845 811) scale(.42)"/>
+    <use href="#forest-tree" transform="translate(827 850) scale(.55)"/>
+  </g>
+  <!-- 东北山缘、燕山和太行北段的疏林，城镇和平原留白。 -->
+  <g id="regional-northern-forests" opacity=".64" pointer-events="none">
+    <use href="#north-mixed-grove" transform="translate(1000 119) scale(.85)"/>
+    <use href="#north-mixed-grove" transform="translate(974 156) scale(.74)"/>
+    <use href="#north-mixed-grove" transform="translate(915 213) scale(.72)"/>
+    <use href="#north-mixed-grove" transform="translate(827 196) scale(.82)"/>
+    <use href="#north-mixed-grove" transform="translate(765 214) scale(.75)"/>
+    <use href="#north-mixed-grove" transform="translate(599 246) scale(.7)"/>
+    <use href="#north-mixed-grove" transform="translate(607 296) scale(.68)"/>
+  </g>
+  <!-- 江南、闽岭与岭南的阔叶林沿丘陵分簇；主要交通和城点留白。 -->
+  <g id="regional-southern-forests" opacity=".66" pointer-events="none">
+    <use href="#south-broad-grove" transform="translate(794 747) scale(.75)"/>
+    <use href="#south-broad-grove" transform="translate(898 786) scale(.69)"/>
+    <use href="#south-broad-grove" transform="translate(783 844) scale(.72)"/>
+    <use href="#south-broad-grove" transform="translate(857 883) scale(.74)"/>
+    <use href="#south-broad-grove" transform="translate(718 923) scale(.69)"/>
+    <use href="#south-broad-grove" transform="translate(642 973) scale(.72)"/>
+    <use href="#south-broad-grove" transform="translate(549 995) scale(.7)"/>
+  </g>
+  <!-- 鄱阳湖以东的林缘：单树与少量两三株的疏树，向林簇外渐散。 -->
+  <g id="jiangnan-scattered-trees" opacity=".58" pointer-events="none">
+    <use href="#south-broadleaf" transform="translate(798 731) scale(.62)"/>
+    <use href="#forest-tree" transform="translate(806 735) scale(.50)"/>
+    <use href="#forest-tree-narrow" transform="translate(820 759) scale(.60)"/>
+    <use href="#south-broadleaf" transform="translate(814 765) scale(.68)"/>
+    <use href="#forest-tree" transform="translate(834 776) scale(.56)"/>
+    <use href="#south-broadleaf" transform="translate(844 783) scale(.67)"/>
+    <use href="#forest-tree-narrow" transform="translate(850 790) scale(.45)"/>
+    <use href="#south-broadleaf" transform="translate(802 844) scale(.64)"/>
+    <use href="#forest-tree" transform="translate(811 844) scale(.48)"/>
+    <use href="#forest-tree-narrow" transform="translate(807 854) scale(.58)"/>
+    <use href="#south-broadleaf" transform="translate(795 855) scale(.47)"/>
+    <use href="#forest-tree" transform="translate(825 751) scale(.44)"/>
+  </g>
+  <g id="region-veg-layer" pointer-events="none">
+    <g id="region-xiliang-veg"></g>
+    <g id="region-beifang-veg"></g>
+    <g id="region-zhongyuan-veg" pointer-events="none" opacity=".55">
+      <defs>
+        <!-- 田边疏树采用舒展枝干和不对称树冠，与成片森林的图元分开。 -->
+        <g id="forest-tree-zhongyuan" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M0 3 Q.2.2-.2-2 M0 .4 Q-1.1-1.8-2.5-2.4 M0-.1 Q1.2-2 2.5-2.5" fill="none" stroke="#857a60" stroke-width=".7"/>
+          <path d="M-4-2.2 Q-4.4-4.2-2.4-4.8 Q-1.8-6.8.1-6.1 Q1.6-7.1 2.7-5.2 Q4.6-5 4.4-3.1 Q5-1.5 3.3-.9 Q1.8-.2.4-1 Q-1.2 0-2.3-1 Q-4-.8-4-2.2Z" fill="#91a684" stroke="#758e73" stroke-opacity=".75" stroke-width=".4"/>
+          <path d="M.9-5.8 Q2.6-5.2 2.4-4.1 Q4-3.6 3.1-2.1 Q2.1-1.2.6-1.8 Q1.5-3.5.9-5.8Z" fill="#718e75" fill-opacity=".3"/>
+          <path d="M-2.9-4.2 Q-2.4-5.2-1.3-5.2 M.1-5.7 Q.8-6.1 1.4-5.7" fill="none" stroke="#e1e6cb" stroke-opacity=".65" stroke-width=".45"/>
+        </g>
+      </defs>
+      <!-- 树下淡影和稀疏矮灌丛，沿既有树点铺开，保留路口留白。 -->
+      <g fill="#92a47f" fill-opacity=".27" stroke="none">
+        <path d="M596 493q3-1.4 6 0q-3 1.2-6 0ZM737 531q3-1.3 6 0q-3 1.1-6 0ZM785 531q3-1.2 6 0q-3 1.1-6 0ZM603 443q3-1.2 6 0q-3 1.1-6 0ZM637 441q3-1.2 6 0q-3 1.1-6 0ZM697 451q3-1.2 6 0q-3 1.1-6 0Z"/>
+      </g>
+      <use href="#forest-tree-zhongyuan" transform="translate(600 492) scale(.58)"/>
+      <use href="#forest-tree-zhongyuan" transform="translate(740 530) scale(.52)"/>
+      <use href="#forest-tree-zhongyuan" transform="translate(788 530) scale(.48)"/>
+      <use href="#forest-tree-zhongyuan" transform="translate(606 442) scale(.52)"/>
+      <use href="#forest-tree-zhongyuan" transform="translate(640 440) scale(.48)"/>
+      <use href="#forest-shrub" transform="translate(690 465) scale(.5)"/>
+      <use href="#forest-tree-zhongyuan" transform="translate(700 450) scale(.5)"/>
+    </g>
+    <g id="region-bashu-veg"></g>
+    <g id="region-yunnan-veg"></g>
+    <g id="region-jiangnan-veg"></g>
+  </g>
+  <!-- 西凉样板：不连续的砾石、裸露坡面和稀草，保留大片空地。 -->
+  <g id="xiliang-arid-sample" pointer-events="none" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none" stroke="#a58d70" stroke-opacity=".32" stroke-width=".8">
+      <path d="M158 261 q8-3 15 0 M169 266 q5-2 9 0 M207 291 q7-3 13 0 M216 295 q4-1 7 1 M292 306 q6-2 11 1 M316 328 q5-2 10 1 M239 328 q8-2 14 1 M184 277 q4-2 8-1"/>
+      <path d="M196 254 l3-3 2 3 M227 307 l2-4 2 4 M278 327 l2-3 2 4 M326 303 l3-3 2 4 M251 270 l2-3 1 3 M184 298 l2-3 2 3" stroke-opacity=".28"/>
+    </g>
+    <g fill="#aa9274" fill-opacity=".32" stroke="none">
+      <path d="M175 255 l2-1 1 1-1 1z M202 303 l2-1 2 1-1 1z M224 282 l1-1 2 1-1 1z M244 315 l2-1 1 1-1 1z M292 325 l2-1 2 1-1 1z M315 297 l2-1 1 1-1 1z M341 317 l2-1 1 1-1 1z M263 341 l2-1 1 1-1 1z"/>
+    </g>
+    <!-- 干草、砾石与风纹沿河西走廊断续分布，避开城点与驿道。 -->
+    <g opacity=".9">
+      <use href="#dry-grass-tuft" transform="translate(170 270) scale(.9)"/>
+      <use href="#dry-grass-tuft" transform="translate(210 300) scale(.8)"/>
+      <use href="#dry-grass-tuft" transform="translate(250 320) scale(.85)"/>
+      <use href="#dry-grass-tuft" transform="translate(255 355) scale(.75)"/>
+      <use href="#dry-grass-tuft" transform="translate(345 345) scale(.8)"/>
+      <use href="#dry-grass-tuft" transform="translate(400 392) scale(.7)"/>
+    </g>
+    <g>
+      <use href="#pebble-cluster" transform="translate(185 258) scale(.9)"/>
+      <use href="#pebble-cluster" transform="translate(240 295) scale(.8)"/>
+      <use href="#pebble-cluster" transform="translate(267 338) scale(.85)"/>
+      <use href="#pebble-cluster" transform="translate(355 355) scale(.75)"/>
+      <use href="#pebble-cluster" transform="translate(420 400) scale(.7)"/>
+    </g>
+    <g opacity=".85">
+      <use href="#wind-ripple" transform="translate(150 285) scale(.9)"/>
+      <use href="#wind-ripple" transform="translate(205 320) scale(.8)"/>
+      <use href="#wind-ripple" transform="translate(265 350) scale(.75)"/>
+    </g>
+    <g opacity=".35">
+      <use href="#forest-shrub" transform="translate(230 330) scale(.55)"/>
+      <use href="#forest-shrub" transform="translate(315 355) scale(.5)"/>
+      <use href="#forest-shrub" transform="translate(380 412) scale(.45)"/>
+    </g>
+  </g>
+  <!-- 西凉补笔：走廊北缘再添几处干草、砾石和风纹，保持稀疏。 -->
+  <g id="xiliang-extra" pointer-events="none">
+    <g opacity=".9">
+      <use href="#dry-grass-tuft" transform="translate(195 250) scale(.85)"/>
+      <use href="#dry-grass-tuft" transform="translate(235 250) scale(.8)"/>
+      <use href="#dry-grass-tuft" transform="translate(185 325) scale(.75)"/>
+      <use href="#dry-grass-tuft" transform="translate(225 355) scale(.7)"/>
+    </g>
+    <g>
+      <use href="#pebble-cluster" transform="translate(205 268) scale(.85)"/>
+      <use href="#pebble-cluster" transform="translate(245 262) scale(.75)"/>
+      <use href="#pebble-cluster" transform="translate(145 320) scale(.8)"/>
+      <use href="#pebble-cluster" transform="translate(215 320) scale(.7)"/>
+    </g>
+    <g opacity=".85">
+      <use href="#wind-ripple" transform="translate(135 290) scale(.85)"/>
+      <use href="#wind-ripple" transform="translate(190 300) scale(.8)"/>
+      <use href="#wind-ripple" transform="translate(125 250) scale(.7)"/>
+    </g>
+    <g opacity=".35">
+      <use href="#forest-shrub" transform="translate(170 345) scale(.5)"/>
+      <use href="#forest-shrub" transform="translate(255 300) scale(.45)"/>
+    </g>
+  </g>
+  <!-- 江南样板：田畴随地势微弯，疏林分散于水边和丘陵之间。 -->
+  <g id="jiangnan-waterside-sample" pointer-events="none">
+    <g opacity=".55">
+      <use href="#south-broad-grove" transform="translate(860 689) rotate(-5) scale(.54)"/>
+      <use href="#forest-grove-c" transform="translate(912 718) rotate(8) scale(.48)"/>
+      <use href="#south-broad-grove" transform="translate(965 738) rotate(4) scale(.52)"/>
+      <use href="#forest-grove-b" transform="translate(829 745) rotate(-8) scale(.46)"/>
+      <use href="#south-broadleaf" transform="translate(890 741) scale(.7)"/>
+      <use href="#forest-tree" transform="translate(899 744) scale(.55)"/>
+      <use href="#south-broadleaf" transform="translate(904 738) scale(.45)"/>
+    </g>
+  </g>
+  <!-- 江南丘陵：茶园横垄、竹丛与疏树，补足水乡之外的丘陵面貌。 -->
+  <g id="jiangnan-lowhill-veg" pointer-events="none">
+    <g opacity=".8">
+      <use href="#tea-row" transform="translate(836 762) scale(.9)"/>
+      <use href="#tea-row" transform="translate(858 784) scale(.85)"/>
+      <use href="#tea-row" transform="translate(846 772) rotate(-8) scale(.8)"/>
+    </g>
+    <g opacity=".7">
+      <use href="#bamboo-clump" transform="translate(890 795) scale(.9)"/>
+      <use href="#bamboo-clump" transform="translate(880 825) scale(.8)"/>
+      <use href="#bamboo-clump" transform="translate(870 772) scale(.7)"/>
+    </g>
+    <use href="#south-broadleaf" transform="translate(872 800) scale(.72)"/>
+    <use href="#forest-tree-narrow" transform="translate(862 812) scale(.55)"/>
+  </g>
+  <!-- 荆南丘陵：长沙—武陵—零陵—桂阳之间的谷地补林、茶园与竹丛。 -->
+  <g id="jingnan-hills" pointer-events="none">
+    <g opacity=".62">
+      <use href="#south-broad-grove" transform="translate(590 840) scale(.62)"/>
+      <use href="#forest-grove-c" transform="translate(615 850) scale(.58)"/>
+      <use href="#south-broad-grove" transform="translate(600 870) scale(.55)"/>
+      <use href="#forest-grove-a" transform="translate(575 855) scale(.5)"/>
+      <use href="#forest-grove-b" transform="translate(630 880) scale(.52)"/>
+    </g>
+    <g opacity=".5">
+      <use href="#bamboo-clump" transform="translate(640 860) scale(.75)"/>
+      <use href="#bamboo-clump" transform="translate(568 868) scale(.65)"/>
+      <use href="#tea-row" transform="translate(618 866) rotate(8) scale(.8)"/>
+      <use href="#tea-row" transform="translate(602 852) rotate(-6) scale(.7)"/>
+    </g>
+    <g opacity=".55">
+      <use href="#south-broad-grove" transform="translate(470 850) scale(.55)"/>
+      <use href="#forest-grove-c" transform="translate(455 875) scale(.5)"/>
+      <use href="#bamboo-clump" transform="translate(480 865) scale(.65)"/>
+      <use href="#tea-row" transform="translate(462 890) rotate(6) scale(.7)"/>
+    </g>
+  </g>
+  <!-- 西凉西缘：走廊西段与河湟之间再补干草、砾石、风纹和疏灌。 -->
+  <g id="xiliang-west" pointer-events="none">
+    <g opacity=".9">
+      <use href="#dry-grass-tuft" transform="translate(140 300) scale(.85)"/>
+      <use href="#dry-grass-tuft" transform="translate(175 315) scale(.8)"/>
+      <use href="#dry-grass-tuft" transform="translate(205 330) scale(.75)"/>
+      <use href="#dry-grass-tuft" transform="translate(160 340) scale(.8)"/>
+      <use href="#dry-grass-tuft" transform="translate(150 380) scale(.7)"/>
+      <use href="#dry-grass-tuft" transform="translate(130 350) scale(.75)"/>
+      <use href="#dry-grass-tuft" transform="translate(180 270) scale(.8)"/>
+      <use href="#dry-grass-tuft" transform="translate(220 265) scale(.7)"/>
+    </g>
+    <g>
+      <use href="#pebble-cluster" transform="translate(120 320) scale(.85)"/>
+      <use href="#pebble-cluster" transform="translate(100 340) scale(.8)"/>
+      <use href="#pebble-cluster" transform="translate(120 380) scale(.75)"/>
+      <use href="#pebble-cluster" transform="translate(200 360) scale(.8)"/>
+    </g>
+    <g opacity=".85">
+      <use href="#wind-ripple" transform="translate(150 300) scale(.85)"/>
+      <use href="#wind-ripple" transform="translate(185 325) scale(.8)"/>
+      <use href="#wind-ripple" transform="translate(135 355) scale(.75)"/>
+    </g>
+    <g opacity=".35">
+      <use href="#forest-shrub" transform="translate(165 345) scale(.5)"/>
+      <use href="#forest-shrub" transform="translate(210 340) scale(.45)"/>
+      <use href="#forest-shrub" transform="translate(245 340) scale(.4)"/>
+    </g>
+  </g>
+</svg>

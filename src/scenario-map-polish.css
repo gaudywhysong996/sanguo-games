@@ -1,0 +1,102 @@
+/* 全国战局地图：暖纸与青黛，局内信息清晰但不遮挡地图。 */
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)){background:#e8e3d6;color:#334239}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-play-top{padding:7px 16px;border-bottom:1px solid #d6cbb6;background:#f8f5eb;box-shadow:0 2px 10px #2c3e300d}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-play-top small{color:#8a806b;font-size:10px;letter-spacing:.15em}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-play-top h2{color:#304d3d;font-size:23px;letter-spacing:.1em}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-play-top p{color:#746f5e;font-size:10px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-play-top>div:last-child{flex-wrap:wrap;justify-content:flex-end;gap:5px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-play-top button{min-height:30px;padding:5px 10px;border:1px solid #d4cbb8;border-radius:4px;background:#fffcf4;color:#496450;font-size:11px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-play-top button:hover{border-color:#8ca18a;background:#edf2e8}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-184-pause{border-color:#698773;background:#e7efe5;color:#315b43}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-184-play-status{padding:4px 16px;border-color:#ddd3bd;background:#f1ecdf;color:#716347;font-size:10px;line-height:19px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-play-layout{gap:10px;padding:10px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-play-map{border:1px solid #aebbad;border-radius:7px;box-shadow:0 3px 14px #334c3a12}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-map-caption{left:12px;top:12px;gap:4px;padding:8px 11px;border:1px solid #d5cebb;border-radius:5px;background:#fcf9eff0;box-shadow:0 4px 14px #3444371a}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-map-caption strong{font-size:17px;color:#365c47;letter-spacing:.1em}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-map-caption span{font-size:10px;color:#817e6e}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-map-research{border-color:#e2dac9;color:#716b5b;font-size:10px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-map-achievement{font-size:10px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-map-compass{top:12px;right:16px;color:#436c59}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-map-layer-controls{top:43px;right:12px;gap:2px;padding:4px;border:1px solid #d3ceba;border-radius:6px;background:#fcf9eff0;box-shadow:0 4px 14px #3444371a}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-map-layer-controls label{gap:5px;padding:4px 6px;border-radius:4px;color:#526a58;font-size:11px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-map-layer-controls label:hover{background:#e7efe3}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-map-layer-controls input{width:13px;height:13px;accent-color:#49745a}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-map-controls{left:12px;bottom:12px;gap:1px;padding:4px;border:1px solid #d3ceba;border-radius:6px;background:#fcf9eff0;box-shadow:0 4px 14px #3444371a}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-map-controls button{min-width:30px;min-height:29px;padding:4px 7px;border-radius:4px;color:#3f654d;font-size:12px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-map-controls button:hover{background:#e5eee0}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-map-controls>span{padding:0 3px;color:#7d806e;font-size:10px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-quick-dispatch,#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-available-skills{border-radius:6px;box-shadow:0 5px 18px #273e2b24}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-play-panel{border:1px solid #d4cdb9;border-radius:7px;background:#fbf9f1;box-shadow:0 3px 14px #334c3a12}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-panel-tabs{border-color:#ded5c2;background:#ece8dc}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-panel-tabs button{color:#777565;font-size:11px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-panel-tabs button:hover{background:#f5f3e9;color:#3f6951}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-panel-tabs button[aria-pressed="true"]{background:#fbf9f1;color:#315f46}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-play-panel>section{scrollbar-color:#b4c4ae transparent}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-city-metrics article{border-color:#dfd9c9;border-radius:5px;background:#fffdf7}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-city-metrics strong{color:#355c47}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-city-heroes{border-radius:5px;background:#f1efe4}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-city-heroes button{border-radius:4px;background:#fffdf7}
+/* 城市详情：保持三列资源摘要，放大说明文字，管理与出兵保持紧凑。 */
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city{padding:12px 13px 16px;line-height:1.5}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-184-city-title{margin:0 0 8px;color:#304c3c;font-size:23px;line-height:1.2}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-city-state{min-height:23px;margin-bottom:7px;padding:3px 8px;border:1px solid #e1d9c7;border-radius:4px;background:#f4f0e5;color:#776f5b;font-size:10px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-city-state b{border-radius:3px;font-size:10px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-city-metrics{gap:6px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-city-metrics article{min-width:0;padding:7px 8px 9px;border-color:#e0d9ca;background:#fffef9}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-city-metrics article>span{gap:2px;color:#777f6e;font-size:10px;line-height:1.35}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-city-metrics strong{font-size:16px;font-variant-numeric:tabular-nums}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-city-metrics small{font-size:9px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-city-metrics .scenario-metric-rate{font-size:9px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-city-effects{margin:9px 0;padding:8px 10px;border-left:3px solid #98ad91;border-radius:0 4px 4px 0;background:#f1f2e8}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-city-effects h4{margin-bottom:5px;color:#4a6652;font-size:11px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-city-effects li{color:#696d5e;font-size:10px;line-height:1.5}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-city-heroes{gap:8px;margin:9px 0;padding:8px;background:#f2efe5}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-city-heroes>span{padding-top:4px;color:#78806d;font-size:10px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-city-heroes button{padding:6px 7px;border-color:#ded8c9}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-city-heroes button:hover{border-color:#8ba48c;background:#f1f6ed}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-city-heroes strong{color:#385c47;font-size:14px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-city-heroes button small,#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-city-heroes>div>small{font-size:9px;line-height:1.4}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-play-actions{gap:7px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-play-actions label{gap:4px;color:#777d6d;font-size:10px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-play-actions select,#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-play-actions input:not([type="checkbox"]){min-height:31px;border-color:#d6d4c4;border-radius:4px;background:#fffef9;font-family:inherit;font-size:11px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-play-actions fieldset{border-color:#ddd7c8;border-radius:5px;background:#fcfaf3}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-city-disabled{padding:10px;border-color:#ddd6c5;border-radius:5px;color:#858371;font-size:11px;line-height:1.5}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city :is(button,input,select,summary):focus-visible{outline:2px solid #ae8247;outline-offset:2px}
+/* 战局栏：将军情、按钮与数值置于同一套暖纸和松青层次中。 */
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-play-top{border-bottom-color:#c9bfaa;background:linear-gradient(100deg,#f6f2e7,#eeeade);box-shadow:0 2px 12px #443d2b10}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-play-top small{color:#8c7955;font-size:10px;letter-spacing:.18em}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-play-top h2{color:#304c3d;text-shadow:0 1px #fffcf4}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-play-top button{border-color:#d7cebb;background:#fcfaf3;color:#4f6656;box-shadow:inset 0 1px #fff9}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-play-top button:hover{border-color:#89a18b;background:#eaf0e5}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-184-pause{border-color:#5a7d67;background:#476c55;color:#fffdf4;box-shadow:inset 0 1px #ffffff35}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-184-pause:hover{background:#365842;color:#fff}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-play-top button:disabled{opacity:.48;box-shadow:none}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-play-panel{border-color:#cec6b4;background:#fbf9f2;box-shadow:0 4px 16px #3f403012}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-panel-tabs{gap:2px;padding:4px 4px 0;border-color:#d9d0bd;background:#eee9dc}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-panel-tabs button{padding:7px 3px;border-radius:4px 4px 0 0;color:#746d5d;font-size:11px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-panel-tabs button[aria-pressed="true"]{background:#fbf9f2;color:#315b43}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-panel-tabs button[aria-pressed="true"]::after{left:22%;right:22%;background:#63856a}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-panel-heading{align-items:center;padding-bottom:6px;border-bottom:1px solid #e3ddcd}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-panel-heading h3{color:#3a5b47}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-panel-heading span{color:#8a8979;font-size:10px;letter-spacing:0}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-184-city-title{padding-left:9px;border-left:3px solid #b5995c;letter-spacing:.06em}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-city-state{background:#f2efe5;border-color:#e4decf;color:#77755f}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-city-metrics article{border-radius:4px;background:#fffdf7;box-shadow:0 1px 3px #4c49300a}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-city-metrics article i{height:3px;background:#83a085}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-city-effects{border-color:#a89a6f;background:#f3f0e5}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-city .scenario-city-heroes{border:1px solid #e3ddce;border-radius:5px;background:#f5f2e8}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-forces .scenario-army-card{border-color:#e0d8c7;border-radius:5px;background:#fffdf8;box-shadow:0 2px 7px #4f4a330c}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-forces .scenario-army-card:is(:hover,.is-selected){border-color:#b2935b;background:#faf6e9}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-forces .scenario-army-card header span{border-radius:3px;background:#ede8d9;color:#786843;font-size:9px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-forces .scenario-army-card header b{color:#4c5b4e;font-size:11px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-forces .scenario-army-card strong{color:#385f49}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-forces .scenario-army-card small{color:#777969;font-size:10px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-forces .scenario-army-inspector{border:1px solid #dfd7c4;border-top:3px solid var(--army-color);border-radius:5px;background:#f4f0e5}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-forces .scenario-army-officer{border-color:#e1daca;border-radius:4px;background:#fffdf7}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-forces .scenario-army-officer small{font-size:9px;line-height:1.5}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-forces .scenario-army-inspector :is(dt,dd){font-size:10px;line-height:1.5}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-forces .scenario-army-status-list span{font-size:9px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) #scenario-panel-forces :is(button,input,select):focus-visible{outline:2px solid #ae8247;outline-offset:2px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) :is(.scenario-play-top button,.scenario-map-controls button,.scenario-panel-tabs button,.scenario-map-layer-controls input):focus-visible{outline:2px solid #ae8247;outline-offset:2px}
+@media(max-width:800px){#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-play-top{gap:6px;padding:6px 10px}#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-play-layout{gap:7px;padding:7px}#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-map-caption span{display:none}}
+@media(max-width:600px){#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-play-top button{min-height:28px;padding:4px 6px;font-size:10px}#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-map-caption{left:7px;top:7px;padding:5px 7px}#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-map-layer-controls{top:7px;right:7px;gap:0;padding:3px}#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-map-layer-controls label{gap:2px;padding:3px;font-size:10px}#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-map-controls{left:7px;bottom:7px;padding:2px}#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-map-controls button{min-width:27px;min-height:27px;padding:3px 5px}}

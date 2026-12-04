@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1292 1288">
+  <!-- 湖泊与补线是游戏布局示意；只随水系图层显示，不参与行军规则。 -->
+  <defs>
+    <linearGradient id="lake-water" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#b8cfc0"/><stop offset=".62" stop-color="#a6c2b3"/><stop offset="1" stop-color="#99b9aa"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#lake-water)" fill-opacity=".88" stroke="#85a99b" stroke-opacity=".42" stroke-width=".55" stroke-linejoin="round" stroke-linecap="round">
+    <!-- 洞庭湖：北缘与长江示意相接，避开附近城点。 -->
+    <path id="lake-dongting" d="M635 726 C635 729 632 730 629 731 C625 733 629 736 626 739 C624 742 627 745 631 745 C635 745 634 749 638 750 C641 751 643 748 646 749 C650 751 656 749 658 746 C661 742 658 739 653 737 C649 736 650 733 647 730 C646 728 646 726 646 725 C643 726 639 727 635 726 Z"/>
+    <!-- 鄱阳湖：以较淡小水面连接长江南侧。 -->
+    <path id="lake-poyang" d="M753 700 C751 704 750 708 747 710 C744 713 741 712 741 716 C740 720 744 722 743 725 C743 728 747 730 750 728 C752 727 753 724 756 724 C760 724 762 721 761 717 C760 713 758 712 758 709 C758 706 756 703 756 702 Z"/>
+    <!-- 巢湖位于庐江北侧，以游戏布局表示湖面。 -->
+    <path id="lake-chao" d="M806 617 C808 615 812 615 815 614 C819 612 823 614 826 617 C829 619 829 621 827 622 C824 625 821 624 818 625 C814 627 812 624 809 624 C806 624 804 621 806 617 Z"/>
+    <!-- 太湖位于建业东南、吴西北，湖岸仅作示意。 -->
+    <path id="lake-tai" d="M921 661 C923 658 928 657 931 658 C935 657 939 659 940 663 C942 666 942 669 940 671 C939 674 937 677 934 676 C931 678 927 678 925 676 C922 676 920 673 920 670 C918 667 919 663 921 661 Z"/>
+  </g>
+  <!-- 湖心的短水纹比道路更淡，四处分别排布，避免机械重复。 -->
+  <g fill="none" stroke="#e7eee1" stroke-opacity=".42" stroke-width=".55" stroke-linecap="round">
+    <path d="M631 739 Q634 738 637 739 M644 742 Q648 741 651 742"/>
+    <path d="M747 717 Q750 716 753 717 M750 722 Q753 721 756 722"/>
+    <path d="M809 620 Q813 619 816 620"/>
+    <path d="M924 665 Q927 664 930 665 M930 670 Q933 669 936 670"/>
+  </g>
+  <!-- 江南样板：鄱阳湖和太湖岸边少量苇草，仅作装饰，不增加水线或渡河规则。 -->
+  <g id="jiangnan-lake-reeds" fill="none" stroke="#8ea485" stroke-opacity=".55" stroke-width=".65" stroke-linecap="round" pointer-events="none">
+    <path d="M738 709 q-.4-2-1.5-3 M738 709 q.7-2 2-3 M765 718 q.3-2 1.5-3 M765 718 q-1-1.5-1.3-2.5"/>
+    <path d="M916 661 q-.5-2-2-3 M916 661 q1-2 2-2.5 M943 672 q.4-2 1.6-3 M943 672 q-1-1-1.2-2.5"/>
+  </g>
+  <g fill="#678f84" fill-opacity=".75" font-family="KaiTi, serif" font-size="7.5" pointer-events="none">
+    <text x="626" y="760">洞庭湖</text>
+    <text x="735" y="741">鄱阳湖</text>
+    <text x="808" y="609">巢湖</text>
+    <text x="922" y="687">太湖</text>
+  </g>
+  <g fill="none" stroke="#749b91" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="6.4" d="M914.81 599.83 C930 596 941 592 953 597 S975 606 984.51 612.15"/>
+    <path stroke-width="2" d="M40.74 463.19 L48.96 467.58 M58.79 465.70 L66.99 455.95"/>
+  </g>
+</svg>

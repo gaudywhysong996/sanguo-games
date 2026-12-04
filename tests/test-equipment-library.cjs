@@ -1,0 +1,106 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const html=fs.readFileSync('index.html','utf8'),nodes=new Map();
+for(const [,id] of html.matchAll(/id="([^"]+)"/g))nodes.set(id,{value:'',innerHTML:'',textContent:'',hidden:false,open:false,events:{},attributes:{},setAttribute(name,value){this.attributes[name]=value;},focus(){this.focused=true;},addEventListener(name,fn){this.events[name]=fn;},showModal(){this.open=true;},close(){this.open=false;this.events.close?.();}});
+const get=id=>{assert(nodes.has(id),id);return nodes.get(id);};
+const fantasyHeading={getBoundingClientRect:()=>({top:300})};
+get('equipment-library-screen').getBoundingClientRect=()=>({top:20});
+get('equipment-library-rows').querySelector=selector=>selector==='.equipment-group'&&get('equipment-library-rows').innerHTML.includes('class="equipment-group"')?fantasyHeading:null;
+const context={HeroCatalogue:require('../src/heroes.js'),HeroAppearances:require('../src/hero-appearances.js'),HeroLibraryData:require('../src/hero-library-data.js'),SkillCatalogue:require('../src/skills.js'),EquipmentData:{items:[]},document:{getElementById:get}};
+vm.runInNewContext(fs.readFileSync('src/hero-library.js','utf8'),context);
+get('hero-library-screen').scrollTop=300;get('equipment-library-screen').scrollTop=900;
+get('equipment-library-top').onclick();
+assert.equal(get('equipment-library-screen').scrollTop,0);assert.equal(get('hero-library-screen').scrollTop,300);
+get('open-equipment-library').onclick();
+assert.equal(get('home-screen').hidden,true);
+assert.equal(get('equipment-library-screen').hidden,false);
+assert.equal(get('equipment-library-count').textContent,'0 / 0 件');
+assert.equal(get('equipment-library-empty').textContent,'暂无装备。');
+assert.equal(get('equipment-library-fantasy').disabled,true);
+context.EquipmentData.items=[{id:'fixture',name:'青锋<剑>',slot:'weapon',description:'测试补给',attributes:{command:2,might:-1},skills:['hanshi'],enhancements:[{skillId:'hanshi'}]}];
+get('equipment-library-search').oninput();
+assert.equal(get('equipment-library-count').textContent,'1 / 1 件');
+const rows=get('equipment-library-rows').innerHTML;
+assert(rows.includes('青锋&lt;剑&gt;')&&!rows.includes('青锋<剑>'));
+assert(rows.includes('>+2</td>')&&rows.includes('>-1</td>')&&rows.includes('汉室正统'));
+for(const query of ['ＦＩＸＴＵＲＥ','测试补给','汉室正统']){get('equipment-library-search').value=query;get('equipment-library-search').oninput();assert(get('equipment-library-rows').innerHTML.includes('青锋&lt;剑&gt;'),query);}
+context.EquipmentData=require('../src/equipment-data.js');
+get('equipment-library-search').value='麒麟弓';get('equipment-library-search').oninput();
+for(const text of ['每3秒积累1层蓄势','最多3层','暴击命中时消耗全部层数','暴击伤害的60%','清空层数和计时']){
+  assert(get('equipment-library-rows').innerHTML.includes(text),text);
+}
+for(const [name,text] of [['行商白衣','暴击伤害额外提高15个百分点'],['红锦战袍','首次进入野战'],['白银狮子盔','常规受伤概率降低20%']]){
+  get('equipment-library-search').value=name;get('equipment-library-search').oninput();assert(get('equipment-library-rows').innerHTML.includes(text),name);
+}
+get('equipment-library-search').value='风神盾';get('equipment-library-search').oninput();
+assert(!get('equipment-library-rows').innerHTML.includes('技能待实装'));
+assert(get('equipment-library-rows').innerHTML.includes('10/15/25的护盾'));
+get('equipment-library-search').value='青龙偃月刀';get('equipment-library-search').oninput();
+assert(!get('equipment-library-rows').innerHTML.includes('设计稿（未实装）'));
+assert(get('equipment-library-rows').innerHTML.includes('普攻伤害+7%'));
+get('equipment-library-search').value='方天画戟';get('equipment-library-search').oninput();
+assert(get('equipment-library-rows').innerHTML.includes('>+10</td>'));
+get('equipment-library-search').value='赤兔';get('equipment-library-search').oninput();
+assert.equal(get('equipment-library-count').textContent,`1 / ${context.EquipmentData.items.length} 件`);
+assert(get('equipment-library-rows').innerHTML.includes('赤兔马')&&get('equipment-library-rows').innerHTML.includes('坐骑'));
+assert(get('equipment-library-rows').innerHTML.includes('>+1</td>')&&get('equipment-library-rows').innerHTML.includes('>+2</td>')&&get('equipment-library-rows').innerHTML.includes('<td>0</td>'));
+get('equipment-library-search').value='紫骍';get('equipment-library-search').oninput();
+assert(get('equipment-library-rows').innerHTML.includes('紫骍')&&get('equipment-library-rows').innerHTML.includes('曹丕装备时'));
+get('equipment-library-search').value='白羽扇';get('equipment-library-search').oninput();
+assert.equal(get('equipment-library-count').textContent,`1 / ${context.EquipmentData.items.length} 件`);
+assert(get('equipment-library-rows').innerHTML.includes('暴击率+5个百分点')&&get('equipment-library-rows').innerHTML.includes('诸葛亮装备时'));
+get('equipment-library-search').value='惊帆';get('equipment-library-search').oninput();
+assert(get('equipment-library-rows').innerHTML.includes('曹真装备时行军速度再+2%'));
+assert(get('equipment-library-rows').innerHTML.includes('>+1</td>'));
+get('equipment-library-search').value='';get('equipment-library-search').oninput();
+const grouped=get('equipment-library-rows').innerHTML;
+assert(grouped.includes('青龙偃月刀')&&!grouped.includes('赤兔马'));
+assert(grouped.indexOf('青龙偃月刀')<grouped.indexOf('神话与幻想')&&grouped.indexOf('神话与幻想')<grouped.indexOf('五火神焰扇'));
+assert.equal(get('equipment-library-fantasy').disabled,false);
+get('equipment-library-screen').scrollTop=200;get('equipment-library-fantasy').onclick();
+assert.equal(get('equipment-library-screen').scrollTop,480);assert.equal(get('hero-library-screen').scrollTop,300);
+for(const [category,expected,excluded] of [['weapon','青龙偃月刀','赤兔马'],['mount','赤兔马','青龙偃月刀'],['treasure','孙子兵法','赤兔马']]){
+  get('equipment-category-'+category).onclick();
+  const count=context.EquipmentData.items.filter(item=>item.slot===category).length;
+  assert.equal(get('equipment-library-count').textContent,`${count} / ${context.EquipmentData.items.length} 件`);
+  assert(get('equipment-library-rows').innerHTML.includes(expected));
+  assert(!get('equipment-library-rows').innerHTML.includes(excluded));
+  assert.equal(get('equipment-library-fantasy').disabled,false);
+  for(const id of ['weapon','mount','treasure'])assert.equal(get('equipment-category-'+id).attributes['aria-pressed'],String(id===category));
+}
+get('equipment-category-weapon').onclick();
+get('equipment-library-search').value='赤兔';get('equipment-library-search').oninput();
+assert.equal(get('equipment-library-count').textContent,`1 / ${context.EquipmentData.items.length} 件`);
+assert(get('equipment-library-rows').innerHTML.includes('赤兔马'));
+get('equipment-library-search').value='';get('equipment-library-search').oninput();
+assert(get('equipment-library-rows').innerHTML.includes('青龙偃月刀')&&!get('equipment-library-rows').innerHTML.includes('赤兔马'));
+get('equipment-library-search').value='赤兔';get('equipment-library-search').oninput();
+get('equipment-category-treasure').onclick();
+assert.equal(get('equipment-library-search').value,'');
+assert(get('equipment-library-rows').innerHTML.includes('孙子兵法')&&!get('equipment-library-rows').innerHTML.includes('赤兔马'));
+for(const name of ['八宝夜明铠','吞天麒麟甲']){
+  const rows=get('equipment-library-rows').innerHTML;
+  assert(rows.indexOf('神话与幻想')>=0&&rows.indexOf(name)>rows.indexOf('神话与幻想'));
+  get('equipment-library-search').value=name;get('equipment-library-search').oninput();
+  assert(get('equipment-library-rows').innerHTML.includes(name)&&get('equipment-library-rows').innerHTML.includes('神话与幻想'));
+  get('equipment-library-search').value='';get('equipment-library-search').oninput();
+}
+get('equipment-library-search').value='宝玉';get('equipment-library-search').oninput();
+assert(get('equipment-library-rows').innerHTML.includes('神话与幻想'));
+assert(get('equipment-library-rows').innerHTML.includes('>+5</td>'));
+get('equipment-library-search').value='太平要术';get('equipment-library-search').oninput();
+assert(get('equipment-library-rows').innerHTML.includes('太平要术')&&!get('equipment-library-rows').innerHTML.includes('神话与幻想'));
+assert.equal(get('equipment-library-fantasy').disabled,true);
+get('equipment-library-screen').scrollTop=120;get('equipment-library-fantasy').onclick();assert.equal(get('equipment-library-screen').scrollTop,120);
+assert(get('equipment-library-rows').innerHTML.includes('>+4</td>'));
+assert(get('equipment-library-rows').innerHTML.includes('立即增加30可战斗兵力'));
+get('equipment-library-search').value='木牛流马';get('equipment-library-search').oninput();
+assert(get('equipment-library-rows').innerHTML.includes('驻扎粮草消耗减少30%'));
+get('equipment-library-search').value='不存在';get('equipment-library-search').oninput();
+assert.equal(get('equipment-library-empty').hidden,false);
+assert(get('equipment-library-empty').textContent.includes('没有找到'));
+get('equipment-library-screen').events.keydown({key:'Escape',preventDefault(){}});
+assert(get('equipment-library-screen').hidden&&!get('home-screen').hidden&&get('open-equipment-library').focused);
+console.log('装备列表 DOM 测试通过');

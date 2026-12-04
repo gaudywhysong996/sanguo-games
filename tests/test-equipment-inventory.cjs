@@ -1,0 +1,57 @@
+'use strict';
+const assert=require('node:assert/strict');
+const E=require('../src/engine.js');
+const copy=x=>JSON.parse(JSON.stringify(x));
+const s=E.createGame(),liu=s.heroes.find(h=>h.id==='liu'),guan=s.heroes.find(h=>h.id==='guan');
+const sword='weapon_青龙偃月刀',spear='weapon_长矛',horse='mount_赤兔马';
+guan.owner='shu';guan.city='yongan';
+const initial=copy(s.equipmentInventory),rng=s.rngState;
+assert.deepEqual(Object.keys(initial).sort(),Object.keys(E.factionsFor(s)).sort());
+assert(Object.values(initial).every(items=>items.length===0));
+assert.throws(()=>E.changeHeroEquipment(s,'shu','liu','weapon',sword),/没有该装备/);
+assert.deepEqual(s.equipmentInventory,initial);
+// 已有武将装备可卸入所属势力装备库，随后交给同势力其他武将。
+guan.equipment={weapon:sword};
+E.changeHeroEquipment(s,'shu','guan','weapon',null);
+assert.deepEqual(E.equipmentInventory(s,'shu'),[sword]);
+const snapshot=E.equipmentInventory(s,'shu');snapshot.push(spear);
+assert.deepEqual(E.equipmentInventory(s,'shu'),[sword]);
+assert.throws(()=>E.changeHeroEquipment(s,'wei','liu','weapon',sword),/不属于/);
+E.changeHeroEquipment(s,'shu','liu','weapon',sword);
+assert.deepEqual(E.equipmentInventory(s,'shu'),[]);
+assert.equal(liu.equipment.weapon,sword);
+assert.throws(()=>E.changeHeroEquipment(s,'shu','guan','weapon',sword),/没有该装备/);
+// 换装先核验新物品，再原子交换；同 ID 重复装备是空操作。
+const before=JSON.stringify(s);
+assert.throws(()=>E.changeHeroEquipment(s,'shu','liu','weapon',spear),/没有该装备/);
+assert.equal(JSON.stringify(s),before);
+E.changeHeroEquipment(s,'shu','liu','weapon',sword);
+assert.equal(JSON.stringify(s),before);
+s.equipmentInventory.shu.push(spear,spear,horse);
+E.changeHeroEquipment(s,'shu','liu','weapon',spear);
+assert.deepEqual(s.equipmentInventory.shu,[spear,horse,sword]);
+E.changeHeroEquipment(s,'shu','guan','weapon',spear);
+assert.deepEqual(s.equipmentInventory.shu,[horse,sword]);
+assert.throws(()=>E.changeHeroEquipment(s,'shu','liu','weapon',horse),/装备槽/);
+assert.throws(()=>E.changeHeroEquipment(s,'wei','xia','weapon',sword),/没有该装备/);
+E.changeHeroEquipment(s,'shu','liu','mount',horse);
+E.changeHeroEquipment(s,'shu','liu','mount',null);
+assert(s.equipmentInventory.shu.includes(horse));
+const treasure='treasure_传国玉玺';s.equipmentInventory.shu.push(treasure);
+E.changeHeroEquipment(s,'shu','guan','treasure',treasure);
+E.changeHeroEquipment(s,'shu','guan','treasure',null);
+assert(s.equipmentInventory.shu.includes(treasure));
+assert.equal(s.rngState,rng);
+let loaded=E.validate(copy(s));
+assert.deepEqual(loaded.equipmentInventory,s.equipmentInventory);
+const once=JSON.stringify(loaded);E.validate(loaded);assert.equal(JSON.stringify(loaded),once);
+const old=copy(s);delete old.equipmentInventory;loaded=E.validate(old);
+assert(Object.values(loaded.equipmentInventory).every(items=>items.length===0));
+assert.equal(loaded.heroes.find(h=>h.id==='liu').equipment.weapon,spear);
+const migrated=JSON.stringify(loaded);E.validate(loaded);assert.equal(JSON.stringify(loaded),migrated);
+for(const invalid of [null,[],{}, {shu:[]}, {...initial,unknown:[]}, {...initial,shu:['bad']}, {...initial,shu:[null]}, {...initial,shu:{}}]){
+  const bad=copy(s);bad.equipmentInventory=invalid;assert.throws(()=>E.validate(bad),/装备库/);
+}
+const map=E.createMapGame();assert.deepEqual(Object.keys(map.equipmentInventory).sort(),Object.keys(E.factionsFor(map)).sort());
+assert(Object.values(map.equipmentInventory).every(items=>items.length===0));
+console.log('势力装备库、换装与存档专项通过');

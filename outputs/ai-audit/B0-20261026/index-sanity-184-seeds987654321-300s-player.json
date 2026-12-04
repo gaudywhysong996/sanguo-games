@@ -1,0 +1,24 @@
+{
+ "meta": {
+  "engineSha256": "4307a61f88afb235b2e22739b10495c7705b0dcb0fd3fcf480e54d6cd1ffab0c",
+  "worldMapSha256": "8094b2979c9e99a735d809d822092806af041cca73524389d228f29aa3e80547",
+  "skillsSha256": "36619dc3778082d31892217c4dcad458d3c9407191369c86be5c9449b5537602",
+  "technologiesSha256": "4b0d04e10bbbb767c4a23b863e0888e2c73a6e46ee9de198962f2ba50ca4918d",
+  "node": "v24.18.0",
+  "dt": 0.25,
+  "recordedAt": "2026-10-26T11:55:43.991Z"
+ },
+ "generatedAt": "2026-10-26T11:56:01.676Z",
+ "scenario": "184",
+ "modes": [
+  "player"
+ ],
+ "seeds": [
+  987654321
+ ],
+ "seconds": 300,
+ "label": "sanity",
+ "files": [
+  "outputs\\ai-audit\\B0-20261026\\sanity-184-player-987654321s300.json"
+ ]
+}

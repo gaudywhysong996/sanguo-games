@@ -1,0 +1,15 @@
+项目目录 C:/Users/Administrator/Desktop/小游戏。继续九伐底层兼容后的一个串行开发任务：把九伐真正接入 ScenarioWar、共享战局UI、选择入口与独立存档。固定模型 DeepSeek-Flash，禁止换模型、调用其他代理。先读agents.md及按需文档。Qoder Bash必须有现有settings guard，禁止heredoc。多人并发，编辑前读磁盘现值，禁止回退别人改动。
+
+用户报告已核对：ScenarioWar.forScenario(ScenarioJiufa)不能用；scenario-play只有184/190、绑WORLD底图坐标和视口；九伐仍mapOnly/playable false且缺入口字段。请实际完成三者，不只提方案。
+
+具体行为：
+1. ScenarioWar.forScenario(ScenarioJiufa)支持create、validate、tick及现有战局交互投影，调用E.createMapGame而不是createWorldGame，正确适配九伐导出结构、253年月份（采用底层已使用的月份，不任意猜测）。统一身份约定：引擎地图内为wei/shu，UI势力名称若需转换必须单一转换且create/validate/出兵/研究/资源等一致。不丢特殊姜维或其他名册。
+2. 九伐共享战局页面显示自己的42据点/51道路、坐标、底图和viewport；place/rear有适当图标，后方无城防/民心/内政官等规则正确呈现；选城/选部队侧栏、出兵、行军、运输、暂停、拖动暂停恢复、缩放、旁观等沿用共享逻辑。不要拿WORLD.sizes/regions查九伐特有据点导致崩溃。
+3. 复用现有九伐预览的地图绘制，用户非常满意画面。允许最小提取只读共用绘制接口，但绝对不改几何/据点坐标/道路/山川/颜色/装饰/图标布局等现有画面；预览仍可浏览且显示原样。切换184/190/九伐不得串缓存、残留旧底图。
+4. 入口/注册/独立存档：选择页可选魏/蜀及旁观进入，使用新独立键sanguo-jiufa-253-v1，保存{player,war}并验证地图与剧本身份，不能接受184/190档伪装。旧三个键不得改动；新局/继续/损坏档保护及备份流程沿用现有。已有九伐预览入口保留。playable/mapOnly字段和说明据实更新，独立存档不借用旧档。允许按需新建九伐选择适配JS。
+
+允许修改模块：src/scenario-war.js、scenario-play.js、scenario-jiufa.js（只增加注册/元数据，不改数值几何）、scenario-jiufa-map.js（只最小提取复用绘制接口及连接入口，保持原画面）、scenario-preview相关（只注册入口）、必要新建scenario-jiufa-preview.js/共用绘制模块；index.html、style.css只限九伐入口与place/rear展示所需；tests对应专项、tests/browser-source.cjs如确有必要；README、agents.md的当前模式和存储键说明、docs/ARCHITECTURE/DEVELOPMENT当前契约和更新日志增量。不要改engine规则/数值、world-map与world-map-art、人工快照。发现底层确有阻塞先准确报告，不暗改规则。
+
+验收：新增ScenarioWar九伐专项验证真实forScenario(J).create(魏/蜀/旁观)、tick、JSON roundtrip、多次load幂等、出兵与运输、独立存储与跨图档拒绝；UI DOM专项覆盖九伐入口、己方与敌方选城侧栏、place/rear、图层/视口/道路、出兵数字输入、暂停与拖动、保存继续/坏档保护、从九伐切回184/190底图恢复。测绘制提取前后预览SVG输出保持一致（合理剔除新增外层交互属性）。普通专项由你完成：node --check变更JS、test-scenario-play、test-world-map、test-scenario-jiufa、test-scenario-190、test-scenario-main-engine、新专项及相关预览测试，不跑全量。主代理独立跑关键新增与跨剧本回归，并检查实际diff与视觉。未做视觉验收不可声称做过。
+
+交付实际修改、测试结果、模型、限制。不要以完成底层但未接UI作为本任务完成。无需用户再确认任务授权。

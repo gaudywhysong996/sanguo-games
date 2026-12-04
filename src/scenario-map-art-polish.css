@@ -1,0 +1,30 @@
+/* 全国战局舆图：道路、城印和军旗保留既有坐标与势力颜色。 */
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-city-visual{transform:scale(var(--scenario-city-symbol-scale,1));transform-origin:0 0}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-roads-layer{pointer-events:none}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-road{stroke:#8b826d;stroke-width:2.2;stroke-dasharray:5 6;stroke-linecap:round;opacity:.7}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-geography-labels text{fill:#697f6c;opacity:.8}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-geography-labels text.scenario-river-label{fill:#52796e;opacity:.96;stroke:#f2efde;stroke-width:4px}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-region-layer text{opacity:.43}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-sea-label{fill:#678c85;opacity:.72}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-city-castle{stroke:#4d5245;stroke-width:1.5;stroke-linejoin:round}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-owner-badge{stroke:#fffdf1;stroke-width:2.4}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-owner-mark{font-weight:700}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-city-name{fill:#293e32;stroke:#faf7e9;stroke-width:6px;paint-order:stroke;stroke-linejoin:round}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-city-garrison rect{fill:#fffdf4;fill-opacity:.94;stroke-opacity:.75}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-city-garrison text{fill:#514e3d}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-city:is(:hover,:focus-visible) .scenario-city-halo{fill:var(--city-color);fill-opacity:.13;stroke:var(--city-color);stroke-opacity:.95;stroke-width:2.5}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-city.is-selected .scenario-city-halo{fill:#c88a3e;fill-opacity:.12;stroke:#a46a2d;stroke-opacity:1;stroke-width:3.5;stroke-dasharray:5 3.5}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-city.is-dispatch-target .scenario-city-halo{fill:#f2c94c;fill-opacity:.25;stroke:#bc7e0d;stroke-opacity:1;stroke-width:7;stroke-dasharray:8 4}
+/* 用名称和兵力标记同时提示选中状态，缩小地图时也能识别。 */
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-city.is-selected .scenario-city-name{fill:#70441f;stroke:#fff9e6}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-city.is-selected .scenario-city-garrison rect{fill:#fff4d5;stroke:#a46a2d;stroke-opacity:1;stroke-width:1.5}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-city.is-dispatch-target .scenario-city-garrison rect{fill:#fff3c7;stroke:#bc7e0d;stroke-opacity:1;stroke-width:1.5}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-city:focus-visible .scenario-city-name{fill:#70441f;stroke:#fff9e6}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-army-leader{stroke:#756d59;stroke-width:2.2;opacity:.9}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-army-pin{stroke:#fffdf2;stroke-width:2.5}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-army-plate{fill:#fffef8;stroke-width:1.8}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-army-band{stroke-width:4.5}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-army-officers{fill:#293d31}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-army-troops{fill:#66583e}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-map-army:is(:hover,:focus-visible) .scenario-army-plate{fill:#fffef7;stroke-width:2.5}
+#scenario-184-screen:not(:has(#scenario-184-play-map .jiufa-region-layer)) .scenario-map-army.is-selected .scenario-army-plate{stroke:#a96d38;stroke-width:2.6}

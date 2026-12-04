@@ -1,0 +1,24 @@
+const {readBrowserSource}=require('./browser-source.cjs');
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),S=require('../src/skills');
+let passed=0;const test=(n,f)=>{f();passed++;console.log('PASS '+n)},copy=x=>JSON.parse(JSON.stringify(x)),near=(a,b)=>assert(Math.abs(a-b)<1e-7,`${a} != ${b}`),skill='zhang.paoxiao';
+function fixture(){const ctx=vm.createContext({console,structuredClone}),defs=S.registry.list.map(({effects,when,condition,...d})=>copy(d));for(const f of ['heroes.js','world-map.js','skills.js','effects.js','units.js','technologies.js'])vm.runInContext(readBrowserSource(f),ctx);ctx.SkillCatalogue={...ctx.SkillCatalogue,registry:S.createRegistry(defs,{liu:[skill]})};vm.runInContext(readBrowserSource('engine.js').replace('const api={','const api={advanceCombatSkills,'),ctx);const e=ctx.GameEngine,s=require('./testing-fixtures.cjs').fundedGame(e);for(const c of s.cities){c.governor=null;c.grain=c.money=10000;c.rate=c.grainRate=c.moneyRate=0;}assert(e.send(s,'jiangling','xiangyang',.9,'liu'));assert(e.send(s,'xiangyang','jiangling',.3,'xia'));const [a,b]=s.armies;for(const u of [a,b]){u.progress=.5;u.fighting=true;}a.fieldTarget=b.id;b.fieldTarget=a.id;return {e,s,a,b,h:s.heroes.find(x=>x.id==='liu')};}
+const step=f=>f.e.advanceCombatSkills(f.s,f.a,.25,.25,'field',f.b);
+test('first contact grants one roar and twenty seconds later repeats once on current target',()=>{const f=fixture();step(f);near(f.b.morale,87);assert(f.e.hasStatus(f.s,f.b,'panic'));assert(f.e.hasStatus(f.s,f.b,'taunt'));near(f.b.statuses.find(e=>e.type==='panic').expiresAt,12);near(f.b.statuses.find(e=>e.type==='taunt').expiresAt,6);f.s.time=19.99;step(f);near(f.b.morale,87);f.s.time=20;step(f);near(f.b.morale,74);near(f.h.skillCooldowns.readyAt[skill],40);});
+test('strictly below half overrides active cooldown once per sortie and restarts it',()=>{const f=fixture();step(f);f.s.time=1;f.a.troops=f.a.sortieTroops*.5;step(f);near(f.b.morale,87);f.a.troops-=1;step(f);near(f.b.morale,74);near(f.h.skillCooldowns.readyAt[skill],21);f.a.troops=300;step(f);f.a.troops=199;f.s.time=2;step(f);near(f.b.morale,74);f.s.time=21;step(f);near(f.b.morale,61);});
+test('low threshold coinciding with first contact or regular cooldown produces one event',()=>{for(const first of [false,true]){const f=fixture();if(!first){step(f);f.s.time=20;}const before=f.b.morale;f.a.troops=199;step(f);near(f.b.morale,before-13);near(f.h.skillCooldowns.readyAt[skill],f.s.time+20);}});
+test('save load preserves consumed low-threshold and shared timer; malformed records reject',()=>{const f=fixture();step(f);f.s.time=1;f.a.troops=199;step(f);const loaded=f.e.validate(copy(f.s)),a=loaded.armies[0],b=loaded.armies[1];near(loaded.heroes.find(x=>x.id==='liu').skillCooldowns.readyAt[skill],21);assert(a.skillEvents.rules.find(x=>x.ruleId==='low').sortieUsed);const before=JSON.stringify(loaded);f.e.validate(loaded);assert.equal(JSON.stringify(loaded),before);loaded.time=2;f.e.advanceCombatSkills(loaded,a,.25,.25,'field',b);near(b.morale,74);const bad=copy(loaded);bad.armies[0].skillEvents.rules.find(x=>x.ruleId==='low').sortieUsed='no';assert.throws(()=>f.e.validate(bad));});
+test('old saves keep previously earned twenty-five-second deadlines',()=>{
+  const f=fixture();
+  step(f);
+  f.h.skillCooldowns.readyAt[skill]=25;
+  const saved=f.e.validate(copy(f.s));
+  assert.equal(saved.heroes.find(h=>h.id===f.h.id).skillCooldowns.readyAt[skill],25);
+  assert.deepEqual(copy(f.e.validate(copy(saved))),copy(saved));
+  f.h.skillCooldowns.readyAt[skill]=26;
+  assert.throws(()=>f.e.validate(copy(f.s)));
+});
+test('peaceful low strength does not spend the event without a battle target',()=>{const f=fixture();f.a.troops=199;f.e.advanceCombatSkills(f.s,f.a,0,.25,null);assert(!f.a.skillEvents.rules.find(x=>x.ruleId==='low').sortieUsed);step(f);near(f.b.morale,87);});
+test('returning to a battle before cooldown expires does not reset it',()=>{const f=fixture();step(f);f.s.time=6;f.e.advanceCombatSkills(f.s,f.a,0,6,null);step(f);near(f.b.morale,87);});
+test('negative-status protections do not cancel a legal roar or refund its cooldown',()=>{const f=fixture();f.e.applyNamedStatus(f.s,f.b,'insight',30);step(f);assert(!f.e.hasStatus(f.s,f.b,'panic'));assert(f.e.hasStatus(f.s,f.b,'taunt'));near(f.b.morale,87);near(f.h.skillCooldowns.readyAt[skill],20);});
+test('override schema only permits a once-per-sortie condition sharing a defined cooldown',()=>{for(const patch of [{once:undefined},{cooldown:false},{resetCooldown:'yes'}]){const d=copy(S.registry.byId[skill]);delete d.effects;Object.assign(d.rules.find(x=>x.id==='low').trigger,patch);assert.throws(()=>S.createRegistry([d],{liu:[skill]}));}});
+console.log(`${passed} once-per-sortie threshold override tests passed`);

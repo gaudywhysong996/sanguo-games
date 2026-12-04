@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>全国舆图 · 底图检查</title>
+  <link rel="stylesheet" href="../src/style.css">
+  <style>
+    body{margin:0;background:#e4e1d0;color:#3c5145;font:14px system-ui,sans-serif}
+    header{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 16px;background:#f8f5e8;border-bottom:1px solid #c9c3aa}
+    h1{font-size:17px;margin:0 8px 0 0} label{white-space:nowrap} p{margin:0;color:#766f5c;font-size:12px}
+    svg{display:block;width:100%;height:calc(100vh - 90px);min-height:400px;background:#ceddd4}
+    .study-roads path{fill:none;stroke:#927e5c;stroke-width:2;stroke-dasharray:6 6;opacity:.8}
+    .study-sites circle{fill:#425f51;stroke:#fffdf0;stroke-width:3}.study-sites text{font-size:16px;fill:#30453b;stroke:#fff9e9;stroke-width:4;paint-order:stroke}
+    .study-sites .site-outside circle{fill:#b33e2e;stroke:#fff6dd;stroke-width:4}.study-sites .site-outside text{fill:#9d3026}
+    .study-sites [data-study-site]{cursor:grab;touch-action:none}.study-sites [data-study-site]:active{cursor:grabbing}
+    [data-hidden="true"]{display:none}
+    .study-compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;background:#e4e1d0}.study-compare article{min-width:0;background:#f8f5e8;border:1px solid #c9c3aa}.study-compare h2{margin:0;padding:8px 10px;font-size:14px}.study-compare svg{width:100%;height:auto;min-height:0;aspect-ratio:1.05}.study-delta{fill:#dfa85c;fill-opacity:.6;stroke:#a75c25;stroke-width:2}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>全国舆图 · 底图检查</h1>
+    <a href="national-map-redesign.html">打开重新规划的全国底稿 →</a>
+    <label><input type="checkbox" id="terrain-draft" checked>全国地形草图</label>
+    <label><input type="checkbox" data-layer="terrain" checked>山河</label>
+    <label><input type="checkbox" data-layer="regions" checked>州名</label>
+    <label><input type="checkbox" data-layer="roads" checked>道路</label>
+    <label><input type="checkbox" data-layer="sites" checked>城市与关口</label>
+    <label><input type="checkbox" data-layer="modern" checked>现代海岸参考（蓝虚线）</label>
+    <label>配准方式 <select id="coast-projection"><option value="geographic">地理比例</option><option value="aligned">适配现有城市</option></select></label>
+    <label><input type="checkbox" id="coast-clearance">避让城市图标</label>
+    <label><input type="checkbox" id="modern-land" checked>现代陆地样稿</label>
+    <label><input type="checkbox" id="shandong-draft">旧海岸草稿</label>
+    <label>视野 <select id="study-viewport"><option value="national">全国（含辽东与朝鲜半岛）</option><option value="northeast">辽东、渤海与山东</option><option value="southeast">长江口与东南沿海</option></select></label>
+    <button type="button" id="reset-sites">重置城市位置</button>
+    <p id="coast-status" aria-live="polite">红色城市标记表示中心在陆地外。</p><p>主图可拖动据点；仅供预览，刷新后重置，不改战局。</p>
+  </header>
+  <svg id="map" viewBox="120 -80 2180 1940" role="img" aria-label="全国底图与城池道路的现状对照"></svg>
+  <section class="study-compare" aria-label="沿海局部对比">
+    <article><h2>渤海与山东 · 原轮廓</h2><svg id="shandong-before" viewBox="1240 100 590 590" role="img" aria-label="渤海与山东原轮廓"></svg></article>
+    <article><h2>渤海与山东 · 现代样稿（橙色为变化）</h2><svg id="shandong-after" viewBox="1240 100 590 590" role="img" aria-label="渤海与山东现代样稿"></svg></article>
+    <article><h2>东南沿海 · 原轮廓</h2><svg id="southeast-before" viewBox="1350 700 480 920" role="img" aria-label="东南沿海原轮廓"></svg></article>
+    <article><h2>东南沿海 · 现代样稿（橙色为变化）</h2><svg id="southeast-after" viewBox="1350 700 480 920" role="img" aria-label="东南沿海现代样稿"></svg></article>
+  </section>
+  <script src="../src/world-map.js"></script>
+  <script src="../src/world-map-art.js"></script>
+  <script src="world-map-modern-reference.js"></script>
+  <script src="world-map-terrain-draft.js"></script>
+  <script src="world-map-coast-draft.js"></script>
+  <script>
+    const W=WorldMap,svg=document.getElementById('map');
+    const draftLandPath=modernDraftLandPath(W),studyPositions=new Map();
+    const sitePosition=id=>studyPositions.get(id)||W.byId[id];
+    function landContains(path,point){const p=[...path.matchAll(/(?:M|L)(-?[\d.]+) (-?[\d.]+)/g)].map(m=>[Number(m[1]),Number(m[2])]);let inside=false;const x=point.x/W.mapScale,y=point.y/W.mapScale;for(let i=0,j=p.length-1;i<p.length;j=i++){const [xi,yi]=p[i],[xj,yj]=p[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)inside=!inside;}return inside;}
+    function renderStudy(){
+    const projection=document.getElementById('coast-projection').value,avoid=document.getElementById('coast-clearance').checked;
+    const land=document.getElementById('modern-land').checked?modernDraftLandPath(W,avoid,projection):document.getElementById('shandong-draft').checked?coastDraftPath:W.landPath;
+    const draftBase=document.getElementById('terrain-draft').checked?renderTerrainDraft(land,W.mapScale):WorldMapArt.renderBase('study').replaceAll(`d="${W.landPath}"`,`d="${land}"`);
+    svg.innerHTML=draftBase+(document.getElementById('terrain-draft').checked?'<g class="study-region-layer" transform="scale('+W.mapScale+')" fill="#6b806e" opacity=".55" font-size="23" text-anchor="middle">'+Object.values(W.regions).map(r=>`<text x="${r.x}" y="${r.y}">${r.name}</text>`).join('')+'</g>':WorldMapArt.renderWaterOverlay('study'))+
+      `<g class="study-modern" pointer-events="none"><path d="${registeredModernCoast(W,avoid,projection)}" fill="none" stroke="#285d86" stroke-width="4" stroke-dasharray="9 6" stroke-linecap="round" stroke-linejoin="round"/></g>`+
+      '<g class="study-roads">'+W.roads.map(([a,b])=>{const x=sitePosition(a),y=sitePosition(b);return `<path d="M${x.x} ${x.y}L${y.x} ${y.y}"/>`;}).join('')+'</g>'+
+      '<g class="study-sites">'+W.sites.map(s=>{const p=sitePosition(s.id);return `<g data-study-site="${s.id}" class="${landContains(land,p)?'':'site-outside'}" transform="translate(${p.x} ${p.y})"><circle r="7"/><text x="9" y="-6">${s.name}</text></g>`;}).join('')+'</g>';
+    const outside=W.sites.filter(s=>!landContains(land,sitePosition(s.id)));document.getElementById('coast-status').textContent=outside.length?'陆地外：'+outside.map(s=>s.name).join('、')+'（可拖动）':'所有据点中心均在陆地内';
+    const names={terrain:['.study-terrain-layer','.draft-relief','.draft-water'],regions:['.study-region-layer'],roads:['.study-roads'],sites:['.study-sites'],modern:['.study-modern']};
+    document.querySelectorAll('[data-layer]').forEach(input=>{for(const name of names[input.dataset.layer])svg.querySelectorAll(name).forEach(node=>node.dataset.hidden=String(!input.checked));});
+    }
+    document.querySelectorAll('[data-layer], #terrain-draft, #shandong-draft, #coast-clearance, #modern-land, #coast-projection').forEach(input=>input.addEventListener('change',renderStudy));
+    document.getElementById('study-viewport').addEventListener('change',event=>{const views={national:'120 -80 2180 1940',northeast:'1150 -80 1150 900',southeast:'1050 650 1250 1100'};svg.setAttribute('viewBox',views[event.target.value]||views.national);});
+    renderStudy();
+    let draggingSite=null;
+    svg.addEventListener('pointerdown',event=>{const target=event.target.closest?.('[data-study-site]');if(!target||event.button!==0)return;draggingSite={id:target.dataset.studySite,pointerId:event.pointerId};svg.setPointerCapture(event.pointerId);event.preventDefault();});
+    svg.addEventListener('pointermove',event=>{if(!draggingSite||draggingSite.pointerId!==event.pointerId)return;const matrix=svg.getScreenCTM();if(!matrix)return;const point=svg.createSVGPoint();point.x=event.clientX;point.y=event.clientY;const local=point.matrixTransform(matrix.inverse());studyPositions.set(draggingSite.id,{x:+local.x.toFixed(1),y:+local.y.toFixed(1)});renderStudy();});
+    const endDrag=event=>{if(draggingSite?.pointerId===event.pointerId)draggingSite=null;};
+    svg.addEventListener('pointerup',endDrag);svg.addEventListener('pointercancel',endDrag);svg.addEventListener('lostpointercapture',endDrag);
+    document.getElementById('reset-sites').addEventListener('click',()=>{studyPositions.clear();renderStudy();});
+    const markers='<g class="study-sites">'+W.sites.map(s=>`<g transform="translate(${s.x} ${s.y})"><circle r="5"/><text x="8" y="-6">${s.name}</text></g>`).join('')+'</g>';
+    document.getElementById('shandong-before').innerHTML=WorldMapArt.renderBase('before')+markers;
+    const afterBase=WorldMapArt.renderBase('after').replaceAll(`d="${W.landPath}"`,`d="${draftLandPath}"`);
+    document.getElementById('shandong-after').innerHTML=afterBase+`<path class="study-delta" fill-rule="evenodd" d="${draftLandPath} ${W.landPath}" transform="scale(${W.mapScale})"/>`+markers;
+    document.getElementById('southeast-before').innerHTML=WorldMapArt.renderBase('southeast-before')+markers;
+    const southeastBase=WorldMapArt.renderBase('southeast-after').replaceAll(`d="${W.landPath}"`,`d="${draftLandPath}"`);
+    document.getElementById('southeast-after').innerHTML=southeastBase+`<path class="study-delta" fill-rule="evenodd" d="${draftLandPath} ${W.landPath}" transform="scale(${W.mapScale})"/>`+markers;
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+PASS index.html keeps every engine dependency ahead of engine.js
+PASS browser-loaded engine exposes the same api names as CommonJS
+PASS fixed-seed states match between the browser build and CommonJS
+PASS supply transport runs identically in the browser build and CommonJS
+PASS officer cooldown cache is private to each engine instance
+PASS independent scenario roster runtime matches between the browser build and CommonJS
+PASS stationing cluster lives once, in the officer module only
+PASS AI targeting cluster lives once, in the engine-ai-targeting module only
+PASS AI defense and campaign operations cluster lives once, in the engine-ai-operations module only
+PASS AI active casting cluster lives once, in the engine-ai-casting module only
+PASS roster runtime lives once, in the engine-roster module only
+PASS faction events cluster lives once, in the engine-faction-events module only
+PASS diplomacy cluster lives once, in the engine-diplomacy module only
+PASS skill combat events cluster lives once, in the engine-skill-events module only
+PASS faction-events module is assembled identically for 184 and 190
+15 engine module tests passed

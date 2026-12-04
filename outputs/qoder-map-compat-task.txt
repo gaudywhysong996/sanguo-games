@@ -1,0 +1,12 @@
+项目目录：C:/Users/Administrator/Desktop/小游戏。
+你是具体开发执行者。本任务固定模型 DeepSeek-Flash，禁止切换模型、调用其他 agent、使用其他 CLI 代理。先读 agents.md，按需读 ARCHITECTURE/DEVELOPMENT。所有 Bash 禁止 heredoc。
+
+任务：完成主引擎的底层多地图兼容，让九伐中原独立42处据点/51路可被引擎正确建局、查询、运行和validate，不混入 WORLD 的其他据点。仅底层兼容，不开放新的玩家战局入口。现有九伐地图绘制用户很满意，严禁修改绘制代码、地图几何、城市坐标、道路及数值。
+
+允许修改：src/engine.js、engine-roster.js、必要的engine-*.js依赖注入，以及新建纯数据适配模块src/engine-map.js；index.html仅可调整依赖加载；tests对应新增/更新专项；docs/ARCHITECTURE.md、DEVELOPMENT.md、MARCH_GEOGRAPHY.md的当前契约小范围更新；更新日志.md仅增量补充。src/scenario-jiufa.js只允许在确有必要时增加只读适配导出，不准改任何现有数据/规则/绘制，优先完全不改。禁止修改 world-map.js、world-map-art.js、atlas.js、scenario-jiufa-map.js、style.css、人工快照和其他无关文件。
+
+方案要求：统一受控地图注册/解析入口，通过战局可持久化地图标识选择地图，旧档缺省 WORLD（荆襄仍原地图子集）；不序列化函数/整个地图。未知或伪造标识必须拒绝。建局、道路、站点元数据、关口识别、名册校验、容量/生产、距离/地形/渡河、技能上下文和AI不得残留对九伐运行错误的WORLD硬编码。尤其 isPass/roadDistance 既有无state调用要完整审计，不能同名城市从全国元数据串用。九伐自身travel/resolveRules是唯一数值源，不猜测府治/后方数值；按现有明确规则适配，无法明确的规则不要擅自编造，报告阻塞。新增可选字段需建局/validate/迁移幂等完整处理，存档仍v22且既有三个存储键不动、不新开UI存储键。不增加随机数消耗，不改现有三个战局行为，不把预览说成已开放战局。
+
+验收：新增专项测试覆盖九伐精确42据点/51道路（以磁盘实际为准）、不多建WORLD城市、特有据点/道路可用、同名据点采用九伐元数据、行军地形/后方府治规则读取正确、名册驻地正确、validate往返与重复幂等、未知地图/不存在站点/非法道路拒绝、既有无地图字段旧档兼容；关键依赖双入口浏览器脚本加载正确。普通回归由你跑：改动JS node --check、test-world-map、test-terrain、test-scenario-jiufa、test-scenario-main-engine、test-scenario-190、test-scenario-184-roster（若文件存在），其他与改动直接相关专项。不跑全量。主代理将独立跑 test-engine 与 test-engine-modules、审查实际diff及新增专项。测试失败不可放宽规则。
+
+请实际修改并完成测试后再结束，最终报告实际模型、改动文件、设计契约、测试命令结果、尚未完成的限制。多人并发：编辑文档前重新读磁盘现值，小范围增量，禁止覆盖他人工作。

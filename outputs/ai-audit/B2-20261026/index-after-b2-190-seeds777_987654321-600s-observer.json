@@ -1,0 +1,26 @@
+{
+ "meta": {
+  "engineSha256": "520fda384bfd02e57985463667752346bfb958a82fec9d3091a04e4252d1c601",
+  "worldMapSha256": "8094b2979c9e99a735d809d822092806af041cca73524389d228f29aa3e80547",
+  "skillsSha256": "36619dc3778082d31892217c4dcad458d3c9407191369c86be5c9449b5537602",
+  "technologiesSha256": "2f2f3b7e61a087706b5a0b1ed89a6963b20cfe1a17715b29529cbcefcb7ee565",
+  "node": "v24.18.0",
+  "dt": 0.25,
+  "recordedAt": "2026-10-26T13:32:56.485Z"
+ },
+ "generatedAt": "2026-10-26T13:34:54.537Z",
+ "scenario": "190",
+ "modes": [
+  "observer"
+ ],
+ "seeds": [
+  777,
+  987654321
+ ],
+ "seconds": 600,
+ "label": "after-b2",
+ "files": [
+  "outputs\\ai-audit\\B2-20261026\\after-b2-190-observer-777s600.json",
+  "outputs\\ai-audit\\B2-20261026\\after-b2-190-observer-987654321s600.json"
+ ]
+}

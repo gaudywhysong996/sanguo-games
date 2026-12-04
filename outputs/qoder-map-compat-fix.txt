@@ -1,0 +1,6 @@
+继续同一任务，固定 DeepSeek-Flash，禁止代理/换模型。主代理独立验收发现以下问题，逐项修复并运行新专项，原任务边界仍有效，不动绘制/地图数据。
+1. 确认复现：const E=require('./src/engine.js'); const s=E.createMapGame(); s.cities=JSON.parse(JSON.stringify(s.cities)); E.validate(s); 报 Cannot read properties of undefined (reading 'size')。engine-map.forState 缓存命中后没有重新绑定被替换的cities，必须按地图标识和cities数组身份刷新绑定，保持快路径性能；同一对象替换为另一份合法档案也不得留下旧地图绑定。
+2. normalizeId只有undefined可缺省；null、空字符串都应拒绝。createMapGame配置显式null也不能被??掩盖。forState必须每次验证标识或校验缓存标识相符，不能 s=E.createMapGame(); E.roadsFor(s); s.mapId='forged'; E.roadsFor(s) 仍返回51条道路。新增负例回归。
+3. 主代理发现 src/engine-supply-transport.js 当前拒绝所有 scenario:'map'，九伐 canTransport 后方只能运输到第一跳的规则还未接入；同时检查 scenario-jiufa 的 combatDamageFactor/siegeDamageReduction 是否真正用于引擎战斗，不能在报告中把未接入的功能写成已支持。请在底层范围内接通这些现有明确规则（仍无玩家入口），补充规则级测试。不要自创数值；若有无法解决的具体接口冲突，准确列出，不能假装全完成。
+4. 项目有并发修改。主代理发现 heroes/hero-appearances/scenario-jiufa及多份文档被别会话修改；不回退，不用旧快照覆盖。新增测试不要硬编码总英雄数，用当前J.heroes等契约核对。
+修复后运行 test-engine-map 与必要专项及语法检查，逐项报告。主代理会独立跑引擎/模块关键测试。

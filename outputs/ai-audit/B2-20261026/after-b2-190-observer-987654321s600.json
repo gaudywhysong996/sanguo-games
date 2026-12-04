@@ -1,0 +1,7740 @@
+{
+ "scenario": "190",
+ "mode": "observer",
+ "seed": 987654321,
+ "sourceRoot": "src",
+ "meta": {
+  "engineSha256": "520fda384bfd02e57985463667752346bfb958a82fec9d3091a04e4252d1c601",
+  "worldMapSha256": "8094b2979c9e99a735d809d822092806af041cca73524389d228f29aa3e80547",
+  "skillsSha256": "36619dc3778082d31892217c4dcad458d3c9407191369c86be5c9449b5537602",
+  "technologiesSha256": "2f2f3b7e61a087706b5a0b1ed89a6963b20cfe1a17715b29529cbcefcb7ee565",
+  "node": "v24.18.0",
+  "dt": 0.25,
+  "recordedAt": "2026-10-26T13:32:56.485Z"
+ },
+ "counters": {
+  "sorties": 227,
+  "sortiesLed": 124,
+  "sortiesLeaderless": 103,
+  "leaderlessReasons": {
+   "no_eligible_leader": 103
+  },
+  "transferCommands": 76,
+  "transfersByTask": {
+   "pass": 4,
+   "rear": 58,
+   "frontier": 14
+  },
+  "lastCommanderRemoved": 2,
+  "oscillatingTransfers": 13,
+  "citySeconds": {
+   "city.rear.many": 8007.5,
+   "city.frontier.many": 1478.25,
+   "city.frontier.oneCommander": 1931,
+   "city.rear.oneCommander": 7928.5,
+   "city.frontier.noCommander": 1389.5,
+   "pass.rear.noCommander": 4586,
+   "pass.rear.oneCommander": 974.75,
+   "city.rear.noCommander": 3619.5,
+   "pass.frontier.many": 31.25,
+   "pass.frontier.oneCommander": 85.75,
+   "pass.rear.many": 262.5
+  },
+  "operationsOpened": 54,
+  "operationsWon": 28,
+  "operationsCanceled": 17,
+  "operationsGoalReached": 13,
+  "operationTroopsCommitted": 11227.97,
+  "transportDispatched": 107,
+  "transportArrived": 92,
+  "transportLost": 4,
+  "transportGrainDelivered": 0,
+  "transportMoneyDelivered": 0,
+  "transportPeakActive": 17,
+  "transportInTransitSeconds": 6128,
+  "researchIdleSeconds": 2640.75,
+  "researchStarted": 86,
+  "researchCompleted": 78,
+  "allianceFormed": 0,
+  "playerInitiated": 0,
+  "validationErrors": [],
+  "citiesCaptured": 31,
+  "citiesLost": 17,
+  "transportCargoDestroyedGrain": 3123,
+  "transportCargoDestroyedMoney": 1000
+ },
+ "events": {
+  "sorties": [
+   {
+    "t": 9,
+    "faction": "董卓",
+    "from": "anding",
+    "to": "jinyang",
+    "destination": "jinyang",
+    "troops": 210,
+    "hero": "gaoshun",
+    "deputies": 0,
+    "operation": "anding>jinyang:gather"
+   },
+   {
+    "t": 9,
+    "faction": "董卓",
+    "from": "anding",
+    "to": "jinyang",
+    "destination": "jinyang",
+    "troops": 210,
+    "hero": "songxian",
+    "deputies": 0,
+    "operation": "anding>jinyang:gather"
+   },
+   {
+    "t": 9,
+    "faction": "曹操",
+    "from": "chenliu",
+    "to": "xuchang",
+    "destination": "xuchang",
+    "troops": 279,
+    "hero": "chengong",
+    "deputies": 1,
+    "operation": "chenliu>xuchang:gather"
+   },
+   {
+    "t": 9,
+    "faction": "曹操",
+    "from": "chenliu",
+    "to": "xuchang",
+    "destination": "xuchang",
+    "troops": 278,
+    "hero": "caoren",
+    "deputies": 0,
+    "operation": "chenliu>xuchang:gather"
+   },
+   {
+    "t": 9,
+    "faction": "韩馥",
+    "from": "ye",
+    "to": "huguan",
+    "destination": "huguan",
+    "troops": 327,
+    "hero": "zhanghe",
+    "deputies": 0,
+    "operation": "ye>huguan:gather"
+   },
+   {
+    "t": 9,
+    "faction": "韩馥",
+    "from": "ye",
+    "to": "huguan",
+    "destination": "huguan",
+    "troops": 307,
+    "hero": "jushou",
+    "deputies": 0,
+    "operation": "ye>huguan:gather"
+   },
+   {
+    "t": 9,
+    "faction": "袁术",
+    "from": "wan",
+    "to": "xuchang",
+    "destination": "xuchang",
+    "troops": 293,
+    "hero": null,
+    "deputies": 0,
+    "operation": "wan>xuchang:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 9,
+    "faction": "袁术",
+    "from": "wan",
+    "to": "xuchang",
+    "destination": "xuchang",
+    "troops": 292,
+    "hero": null,
+    "deputies": 0,
+    "operation": "wan>xuchang:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 9,
+    "faction": "孙坚",
+    "from": "changsha",
+    "to": "chai",
+    "destination": "chai",
+    "troops": 377,
+    "hero": "sunce",
+    "deputies": 0,
+    "operation": "changsha>chai:gather"
+   },
+   {
+    "t": 9,
+    "faction": "孙坚",
+    "from": "changsha",
+    "to": "chai",
+    "destination": "chai",
+    "troops": 376,
+    "hero": "sunjian",
+    "deputies": 0,
+    "operation": "changsha>chai:gather"
+   },
+   {
+    "t": 9,
+    "faction": "张鲁",
+    "from": "hanzhong",
+    "to": "shangyong",
+    "destination": "shangyong",
+    "troops": 365,
+    "hero": "yanpu",
+    "deputies": 0,
+    "operation": "hanzhong>shangyong:gather"
+   },
+   {
+    "t": 9,
+    "faction": "张鲁",
+    "from": "yangping",
+    "to": "hanzhong",
+    "destination": "shangyong",
+    "troops": 377,
+    "hero": null,
+    "deputies": 0,
+    "operation": "hanzhong>shangyong:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 9,
+    "faction": "公孙瓒",
+    "from": "ji",
+    "to": "jinyang",
+    "destination": "jinyang",
+    "troops": 372,
+    "hero": "shanjing",
+    "deputies": 0,
+    "operation": "ji>jinyang:gather"
+   },
+   {
+    "t": 9,
+    "faction": "公孙瓒",
+    "from": "beiping",
+    "to": "ji",
+    "destination": "jinyang",
+    "troops": 376,
+    "hero": "gongsunyue",
+    "deputies": 0,
+    "operation": "ji>jinyang:gather"
+   },
+   {
+    "t": 18,
+    "faction": "董卓",
+    "from": "tianshui",
+    "to": "yangping",
+    "destination": "yangping",
+    "troops": 362,
+    "hero": "fanchou",
+    "deputies": 0,
+    "operation": "tianshui>yangping:gather"
+   },
+   {
+    "t": 18,
+    "faction": "董卓",
+    "from": "tianshui",
+    "to": "yangping",
+    "destination": "yangping",
+    "troops": 361,
+    "hero": "huzhen",
+    "deputies": 0,
+    "operation": "tianshui>yangping:gather"
+   },
+   {
+    "t": 18,
+    "faction": "马腾",
+    "from": "wuwei",
+    "to": "anding",
+    "destination": "anding",
+    "troops": 267,
+    "hero": "machao",
+    "deputies": 1,
+    "operation": "wuwei>anding:gather"
+   },
+   {
+    "t": 18,
+    "faction": "马腾",
+    "from": "wuwei",
+    "to": "anding",
+    "destination": "anding",
+    "troops": 267,
+    "hero": "pangde",
+    "deputies": 0,
+    "operation": "wuwei>anding:gather"
+   },
+   {
+    "t": 18,
+    "faction": "孙坚",
+    "from": "changsha",
+    "to": "wuling",
+    "destination": "wuling",
+    "troops": 175,
+    "hero": "zhou",
+    "deputies": 1,
+    "operation": null
+   },
+   {
+    "t": 27,
+    "faction": "马腾",
+    "from": "wuwei",
+    "to": "tianshui",
+    "destination": "tianshui",
+    "troops": 274,
+    "hero": "yanxing",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 27,
+    "faction": "袁术",
+    "from": "runan",
+    "to": "shouchun",
+    "destination": "shouchun",
+    "troops": 220,
+    "hero": "jiling",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 27,
+    "faction": "孙坚",
+    "from": "changsha",
+    "to": "guiyang",
+    "destination": "guiyang",
+    "troops": 150,
+    "hero": "huanggai",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 27,
+    "faction": "刘焉",
+    "from": "yongan",
+    "to": "wuling",
+    "destination": "wuling",
+    "troops": 221,
+    "hero": null,
+    "deputies": 0,
+    "operation": "yongan>wuling:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 27,
+    "faction": "刘焉",
+    "from": "yongan",
+    "to": "wuling",
+    "destination": "wuling",
+    "troops": 197,
+    "hero": null,
+    "deputies": 0,
+    "operation": "yongan>wuling:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 27,
+    "faction": "刘焉",
+    "from": "zitong",
+    "to": "fushui",
+    "destination": "yongan",
+    "troops": 186,
+    "hero": "yanyan",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 27,
+    "faction": "张鲁",
+    "from": "hanzhong",
+    "to": "yangping",
+    "destination": "yangping",
+    "troops": 371,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 36,
+    "faction": "袁绍",
+    "from": "nanpi",
+    "to": "ji",
+    "destination": "ji",
+    "troops": 327,
+    "hero": "wenchou",
+    "deputies": 1,
+    "operation": "nanpi>ji:gather"
+   },
+   {
+    "t": 36,
+    "faction": "袁绍",
+    "from": "nanpi",
+    "to": "ji",
+    "destination": "ji",
+    "troops": 292,
+    "hero": "shenpei",
+    "deputies": 1,
+    "operation": "nanpi>ji:gather"
+   },
+   {
+    "t": 36,
+    "faction": "陶谦",
+    "from": "guangling",
+    "to": "shouchun",
+    "destination": "shouchun",
+    "troops": 263,
+    "hero": "chendeng",
+    "deputies": 0,
+    "operation": "guangling>shouchun:gather"
+   },
+   {
+    "t": 36,
+    "faction": "陶谦",
+    "from": "guangling",
+    "to": "shouchun",
+    "destination": "shouchun",
+    "troops": 253,
+    "hero": "mifang",
+    "deputies": 0,
+    "operation": "guangling>shouchun:gather"
+   },
+   {
+    "t": 36,
+    "faction": "陶谦",
+    "from": "xiaopei",
+    "to": "xiapi",
+    "destination": "guangling",
+    "troops": 163,
+    "hero": "zangba",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 36,
+    "faction": "刘焉",
+    "from": "baishui",
+    "to": "hanzhong",
+    "destination": "hanzhong",
+    "troops": 350,
+    "hero": null,
+    "deputies": 0,
+    "operation": "baishui>hanzhong:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 36,
+    "faction": "刘焉",
+    "from": "jiange",
+    "to": "baishui",
+    "destination": "hanzhong",
+    "troops": 245,
+    "hero": null,
+    "deputies": 0,
+    "operation": "baishui>hanzhong:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 36,
+    "faction": "刘焉",
+    "from": "zitong",
+    "to": "jiange",
+    "destination": "baishui",
+    "troops": 250,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 36,
+    "faction": "公孙度",
+    "from": "xiangping",
+    "to": "beiping",
+    "destination": "beiping",
+    "troops": 332,
+    "hero": null,
+    "deputies": 0,
+    "operation": "xiangping>beiping:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 36,
+    "faction": "公孙度",
+    "from": "xiangping",
+    "to": "beiping",
+    "destination": "beiping",
+    "troops": 319,
+    "hero": null,
+    "deputies": 0,
+    "operation": "xiangping>beiping:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 45,
+    "faction": "袁术",
+    "from": "runan",
+    "to": "shouchun",
+    "destination": "shouchun",
+    "troops": 238,
+    "hero": null,
+    "deputies": 0,
+    "operation": "runan>shouchun:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 45,
+    "faction": "袁术",
+    "from": "runan",
+    "to": "shouchun",
+    "destination": "shouchun",
+    "troops": 237,
+    "hero": null,
+    "deputies": 0,
+    "operation": "runan>shouchun:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 54,
+    "faction": "袁绍",
+    "from": "nanpi",
+    "to": "ji",
+    "destination": "ji",
+    "troops": 260,
+    "hero": "gaolan",
+    "deputies": 1,
+    "operation": "nanpi>ji:attack"
+   },
+   {
+    "t": 54,
+    "faction": "曹操",
+    "from": "chenliu",
+    "to": "hulao",
+    "destination": "hulao",
+    "troops": 306,
+    "hero": "cao",
+    "deputies": 1,
+    "operation": "chenliu>hulao:gather"
+   },
+   {
+    "t": 54,
+    "faction": "曹操",
+    "from": "chenliu",
+    "to": "hulao",
+    "destination": "hulao",
+    "troops": 294,
+    "hero": "xiahouyuan",
+    "deputies": 0,
+    "operation": "chenliu>hulao:gather"
+   },
+   {
+    "t": 54,
+    "faction": "刘焉",
+    "from": "jianning",
+    "to": "yunnan",
+    "destination": "yunnan",
+    "troops": 258,
+    "hero": "wuyi",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 63,
+    "faction": "董卓",
+    "from": "tianshui",
+    "to": "anding",
+    "destination": "anding",
+    "troops": 196,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 63,
+    "faction": "曹操",
+    "from": "chenliu",
+    "to": "hulao",
+    "destination": "hulao",
+    "troops": 238,
+    "hero": "caoren",
+    "deputies": 0,
+    "operation": "chenliu>hulao:attack"
+   },
+   {
+    "t": 63,
+    "faction": "刘岱",
+    "from": "puyang",
+    "to": "chenliu",
+    "destination": "chenliu",
+    "troops": 360,
+    "hero": "yujin",
+    "deputies": 0,
+    "operation": "puyang>chenliu:gather"
+   },
+   {
+    "t": 63,
+    "faction": "刘岱",
+    "from": "puyang",
+    "to": "chenliu",
+    "destination": "chenliu",
+    "troops": 336,
+    "hero": "baoxin",
+    "deputies": 0,
+    "operation": "puyang>chenliu:gather"
+   },
+   {
+    "t": 63,
+    "faction": "刘表",
+    "from": "jiangling",
+    "to": "wuling",
+    "destination": "wuling",
+    "troops": 340,
+    "hero": "zhangyun",
+    "deputies": 0,
+    "operation": "jiangling>wuling:gather"
+   },
+   {
+    "t": 63,
+    "faction": "刘表",
+    "from": "xiangyang",
+    "to": "jiangling",
+    "destination": "wuling",
+    "troops": 372,
+    "hero": "kuaiyue",
+    "deputies": 0,
+    "operation": "jiangling>wuling:gather"
+   },
+   {
+    "t": 72,
+    "faction": "刘备",
+    "from": "pingyuan",
+    "to": "puyang",
+    "destination": "puyang",
+    "troops": 287,
+    "hero": "guan",
+    "deputies": 0,
+    "operation": "pingyuan>puyang:gather"
+   },
+   {
+    "t": 72,
+    "faction": "刘备",
+    "from": "pingyuan",
+    "to": "puyang",
+    "destination": "puyang",
+    "troops": 286,
+    "hero": "zhang",
+    "deputies": 1,
+    "operation": "pingyuan>puyang:gather"
+   },
+   {
+    "t": 72,
+    "faction": "刘表",
+    "from": "jiangxia",
+    "to": "lujiang",
+    "destination": "lujiang",
+    "troops": 349,
+    "hero": "huangzu",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 81,
+    "faction": "刘表",
+    "from": "xiangyang",
+    "to": "shangyong",
+    "destination": "shangyong",
+    "troops": 291,
+    "hero": "kuailiang",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 90,
+    "faction": "董卓",
+    "from": "changan",
+    "to": "tianshui",
+    "destination": "yangping",
+    "troops": 397,
+    "hero": null,
+    "deputies": 0,
+    "operation": "tianshui>yangping:attack",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 90,
+    "faction": "韩馥",
+    "from": "ye",
+    "to": "huguan",
+    "destination": "jinyang",
+    "troops": 357,
+    "hero": "xinpi",
+    "deputies": 0,
+    "operation": "huguan>jinyang:gather"
+   },
+   {
+    "t": 90,
+    "faction": "韩馥",
+    "from": "ye",
+    "to": "huguan",
+    "destination": "jinyang",
+    "troops": 357,
+    "hero": "xunchen",
+    "deputies": 0,
+    "operation": "huguan>jinyang:gather"
+   },
+   {
+    "t": 90,
+    "faction": "士燮",
+    "from": "nanhai",
+    "to": "guiyang",
+    "destination": "guiyang",
+    "troops": 220,
+    "hero": null,
+    "deputies": 0,
+    "operation": "nanhai>guiyang:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 90,
+    "faction": "士燮",
+    "from": "nanhai",
+    "to": "guiyang",
+    "destination": "guiyang",
+    "troops": 216,
+    "hero": null,
+    "deputies": 0,
+    "operation": "nanhai>guiyang:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 99,
+    "faction": "袁绍",
+    "from": "nanpi",
+    "to": "ji",
+    "destination": "ji",
+    "troops": 233,
+    "hero": "quyi",
+    "deputies": 1,
+    "operation": "nanpi>ji:attack"
+   },
+   {
+    "t": 99,
+    "faction": "袁术",
+    "from": "wan",
+    "to": "shangyong",
+    "destination": "shangyong",
+    "troops": 223,
+    "hero": null,
+    "deputies": 0,
+    "operation": "wan>shangyong:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 99,
+    "faction": "袁术",
+    "from": "wan",
+    "to": "shangyong",
+    "destination": "shangyong",
+    "troops": 223,
+    "hero": null,
+    "deputies": 0,
+    "operation": "wan>shangyong:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 99,
+    "faction": "公孙瓒",
+    "from": "beiping",
+    "to": "ji",
+    "destination": "ji",
+    "troops": 236,
+    "hero": "gongsunxu",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 108,
+    "faction": "董卓",
+    "from": "luoyang",
+    "to": "wan",
+    "destination": "wan",
+    "troops": 352,
+    "hero": "xunyou",
+    "deputies": 1,
+    "operation": null
+   },
+   {
+    "t": 108,
+    "faction": "陶谦",
+    "from": "guangling",
+    "to": "jianye",
+    "destination": "jianye",
+    "troops": 327,
+    "hero": "zangba",
+    "deputies": 1,
+    "operation": "guangling>jianye:gather"
+   },
+   {
+    "t": 108,
+    "faction": "陶谦",
+    "from": "xiapi",
+    "to": "guangling",
+    "destination": "jianye",
+    "troops": 293,
+    "hero": null,
+    "deputies": 0,
+    "operation": "guangling>jianye:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 108,
+    "faction": "袁术",
+    "from": "xuchang",
+    "to": "wan",
+    "destination": "wan",
+    "troops": 178,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 108,
+    "faction": "孙坚",
+    "from": "chai",
+    "to": "changsha",
+    "destination": "wuling",
+    "troops": 232,
+    "hero": "sunce",
+    "deputies": 0,
+    "operation": "changsha>wuling:gather"
+   },
+   {
+    "t": 108,
+    "faction": "孙坚",
+    "from": "chai",
+    "to": "changsha",
+    "destination": "wuling",
+    "troops": 231,
+    "hero": "sunjian",
+    "deputies": 0,
+    "operation": "changsha>wuling:gather"
+   },
+   {
+    "t": 117,
+    "faction": "董卓",
+    "from": "changan",
+    "to": "hanzhong",
+    "destination": "hanzhong",
+    "troops": 336,
+    "hero": "lvbu",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 117,
+    "faction": "袁绍",
+    "from": "nanpi",
+    "to": "ji",
+    "destination": "ji",
+    "troops": 336,
+    "hero": "tianfeng",
+    "deputies": 1,
+    "operation": "nanpi>ji:attack"
+   },
+   {
+    "t": 117,
+    "faction": "马腾",
+    "from": "wuwei",
+    "to": "anding",
+    "destination": "anding",
+    "troops": 351,
+    "hero": "chengyi",
+    "deputies": 0,
+    "operation": "wuwei>anding:attack"
+   },
+   {
+    "t": 126,
+    "faction": "董卓",
+    "from": "hulao",
+    "to": "chenliu",
+    "destination": "chenliu",
+    "troops": 150,
+    "hero": "zhangliao",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 126,
+    "faction": "袁术",
+    "from": "xuchang",
+    "to": "runan",
+    "destination": "lujiang",
+    "troops": 317,
+    "hero": null,
+    "deputies": 0,
+    "operation": "shouchun>lujiang:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 126,
+    "faction": "刘焉",
+    "from": "baishui",
+    "to": "hanzhong",
+    "destination": "hanzhong",
+    "troops": 280,
+    "hero": null,
+    "deputies": 0,
+    "operation": "baishui>hanzhong:attack",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 126,
+    "faction": "刘焉",
+    "from": "zitong",
+    "to": "jiange",
+    "destination": "baishui",
+    "troops": 273,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 126,
+    "faction": "张鲁",
+    "from": "shangyong",
+    "to": "hanzhong",
+    "destination": "yangping",
+    "troops": 202,
+    "hero": "yanpu",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 126,
+    "faction": "张鲁",
+    "from": "shangyong",
+    "to": "hanzhong",
+    "destination": "hanzhong",
+    "troops": 195,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 135,
+    "faction": "董卓",
+    "from": "changan",
+    "to": "tianshui",
+    "destination": "anding",
+    "troops": 386,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 135,
+    "faction": "刘焉",
+    "from": "jiangzhou",
+    "to": "yongan",
+    "destination": "wuling",
+    "troops": 400,
+    "hero": "huangquan",
+    "deputies": 0,
+    "operation": "yongan>wuling:attack"
+   },
+   {
+    "t": 135,
+    "faction": "公孙度",
+    "from": "xiangping",
+    "to": "beiping",
+    "destination": "beiping",
+    "troops": 289,
+    "hero": null,
+    "deputies": 0,
+    "operation": "xiangping>beiping:attack",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 144,
+    "faction": "刘备",
+    "from": "pingyuan",
+    "to": "puyang",
+    "destination": "puyang",
+    "troops": 290,
+    "hero": "tianyu",
+    "deputies": 0,
+    "operation": "pingyuan>puyang:attack"
+   },
+   {
+    "t": 144,
+    "faction": "袁术",
+    "from": "shouchun",
+    "to": "lujiang",
+    "destination": "lujiang",
+    "troops": 379,
+    "hero": "jiling",
+    "deputies": 0,
+    "operation": "shouchun>lujiang:gather"
+   },
+   {
+    "t": 144,
+    "faction": "刘焉",
+    "from": "jiange",
+    "to": "baishui",
+    "destination": "hanzhong",
+    "troops": 318,
+    "hero": null,
+    "deputies": 0,
+    "operation": "baishui>hanzhong:attack",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 144,
+    "faction": "公孙瓒",
+    "from": "beiping",
+    "to": "ji",
+    "destination": "ji",
+    "troops": 166,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 162,
+    "faction": "董卓",
+    "from": "luoyang",
+    "to": "hulao",
+    "destination": "chenliu",
+    "troops": 361,
+    "hero": "luzhi",
+    "deputies": 0,
+    "operation": "hulao>chenliu:gather"
+   },
+   {
+    "t": 162,
+    "faction": "董卓",
+    "from": "luoyang",
+    "to": "hulao",
+    "destination": "chenliu",
+    "troops": 361,
+    "hero": "lijue",
+    "deputies": 0,
+    "operation": "hulao>chenliu:gather"
+   },
+   {
+    "t": 171,
+    "faction": "董卓",
+    "from": "changan",
+    "to": "tianshui",
+    "destination": "wuwei",
+    "troops": 295,
+    "hero": null,
+    "deputies": 0,
+    "operation": "tianshui>wuwei:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 171,
+    "faction": "董卓",
+    "from": "changan",
+    "to": "tianshui",
+    "destination": "wuwei",
+    "troops": 294,
+    "hero": null,
+    "deputies": 0,
+    "operation": "tianshui>wuwei:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 171,
+    "faction": "袁术",
+    "from": "wan",
+    "to": "shangyong",
+    "destination": "shangyong",
+    "troops": 326,
+    "hero": null,
+    "deputies": 0,
+    "operation": "wan>shangyong:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 171,
+    "faction": "袁术",
+    "from": "wan",
+    "to": "shangyong",
+    "destination": "shangyong",
+    "troops": 325,
+    "hero": null,
+    "deputies": 0,
+    "operation": "wan>shangyong:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 180,
+    "faction": "陶谦",
+    "from": "guangling",
+    "to": "jianye",
+    "destination": "wu",
+    "troops": 254,
+    "hero": "caobao",
+    "deputies": 0,
+    "operation": "jianye>wu:gather"
+   },
+   {
+    "t": 180,
+    "faction": "陶谦",
+    "from": "guangling",
+    "to": "jianye",
+    "destination": "wu",
+    "troops": 253,
+    "hero": "mifang",
+    "deputies": 0,
+    "operation": "jianye>wu:gather"
+   },
+   {
+    "t": 189,
+    "faction": "刘表",
+    "from": "jiangxia",
+    "to": "chai",
+    "destination": "chai",
+    "troops": 265,
+    "hero": null,
+    "deputies": 0,
+    "operation": "jiangxia>chai:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 189,
+    "faction": "刘表",
+    "from": "jiangxia",
+    "to": "chai",
+    "destination": "chai",
+    "troops": 265,
+    "hero": null,
+    "deputies": 0,
+    "operation": "jiangxia>chai:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 189,
+    "faction": "刘表",
+    "from": "xiangyang",
+    "to": "jiangling",
+    "destination": "jiangxia",
+    "troops": 171,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 189,
+    "faction": "刘焉",
+    "from": "yongan",
+    "to": "wuling",
+    "destination": "wuling",
+    "troops": 273,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 189,
+    "faction": "刘焉",
+    "from": "jiangzhou",
+    "to": "yongan",
+    "destination": "wuling",
+    "troops": 203,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 189,
+    "faction": "士燮",
+    "from": "jiaozhi",
+    "to": "nanhai",
+    "destination": "guiyang",
+    "troops": 250,
+    "hero": null,
+    "deputies": 0,
+    "operation": "nanhai>guiyang:attack",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 198,
+    "faction": "董卓",
+    "from": "luoyang",
+    "to": "wan",
+    "destination": "wan",
+    "troops": 245,
+    "hero": "wangyun",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 198,
+    "faction": "袁术",
+    "from": "xuchang",
+    "to": "wan",
+    "destination": "wan",
+    "troops": 172,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 198,
+    "faction": "袁术",
+    "from": "runan",
+    "to": "jiangxia",
+    "destination": "jiangxia",
+    "troops": 297,
+    "hero": "liupi",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 198,
+    "faction": "刘焉",
+    "from": "jiangzhou",
+    "to": "yongan",
+    "destination": "wuling",
+    "troops": 231,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 198,
+    "faction": "刘焉",
+    "from": "jiangzhou",
+    "to": "yongan",
+    "destination": "wuling",
+    "troops": 231,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 207,
+    "faction": "董卓",
+    "from": "luoyang",
+    "to": "hulao",
+    "destination": "xuchang",
+    "troops": 263,
+    "hero": null,
+    "deputies": 0,
+    "operation": "chenliu>xuchang:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 207,
+    "faction": "董卓",
+    "from": "luoyang",
+    "to": "hulao",
+    "destination": "xuchang",
+    "troops": 262,
+    "hero": null,
+    "deputies": 0,
+    "operation": "chenliu>xuchang:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 207,
+    "faction": "袁绍",
+    "from": "nanpi",
+    "to": "ji",
+    "destination": "jinyang",
+    "troops": 249,
+    "hero": "wenchou",
+    "deputies": 1,
+    "operation": "ji>jinyang:gather"
+   },
+   {
+    "t": 207,
+    "faction": "韩馥",
+    "from": "huguan",
+    "to": "jinyang",
+    "destination": "jinyang",
+    "troops": 388,
+    "hero": "jushou",
+    "deputies": 0,
+    "operation": "huguan>jinyang:attack"
+   },
+   {
+    "t": 207,
+    "faction": "袁术",
+    "from": "shouchun",
+    "to": "runan",
+    "destination": "xuchang",
+    "troops": 216,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 207,
+    "faction": "袁术",
+    "from": "lujiang",
+    "to": "shouchun",
+    "destination": "xuchang",
+    "troops": 153,
+    "hero": "jiling",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 207,
+    "faction": "刘焉",
+    "from": "chengdu",
+    "to": "jiangzhou",
+    "destination": "wuling",
+    "troops": 178,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 216,
+    "faction": "袁术",
+    "from": "lujiang",
+    "to": "shouchun",
+    "destination": "xuchang",
+    "troops": 322,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 225,
+    "faction": "刘表",
+    "from": "jiangling",
+    "to": "jiangxia",
+    "destination": "chai",
+    "troops": 327,
+    "hero": null,
+    "deputies": 0,
+    "operation": "jiangxia>chai:attack",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 234,
+    "faction": "马腾",
+    "from": "wuwei",
+    "to": "anding",
+    "destination": "tianshui",
+    "troops": 299,
+    "hero": "mawan",
+    "deputies": 1,
+    "operation": "anding>tianshui:gather"
+   },
+   {
+    "t": 234,
+    "faction": "袁术",
+    "from": "runan",
+    "to": "xuchang",
+    "destination": "xuchang",
+    "troops": 150,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 234,
+    "faction": "刘焉",
+    "from": "yongan",
+    "to": "wuling",
+    "destination": "wuling",
+    "troops": 247,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 243,
+    "faction": "董卓",
+    "from": "chenliu",
+    "to": "xuchang",
+    "destination": "xuchang",
+    "troops": 248,
+    "hero": "zhangliao",
+    "deputies": 0,
+    "operation": "chenliu>xuchang:attack"
+   },
+   {
+    "t": 243,
+    "faction": "袁术",
+    "from": "wan",
+    "to": "xuchang",
+    "destination": "xuchang",
+    "troops": 172,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 243,
+    "faction": "刘焉",
+    "from": "baishui",
+    "to": "hanzhong",
+    "destination": "hanzhong",
+    "troops": 275,
+    "hero": null,
+    "deputies": 0,
+    "operation": "baishui>hanzhong:attack",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 243,
+    "faction": "刘焉",
+    "from": "zitong",
+    "to": "jiange",
+    "destination": "baishui",
+    "troops": 254,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 252,
+    "faction": "董卓",
+    "from": "changan",
+    "to": "hanzhong",
+    "destination": "hanzhong",
+    "troops": 159,
+    "hero": "liru",
+    "deputies": 1,
+    "operation": null
+   },
+   {
+    "t": 252,
+    "faction": "韩馥",
+    "from": "ye",
+    "to": "pingyuan",
+    "destination": "pingyuan",
+    "troops": 120,
+    "hero": "zhanghe",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 252,
+    "faction": "陶谦",
+    "from": "xiapi",
+    "to": "guangling",
+    "destination": "wu",
+    "troops": 280,
+    "hero": null,
+    "deputies": 0,
+    "operation": "jianye>wu:attack",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 252,
+    "faction": "刘焉",
+    "from": "chengdu",
+    "to": "jiangzhou",
+    "destination": "wuling",
+    "troops": 379,
+    "hero": null,
+    "deputies": 0,
+    "operation": "yongan>wuling:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 252,
+    "faction": "刘焉",
+    "from": "chengdu",
+    "to": "jiangzhou",
+    "destination": "wuling",
+    "troops": 378,
+    "hero": null,
+    "deputies": 0,
+    "operation": "yongan>wuling:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 252,
+    "faction": "刘焉",
+    "from": "zitong",
+    "to": "fushui",
+    "destination": "yongan",
+    "troops": 271,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 261,
+    "faction": "刘表",
+    "from": "jiangling",
+    "to": "jiangxia",
+    "destination": "chai",
+    "troops": 400,
+    "hero": "zhangyun",
+    "deputies": 0,
+    "operation": "jiangxia>chai:attack"
+   },
+   {
+    "t": 261,
+    "faction": "士燮",
+    "from": "jiaozhi",
+    "to": "lingling",
+    "destination": "lingling",
+    "troops": 227,
+    "hero": null,
+    "deputies": 0,
+    "operation": "jiaozhi>lingling:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 261,
+    "faction": "士燮",
+    "from": "jiaozhi",
+    "to": "lingling",
+    "destination": "lingling",
+    "troops": 227,
+    "hero": null,
+    "deputies": 0,
+    "operation": "jiaozhi>lingling:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 270,
+    "faction": "董卓",
+    "from": "luoyang",
+    "to": "wan",
+    "destination": "wan",
+    "troops": 251,
+    "hero": "huaxiong",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 270,
+    "faction": "陶谦",
+    "from": "xiapi",
+    "to": "guangling",
+    "destination": "kuaiji",
+    "troops": 335,
+    "hero": null,
+    "deputies": 0,
+    "operation": "wu>kuaiji:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 270,
+    "faction": "陶谦",
+    "from": "xiapi",
+    "to": "guangling",
+    "destination": "kuaiji",
+    "troops": 334,
+    "hero": null,
+    "deputies": 0,
+    "operation": "wu>kuaiji:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 270,
+    "faction": "孙坚",
+    "from": "changsha",
+    "to": "wuling",
+    "destination": "wuling",
+    "troops": 203,
+    "hero": "handang",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 279,
+    "faction": "马腾",
+    "from": "anding",
+    "to": "wuwei",
+    "destination": "wuwei",
+    "troops": 230,
+    "hero": "machao",
+    "deputies": 1,
+    "operation": null
+   },
+   {
+    "t": 279,
+    "faction": "刘备",
+    "from": "puyang",
+    "to": "chenliu",
+    "destination": "chenliu",
+    "troops": 321,
+    "hero": "tianyu",
+    "deputies": 0,
+    "operation": "puyang>chenliu:gather"
+   },
+   {
+    "t": 279,
+    "faction": "刘备",
+    "from": "puyang",
+    "to": "chenliu",
+    "destination": "chenliu",
+    "troops": 275,
+    "hero": "liu",
+    "deputies": 0,
+    "operation": "puyang>chenliu:gather"
+   },
+   {
+    "t": 288,
+    "faction": "董卓",
+    "from": "hulao",
+    "to": "chenliu",
+    "destination": "chenliu",
+    "troops": 165,
+    "hero": "dongzhuo",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 288,
+    "faction": "韩馥",
+    "from": "ye",
+    "to": "puyang",
+    "destination": "puyang",
+    "troops": 248,
+    "hero": null,
+    "deputies": 0,
+    "operation": "ye>puyang:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 288,
+    "faction": "韩馥",
+    "from": "ye",
+    "to": "puyang",
+    "destination": "puyang",
+    "troops": 221,
+    "hero": null,
+    "deputies": 0,
+    "operation": "ye>puyang:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 288,
+    "faction": "韩馥",
+    "from": "jinyang",
+    "to": "huguan",
+    "destination": "ye",
+    "troops": 161,
+    "hero": "xunchen",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 297,
+    "faction": "董卓",
+    "from": "hangu",
+    "to": "luoyang",
+    "destination": "chenliu",
+    "troops": 159,
+    "hero": "guosi",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 297,
+    "faction": "袁绍",
+    "from": "nanpi",
+    "to": "ji",
+    "destination": "beiping",
+    "troops": 283,
+    "hero": "gaolan",
+    "deputies": 1,
+    "operation": "ji>beiping:gather"
+   },
+   {
+    "t": 297,
+    "faction": "刘备",
+    "from": "pingyuan",
+    "to": "puyang",
+    "destination": "puyang",
+    "troops": 202,
+    "hero": "zhang",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 306,
+    "faction": "董卓",
+    "from": "hangu",
+    "to": "luoyang",
+    "destination": "chenliu",
+    "troops": 161,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 306,
+    "faction": "袁绍",
+    "from": "ji",
+    "to": "beiping",
+    "destination": "beiping",
+    "troops": 245,
+    "hero": "quyi",
+    "deputies": 1,
+    "operation": "ji>beiping:gather"
+   },
+   {
+    "t": 306,
+    "faction": "公孙度",
+    "from": "xiangping",
+    "to": "beiping",
+    "destination": "beiping",
+    "troops": 265,
+    "hero": null,
+    "deputies": 0,
+    "operation": "xiangping>beiping:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 315,
+    "faction": "董卓",
+    "from": "tianshui",
+    "to": "anding",
+    "destination": "anding",
+    "troops": 173,
+    "hero": "zhujun",
+    "deputies": 1,
+    "operation": null
+   },
+   {
+    "t": 315,
+    "faction": "孔融",
+    "from": "beihai",
+    "to": "xiapi",
+    "destination": "xiapi",
+    "troops": 280,
+    "hero": "guanhai",
+    "deputies": 0,
+    "operation": "beihai>xiapi:gather"
+   },
+   {
+    "t": 315,
+    "faction": "孔融",
+    "from": "beihai",
+    "to": "xiapi",
+    "destination": "xiapi",
+    "troops": 261,
+    "hero": "taishici",
+    "deputies": 0,
+    "operation": "beihai>xiapi:gather"
+   },
+   {
+    "t": 315,
+    "faction": "袁术",
+    "from": "shangyong",
+    "to": "wan",
+    "destination": "xuchang",
+    "troops": 161,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 324,
+    "faction": "董卓",
+    "from": "chenliu",
+    "to": "xuchang",
+    "destination": "xuchang",
+    "troops": 208,
+    "hero": "luzhi",
+    "deputies": 0,
+    "operation": "chenliu>xuchang:attack"
+   },
+   {
+    "t": 324,
+    "faction": "袁术",
+    "from": "runan",
+    "to": "xuchang",
+    "destination": "xuchang",
+    "troops": 160,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 324,
+    "faction": "刘焉",
+    "from": "fushui",
+    "to": "zitong",
+    "destination": "hanzhong",
+    "troops": 350,
+    "hero": null,
+    "deputies": 0,
+    "operation": "baishui>hanzhong:attack",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 333,
+    "faction": "董卓",
+    "from": "hulao",
+    "to": "chenliu",
+    "destination": "chenliu",
+    "troops": 151,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 333,
+    "faction": "董卓",
+    "from": "luoyang",
+    "to": "hulao",
+    "destination": "chenliu",
+    "troops": 236,
+    "hero": "zhangxiu",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 333,
+    "faction": "孔融",
+    "from": "beihai",
+    "to": "xiapi",
+    "destination": "xiapi",
+    "troops": 388,
+    "hero": "wuanguo",
+    "deputies": 0,
+    "operation": "beihai>xiapi:attack"
+   },
+   {
+    "t": 333,
+    "faction": "刘焉",
+    "from": "zitong",
+    "to": "jiange",
+    "destination": "yangping",
+    "troops": 272,
+    "hero": null,
+    "deputies": 0,
+    "operation": "hanzhong>yangping:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 333,
+    "faction": "刘焉",
+    "from": "mianzhu",
+    "to": "fushui",
+    "destination": "yangping",
+    "troops": 340,
+    "hero": null,
+    "deputies": 0,
+    "operation": "hanzhong>yangping:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 342,
+    "faction": "董卓",
+    "from": "hangu",
+    "to": "luoyang",
+    "destination": "chenliu",
+    "troops": 196,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 342,
+    "faction": "董卓",
+    "from": "tongguan",
+    "to": "hangu",
+    "destination": "chenliu",
+    "troops": 280,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 351,
+    "faction": "董卓",
+    "from": "xuchang",
+    "to": "chenliu",
+    "destination": "chenliu",
+    "troops": 268,
+    "hero": "zhangliao",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 351,
+    "faction": "董卓",
+    "from": "tongguan",
+    "to": "hangu",
+    "destination": "chenliu",
+    "troops": 287,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 351,
+    "faction": "陶谦",
+    "from": "xiaopei",
+    "to": "xiapi",
+    "destination": "xiapi",
+    "troops": 400,
+    "hero": "chendeng",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 360,
+    "faction": "董卓",
+    "from": "tongguan",
+    "to": "hangu",
+    "destination": "xuchang",
+    "troops": 163,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 360,
+    "faction": "刘表",
+    "from": "jiangxia",
+    "to": "chai",
+    "destination": "chai",
+    "troops": 298,
+    "hero": "huangzu",
+    "deputies": 0,
+    "operation": "jiangxia>chai:attack"
+   },
+   {
+    "t": 360,
+    "faction": "刘焉",
+    "from": "baishui",
+    "to": "hanzhong",
+    "destination": "hanzhong",
+    "troops": 155,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 369,
+    "faction": "刘焉",
+    "from": "baishui",
+    "to": "hanzhong",
+    "destination": "hanzhong",
+    "troops": 151,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 378,
+    "faction": "董卓",
+    "from": "tianshui",
+    "to": "wuwei",
+    "destination": "wuwei",
+    "troops": 269,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 378,
+    "faction": "董卓",
+    "from": "tianshui",
+    "to": "wuwei",
+    "destination": "wuwei",
+    "troops": 186,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 378,
+    "faction": "孔融",
+    "from": "beihai",
+    "to": "xiapi",
+    "destination": "xiapi",
+    "troops": 246,
+    "hero": null,
+    "deputies": 0,
+    "operation": "beihai>xiapi:attack",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 378,
+    "faction": "刘焉",
+    "from": "chengdu",
+    "to": "mianzhu",
+    "destination": "hanzhong",
+    "troops": 200,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 387,
+    "faction": "董卓",
+    "from": "yangping",
+    "to": "tianshui",
+    "destination": "wuwei",
+    "troops": 306,
+    "hero": "fanchou",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 387,
+    "faction": "董卓",
+    "from": "changan",
+    "to": "tianshui",
+    "destination": "wuwei",
+    "troops": 158,
+    "hero": "xunyou",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 387,
+    "faction": "袁绍",
+    "from": "ji",
+    "to": "beiping",
+    "destination": "beiping",
+    "troops": 328,
+    "hero": "shenpei",
+    "deputies": 1,
+    "operation": "ji>beiping:attack"
+   },
+   {
+    "t": 387,
+    "faction": "孙坚",
+    "from": "changsha",
+    "to": "wuling",
+    "destination": "wuling",
+    "troops": 158,
+    "hero": "sunce",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 396,
+    "faction": "董卓",
+    "from": "tianshui",
+    "to": "wuwei",
+    "destination": "wuwei",
+    "troops": 157,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 396,
+    "faction": "董卓",
+    "from": "changan",
+    "to": "tianshui",
+    "destination": "wuwei",
+    "troops": 271,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 396,
+    "faction": "韩馥",
+    "from": "ye",
+    "to": "pingyuan",
+    "destination": "pingyuan",
+    "troops": 237,
+    "hero": "xinpi",
+    "deputies": 0,
+    "operation": "ye>pingyuan:gather"
+   },
+   {
+    "t": 396,
+    "faction": "韩馥",
+    "from": "ye",
+    "to": "pingyuan",
+    "destination": "pingyuan",
+    "troops": 236,
+    "hero": "xunchen",
+    "deputies": 0,
+    "operation": "ye>pingyuan:gather"
+   },
+   {
+    "t": 396,
+    "faction": "韩馥",
+    "from": "jinyang",
+    "to": "huguan",
+    "destination": "pingyuan",
+    "troops": 349,
+    "hero": "zhangyan",
+    "deputies": 0,
+    "operation": "ye>pingyuan:gather"
+   },
+   {
+    "t": 396,
+    "faction": "刘焉",
+    "from": "jiangzhou",
+    "to": "yongan",
+    "destination": "lingling",
+    "troops": 214,
+    "hero": null,
+    "deputies": 0,
+    "operation": "wuling>lingling:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 396,
+    "faction": "刘焉",
+    "from": "jiangzhou",
+    "to": "yongan",
+    "destination": "lingling",
+    "troops": 214,
+    "hero": null,
+    "deputies": 0,
+    "operation": "wuling>lingling:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 405,
+    "faction": "董卓",
+    "from": "changan",
+    "to": "tianshui",
+    "destination": "wuwei",
+    "troops": 330,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 405,
+    "faction": "刘备",
+    "from": "puyang",
+    "to": "pingyuan",
+    "destination": "pingyuan",
+    "troops": 213,
+    "hero": "liu",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 405,
+    "faction": "袁术",
+    "from": "runan",
+    "to": "jiangxia",
+    "destination": "jiangxia",
+    "troops": 183,
+    "hero": "jiling",
+    "deputies": 0,
+    "operation": "runan>jiangxia:gather"
+   },
+   {
+    "t": 405,
+    "faction": "刘表",
+    "from": "jiangling",
+    "to": "jiangxia",
+    "destination": "chai",
+    "troops": 330,
+    "hero": null,
+    "deputies": 0,
+    "operation": "jiangxia>chai:attack",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 423,
+    "faction": "袁绍",
+    "from": "nanpi",
+    "to": "ji",
+    "destination": "beiping",
+    "troops": 161,
+    "hero": "yuanshao",
+    "deputies": 1,
+    "operation": null
+   },
+   {
+    "t": 423,
+    "faction": "陶谦",
+    "from": "xiaopei",
+    "to": "xiapi",
+    "destination": "beihai",
+    "troops": 223,
+    "hero": null,
+    "deputies": 0,
+    "operation": "xiapi>beihai:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 423,
+    "faction": "陶谦",
+    "from": "xiaopei",
+    "to": "xiapi",
+    "destination": "beihai",
+    "troops": 222,
+    "hero": null,
+    "deputies": 0,
+    "operation": "xiapi>beihai:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 423,
+    "faction": "刘表",
+    "from": "xiangyang",
+    "to": "jiangling",
+    "destination": "jianan",
+    "troops": 400,
+    "hero": "kuaiyue",
+    "deputies": 0,
+    "operation": "chai>jianan:gather"
+   },
+   {
+    "t": 432,
+    "faction": "陶谦",
+    "from": "jianye",
+    "to": "lujiang",
+    "destination": "lujiang",
+    "troops": 322,
+    "hero": "chengui",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 441,
+    "faction": "董卓",
+    "from": "wuguan",
+    "to": "changan",
+    "destination": "yangping",
+    "troops": 300,
+    "hero": "huangfusong",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 441,
+    "faction": "马腾",
+    "from": "anding",
+    "to": "wuwei",
+    "destination": "wuwei",
+    "troops": 156,
+    "hero": "pangde",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 450,
+    "faction": "董卓",
+    "from": "changan",
+    "to": "tianshui",
+    "destination": "yangping",
+    "troops": 164,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 450,
+    "faction": "董卓",
+    "from": "luoyang",
+    "to": "hangu",
+    "destination": "yangping",
+    "troops": 241,
+    "hero": "xia",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 450,
+    "faction": "袁术",
+    "from": "shouchun",
+    "to": "lujiang",
+    "destination": "lujiang",
+    "troops": 157,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 450,
+    "faction": "刘焉",
+    "from": "chengdu",
+    "to": "mianzhu",
+    "destination": "yangping",
+    "troops": 244,
+    "hero": null,
+    "deputies": 0,
+    "operation": "hanzhong>yangping:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 450,
+    "faction": "刘焉",
+    "from": "chengdu",
+    "to": "mianzhu",
+    "destination": "yangping",
+    "troops": 244,
+    "hero": null,
+    "deputies": 0,
+    "operation": "hanzhong>yangping:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 459,
+    "faction": "董卓",
+    "from": "tianshui",
+    "to": "yangping",
+    "destination": "yangping",
+    "troops": 174,
+    "hero": "lvbu",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 459,
+    "faction": "陶谦",
+    "from": "guangling",
+    "to": "xiapi",
+    "destination": "beihai",
+    "troops": 400,
+    "hero": "chendeng",
+    "deputies": 0,
+    "operation": "xiapi>beihai:attack"
+   },
+   {
+    "t": 459,
+    "faction": "刘焉",
+    "from": "chengdu",
+    "to": "mianzhu",
+    "destination": "yangping",
+    "troops": 347,
+    "hero": null,
+    "deputies": 0,
+    "operation": "hanzhong>yangping:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 468,
+    "faction": "袁绍",
+    "from": "nanpi",
+    "to": "pingyuan",
+    "destination": "pingyuan",
+    "troops": 120,
+    "hero": "tianfeng",
+    "deputies": 1,
+    "operation": null
+   },
+   {
+    "t": 486,
+    "faction": "董卓",
+    "from": "luoyang",
+    "to": "hangu",
+    "destination": "anding",
+    "troops": 398,
+    "hero": "wangyun",
+    "deputies": 0,
+    "operation": "tianshui>anding:gather"
+   },
+   {
+    "t": 486,
+    "faction": "董卓",
+    "from": "chenliu",
+    "to": "hulao",
+    "destination": "anding",
+    "troops": 303,
+    "hero": "dongzhuo",
+    "deputies": 0,
+    "operation": "tianshui>anding:gather"
+   },
+   {
+    "t": 495,
+    "faction": "董卓",
+    "from": "chenliu",
+    "to": "xuchang",
+    "destination": "runan",
+    "troops": 335,
+    "hero": "caohong",
+    "deputies": 0,
+    "operation": "xuchang>runan:gather"
+   },
+   {
+    "t": 495,
+    "faction": "董卓",
+    "from": "chenliu",
+    "to": "xuchang",
+    "destination": "runan",
+    "troops": 335,
+    "hero": "lijue",
+    "deputies": 0,
+    "operation": "xuchang>runan:gather"
+   },
+   {
+    "t": 504,
+    "faction": "董卓",
+    "from": "chenliu",
+    "to": "puyang",
+    "destination": "puyang",
+    "troops": 235,
+    "hero": "guosi",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 504,
+    "faction": "袁绍",
+    "from": "beiping",
+    "to": "xiangping",
+    "destination": "xiangping",
+    "troops": 340,
+    "hero": "quyi",
+    "deputies": 1,
+    "operation": "beiping>xiangping:gather"
+   },
+   {
+    "t": 504,
+    "faction": "袁绍",
+    "from": "nanpi",
+    "to": "ji",
+    "destination": "xiangping",
+    "troops": 221,
+    "hero": null,
+    "deputies": 0,
+    "operation": "beiping>xiangping:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 504,
+    "faction": "士燮",
+    "from": "jiaozhi",
+    "to": "lingling",
+    "destination": "lingling",
+    "troops": 380,
+    "hero": null,
+    "deputies": 0,
+    "operation": "jiaozhi>lingling:attack",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 522,
+    "faction": "刘焉",
+    "from": "yongan",
+    "to": "wuling",
+    "destination": "lingling",
+    "troops": 400,
+    "hero": "yanyan",
+    "deputies": 0,
+    "operation": "wuling>lingling:gather"
+   },
+   {
+    "t": 522,
+    "faction": "公孙度",
+    "from": "xiangping",
+    "to": "beiping",
+    "destination": "beiping",
+    "troops": 253,
+    "hero": null,
+    "deputies": 0,
+    "operation": "xiangping>beiping:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 522,
+    "faction": "士燮",
+    "from": "nanhai",
+    "to": "jianan",
+    "destination": "jianan",
+    "troops": 263,
+    "hero": null,
+    "deputies": 0,
+    "operation": "nanhai>jianan:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 522,
+    "faction": "士燮",
+    "from": "nanhai",
+    "to": "jianan",
+    "destination": "jianan",
+    "troops": 263,
+    "hero": null,
+    "deputies": 0,
+    "operation": "nanhai>jianan:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 531,
+    "faction": "袁术",
+    "from": "shangyong",
+    "to": "wan",
+    "destination": "wuguan",
+    "troops": 110,
+    "hero": null,
+    "deputies": 0,
+    "operation": "wan>wuguan:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 531,
+    "faction": "刘焉",
+    "from": "jianning",
+    "to": "jiaozhi",
+    "destination": "jiaozhi",
+    "troops": 299,
+    "hero": "wuyi",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 558,
+    "faction": "董卓",
+    "from": "xuchang",
+    "to": "runan",
+    "destination": "runan",
+    "troops": 199,
+    "hero": "huaxiong",
+    "deputies": 0,
+    "operation": "xuchang>runan:attack"
+   },
+   {
+    "t": 558,
+    "faction": "董卓",
+    "from": "chenliu",
+    "to": "puyang",
+    "destination": "puyang",
+    "troops": 213,
+    "hero": "zhangxiu",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 558,
+    "faction": "韩馥",
+    "from": "ye",
+    "to": "puyang",
+    "destination": "puyang",
+    "troops": 215,
+    "hero": "zhangyan",
+    "deputies": 0,
+    "operation": "ye>puyang:gather"
+   },
+   {
+    "t": 558,
+    "faction": "韩馥",
+    "from": "ye",
+    "to": "puyang",
+    "destination": "puyang",
+    "troops": 207,
+    "hero": "xunchen",
+    "deputies": 0,
+    "operation": "ye>puyang:gather"
+   },
+   {
+    "t": 558,
+    "faction": "陶谦",
+    "from": "xiaopei",
+    "to": "xiapi",
+    "destination": "beihai",
+    "troops": 222,
+    "hero": null,
+    "deputies": 0,
+    "operation": "xiapi>beihai:attack",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 558,
+    "faction": "袁术",
+    "from": "shouchun",
+    "to": "runan",
+    "destination": "runan",
+    "troops": 158,
+    "hero": null,
+    "deputies": 0,
+    "operation": null,
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 567,
+    "faction": "刘备",
+    "from": "pingyuan",
+    "to": "puyang",
+    "destination": "puyang",
+    "troops": 223,
+    "hero": "guan",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 567,
+    "faction": "袁术",
+    "from": "wan",
+    "to": "wuguan",
+    "destination": "wuguan",
+    "troops": 283,
+    "hero": null,
+    "deputies": 0,
+    "operation": "wan>wuguan:gather",
+    "leaderlessReason": "no_eligible_leader",
+    "eligibleInSource": []
+   },
+   {
+    "t": 576,
+    "faction": "董卓",
+    "from": "luoyang",
+    "to": "hulao",
+    "destination": "runan",
+    "troops": 347,
+    "hero": "gaoshun",
+    "deputies": 0,
+    "operation": "xuchang>runan:attack"
+   },
+   {
+    "t": 576,
+    "faction": "刘备",
+    "from": "pingyuan",
+    "to": "puyang",
+    "destination": "puyang",
+    "troops": 243,
+    "hero": "zhang",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 585,
+    "faction": "袁绍",
+    "from": "nanpi",
+    "to": "pingyuan",
+    "destination": "pingyuan",
+    "troops": 178,
+    "hero": "yuantan",
+    "deputies": 1,
+    "operation": null
+   },
+   {
+    "t": 594,
+    "faction": "董卓",
+    "from": "changan",
+    "to": "wuguan",
+    "destination": "wuguan",
+    "troops": 190,
+    "hero": "zhangliao",
+    "deputies": 0,
+    "operation": null
+   },
+   {
+    "t": 594,
+    "faction": "董卓",
+    "from": "chenliu",
+    "to": "xuchang",
+    "destination": "runan",
+    "troops": 150,
+    "hero": "luzhi",
+    "deputies": 0,
+    "operation": null
+   }
+  ],
+  "transfers": [
+   {
+    "t": 0.25,
+    "faction": "董卓",
+    "hero": "zhangliao",
+    "from": "luoyang",
+    "to": "hulao",
+    "task": "pass",
+    "originCommanders": 8,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "luoyang>hulao",
+    "destination": "hulao"
+   },
+   {
+    "t": 0.25,
+    "faction": "刘焉",
+    "hero": "liuzhang",
+    "from": "chengdu",
+    "to": "zitong",
+    "task": "rear",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "chengdu>mianzhu>fushui>zitong",
+    "destination": "zitong"
+   },
+   {
+    "t": 0.25,
+    "faction": "公孙瓒",
+    "hero": "gongsunzan",
+    "from": "beiping",
+    "to": "ji",
+    "task": "frontier",
+    "originCommanders": 3,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "beiping>ji",
+    "destination": "ji"
+   },
+   {
+    "t": 0.25,
+    "faction": "陶谦",
+    "hero": "mizhu",
+    "from": "xiapi",
+    "to": "xiaopei",
+    "task": "rear",
+    "originCommanders": 2,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "xiapi>xiaopei",
+    "destination": "xiaopei"
+   },
+   {
+    "t": 7.25,
+    "faction": "董卓",
+    "hero": "huangfusong",
+    "from": "changan",
+    "to": "wuguan",
+    "task": "pass",
+    "originCommanders": 3,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "changan>wuguan",
+    "destination": "wuguan"
+   },
+   {
+    "t": 14.25,
+    "faction": "董卓",
+    "hero": "jiaxu",
+    "from": "changan",
+    "to": "anding",
+    "task": "frontier",
+    "originCommanders": 2,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "changan>tianshui>anding",
+    "destination": "anding"
+   },
+   {
+    "t": 21.25,
+    "faction": "董卓",
+    "hero": "zhujun",
+    "from": "changan",
+    "to": "tianshui",
+    "task": "rear",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "changan>tianshui",
+    "destination": "tianshui"
+   },
+   {
+    "t": 28.25,
+    "faction": "董卓",
+    "hero": "lvbu",
+    "from": "luoyang",
+    "to": "changan",
+    "task": "rear",
+    "originCommanders": 7,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "luoyang>hangu>tongguan>changan",
+    "destination": "changan"
+   },
+   {
+    "t": 35.25,
+    "faction": "刘表",
+    "hero": "kuailiang",
+    "from": "xiangyang",
+    "to": "xinye",
+    "task": "rear",
+    "originCommanders": 2,
+    "originPressed": false,
+    "originFrontier": true,
+    "route": "xiangyang>xinye",
+    "destination": "xinye"
+   },
+   {
+    "t": 42.25,
+    "faction": "陶谦",
+    "hero": "chengui",
+    "from": "xiapi",
+    "to": "guangling",
+    "task": "frontier",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "xiapi>guangling",
+    "destination": "guangling"
+   },
+   {
+    "t": 49.25,
+    "faction": "袁术",
+    "hero": "heyi",
+    "from": "runan",
+    "to": "xuchang",
+    "task": "rear",
+    "originCommanders": 0,
+    "originPressed": false,
+    "originFrontier": true,
+    "route": "runan>xuchang",
+    "destination": "xuchang"
+   },
+   {
+    "t": 56.25,
+    "faction": "刘表",
+    "hero": "liubiao",
+    "from": "xiangyang",
+    "to": "xinye",
+    "task": "rear",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": true,
+    "route": "xiangyang>xinye",
+    "destination": "xinye"
+   },
+   {
+    "t": 63.25,
+    "faction": "刘表",
+    "hero": "kuailiang",
+    "from": "xinye",
+    "to": "xiangyang",
+    "task": "frontier",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "xinye>xiangyang",
+    "destination": "xiangyang"
+   },
+   {
+    "t": 84.25,
+    "faction": "刘表",
+    "hero": "liubiao",
+    "from": "xinye",
+    "to": "xiangyang",
+    "task": "frontier",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "xinye>xiangyang",
+    "destination": "xiangyang"
+   },
+   {
+    "t": 91.25,
+    "faction": "韩馥",
+    "hero": "zhanghe",
+    "from": "huguan",
+    "to": "ye",
+    "task": "rear",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": true,
+    "route": "huguan>ye",
+    "destination": "ye"
+   },
+   {
+    "t": 112.25,
+    "faction": "董卓",
+    "hero": "liru",
+    "from": "luoyang",
+    "to": "changan",
+    "task": "rear",
+    "originCommanders": 4,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "luoyang>hangu>tongguan>changan",
+    "destination": "changan"
+   },
+   {
+    "t": 112.25,
+    "faction": "陶谦",
+    "hero": "caobao",
+    "from": "xiaopei",
+    "to": "guangling",
+    "task": "frontier",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "xiaopei>xiapi>guangling",
+    "destination": "guangling"
+   },
+   {
+    "t": 112.25,
+    "faction": "孙坚",
+    "hero": "zumao",
+    "from": "changsha",
+    "to": "chai",
+    "task": "frontier",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": true,
+    "route": "changsha>chai",
+    "destination": "chai"
+   },
+   {
+    "t": 126.25,
+    "faction": "董卓",
+    "hero": "dongzhuo",
+    "from": "luoyang",
+    "to": "hulao",
+    "task": "pass",
+    "originCommanders": 3,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "luoyang>hulao",
+    "destination": "hulao"
+   },
+   {
+    "t": 133.25,
+    "faction": "孙坚",
+    "hero": "zhou",
+    "from": "changsha",
+    "to": "chai",
+    "task": "frontier",
+    "originCommanders": 2,
+    "originPressed": false,
+    "originFrontier": true,
+    "route": "changsha>chai",
+    "destination": "chai"
+   },
+   {
+    "t": 133.25,
+    "faction": "董卓",
+    "hero": "guosi",
+    "from": "luoyang",
+    "to": "anding",
+    "task": "frontier",
+    "originCommanders": 2,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "luoyang>hangu>tongguan>changan>tianshui>anding",
+    "destination": "anding"
+   },
+   {
+    "t": 140.25,
+    "faction": "刘焉",
+    "hero": "liugui",
+    "from": "yongan",
+    "to": "jiangzhou",
+    "task": "rear",
+    "originCommanders": 0,
+    "originPressed": false,
+    "originFrontier": true,
+    "route": "yongan>jiangzhou",
+    "destination": "jiangzhou"
+   },
+   {
+    "t": 154.25,
+    "faction": "刘备",
+    "hero": "guan",
+    "from": "puyang",
+    "to": "pingyuan",
+    "task": "rear",
+    "originCommanders": 2,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "puyang>pingyuan",
+    "destination": "pingyuan"
+   },
+   {
+    "t": 175.25,
+    "faction": "董卓",
+    "hero": "zhangxiu",
+    "from": "tianshui",
+    "to": "luoyang",
+    "task": "rear",
+    "originCommanders": 2,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "tianshui>changan>tongguan>hangu>luoyang",
+    "destination": "luoyang"
+   },
+   {
+    "t": 175.25,
+    "faction": "陶谦",
+    "hero": "wanglang",
+    "from": "guangling",
+    "to": "jianye",
+    "task": "frontier",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "guangling>jianye",
+    "destination": "jianye"
+   },
+   {
+    "t": 182.25,
+    "faction": "袁绍",
+    "hero": "shenpei",
+    "from": "nanpi",
+    "to": "ji",
+    "task": "rear",
+    "originCommanders": 7,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "nanpi>ji",
+    "destination": "ji"
+   },
+   {
+    "t": 182.25,
+    "faction": "陶谦",
+    "hero": "chengui",
+    "from": "jianye",
+    "to": "xiaopei",
+    "task": "rear",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": true,
+    "route": "jianye>guangling>xiapi>xiaopei",
+    "destination": "xiaopei"
+   },
+   {
+    "t": 196.25,
+    "faction": "刘焉",
+    "hero": "wuyi",
+    "from": "yunnan",
+    "to": "wuling",
+    "task": "frontier",
+    "originCommanders": 0,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "yunnan>jianning>jiangzhou>yongan>wuling",
+    "destination": "wuling"
+   },
+   {
+    "t": 203.25,
+    "faction": "刘备",
+    "hero": "zhang",
+    "from": "puyang",
+    "to": "pingyuan",
+    "task": "rear",
+    "originCommanders": 2,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "puyang>pingyuan",
+    "destination": "pingyuan"
+   },
+   {
+    "t": 217.25,
+    "faction": "孙坚",
+    "hero": "huanggai",
+    "from": "changsha",
+    "to": "chai",
+    "task": "frontier",
+    "originCommanders": 2,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "changsha>chai",
+    "destination": "chai"
+   },
+   {
+    "t": 224.25,
+    "faction": "刘焉",
+    "hero": "yanyan",
+    "from": "yongan",
+    "to": "wuling",
+    "task": "frontier",
+    "originCommanders": 0,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "yongan>wuling",
+    "destination": "wuling"
+   },
+   {
+    "t": 231.25,
+    "faction": "刘表",
+    "hero": "kuaiyue",
+    "from": "jiangling",
+    "to": "xiangyang",
+    "task": "rear",
+    "originCommanders": 2,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "jiangling>xiangyang",
+    "destination": "xiangyang"
+   },
+   {
+    "t": 245.25,
+    "faction": "韩馥",
+    "hero": "hanfu",
+    "from": "ye",
+    "to": "jinyang",
+    "task": "rear",
+    "originCommanders": 2,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "ye>huguan>jinyang",
+    "destination": "jinyang"
+   },
+   {
+    "t": 245.25,
+    "faction": "韩馥",
+    "hero": "xinpi",
+    "from": "jinyang",
+    "to": "ye",
+    "task": "rear",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "jinyang>huguan>ye",
+    "destination": "ye"
+   },
+   {
+    "t": 252.25,
+    "faction": "董卓",
+    "hero": "xunyou",
+    "from": "luoyang",
+    "to": "changan",
+    "task": "rear",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "luoyang>hangu>tongguan>changan",
+    "destination": "changan"
+   },
+   {
+    "t": 259.25,
+    "faction": "张鲁",
+    "hero": "zhanglu",
+    "from": "hanzhong",
+    "to": "shangyong",
+    "task": "rear",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "hanzhong>shangyong",
+    "destination": "shangyong"
+   },
+   {
+    "t": 266.25,
+    "faction": "陶谦",
+    "hero": "mizhu",
+    "from": "xiaopei",
+    "to": "guangling",
+    "task": "rear",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "xiaopei>xiapi>guangling",
+    "destination": "guangling"
+   },
+   {
+    "t": 266.25,
+    "faction": "陶谦",
+    "hero": "chendeng",
+    "from": "guangling",
+    "to": "xiaopei",
+    "task": "rear",
+    "originCommanders": 0,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "guangling>xiapi>xiaopei",
+    "destination": "xiaopei"
+   },
+   {
+    "t": 280.25,
+    "faction": "刘备",
+    "hero": "guan",
+    "from": "pingyuan",
+    "to": "puyang",
+    "task": "rear",
+    "originCommanders": 2,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "pingyuan>puyang",
+    "destination": "puyang"
+   },
+   {
+    "t": 301.25,
+    "faction": "陶谦",
+    "hero": "zangba",
+    "from": "jianye",
+    "to": "xiapi",
+    "task": "rear",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "jianye>guangling>xiapi",
+    "destination": "xiapi"
+   },
+   {
+    "t": 308.25,
+    "faction": "孙坚",
+    "hero": "sunce",
+    "from": "wuling",
+    "to": "changsha",
+    "task": "rear",
+    "originCommanders": 2,
+    "originPressed": false,
+    "originFrontier": true,
+    "route": "wuling>changsha",
+    "destination": "changsha"
+   },
+   {
+    "t": 315.25,
+    "faction": "董卓",
+    "hero": "xia",
+    "from": "chenliu",
+    "to": "luoyang",
+    "task": "rear",
+    "originCommanders": 2,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "chenliu>hulao>luoyang",
+    "destination": "luoyang"
+   },
+   {
+    "t": 315.25,
+    "faction": "袁术",
+    "hero": "heyi",
+    "from": "xuchang",
+    "to": "shouchun",
+    "task": "rear",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "xuchang>runan>shouchun",
+    "destination": "shouchun"
+   },
+   {
+    "t": 336.25,
+    "faction": "刘焉",
+    "hero": "liuzhang",
+    "from": "zitong",
+    "to": "hanzhong",
+    "task": "rear",
+    "originCommanders": 0,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "zitong>jiange>baishui>hanzhong",
+    "destination": "hanzhong"
+   },
+   {
+    "t": 336.25,
+    "faction": "陶谦",
+    "hero": "chengui",
+    "from": "xiaopei",
+    "to": "jianye",
+    "task": "rear",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "xiaopei>xiapi>guangling>jianye",
+    "destination": "jianye"
+   },
+   {
+    "t": 336.25,
+    "faction": "董卓",
+    "hero": "weixu",
+    "from": "tianshui",
+    "to": "changan",
+    "task": "rear",
+    "originCommanders": 2,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "tianshui>changan",
+    "destination": "changan"
+   },
+   {
+    "t": 343.25,
+    "faction": "韩馥",
+    "hero": "jushou",
+    "from": "jinyang",
+    "to": "ye",
+    "task": "rear",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "jinyang>huguan>ye",
+    "destination": "ye"
+   },
+   {
+    "t": 350.25,
+    "faction": "刘备",
+    "hero": "guan",
+    "from": "puyang",
+    "to": "pingyuan",
+    "task": "rear",
+    "originCommanders": 2,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "puyang>pingyuan",
+    "destination": "pingyuan"
+   },
+   {
+    "t": 357.25,
+    "faction": "董卓",
+    "hero": "gaoshun",
+    "from": "tianshui",
+    "to": "luoyang",
+    "task": "rear",
+    "originCommanders": 2,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "tianshui>changan>tongguan>hangu>luoyang",
+    "destination": "luoyang"
+   },
+   {
+    "t": 357.25,
+    "faction": "陶谦",
+    "hero": "mifang",
+    "from": "wu",
+    "to": "xiaopei",
+    "task": "rear",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": true,
+    "route": "wu>jianye>guangling>xiapi>xiaopei",
+    "destination": "xiaopei"
+   },
+   {
+    "t": 371.25,
+    "faction": "董卓",
+    "hero": "jiaxu",
+    "from": "tianshui",
+    "to": "wuwei",
+    "task": "rear",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "tianshui>wuwei",
+    "destination": "wuwei"
+   },
+   {
+    "t": 371.25,
+    "faction": "袁术",
+    "hero": "liaohua",
+    "from": "runan",
+    "to": "lujiang",
+    "task": "rear",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "runan>shouchun>lujiang",
+    "destination": "lujiang"
+   },
+   {
+    "t": 378.25,
+    "faction": "董卓",
+    "hero": "lvbu",
+    "from": "yangping",
+    "to": "tianshui",
+    "task": "rear",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "yangping>tianshui",
+    "destination": "tianshui"
+   },
+   {
+    "t": 378.25,
+    "faction": "陶谦",
+    "hero": "chendeng",
+    "from": "xiapi",
+    "to": "guangling",
+    "task": "rear",
+    "originCommanders": 2,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "xiapi>guangling",
+    "destination": "guangling"
+   },
+   {
+    "t": 385.25,
+    "faction": "韩馥",
+    "hero": "zhanghe",
+    "from": "ye",
+    "to": "jinyang",
+    "task": "rear",
+    "originCommanders": 3,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "ye>huguan>jinyang",
+    "destination": "jinyang"
+   },
+   {
+    "t": 392.25,
+    "faction": "董卓",
+    "hero": "zhangliao",
+    "from": "chenliu",
+    "to": "changan",
+    "task": "rear",
+    "originCommanders": 5,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "chenliu>hulao>luoyang>hangu>tongguan>changan",
+    "destination": "changan"
+   },
+   {
+    "t": 399.25,
+    "faction": "刘备",
+    "hero": "zhang",
+    "from": "puyang",
+    "to": "pingyuan",
+    "task": "rear",
+    "originCommanders": 2,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "puyang>pingyuan",
+    "destination": "pingyuan"
+   },
+   {
+    "t": 406.25,
+    "faction": "袁术",
+    "hero": "liuyao",
+    "from": "shouchun",
+    "to": "runan",
+    "task": "rear",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "shouchun>runan",
+    "destination": "runan"
+   },
+   {
+    "t": 420.25,
+    "faction": "陶谦",
+    "hero": "wanglang",
+    "from": "jianye",
+    "to": "kuaiji",
+    "task": "frontier",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "jianye>wu>kuaiji",
+    "destination": "kuaiji"
+   },
+   {
+    "t": 420.25,
+    "faction": "袁绍",
+    "hero": "tianchou",
+    "from": "ji",
+    "to": "beiping",
+    "task": "rear",
+    "originCommanders": 3,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "ji>beiping",
+    "destination": "beiping"
+   },
+   {
+    "t": 427.25,
+    "faction": "袁绍",
+    "hero": "tianfeng",
+    "from": "ji",
+    "to": "nanpi",
+    "task": "rear",
+    "originCommanders": 2,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "ji>nanpi",
+    "destination": "nanpi"
+   },
+   {
+    "t": 427.25,
+    "faction": "陶谦",
+    "hero": "mizhu",
+    "from": "guangling",
+    "to": "jianye",
+    "task": "rear",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "guangling>jianye",
+    "destination": "jianye"
+   },
+   {
+    "t": 427.25,
+    "faction": "袁绍",
+    "hero": "yuanxi",
+    "from": "nanpi",
+    "to": "ji",
+    "task": "rear",
+    "originCommanders": 2,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "nanpi>ji",
+    "destination": "ji"
+   },
+   {
+    "t": 441.25,
+    "faction": "董卓",
+    "hero": "liru",
+    "from": "yangping",
+    "to": "wuguan",
+    "task": "pass",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "yangping>tianshui>changan>wuguan",
+    "destination": "wuguan"
+   },
+   {
+    "t": 462.25,
+    "faction": "陶谦",
+    "hero": "taoqian",
+    "from": "xiapi",
+    "to": "guangling",
+    "task": "rear",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "xiapi>guangling",
+    "destination": "guangling"
+   },
+   {
+    "t": 469.25,
+    "faction": "袁绍",
+    "hero": "guotu",
+    "from": "ji",
+    "to": "nanpi",
+    "task": "rear",
+    "originCommanders": 2,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "ji>nanpi",
+    "destination": "nanpi"
+   },
+   {
+    "t": 497.25,
+    "faction": "韩馥",
+    "hero": "jushou",
+    "from": "ye",
+    "to": "jinyang",
+    "task": "rear",
+    "originCommanders": 3,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "ye>huguan>jinyang",
+    "destination": "jinyang"
+   },
+   {
+    "t": 497.25,
+    "faction": "董卓",
+    "hero": "huzhen",
+    "from": "tianshui",
+    "to": "luoyang",
+    "task": "rear",
+    "originCommanders": 2,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "tianshui>changan>tongguan>hangu>luoyang",
+    "destination": "luoyang"
+   },
+   {
+    "t": 504.25,
+    "faction": "董卓",
+    "hero": "luzhi",
+    "from": "xuchang",
+    "to": "chenliu",
+    "task": "rear",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "xuchang>chenliu",
+    "destination": "chenliu"
+   },
+   {
+    "t": 511.25,
+    "faction": "袁绍",
+    "hero": "wenchou",
+    "from": "beiping",
+    "to": "nanpi",
+    "task": "rear",
+    "originCommanders": 6,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "beiping>ji>nanpi",
+    "destination": "nanpi"
+   },
+   {
+    "t": 511.25,
+    "faction": "董卓",
+    "hero": "zhujun",
+    "from": "tianshui",
+    "to": "xuchang",
+    "task": "rear",
+    "originCommanders": 2,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "tianshui>changan>tongguan>hangu>luoyang>hulao>chenliu>xuchang",
+    "destination": "xuchang"
+   },
+   {
+    "t": 518.25,
+    "faction": "袁术",
+    "hero": "zhoucang",
+    "from": "runan",
+    "to": "shouchun",
+    "task": "rear",
+    "originCommanders": 2,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "runan>shouchun",
+    "destination": "shouchun"
+   },
+   {
+    "t": 553.25,
+    "faction": "刘焉",
+    "hero": "liuzhang",
+    "from": "hanzhong",
+    "to": "chengdu",
+    "task": "rear",
+    "originCommanders": 0,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "hanzhong>baishui>jiange>zitong>fushui>mianzhu>chengdu",
+    "destination": "chengdu"
+   },
+   {
+    "t": 553.25,
+    "faction": "刘焉",
+    "hero": "liuyan",
+    "from": "chengdu",
+    "to": "hanzhong",
+    "task": "rear",
+    "originCommanders": 0,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "chengdu>mianzhu>fushui>zitong>jiange>baishui>hanzhong",
+    "destination": "hanzhong"
+   },
+   {
+    "t": 567.25,
+    "faction": "陶谦",
+    "hero": "mizhu",
+    "from": "jianye",
+    "to": "xiapi",
+    "task": "rear",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "jianye>guangling>xiapi",
+    "destination": "xiapi"
+   },
+   {
+    "t": 595.25,
+    "faction": "董卓",
+    "hero": "jiaxu",
+    "from": "tianshui",
+    "to": "changan",
+    "task": "rear",
+    "originCommanders": 1,
+    "originPressed": false,
+    "originFrontier": false,
+    "route": "tianshui>changan",
+    "destination": "changan"
+   }
+  ],
+  "campaigns": [
+   {
+    "t": 9,
+    "key": "董卓|anding|jinyang",
+    "startedAt": 9,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 9,
+    "key": "曹操|chenliu|xuchang",
+    "startedAt": 9,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 9,
+    "key": "韩馥|ye|huguan",
+    "startedAt": 9,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 9,
+    "key": "袁术|wan|xuchang",
+    "startedAt": 9,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 9,
+    "key": "孙坚|changsha|chai",
+    "startedAt": 9,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 9,
+    "key": "张鲁|hanzhong|shangyong",
+    "startedAt": 9,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 9,
+    "key": "公孙瓒|ji|jinyang",
+    "startedAt": 9,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 18,
+    "key": "董卓|tianshui|yangping",
+    "startedAt": 18,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 18,
+    "key": "马腾|wuwei|anding",
+    "startedAt": 18,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 27,
+    "key": "刘焉|yongan|wuling",
+    "startedAt": 27,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 36,
+    "key": "袁绍|nanpi|ji",
+    "startedAt": 36,
+    "requirement": 598,
+    "phase": "gather"
+   },
+   {
+    "t": 36,
+    "key": "陶谦|guangling|shouchun",
+    "startedAt": 36,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 36,
+    "key": "刘焉|baishui|hanzhong",
+    "startedAt": 36,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 36,
+    "key": "公孙度|xiangping|beiping",
+    "startedAt": 36,
+    "requirement": 837,
+    "phase": "gather"
+   },
+   {
+    "t": 45,
+    "key": "袁术|runan|shouchun",
+    "startedAt": 45,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 45,
+    "key": "袁术|wan|xuchang",
+    "ended": true,
+    "won": true,
+    "committed": 569,
+    "requirement": 400,
+    "waited": 36
+   },
+   {
+    "t": 45.25,
+    "key": "曹操|chenliu|xuchang",
+    "ended": true,
+    "won": false,
+    "committed": 414,
+    "requirement": 400,
+    "waited": 36.3
+   },
+   {
+    "t": 54,
+    "key": "曹操|chenliu|hulao",
+    "startedAt": 54,
+    "requirement": 812,
+    "phase": "gather"
+   },
+   {
+    "t": 60,
+    "key": "韩馥|ye|huguan",
+    "ended": true,
+    "won": true,
+    "committed": 527,
+    "requirement": 400,
+    "waited": 51
+   },
+   {
+    "t": 63,
+    "key": "刘岱|puyang|chenliu",
+    "startedAt": 63,
+    "requirement": 493,
+    "phase": "gather"
+   },
+   {
+    "t": 63,
+    "key": "刘表|jiangling|wuling",
+    "startedAt": 63,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 72,
+    "key": "刘备|pingyuan|puyang",
+    "startedAt": 72,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 90,
+    "key": "韩馥|huguan|jinyang",
+    "startedAt": 90,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 90,
+    "key": "士燮|nanhai|guiyang",
+    "startedAt": 90,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 94,
+    "key": "袁术|runan|shouchun",
+    "ended": true,
+    "won": true,
+    "committed": 451,
+    "requirement": 400,
+    "waited": 49
+   },
+   {
+    "t": 94.25,
+    "key": "陶谦|guangling|shouchun",
+    "ended": true,
+    "won": false,
+    "committed": 436,
+    "requirement": 400,
+    "waited": 58.3
+   },
+   {
+    "t": 97.25,
+    "key": "孙坚|changsha|chai",
+    "ended": true,
+    "won": true,
+    "committed": 336,
+    "requirement": 400,
+    "waited": 88.3
+   },
+   {
+    "t": 99,
+    "key": "袁术|wan|shangyong",
+    "startedAt": 99,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 108,
+    "key": "陶谦|guangling|jianye",
+    "startedAt": 108,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 108,
+    "key": "孙坚|changsha|wuling",
+    "startedAt": 108,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 118,
+    "key": "曹操|chenliu|hulao",
+    "ended": true,
+    "won": false,
+    "committed": 3,
+    "requirement": 812,
+    "waited": 64
+   },
+   {
+    "t": 120,
+    "key": "袁术|wan|shangyong",
+    "ended": true,
+    "won": false,
+    "committed": 446,
+    "requirement": 400,
+    "waited": 21
+   },
+   {
+    "t": 120.25,
+    "key": "张鲁|hanzhong|shangyong",
+    "ended": true,
+    "won": true,
+    "committed": 287,
+    "requirement": 400,
+    "waited": 111.3
+   },
+   {
+    "t": 126,
+    "key": "袁术|shouchun|lujiang",
+    "startedAt": 126,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 136.25,
+    "key": "董卓|anding|jinyang",
+    "ended": true,
+    "won": false,
+    "committed": 420,
+    "requirement": 400,
+    "waited": 127.3
+   },
+   {
+    "t": 136.25,
+    "key": "马腾|wuwei|anding",
+    "ended": true,
+    "won": true,
+    "committed": 525,
+    "requirement": 400,
+    "waited": 118.3
+   },
+   {
+    "t": 149,
+    "key": "刘岱|puyang|chenliu",
+    "ended": true,
+    "won": false,
+    "committed": 2,
+    "requirement": 493,
+    "waited": 86
+   },
+   {
+    "t": 150.25,
+    "key": "刘备|pingyuan|puyang",
+    "ended": true,
+    "won": true,
+    "committed": 290,
+    "requirement": 400,
+    "waited": 78.3
+   },
+   {
+    "t": 156.25,
+    "key": "董卓|tianshui|yangping",
+    "ended": true,
+    "won": true,
+    "committed": 397,
+    "requirement": 400,
+    "waited": 138.3
+   },
+   {
+    "t": 162,
+    "key": "董卓|hulao|chenliu",
+    "startedAt": 162,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 170.25,
+    "key": "袁术|shouchun|lujiang",
+    "ended": true,
+    "won": true,
+    "committed": 317,
+    "requirement": 400,
+    "waited": 44.3
+   },
+   {
+    "t": 171,
+    "key": "董卓|tianshui|wuwei",
+    "startedAt": 171,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 171,
+    "key": "袁术|wan|shangyong",
+    "startedAt": 171,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 173.25,
+    "key": "陶谦|guangling|jianye",
+    "ended": true,
+    "won": true,
+    "committed": 142,
+    "requirement": 400,
+    "waited": 65.3
+   },
+   {
+    "t": 177.25,
+    "key": "公孙瓒|ji|jinyang",
+    "ended": true,
+    "won": true,
+    "committed": 196,
+    "requirement": 400,
+    "waited": 168.3
+   },
+   {
+    "t": 180,
+    "key": "陶谦|jianye|wu",
+    "startedAt": 180,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 181.25,
+    "key": "袁绍|nanpi|ji",
+    "ended": true,
+    "won": true,
+    "committed": 134,
+    "requirement": 598,
+    "waited": 145.3
+   },
+   {
+    "t": 187,
+    "key": "刘表|jiangling|wuling",
+    "ended": true,
+    "won": false,
+    "committed": 558,
+    "requirement": 400,
+    "waited": 124
+   },
+   {
+    "t": 187.25,
+    "key": "刘焉|yongan|wuling",
+    "ended": true,
+    "won": true,
+    "committed": 400,
+    "requirement": 400,
+    "waited": 160.3
+   },
+   {
+    "t": 189,
+    "key": "刘表|jiangxia|chai",
+    "startedAt": 189,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 193.25,
+    "key": "士燮|nanhai|guiyang",
+    "ended": true,
+    "won": true,
+    "committed": 250,
+    "requirement": 400,
+    "waited": 103.3
+   },
+   {
+    "t": 203.25,
+    "key": "董卓|hulao|chenliu",
+    "ended": true,
+    "won": true,
+    "committed": 354,
+    "requirement": 400,
+    "waited": 41.3
+   },
+   {
+    "t": 207,
+    "key": "董卓|chenliu|xuchang",
+    "startedAt": 207,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 207,
+    "key": "袁绍|ji|jinyang",
+    "startedAt": 207,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 234,
+    "key": "马腾|anding|tianshui",
+    "startedAt": 234,
+    "requirement": 506,
+    "phase": "gather"
+   },
+   {
+    "t": 235.25,
+    "key": "孙坚|changsha|wuling",
+    "ended": true,
+    "won": true,
+    "committed": 187,
+    "requirement": 400,
+    "waited": 127.3
+   },
+   {
+    "t": 245.25,
+    "key": "韩馥|huguan|jinyang",
+    "ended": true,
+    "won": true,
+    "committed": 388,
+    "requirement": 400,
+    "waited": 155.3
+   },
+   {
+    "t": 245.25,
+    "key": "袁绍|ji|jinyang",
+    "ended": true,
+    "won": false,
+    "committed": 249,
+    "requirement": 400,
+    "waited": 38.3
+   },
+   {
+    "t": 252,
+    "key": "刘焉|yongan|wuling",
+    "startedAt": 252,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 260,
+    "key": "公孙度|xiangping|beiping",
+    "ended": true,
+    "won": false,
+    "committed": 7,
+    "requirement": 837,
+    "waited": 224
+   },
+   {
+    "t": 261,
+    "key": "士燮|jiaozhi|lingling",
+    "startedAt": 261,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 265.25,
+    "key": "陶谦|jianye|wu",
+    "ended": true,
+    "won": true,
+    "committed": 280,
+    "requirement": 400,
+    "waited": 85.3
+   },
+   {
+    "t": 266.25,
+    "key": "袁术|wan|shangyong",
+    "ended": true,
+    "won": true,
+    "committed": 230,
+    "requirement": 400,
+    "waited": 95.3
+   },
+   {
+    "t": 270,
+    "key": "陶谦|wu|kuaiji",
+    "startedAt": 270,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 279,
+    "key": "刘备|puyang|chenliu",
+    "startedAt": 279,
+    "requirement": 532,
+    "phase": "gather"
+   },
+   {
+    "t": 288,
+    "key": "韩馥|ye|puyang",
+    "startedAt": 288,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 297,
+    "key": "袁绍|ji|beiping",
+    "startedAt": 297,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 306,
+    "key": "公孙度|xiangping|beiping",
+    "startedAt": 306,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 315,
+    "key": "孔融|beihai|xiapi",
+    "startedAt": 315,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 330.25,
+    "key": "刘焉|baishui|hanzhong",
+    "ended": true,
+    "won": true,
+    "committed": 417,
+    "requirement": 400,
+    "waited": 294.3
+   },
+   {
+    "t": 333,
+    "key": "刘焉|hanzhong|yangping",
+    "startedAt": 333,
+    "requirement": 402,
+    "phase": "gather"
+   },
+   {
+    "t": 336,
+    "key": "马腾|anding|tianshui",
+    "ended": true,
+    "won": false,
+    "committed": 299,
+    "requirement": 506,
+    "waited": 102
+   },
+   {
+    "t": 342.25,
+    "key": "董卓|chenliu|xuchang",
+    "ended": true,
+    "won": true,
+    "committed": 315,
+    "requirement": 400,
+    "waited": 135.3
+   },
+   {
+    "t": 348,
+    "key": "韩馥|ye|puyang",
+    "ended": true,
+    "won": false,
+    "committed": 2,
+    "requirement": 400,
+    "waited": 60
+   },
+   {
+    "t": 369,
+    "key": "董卓|tianshui|wuwei",
+    "ended": true,
+    "won": true,
+    "committed": 258,
+    "requirement": 400,
+    "waited": 198
+   },
+   {
+    "t": 379,
+    "key": "刘备|puyang|chenliu",
+    "ended": true,
+    "won": false,
+    "committed": 15.207580429670456,
+    "requirement": 532,
+    "waited": 100
+   },
+   {
+    "t": 390.25,
+    "key": "刘焉|yongan|wuling",
+    "ended": true,
+    "won": true,
+    "committed": 757,
+    "requirement": 400,
+    "waited": 138.3
+   },
+   {
+    "t": 396,
+    "key": "韩馥|ye|pingyuan",
+    "startedAt": 396,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 396,
+    "key": "刘焉|wuling|lingling",
+    "startedAt": 396,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 405,
+    "key": "袁术|runan|jiangxia",
+    "startedAt": 405,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 416.25,
+    "key": "陶谦|wu|kuaiji",
+    "ended": true,
+    "won": true,
+    "committed": 250,
+    "requirement": 400,
+    "waited": 146.3
+   },
+   {
+    "t": 417.25,
+    "key": "袁绍|ji|beiping",
+    "ended": true,
+    "won": true,
+    "committed": 328,
+    "requirement": 400,
+    "waited": 120.3
+   },
+   {
+    "t": 419.25,
+    "key": "刘表|jiangxia|chai",
+    "ended": true,
+    "won": true,
+    "committed": 395,
+    "requirement": 400,
+    "waited": 230.3
+   },
+   {
+    "t": 423,
+    "key": "陶谦|xiapi|beihai",
+    "startedAt": 423,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 423,
+    "key": "刘表|chai|jianan",
+    "startedAt": 423,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 448,
+    "key": "公孙度|xiangping|beiping",
+    "ended": true,
+    "won": false,
+    "committed": 7,
+    "requirement": 400,
+    "waited": 142
+   },
+   {
+    "t": 472,
+    "key": "袁术|runan|jiangxia",
+    "ended": true,
+    "won": false,
+    "committed": 5,
+    "requirement": 400,
+    "waited": 67
+   },
+   {
+    "t": 473,
+    "key": "孔融|beihai|xiapi",
+    "ended": true,
+    "won": false,
+    "committed": 3,
+    "requirement": 400,
+    "waited": 158
+   },
+   {
+    "t": 486,
+    "key": "董卓|tianshui|anding",
+    "startedAt": 486,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 495,
+    "key": "董卓|xuchang|runan",
+    "startedAt": 495,
+    "requirement": 427,
+    "phase": "gather"
+   },
+   {
+    "t": 504,
+    "key": "袁绍|beiping|xiangping",
+    "startedAt": 504,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 518,
+    "key": "韩馥|ye|pingyuan",
+    "ended": true,
+    "won": false,
+    "committed": 7,
+    "requirement": 400,
+    "waited": 122
+   },
+   {
+    "t": 519.25,
+    "key": "士燮|jiaozhi|lingling",
+    "ended": true,
+    "won": true,
+    "committed": 531,
+    "requirement": 400,
+    "waited": 258.3
+   },
+   {
+    "t": 522,
+    "key": "公孙度|xiangping|beiping",
+    "startedAt": 522,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 522,
+    "key": "士燮|nanhai|jianan",
+    "startedAt": 522,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 531,
+    "key": "袁术|wan|wuguan",
+    "startedAt": 531,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 558,
+    "key": "韩馥|ye|puyang",
+    "startedAt": 558,
+    "requirement": 400,
+    "phase": "gather"
+   },
+   {
+    "t": 586,
+    "key": "公孙度|xiangping|beiping",
+    "ended": true,
+    "won": false,
+    "committed": 7,
+    "requirement": 400,
+    "waited": 64
+   },
+   {
+    "t": 591.25,
+    "key": "董卓|xuchang|runan",
+    "ended": true,
+    "won": true,
+    "committed": 415,
+    "requirement": 427,
+    "waited": 96.3
+   }
+  ],
+  "transport": [
+   {
+    "t": 9,
+    "faction": "董卓",
+    "from": "luoyang",
+    "to": "wuguan",
+    "grain": 1400,
+    "money": 467,
+    "route": "luoyang>hangu>tongguan>changan>wuguan"
+   },
+   {
+    "t": 9,
+    "faction": "陶谦",
+    "from": "xiapi",
+    "to": "guangling",
+    "grain": 985,
+    "money": 0,
+    "route": "xiapi>guangling"
+   },
+   {
+    "t": 9,
+    "faction": "刘表",
+    "from": "jiangling",
+    "to": "jiangxia",
+    "grain": 763,
+    "money": 0,
+    "route": "jiangling>jiangxia"
+   },
+   {
+    "t": 9,
+    "faction": "刘焉",
+    "from": "chengdu",
+    "to": "jianning",
+    "grain": 1402,
+    "money": 0,
+    "route": "chengdu>jianning"
+   },
+   {
+    "t": 9,
+    "faction": "张鲁",
+    "from": "hanzhong",
+    "to": "yangping",
+    "grain": 1200,
+    "money": 0,
+    "route": "hanzhong>yangping"
+   },
+   {
+    "t": 9,
+    "faction": "公孙瓒",
+    "from": "beiping",
+    "to": "ji",
+    "grain": 773,
+    "money": 0,
+    "route": "beiping>ji"
+   },
+   {
+    "t": 9,
+    "faction": "士燮",
+    "from": "jiaozhi",
+    "to": "nanhai",
+    "grain": 404,
+    "money": 0,
+    "route": "jiaozhi>nanhai"
+   },
+   {
+    "t": 18,
+    "faction": "董卓",
+    "from": "tianshui",
+    "to": "anding",
+    "grain": 1020,
+    "money": 0,
+    "route": "tianshui>anding"
+   },
+   {
+    "t": 18,
+    "faction": "刘焉",
+    "from": "jiangzhou",
+    "to": "yongan",
+    "grain": 1214,
+    "money": 0,
+    "route": "jiangzhou>yongan"
+   },
+   {
+    "t": 18,
+    "faction": "张鲁",
+    "from": "yangping",
+    "to": "hanzhong",
+    "grain": 400,
+    "money": 0,
+    "route": "yangping>hanzhong"
+   },
+   {
+    "t": 18.75,
+    "ended": true,
+    "faction": "张鲁",
+    "from": "hanzhong",
+    "to": "yangping",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 9.8
+   },
+   {
+    "t": 27,
+    "faction": "董卓",
+    "from": "changan",
+    "to": "tianshui",
+    "grain": 1452,
+    "money": 0,
+    "route": "changan>tianshui"
+   },
+   {
+    "t": 27.75,
+    "ended": true,
+    "faction": "张鲁",
+    "from": "yangping",
+    "to": "hanzhong",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 9.8
+   },
+   {
+    "t": 36,
+    "faction": "刘表",
+    "from": "xiangyang",
+    "to": "xinye",
+    "grain": 1161,
+    "money": 0,
+    "route": "xiangyang>xinye"
+   },
+   {
+    "t": 36,
+    "faction": "刘焉",
+    "from": "zitong",
+    "to": "baishui",
+    "grain": 1400,
+    "money": 0,
+    "route": "zitong>jiange>baishui"
+   },
+   {
+    "t": 36,
+    "faction": "张鲁",
+    "from": "hanzhong",
+    "to": "yangping",
+    "grain": 400,
+    "money": 0,
+    "route": "hanzhong>yangping"
+   },
+   {
+    "t": 36,
+    "faction": "公孙瓒",
+    "from": "ji",
+    "to": "beiping",
+    "grain": 582,
+    "money": 0,
+    "route": "ji>beiping"
+   },
+   {
+    "t": 45,
+    "faction": "袁术",
+    "from": "wan",
+    "to": "runan",
+    "grain": 693,
+    "money": 0,
+    "route": "wan>xuchang>runan"
+   },
+   {
+    "t": 45.75,
+    "ended": true,
+    "faction": "张鲁",
+    "from": "hanzhong",
+    "to": "yangping",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 9.8
+   },
+   {
+    "t": 50.25,
+    "ended": true,
+    "faction": "刘表",
+    "from": "xiangyang",
+    "to": "xinye",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 14.3
+   },
+   {
+    "t": 51.25,
+    "ended": true,
+    "faction": "陶谦",
+    "from": "xiapi",
+    "to": "guangling",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 42.3
+   },
+   {
+    "t": 54,
+    "faction": "袁术",
+    "from": "runan",
+    "to": "wan",
+    "grain": 426,
+    "money": 0,
+    "route": "runan>xuchang>wan"
+   },
+   {
+    "t": 55.5,
+    "ended": true,
+    "faction": "公孙瓒",
+    "from": "beiping",
+    "to": "ji",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 46.5
+   },
+   {
+    "t": 56.75,
+    "ended": true,
+    "faction": "刘表",
+    "from": "jiangling",
+    "to": "jiangxia",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 47.8
+   },
+   {
+    "t": 58,
+    "ended": true,
+    "faction": "董卓",
+    "from": "tianshui",
+    "to": "anding",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 40
+   },
+   {
+    "t": 63,
+    "faction": "董卓",
+    "from": "tongguan",
+    "to": "hulao",
+    "grain": 1000,
+    "money": 0,
+    "route": "tongguan>hangu>luoyang>hulao"
+   },
+   {
+    "t": 63,
+    "faction": "韩馥",
+    "from": "ye",
+    "to": "huguan",
+    "grain": 1600,
+    "money": 0,
+    "route": "ye>huguan"
+   },
+   {
+    "t": 63,
+    "faction": "袁术",
+    "from": "wan",
+    "to": "runan",
+    "grain": 417,
+    "money": 0,
+    "route": "wan>xuchang>runan"
+   },
+   {
+    "t": 72,
+    "faction": "韩馥",
+    "from": "ye",
+    "to": "huguan",
+    "grain": 731,
+    "money": 0,
+    "route": "ye>huguan"
+   },
+   {
+    "t": 81.75,
+    "ended": true,
+    "faction": "董卓",
+    "from": "changan",
+    "to": "tianshui",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 54.8
+   },
+   {
+    "t": 82.5,
+    "ended": true,
+    "faction": "公孙瓒",
+    "from": "ji",
+    "to": "beiping",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 46.5
+   },
+   {
+    "t": 88.75,
+    "ended": true,
+    "faction": "刘焉",
+    "from": "zitong",
+    "to": "baishui",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 52.8
+   },
+   {
+    "t": 99,
+    "faction": "孙坚",
+    "from": "changsha",
+    "to": "chai",
+    "grain": 639,
+    "money": 0,
+    "route": "changsha>chai"
+   },
+   {
+    "t": 99.75,
+    "ended": true,
+    "faction": "袁术",
+    "from": "wan",
+    "to": "runan",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 54.8
+   },
+   {
+    "t": 100,
+    "ended": true,
+    "faction": "韩馥",
+    "from": "ye",
+    "to": "huguan",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 37
+   },
+   {
+    "t": 108,
+    "faction": "韩馥",
+    "from": "huguan",
+    "to": "ye",
+    "grain": 850,
+    "money": 0,
+    "route": "huguan>ye"
+   },
+   {
+    "t": 108,
+    "faction": "袁术",
+    "from": "runan",
+    "to": "wan",
+    "grain": 963,
+    "money": 0,
+    "route": "runan>xuchang>wan"
+   },
+   {
+    "t": 108.75,
+    "ended": true,
+    "faction": "袁术",
+    "from": "runan",
+    "to": "wan",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 54.8
+   },
+   {
+    "t": 109,
+    "ended": true,
+    "faction": "韩馥",
+    "from": "ye",
+    "to": "huguan",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 37
+   },
+   {
+    "t": 114.5,
+    "ended": true,
+    "faction": "刘焉",
+    "from": "jiangzhou",
+    "to": "yongan",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 96.5
+   },
+   {
+    "t": 117,
+    "faction": "韩馥",
+    "from": "huguan",
+    "to": "ye",
+    "grain": 615,
+    "money": 0,
+    "route": "huguan>ye"
+   },
+   {
+    "t": 117.75,
+    "ended": true,
+    "faction": "袁术",
+    "from": "wan",
+    "to": "runan",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 54.8
+   },
+   {
+    "t": 126.75,
+    "ended": true,
+    "faction": "董卓",
+    "from": "tongguan",
+    "to": "hulao",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 63.8
+   },
+   {
+    "t": 135,
+    "faction": "董卓",
+    "from": "hangu",
+    "to": "changan",
+    "grain": 466,
+    "money": 0,
+    "route": "hangu>tongguan>changan"
+   },
+   {
+    "t": 143.25,
+    "ended": true,
+    "faction": "董卓",
+    "from": "luoyang",
+    "to": "wuguan",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 134.3
+   },
+   {
+    "t": 144,
+    "faction": "马腾",
+    "from": "anding",
+    "to": "wuwei",
+    "grain": 1600,
+    "money": 0,
+    "route": "anding>wuwei"
+   },
+   {
+    "t": 145,
+    "ended": true,
+    "faction": "韩馥",
+    "from": "huguan",
+    "to": "ye",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 37
+   },
+   {
+    "t": 153,
+    "faction": "董卓",
+    "from": "luoyang",
+    "to": "tianshui",
+    "grain": 0,
+    "money": 509,
+    "route": "luoyang>hangu>tongguan>changan>tianshui"
+   },
+   {
+    "t": 153,
+    "faction": "韩馥",
+    "from": "ye",
+    "to": "huguan",
+    "grain": 631,
+    "money": 0,
+    "route": "ye>huguan"
+   },
+   {
+    "t": 153,
+    "faction": "刘备",
+    "from": "puyang",
+    "to": "pingyuan",
+    "grain": 1524,
+    "money": 0,
+    "route": "puyang>pingyuan"
+   },
+   {
+    "t": 154,
+    "ended": true,
+    "faction": "韩馥",
+    "from": "huguan",
+    "to": "ye",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 37
+   },
+   {
+    "t": 162,
+    "faction": "韩馥",
+    "from": "ye",
+    "to": "huguan",
+    "grain": 627,
+    "money": 0,
+    "route": "ye>huguan"
+   },
+   {
+    "t": 162,
+    "faction": "公孙瓒",
+    "from": "ji",
+    "to": "beiping",
+    "grain": 1265,
+    "money": 0,
+    "route": "ji>beiping"
+   },
+   {
+    "t": 162.75,
+    "ended": true,
+    "faction": "袁术",
+    "from": "runan",
+    "to": "wan",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 54.8
+   },
+   {
+    "t": 171,
+    "faction": "董卓",
+    "from": "hulao",
+    "to": "luoyang",
+    "grain": 996,
+    "money": 0,
+    "route": "hulao>luoyang"
+   },
+   {
+    "t": 175.75,
+    "ended": true,
+    "faction": "刘焉",
+    "from": "chengdu",
+    "to": "jianning",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 166.8
+   },
+   {
+    "t": 176.5,
+    "ended": true,
+    "faction": "孙坚",
+    "from": "changsha",
+    "to": "chai",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 77.5
+   },
+   {
+    "t": 179.75,
+    "ended": true,
+    "faction": "董卓",
+    "from": "hangu",
+    "to": "changan",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 44.8
+   },
+   {
+    "t": 180,
+    "faction": "陶谦",
+    "from": "guangling",
+    "to": "jianye",
+    "grain": 1600,
+    "money": 0,
+    "route": "guangling>jianye"
+   },
+   {
+    "t": 181.25,
+    "ended": true,
+    "faction": "公孙瓒",
+    "from": "ji",
+    "to": "beiping",
+    "grain": 1265,
+    "money": 0,
+    "inTransit": 19.3
+   },
+   {
+    "t": 183.75,
+    "ended": true,
+    "faction": "董卓",
+    "from": "hulao",
+    "to": "luoyang",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 12.8
+   },
+   {
+    "t": 189,
+    "faction": "袁绍",
+    "from": "nanpi",
+    "to": "ji",
+    "grain": 551,
+    "money": 0,
+    "route": "nanpi>ji"
+   },
+   {
+    "t": 189,
+    "faction": "陶谦",
+    "from": "xiapi",
+    "to": "jianye",
+    "grain": 680,
+    "money": 0,
+    "route": "xiapi>guangling>jianye"
+   },
+   {
+    "t": 189,
+    "faction": "刘焉",
+    "from": "baishui",
+    "to": "wuling",
+    "grain": 1600,
+    "money": 0,
+    "route": "baishui>jiange>zitong>fushui>mianzhu>chengdu>jiangzhou>yongan>wuling"
+   },
+   {
+    "t": 190,
+    "ended": true,
+    "faction": "韩馥",
+    "from": "ye",
+    "to": "huguan",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 37
+   },
+   {
+    "t": 198,
+    "faction": "韩馥",
+    "from": "huguan",
+    "to": "ye",
+    "grain": 715,
+    "money": 0,
+    "route": "huguan>ye"
+   },
+   {
+    "t": 198,
+    "faction": "刘焉",
+    "from": "yongan",
+    "to": "wuling",
+    "grain": 704,
+    "money": 0,
+    "route": "yongan>wuling"
+   },
+   {
+    "t": 199,
+    "ended": true,
+    "faction": "韩馥",
+    "from": "ye",
+    "to": "huguan",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 37
+   },
+   {
+    "t": 199,
+    "ended": true,
+    "faction": "陶谦",
+    "from": "guangling",
+    "to": "jianye",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 19
+   },
+   {
+    "t": 200.75,
+    "ended": true,
+    "faction": "刘备",
+    "from": "puyang",
+    "to": "pingyuan",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 47.8
+   },
+   {
+    "t": 207,
+    "faction": "韩馥",
+    "from": "huguan",
+    "to": "ye",
+    "grain": 625,
+    "money": 0,
+    "route": "huguan>ye"
+   },
+   {
+    "t": 207,
+    "faction": "刘备",
+    "from": "pingyuan",
+    "to": "puyang",
+    "grain": 1600,
+    "money": 0,
+    "route": "pingyuan>puyang"
+   },
+   {
+    "t": 207,
+    "faction": "刘焉",
+    "from": "chengdu",
+    "to": "baishui",
+    "grain": 1600,
+    "money": 0,
+    "route": "chengdu>mianzhu>fushui>zitong>jiange>baishui"
+   },
+   {
+    "t": 216,
+    "faction": "刘表",
+    "from": "xinye",
+    "to": "xiangyang",
+    "grain": 684,
+    "money": 0,
+    "route": "xinye>xiangyang"
+   },
+   {
+    "t": 216,
+    "faction": "刘焉",
+    "from": "jianning",
+    "to": "yunnan",
+    "grain": 436,
+    "money": 0,
+    "route": "jianning>yunnan"
+   },
+   {
+    "t": 227.75,
+    "ended": true,
+    "faction": "袁绍",
+    "from": "nanpi",
+    "to": "ji",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 38.8
+   },
+   {
+    "t": 230.25,
+    "ended": true,
+    "faction": "刘表",
+    "from": "xinye",
+    "to": "xiangyang",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 14.3
+   },
+   {
+    "t": 232.75,
+    "ended": true,
+    "faction": "士燮",
+    "from": "jiaozhi",
+    "to": "nanhai",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 223.8
+   },
+   {
+    "t": 235,
+    "ended": true,
+    "faction": "韩馥",
+    "from": "huguan",
+    "to": "ye",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 37
+   },
+   {
+    "t": 235.25,
+    "ended": true,
+    "faction": "刘焉",
+    "from": "yongan",
+    "to": "wuling",
+    "grain": 704,
+    "money": 0,
+    "inTransit": 37.3
+   },
+   {
+    "t": 243,
+    "faction": "韩馥",
+    "from": "ye",
+    "to": "huguan",
+    "grain": 409,
+    "money": 0,
+    "route": "ye>huguan"
+   },
+   {
+    "t": 243,
+    "faction": "刘焉",
+    "from": "jianning",
+    "to": "yongan",
+    "grain": 878,
+    "money": 0,
+    "route": "jianning>jiangzhou>yongan"
+   },
+   {
+    "t": 244,
+    "ended": true,
+    "faction": "韩馥",
+    "from": "huguan",
+    "to": "ye",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 37
+   },
+   {
+    "t": 249.5,
+    "ended": true,
+    "faction": "马腾",
+    "from": "anding",
+    "to": "wuwei",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 105.5
+   },
+   {
+    "t": 250,
+    "ended": true,
+    "faction": "陶谦",
+    "from": "xiapi",
+    "to": "jianye",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 61
+   },
+   {
+    "t": 252,
+    "faction": "董卓",
+    "from": "yangping",
+    "to": "tianshui",
+    "grain": 0,
+    "money": 500,
+    "route": "yangping>tianshui"
+   },
+   {
+    "t": 252,
+    "faction": "韩馥",
+    "from": "jinyang",
+    "to": "ye",
+    "grain": 588,
+    "money": 0,
+    "route": "jinyang>huguan>ye"
+   },
+   {
+    "t": 254.75,
+    "ended": true,
+    "faction": "刘备",
+    "from": "pingyuan",
+    "to": "puyang",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 47.8
+   },
+   {
+    "t": 261,
+    "faction": "董卓",
+    "from": "hulao",
+    "to": "luoyang",
+    "grain": 422,
+    "money": 0,
+    "route": "hulao>luoyang"
+   },
+   {
+    "t": 261,
+    "faction": "刘备",
+    "from": "puyang",
+    "to": "pingyuan",
+    "grain": 729,
+    "money": 0,
+    "route": "puyang>pingyuan"
+   },
+   {
+    "t": 270,
+    "faction": "陶谦",
+    "from": "jianye",
+    "to": "wu",
+    "grain": 1600,
+    "money": 0,
+    "route": "jianye>wu"
+   },
+   {
+    "t": 273.75,
+    "ended": true,
+    "faction": "董卓",
+    "from": "hulao",
+    "to": "luoyang",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 12.8
+   },
+   {
+    "t": 279,
+    "faction": "董卓",
+    "from": "wuguan",
+    "to": "changan",
+    "grain": 470,
+    "money": 0,
+    "route": "wuguan>changan"
+   },
+   {
+    "t": 279,
+    "faction": "陶谦",
+    "from": "guangling",
+    "to": "wu",
+    "grain": 680,
+    "money": 0,
+    "route": "guangling>jianye>wu"
+   },
+   {
+    "t": 280,
+    "ended": true,
+    "faction": "韩馥",
+    "from": "ye",
+    "to": "huguan",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 37
+   },
+   {
+    "t": 288.5,
+    "ended": true,
+    "faction": "董卓",
+    "from": "luoyang",
+    "to": "tianshui",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 135.5
+   },
+   {
+    "t": 294.75,
+    "ended": true,
+    "faction": "刘焉",
+    "from": "chengdu",
+    "to": "baishui",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 87.8
+   },
+   {
+    "t": 297,
+    "faction": "董卓",
+    "from": "changan",
+    "to": "wuguan",
+    "grain": 470,
+    "money": 0,
+    "route": "changan>wuguan"
+   },
+   {
+    "t": 297,
+    "faction": "刘焉",
+    "from": "baishui",
+    "to": "jianning",
+    "grain": 1384,
+    "money": 0,
+    "route": "baishui>jiange>zitong>fushui>mianzhu>chengdu>jianning"
+   },
+   {
+    "t": 305.5,
+    "ended": true,
+    "faction": "董卓",
+    "from": "yangping",
+    "to": "tianshui",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 53.5
+   },
+   {
+    "t": 306,
+    "faction": "董卓",
+    "from": "yangping",
+    "to": "tianshui",
+    "grain": 1246,
+    "money": 0,
+    "route": "yangping>tianshui"
+   },
+   {
+    "t": 306,
+    "faction": "马腾",
+    "from": "anding",
+    "to": "wuwei",
+    "grain": 1154,
+    "money": 0,
+    "route": "anding>wuwei"
+   },
+   {
+    "t": 306,
+    "faction": "陶谦",
+    "from": "xiaopei",
+    "to": "xiapi",
+    "grain": 1344,
+    "money": 0,
+    "route": "xiaopei>xiapi"
+   },
+   {
+    "t": 306.25,
+    "ended": true,
+    "faction": "陶谦",
+    "from": "jianye",
+    "to": "wu",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 36.3
+   },
+   {
+    "t": 308.75,
+    "ended": true,
+    "faction": "刘备",
+    "from": "puyang",
+    "to": "pingyuan",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 47.8
+   },
+   {
+    "t": 310.25,
+    "ended": true,
+    "faction": "刘焉",
+    "from": "jianning",
+    "to": "yunnan",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 94.3
+   },
+   {
+    "t": 315,
+    "faction": "陶谦",
+    "from": "wu",
+    "to": "xiaopei",
+    "grain": 562,
+    "money": 0,
+    "route": "wu>jianye>guangling>xiapi>xiaopei"
+   },
+   {
+    "t": 315,
+    "faction": "刘焉",
+    "from": "jiange",
+    "to": "baishui",
+    "grain": 674,
+    "money": 0,
+    "route": "jiange>baishui"
+   },
+   {
+    "t": 329.25,
+    "ended": true,
+    "faction": "陶谦",
+    "from": "xiaopei",
+    "to": "xiapi",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 23.3
+   },
+   {
+    "t": 332.25,
+    "ended": true,
+    "faction": "董卓",
+    "from": "wuguan",
+    "to": "changan",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 53.3
+   },
+   {
+    "t": 333,
+    "faction": "董卓",
+    "from": "wuguan",
+    "to": "changan",
+    "grain": 628,
+    "money": 0,
+    "route": "wuguan>changan"
+   },
+   {
+    "t": 333,
+    "faction": "袁绍",
+    "from": "ji",
+    "to": "nanpi",
+    "grain": 842,
+    "money": 0,
+    "route": "ji>nanpi"
+   },
+   {
+    "t": 333,
+    "faction": "陶谦",
+    "from": "xiaopei",
+    "to": "guangling",
+    "grain": 705,
+    "money": 0,
+    "route": "xiaopei>xiapi>guangling"
+   },
+   {
+    "t": 334,
+    "ended": true,
+    "faction": "陶谦",
+    "from": "guangling",
+    "to": "wu",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 55
+   },
+   {
+    "t": 334.5,
+    "ended": true,
+    "faction": "刘焉",
+    "from": "jiange",
+    "to": "baishui",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 19.5
+   },
+   {
+    "t": 342,
+    "faction": "董卓",
+    "from": "yangping",
+    "to": "xuchang",
+    "grain": 1600,
+    "money": 0,
+    "route": "yangping>tianshui>changan>tongguan>hangu>luoyang>hulao>chenliu>xuchang"
+   },
+   {
+    "t": 342,
+    "faction": "陶谦",
+    "from": "wu",
+    "to": "jianye",
+    "grain": 1020,
+    "money": 0,
+    "route": "wu>jianye"
+   },
+   {
+    "t": 342,
+    "faction": "刘焉",
+    "from": "baishui",
+    "to": "hanzhong",
+    "grain": 688,
+    "money": 0,
+    "route": "baishui>hanzhong"
+   },
+   {
+    "t": 345.25,
+    "ended": true,
+    "faction": "韩馥",
+    "from": "jinyang",
+    "to": "ye",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 93.3
+   },
+   {
+    "t": 350.25,
+    "ended": true,
+    "faction": "董卓",
+    "from": "changan",
+    "to": "wuguan",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 53.3
+   },
+   {
+    "t": 351,
+    "faction": "董卓",
+    "from": "luoyang",
+    "to": "yangping",
+    "grain": 1280,
+    "money": 0,
+    "route": "luoyang>hangu>tongguan>changan>tianshui>yangping"
+   },
+   {
+    "t": 351,
+    "faction": "刘备",
+    "from": "puyang",
+    "to": "pingyuan",
+    "grain": 477,
+    "money": 0,
+    "route": "puyang>pingyuan"
+   },
+   {
+    "t": 351,
+    "faction": "袁术",
+    "from": "wan",
+    "to": "shangyong",
+    "grain": 1600,
+    "money": 0,
+    "route": "wan>shangyong"
+   },
+   {
+    "t": 359.5,
+    "ended": true,
+    "faction": "董卓",
+    "from": "yangping",
+    "to": "tianshui",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 53.5
+   },
+   {
+    "t": 360,
+    "faction": "董卓",
+    "from": "chenliu",
+    "to": "luoyang",
+    "grain": 1600,
+    "money": 0,
+    "route": "chenliu>hulao>luoyang"
+   },
+   {
+    "t": 369,
+    "faction": "韩馥",
+    "from": "ye",
+    "to": "jinyang",
+    "grain": 1251,
+    "money": 0,
+    "route": "ye>huguan>jinyang"
+   },
+   {
+    "t": 369.25,
+    "ended": true,
+    "faction": "马腾",
+    "from": "anding",
+    "to": "wuwei",
+    "grain": 1154,
+    "money": 0,
+    "inTransit": 63.3
+   },
+   {
+    "t": 371.75,
+    "ended": true,
+    "faction": "袁绍",
+    "from": "ji",
+    "to": "nanpi",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 38.8
+   },
+   {
+    "t": 378,
+    "faction": "袁绍",
+    "from": "nanpi",
+    "to": "ji",
+    "grain": 576,
+    "money": 0,
+    "route": "nanpi>ji"
+   },
+   {
+    "t": 378,
+    "faction": "韩馥",
+    "from": "huguan",
+    "to": "ye",
+    "grain": 444,
+    "money": 0,
+    "route": "huguan>ye"
+   },
+   {
+    "t": 378,
+    "faction": "刘备",
+    "from": "pingyuan",
+    "to": "puyang",
+    "grain": 401,
+    "money": 0,
+    "route": "pingyuan>puyang"
+   },
+   {
+    "t": 378.25,
+    "ended": true,
+    "faction": "陶谦",
+    "from": "wu",
+    "to": "jianye",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 36.3
+   },
+   {
+    "t": 386.25,
+    "ended": true,
+    "faction": "董卓",
+    "from": "wuguan",
+    "to": "changan",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 53.3
+   },
+   {
+    "t": 387,
+    "faction": "董卓",
+    "from": "chenliu",
+    "to": "wuwei",
+    "grain": 0,
+    "money": 1000,
+    "route": "chenliu>hulao>luoyang>hangu>tongguan>changan>tianshui>wuwei"
+   },
+   {
+    "t": 387,
+    "faction": "陶谦",
+    "from": "jianye",
+    "to": "guangling",
+    "grain": 554,
+    "money": 0,
+    "route": "jianye>guangling"
+   },
+   {
+    "t": 396,
+    "faction": "董卓",
+    "from": "chenliu",
+    "to": "wuwei",
+    "grain": 0,
+    "money": 475,
+    "route": "chenliu>hulao>luoyang>hangu>tongguan>changan>tianshui>wuwei"
+   },
+   {
+    "t": 396,
+    "ended": true,
+    "faction": "董卓",
+    "from": "chenliu",
+    "to": "luoyang",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 36
+   },
+   {
+    "t": 398.25,
+    "ended": true,
+    "faction": "陶谦",
+    "from": "xiaopei",
+    "to": "guangling",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 65.3
+   },
+   {
+    "t": 398.75,
+    "ended": true,
+    "faction": "刘备",
+    "from": "puyang",
+    "to": "pingyuan",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 47.8
+   },
+   {
+    "t": 405,
+    "faction": "陶谦",
+    "from": "guangling",
+    "to": "jianye",
+    "grain": 650,
+    "money": 0,
+    "route": "guangling>jianye"
+   },
+   {
+    "t": 406,
+    "ended": true,
+    "faction": "陶谦",
+    "from": "jianye",
+    "to": "guangling",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 19
+   },
+   {
+    "t": 415,
+    "ended": true,
+    "faction": "韩馥",
+    "from": "huguan",
+    "to": "ye",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 37
+   },
+   {
+    "t": 415.25,
+    "ended": true,
+    "faction": "刘焉",
+    "from": "baishui",
+    "to": "hanzhong",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 73.3
+   },
+   {
+    "t": 416.75,
+    "ended": true,
+    "faction": "袁绍",
+    "from": "nanpi",
+    "to": "ji",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 38.8
+   },
+   {
+    "t": 418.25,
+    "ended": true,
+    "faction": "袁术",
+    "from": "wan",
+    "to": "shangyong",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 67.3
+   },
+   {
+    "t": 423,
+    "faction": "袁绍",
+    "from": "ji",
+    "to": "beiping",
+    "grain": 740,
+    "money": 0,
+    "route": "ji>beiping"
+   },
+   {
+    "t": 423,
+    "faction": "韩馥",
+    "from": "ye",
+    "to": "jinyang",
+    "grain": 461,
+    "money": 0,
+    "route": "ye>huguan>jinyang"
+   },
+   {
+    "t": 423,
+    "faction": "袁术",
+    "from": "shangyong",
+    "to": "wan",
+    "grain": 1289,
+    "money": 0,
+    "route": "shangyong>wan"
+   },
+   {
+    "t": 423,
+    "faction": "刘表",
+    "from": "jiangling",
+    "to": "chai",
+    "grain": 412,
+    "money": 0,
+    "route": "jiangling>jiangxia>chai"
+   },
+   {
+    "t": 424,
+    "ended": true,
+    "faction": "陶谦",
+    "from": "guangling",
+    "to": "jianye",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 19
+   },
+   {
+    "t": 425.75,
+    "ended": true,
+    "faction": "刘备",
+    "from": "pingyuan",
+    "to": "puyang",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 47.8
+   },
+   {
+    "t": 432,
+    "faction": "袁绍",
+    "from": "beiping",
+    "to": "nanpi",
+    "grain": 611,
+    "money": 0,
+    "route": "beiping>ji>nanpi"
+   },
+   {
+    "t": 432,
+    "faction": "陶谦",
+    "from": "jianye",
+    "to": "guangling",
+    "grain": 627,
+    "money": 0,
+    "route": "jianye>guangling"
+   },
+   {
+    "t": 435,
+    "ended": true,
+    "faction": "陶谦",
+    "from": "wu",
+    "to": "xiaopei",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 120
+   },
+   {
+    "t": 441,
+    "faction": "陶谦",
+    "from": "xiaopei",
+    "to": "guangling",
+    "grain": 663,
+    "money": 0,
+    "route": "xiaopei>xiapi>guangling"
+   },
+   {
+    "t": 441,
+    "faction": "刘焉",
+    "from": "wuling",
+    "to": "yongan",
+    "grain": 0,
+    "money": 217,
+    "route": "wuling>yongan"
+   },
+   {
+    "t": 450,
+    "faction": "陶谦",
+    "from": "xiapi",
+    "to": "jianye",
+    "grain": 1600,
+    "money": 0,
+    "route": "xiapi>guangling>jianye"
+   },
+   {
+    "t": 451,
+    "ended": true,
+    "faction": "陶谦",
+    "from": "jianye",
+    "to": "guangling",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 19
+   },
+   {
+    "t": 459,
+    "faction": "陶谦",
+    "from": "xiapi",
+    "to": "xiaopei",
+    "grain": 1008,
+    "money": 0,
+    "route": "xiapi>xiaopei"
+   },
+   {
+    "t": 462.25,
+    "ended": true,
+    "faction": "韩馥",
+    "from": "ye",
+    "to": "jinyang",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 93.3
+   },
+   {
+    "t": 468,
+    "faction": "韩馥",
+    "from": "jinyang",
+    "to": "ye",
+    "grain": 586,
+    "money": 0,
+    "route": "jinyang>huguan>ye"
+   },
+   {
+    "t": 469.5,
+    "ended": true,
+    "faction": "袁绍",
+    "from": "ji",
+    "to": "beiping",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 46.5
+   },
+   {
+    "t": 477,
+    "faction": "袁绍",
+    "from": "beiping",
+    "to": "nanpi",
+    "grain": 674,
+    "money": 0,
+    "route": "beiping>ji>nanpi"
+   },
+   {
+    "t": 482.25,
+    "ended": true,
+    "faction": "陶谦",
+    "from": "xiapi",
+    "to": "xiaopei",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 23.3
+   },
+   {
+    "t": 486,
+    "faction": "陶谦",
+    "from": "xiaopei",
+    "to": "xiapi",
+    "grain": 1020,
+    "money": 0,
+    "route": "xiaopei>xiapi"
+   },
+   {
+    "t": 490.25,
+    "ended": true,
+    "faction": "袁术",
+    "from": "shangyong",
+    "to": "wan",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 67.3
+   },
+   {
+    "t": 492,
+    "ended": true,
+    "faction": "刘焉",
+    "from": "jianning",
+    "to": "yongan",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 249
+   },
+   {
+    "t": 495,
+    "faction": "袁术",
+    "from": "wan",
+    "to": "shangyong",
+    "grain": 1229,
+    "money": 0,
+    "route": "wan>shangyong"
+   },
+   {
+    "t": 495,
+    "faction": "刘焉",
+    "from": "wuling",
+    "to": "yongan",
+    "grain": 0,
+    "money": 424,
+    "route": "wuling>yongan"
+   },
+   {
+    "t": 506.25,
+    "ended": true,
+    "faction": "陶谦",
+    "from": "xiaopei",
+    "to": "guangling",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 65.3
+   },
+   {
+    "t": 509.25,
+    "ended": true,
+    "faction": "陶谦",
+    "from": "xiaopei",
+    "to": "xiapi",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 23.3
+   },
+   {
+    "t": 511,
+    "ended": true,
+    "faction": "陶谦",
+    "from": "xiapi",
+    "to": "jianye",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 61
+   },
+   {
+    "t": 513,
+    "faction": "陶谦",
+    "from": "guangling",
+    "to": "kuaiji",
+    "grain": 1593,
+    "money": 0,
+    "route": "guangling>jianye>wu>kuaiji"
+   },
+   {
+    "t": 514.75,
+    "ended": true,
+    "faction": "刘表",
+    "from": "jiangling",
+    "to": "chai",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 91.8
+   },
+   {
+    "t": 516.25,
+    "ended": true,
+    "faction": "韩馥",
+    "from": "ye",
+    "to": "jinyang",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 93.3
+   },
+   {
+    "t": 517,
+    "ended": true,
+    "faction": "袁绍",
+    "from": "beiping",
+    "to": "nanpi",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 85
+   },
+   {
+    "t": 522,
+    "faction": "刘备",
+    "from": "pingyuan",
+    "to": "puyang",
+    "grain": 980,
+    "money": 0,
+    "route": "pingyuan>puyang"
+   },
+   {
+    "t": 522,
+    "faction": "陶谦",
+    "from": "jianye",
+    "to": "guangling",
+    "grain": 1579,
+    "money": 0,
+    "route": "jianye>guangling"
+   },
+   {
+    "t": 528.75,
+    "ended": true,
+    "faction": "刘焉",
+    "from": "wuling",
+    "to": "yongan",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 87.8
+   },
+   {
+    "t": 531,
+    "faction": "陶谦",
+    "from": "xiapi",
+    "to": "xiaopei",
+    "grain": 887,
+    "money": 0,
+    "route": "xiapi>xiaopei"
+   },
+   {
+    "t": 531,
+    "faction": "刘焉",
+    "from": "wuling",
+    "to": "jianning",
+    "grain": 0,
+    "money": 1000,
+    "route": "wuling>yongan>jiangzhou>jianning"
+   },
+   {
+    "t": 540,
+    "faction": "董卓",
+    "from": "yangping",
+    "to": "chenliu",
+    "grain": 1309,
+    "money": 0,
+    "route": "yangping>tianshui>changan>tongguan>hangu>luoyang>hulao>chenliu"
+   },
+   {
+    "t": 540,
+    "ended": true,
+    "faction": "董卓",
+    "from": "luoyang",
+    "to": "yangping",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 189
+   },
+   {
+    "t": 541,
+    "ended": true,
+    "faction": "陶谦",
+    "from": "jianye",
+    "to": "guangling",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 19
+   },
+   {
+    "t": 549,
+    "faction": "陶谦",
+    "from": "guangling",
+    "to": "xiapi",
+    "grain": 1586,
+    "money": 0,
+    "route": "guangling>xiapi"
+   },
+   {
+    "t": 551.25,
+    "ended": true,
+    "faction": "刘焉",
+    "from": "baishui",
+    "to": "jianning",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 254.3
+   },
+   {
+    "t": 554.25,
+    "ended": true,
+    "faction": "陶谦",
+    "from": "xiapi",
+    "to": "xiaopei",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 23.3
+   },
+   {
+    "t": 558,
+    "faction": "陶谦",
+    "from": "xiaopei",
+    "to": "guangling",
+    "grain": 920,
+    "money": 0,
+    "route": "xiaopei>xiapi>guangling"
+   },
+   {
+    "t": 558,
+    "faction": "刘焉",
+    "from": "wuling",
+    "to": "yongan",
+    "grain": 0,
+    "money": 356,
+    "route": "wuling>yongan"
+   },
+   {
+    "t": 558.5,
+    "ended": true,
+    "faction": "董卓",
+    "from": "chenliu",
+    "to": "wuwei",
+    "grain": 0,
+    "money": 1000,
+    "inTransit": 171.5
+   },
+   {
+    "t": 561.25,
+    "ended": true,
+    "faction": "韩馥",
+    "from": "jinyang",
+    "to": "ye",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 93.3
+   },
+   {
+    "t": 562,
+    "ended": true,
+    "faction": "袁绍",
+    "from": "beiping",
+    "to": "nanpi",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 85
+   },
+   {
+    "t": 562.25,
+    "ended": true,
+    "faction": "袁术",
+    "from": "wan",
+    "to": "shangyong",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 67.3
+   },
+   {
+    "t": 567,
+    "faction": "董卓",
+    "from": "wuwei",
+    "to": "yangping",
+    "grain": 1599,
+    "money": 0,
+    "route": "wuwei>tianshui>yangping"
+   },
+   {
+    "t": 567,
+    "faction": "袁绍",
+    "from": "nanpi",
+    "to": "beiping",
+    "grain": 708,
+    "money": 0,
+    "route": "nanpi>ji>beiping"
+   },
+   {
+    "t": 567,
+    "faction": "袁术",
+    "from": "shangyong",
+    "to": "wan",
+    "grain": 1186,
+    "money": 0,
+    "route": "shangyong>wan"
+   },
+   {
+    "t": 569.75,
+    "ended": true,
+    "faction": "刘备",
+    "from": "pingyuan",
+    "to": "puyang",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 47.8
+   },
+   {
+    "t": 582.75,
+    "ended": true,
+    "faction": "刘焉",
+    "from": "wuling",
+    "to": "yongan",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 87.8
+   },
+   {
+    "t": 584.5,
+    "ended": true,
+    "faction": "董卓",
+    "from": "yangping",
+    "to": "xuchang",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 242.5
+   },
+   {
+    "t": 585,
+    "faction": "董卓",
+    "from": "wuwei",
+    "to": "wuguan",
+    "grain": 628,
+    "money": 1000,
+    "route": "wuwei>tianshui>changan>wuguan"
+   },
+   {
+    "t": 591.25,
+    "ended": true,
+    "faction": "陶谦",
+    "from": "guangling",
+    "to": "xiapi",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 42.3
+   },
+   {
+    "t": 594,
+    "faction": "陶谦",
+    "from": "xiapi",
+    "to": "xiaopei",
+    "grain": 1517,
+    "money": 0,
+    "route": "xiapi>xiaopei"
+   },
+   {
+    "t": 595,
+    "ended": true,
+    "faction": "陶谦",
+    "from": "guangling",
+    "to": "kuaiji",
+    "grain": 0,
+    "money": 0,
+    "inTransit": 82
+   }
+  ],
+  "alliances": []
+ },
+ "stages": [
+  {
+   "t": 60,
+   "alive": 17,
+   "ended": false,
+   "holdings": {
+    "公孙度": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 329.87069454545235,
+     "armies": 651
+    },
+    "公孙瓒": {
+     "cities": 2,
+     "passes": 0,
+     "troops": 1511.4674000000014,
+     "armies": 748
+    },
+    "袁绍": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 582.8682909090858,
+     "armies": 879
+    },
+    "刘备": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 918.7627154545539,
+     "armies": 0
+    },
+    "韩馥": {
+     "cities": 1,
+     "passes": 1,
+     "troops": 1512.7378636363565,
+     "armies": 0
+    },
+    "孔融": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 1013.0809090909133,
+     "armies": 0
+    },
+    "刘岱": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 1021.6439713636396,
+     "armies": 0
+    },
+    "曹操": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 287.502281818171,
+     "armies": 1014
+    },
+    "陶谦": {
+     "cities": 3,
+     "passes": 0,
+     "troops": 2196.5063613636403,
+     "armies": 679
+    },
+    "袁术": {
+     "cities": 3,
+     "passes": 0,
+     "troops": 1811.3384477333295,
+     "armies": 695
+    },
+    "董卓": {
+     "cities": 4,
+     "passes": 4,
+     "troops": 7050.603855909092,
+     "armies": 1143
+    },
+    "马腾": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 465.375985454546,
+     "armies": 808
+    },
+    "张鲁": {
+     "cities": 1,
+     "passes": 1,
+     "troops": 975.0851318181776,
+     "armies": 742
+    },
+    "刘焉": {
+     "cities": 5,
+     "passes": 4,
+     "troops": 5651.314300000003,
+     "armies": 1707
+    },
+    "刘表": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 4575.638068181809,
+     "armies": 0
+    },
+    "孙坚": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 132.2017272727271,
+     "armies": 1045
+    },
+    "士燮": {
+     "cities": 2,
+     "passes": 0,
+     "troops": 1271.207000000004,
+     "armies": 0
+    }
+   },
+   "operations": 13,
+   "transports": 9,
+   "leaderlessSorties": 13,
+   "transfers": 12
+  },
+  {
+   "t": 120,
+   "alive": 17,
+   "ended": false,
+   "holdings": {
+    "公孙度": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 410.7413890909129,
+     "armies": 651
+    },
+    "公孙瓒": {
+     "cities": 2,
+     "passes": 0,
+     "troops": 921.6627375000012,
+     "armies": 984
+    },
+    "袁绍": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 168.53901818180498,
+     "armies": 689
+    },
+    "刘备": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 450.49483181819096,
+     "armies": 560
+    },
+    "韩馥": {
+     "cities": 1,
+     "passes": 1,
+     "troops": 955.9501527876895,
+     "armies": 714
+    },
+    "孔融": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 1126.1618181818267,
+     "armies": 0
+    },
+    "刘岱": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 431.0838615909156,
+     "armies": 196
+    },
+    "曹操": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 242.0288596590775,
+     "armies": 0
+    },
+    "陶谦": {
+     "cities": 3,
+     "passes": 0,
+     "troops": 1932.9981795454507,
+     "armies": 1056
+    },
+    "袁术": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 2060.279379931929,
+     "armies": 624
+    },
+    "董卓": {
+     "cities": 4,
+     "passes": 4,
+     "troops": 5841.253193531818,
+     "armies": 1631
+    },
+    "马腾": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 219.1988218181832,
+     "armies": 1136
+    },
+    "张鲁": {
+     "cities": 2,
+     "passes": 1,
+     "troops": 970.1669499999916,
+     "armies": 287
+    },
+    "刘焉": {
+     "cities": 5,
+     "passes": 4,
+     "troops": 6249.530599999993,
+     "armies": 1445
+    },
+    "刘表": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 3643.8998181817997,
+     "armies": 1259
+    },
+    "孙坚": {
+     "cities": 2,
+     "passes": 0,
+     "troops": 474.9263856818171,
+     "armies": 474
+    },
+    "士燮": {
+     "cities": 2,
+     "passes": 0,
+     "troops": 1006.414000000008,
+     "armies": 436
+    }
+   },
+   "operations": 16,
+   "transports": 8,
+   "leaderlessSorties": 21,
+   "transfers": 18
+  },
+  {
+   "t": 180,
+   "alive": 16,
+   "ended": false,
+   "holdings": {
+    "公孙度": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 202.6120836363682,
+     "armies": 289
+    },
+    "公孙瓒": {
+     "cities": 3,
+     "passes": 0,
+     "troops": 883.2531025501064,
+     "armies": 166
+    },
+    "袁绍": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 330.5566049999853,
+     "armies": 439
+    },
+    "刘备": {
+     "cities": 2,
+     "passes": 0,
+     "troops": 664.8833110077317,
+     "armies": 290
+    },
+    "韩馥": {
+     "cities": 1,
+     "passes": 1,
+     "troops": 1108.2226237974814,
+     "armies": 714
+    },
+    "孔融": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 1200,
+     "armies": 0
+    },
+    "曹操": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 127.09394401037957,
+     "armies": 0
+    },
+    "陶谦": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 2590.828513688521,
+     "armies": 507
+    },
+    "袁术": {
+     "cities": 5,
+     "passes": 0,
+     "troops": 1846.306381099188,
+     "armies": 968
+    },
+    "董卓": {
+     "cities": 3,
+     "passes": 5,
+     "troops": 3824.606663537863,
+     "armies": 3026
+    },
+    "马腾": {
+     "cities": 2,
+     "passes": 0,
+     "troops": 694.6965722634559,
+     "armies": 351
+    },
+    "张鲁": {
+     "cities": 2,
+     "passes": 0,
+     "troops": 670.6315698578682,
+     "armies": 397
+    },
+    "刘焉": {
+     "cities": 5,
+     "passes": 4,
+     "troops": 5568.424301250003,
+     "armies": 1616
+    },
+    "刘表": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 4086.692454545437,
+     "armies": 933
+    },
+    "孙坚": {
+     "cities": 2,
+     "passes": 0,
+     "troops": 660.1432480695703,
+     "armies": 463
+    },
+    "士燮": {
+     "cities": 2,
+     "passes": 0,
+     "troops": 1177.621000000012,
+     "armies": 406
+    }
+   },
+   "operations": 12,
+   "transports": 9,
+   "leaderlessSorties": 33,
+   "transfers": 25
+  },
+  {
+   "t": 240,
+   "alive": 15,
+   "ended": false,
+   "holdings": {
+    "公孙度": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 287.12195943636704,
+     "armies": 179
+    },
+    "公孙瓒": {
+     "cities": 2,
+     "passes": 0,
+     "troops": 354.2763791257932,
+     "armies": 0
+    },
+    "袁绍": {
+     "cities": 2,
+     "passes": 0,
+     "troops": 677.2194439122702,
+     "armies": 249
+    },
+    "刘备": {
+     "cities": 2,
+     "passes": 0,
+     "troops": 1177.6409586132431,
+     "armies": 0
+    },
+    "韩馥": {
+     "cities": 1,
+     "passes": 1,
+     "troops": 878.6591737974799,
+     "armies": 579
+    },
+    "孔融": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 1200,
+     "armies": 0
+    },
+    "董卓": {
+     "cities": 4,
+     "passes": 5,
+     "troops": 4883.7198955607255,
+     "armies": 1930
+    },
+    "陶谦": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 2918.707357444979,
+     "armies": 449
+    },
+    "袁术": {
+     "cities": 5,
+     "passes": 0,
+     "troops": 1399.2878857346182,
+     "armies": 1765
+    },
+    "马腾": {
+     "cities": 2,
+     "passes": 0,
+     "troops": 819.645294275715,
+     "armies": 299
+    },
+    "张鲁": {
+     "cities": 2,
+     "passes": 0,
+     "troops": 558.4800167418314,
+     "armies": 229
+    },
+    "刘焉": {
+     "cities": 6,
+     "passes": 4,
+     "troops": 4895.930851494222,
+     "armies": 2163
+    },
+    "刘表": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 4033.492786704524,
+     "armies": 1104.4253487635426
+    },
+    "孙坚": {
+     "cities": 3,
+     "passes": 0,
+     "troops": 1210.7973335984343,
+     "armies": 0
+    },
+    "士燮": {
+     "cities": 3,
+     "passes": 0,
+     "troops": 1427.4196735142887,
+     "armies": 250
+    }
+   },
+   "operations": 10,
+   "transports": 8,
+   "leaderlessSorties": 50,
+   "transfers": 32
+  },
+  {
+   "t": 300,
+   "alive": 15,
+   "ended": false,
+   "holdings": {
+    "公孙度": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 372.036188709089,
+     "armies": 0
+    },
+    "公孙瓒": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 351.68597383308764,
+     "armies": 0
+    },
+    "袁绍": {
+     "cities": 2,
+     "passes": 0,
+     "troops": 829.2727501577567,
+     "armies": 283
+    },
+    "韩馥": {
+     "cities": 2,
+     "passes": 1,
+     "troops": 928.528499099056,
+     "armies": 671
+    },
+    "刘备": {
+     "cities": 2,
+     "passes": 0,
+     "troops": 551.7798044056846,
+     "armies": 798
+    },
+    "孔融": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 1200,
+     "armies": 0
+    },
+    "董卓": {
+     "cities": 4,
+     "passes": 5,
+     "troops": 4576.708407521103,
+     "armies": 1829
+    },
+    "陶谦": {
+     "cities": 5,
+     "passes": 0,
+     "troops": 2698.462585422617,
+     "armies": 949
+    },
+    "袁术": {
+     "cities": 6,
+     "passes": 0,
+     "troops": 1838.6705474112844,
+     "armies": 477
+    },
+    "马腾": {
+     "cities": 2,
+     "passes": 0,
+     "troops": 548.84987991458,
+     "armies": 529
+    },
+    "张鲁": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 148.53126977156882,
+     "armies": 0
+    },
+    "刘焉": {
+     "cities": 6,
+     "passes": 4,
+     "troops": 4203.481907468508,
+     "armies": 2959
+    },
+    "刘表": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 3945.5003321626245,
+     "armies": 1110
+    },
+    "孙坚": {
+     "cities": 3,
+     "passes": 0,
+     "troops": 989.0837755298926,
+     "armies": 203
+    },
+    "士燮": {
+     "cities": 3,
+     "passes": 0,
+     "troops": 1178.057837756922,
+     "armies": 704
+    }
+   },
+   "operations": 11,
+   "transports": 11,
+   "leaderlessSorties": 63,
+   "transfers": 39
+  },
+  {
+   "t": 360,
+   "alive": 14,
+   "ended": false,
+   "holdings": {
+    "公孙度": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 191.95041798181708,
+     "armies": 265
+    },
+    "公孙瓒": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 403.5683169657871,
+     "armies": 0
+    },
+    "袁绍": {
+     "cities": 2,
+     "passes": 0,
+     "troops": 765.1743704601906,
+     "armies": 528
+    },
+    "韩馥": {
+     "cities": 2,
+     "passes": 1,
+     "troops": 1129.474598113612,
+     "armies": 161
+    },
+    "刘备": {
+     "cities": 2,
+     "passes": 0,
+     "troops": 645.7729003159361,
+     "armies": 205.39453906361913
+    },
+    "孔融": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 360.0512159090903,
+     "armies": 929
+    },
+    "董卓": {
+     "cities": 5,
+     "passes": 5,
+     "troops": 3289.8096043067244,
+     "armies": 2358
+    },
+    "陶谦": {
+     "cities": 5,
+     "passes": 0,
+     "troops": 3017.772002342892,
+     "armies": 1069
+    },
+    "袁术": {
+     "cities": 5,
+     "passes": 0,
+     "troops": 1667.9388504595897,
+     "armies": 200
+    },
+    "马腾": {
+     "cities": 2,
+     "passes": 0,
+     "troops": 395.4173822775758,
+     "armies": 529
+    },
+    "刘焉": {
+     "cities": 7,
+     "passes": 4,
+     "troops": 3924.7835922171557,
+     "armies": 3110
+    },
+    "刘表": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 4008.080131847792,
+     "armies": 911
+    },
+    "孙坚": {
+     "cities": 3,
+     "passes": 0,
+     "troops": 887.4272086301769,
+     "armies": 0
+    },
+    "士燮": {
+     "cities": 3,
+     "passes": 0,
+     "troops": 1372.5968487346547,
+     "armies": 704
+    }
+   },
+   "operations": 10,
+   "transports": 15,
+   "leaderlessSorties": 76,
+   "transfers": 50
+  },
+  {
+   "t": 420,
+   "alive": 13,
+   "ended": false,
+   "holdings": {
+    "公孙度": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 276.86464725454425,
+     "armies": 210
+    },
+    "袁绍": {
+     "cities": 3,
+     "passes": 0,
+     "troops": 788.4055850056462,
+     "armies": 328
+    },
+    "韩馥": {
+     "cities": 2,
+     "passes": 1,
+     "troops": 651.1039775365092,
+     "armies": 822
+    },
+    "刘备": {
+     "cities": 2,
+     "passes": 0,
+     "troops": 641.5113896393839,
+     "armies": 213
+    },
+    "孔融": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 233.63427727272546,
+     "armies": 517
+    },
+    "董卓": {
+     "cities": 6,
+     "passes": 5,
+     "troops": 3414.8512608209585,
+     "armies": 2407
+    },
+    "陶谦": {
+     "cities": 6,
+     "passes": 0,
+     "troops": 4054.3398110221774,
+     "armies": 0
+    },
+    "袁术": {
+     "cities": 5,
+     "passes": 0,
+     "troops": 1782.0306236172805,
+     "armies": 288
+    },
+    "马腾": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 345.29175011740244,
+     "armies": 418
+    },
+    "刘焉": {
+     "cities": 8,
+     "passes": 4,
+     "troops": 4351.061078416551,
+     "armies": 3102
+    },
+    "刘表": {
+     "cities": 5,
+     "passes": 0,
+     "troops": 4183.6347079158095,
+     "armies": 621
+    },
+    "孙坚": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 386.49173818183823,
+     "armies": 158
+    },
+    "士燮": {
+     "cities": 3,
+     "passes": 0,
+     "troops": 1567.2740767784796,
+     "armies": 704
+    }
+   },
+   "operations": 7,
+   "transports": 11,
+   "leaderlessSorties": 87,
+   "transfers": 58
+  },
+  {
+   "t": 480,
+   "alive": 13,
+   "ended": false,
+   "holdings": {
+    "公孙度": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 348.8497745454352,
+     "armies": 0
+    },
+    "袁绍": {
+     "cities": 3,
+     "passes": 0,
+     "troops": 986.2300295942878,
+     "armies": 281
+    },
+    "韩馥": {
+     "cities": 2,
+     "passes": 1,
+     "troops": 824.5106192871101,
+     "armies": 349
+    },
+    "刘备": {
+     "cities": 2,
+     "passes": 0,
+     "troops": 907.5610537565418,
+     "armies": 0
+    },
+    "孔融": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 358.0232772727232,
+     "armies": 0
+    },
+    "董卓": {
+     "cities": 5,
+     "passes": 5,
+     "troops": 3904.931496080945,
+     "armies": 2556
+    },
+    "陶谦": {
+     "cities": 6,
+     "passes": 0,
+     "troops": 3358.7026874925477,
+     "armies": 1087
+    },
+    "袁术": {
+     "cities": 5,
+     "passes": 0,
+     "troops": 2049.499979500169,
+     "armies": 0
+    },
+    "马腾": {
+     "cities": 2,
+     "passes": 0,
+     "troops": 640.3862320838751,
+     "armies": 156
+    },
+    "刘焉": {
+     "cities": 8,
+     "passes": 4,
+     "troops": 5143.833849731772,
+     "armies": 2832
+    },
+    "刘表": {
+     "cities": 5,
+     "passes": 0,
+     "troops": 4167.962254805789,
+     "armies": 1021
+    },
+    "孙坚": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 506.47433818184123,
+     "armies": 0
+    },
+    "士燮": {
+     "cities": 3,
+     "passes": 0,
+     "troops": 1720.3731473834748,
+     "armies": 704
+    }
+   },
+   "operations": 6,
+   "transports": 17,
+   "leaderlessSorties": 94,
+   "transfers": 66
+  },
+  {
+   "t": 540,
+   "alive": 13,
+   "ended": false,
+   "holdings": {
+    "公孙度": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 155.10053818180205,
+     "armies": 253
+    },
+    "袁绍": {
+     "cities": 3,
+     "passes": 0,
+     "troops": 833.2153464565522,
+     "armies": 561
+    },
+    "韩馥": {
+     "cities": 2,
+     "passes": 1,
+     "troops": 1001.076046115315,
+     "armies": 0
+    },
+    "刘备": {
+     "cities": 2,
+     "passes": 0,
+     "troops": 929.413683499014,
+     "armies": 0
+    },
+    "孔融": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 482.41227727271985,
+     "armies": 0
+    },
+    "董卓": {
+     "cities": 5,
+     "passes": 5,
+     "troops": 3153.5145085819554,
+     "armies": 3140
+    },
+    "陶谦": {
+     "cities": 6,
+     "passes": 0,
+     "troops": 3970.962683870129,
+     "armies": 765
+    },
+    "袁术": {
+     "cities": 5,
+     "passes": 0,
+     "troops": 2016.9845792871697,
+     "armies": 110
+    },
+    "马腾": {
+     "cities": 2,
+     "passes": 0,
+     "troops": 394.7688605018718,
+     "armies": 156
+    },
+    "刘焉": {
+     "cities": 8,
+     "passes": 4,
+     "troops": 6054.415456855782,
+     "armies": 2574
+    },
+    "刘表": {
+     "cities": 5,
+     "passes": 0,
+     "troops": 4925.0108847095635,
+     "armies": 691
+    },
+    "孙坚": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 554.9837531818432,
+     "armies": 0
+    },
+    "士燮": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 1539.0002998691646,
+     "armies": 906
+    }
+   },
+   "operations": 10,
+   "transports": 15,
+   "leaderlessSorties": 100,
+   "transfers": 72
+  },
+  {
+   "t": 600,
+   "alive": 13,
+   "ended": false,
+   "holdings": {
+    "公孙度": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 214.35130181816422,
+     "armies": 0
+    },
+    "袁绍": {
+     "cities": 3,
+     "passes": 0,
+     "troops": 930.5121150196767,
+     "armies": 655
+    },
+    "韩馥": {
+     "cities": 2,
+     "passes": 1,
+     "troops": 780.4213703671705,
+     "armies": 177
+    },
+    "刘备": {
+     "cities": 2,
+     "passes": 0,
+     "troops": 361.587809909444,
+     "armies": 466
+    },
+    "孔融": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 320.3056772727232,
+     "armies": 0
+    },
+    "董卓": {
+     "cities": 7,
+     "passes": 5,
+     "troops": 4130.9956991503805,
+     "armies": 2054
+    },
+    "陶谦": {
+     "cities": 6,
+     "passes": 0,
+     "troops": 4330.604380318717,
+     "armies": 367
+    },
+    "马腾": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 250.3916396467771,
+     "armies": 0
+    },
+    "刘焉": {
+     "cities": 8,
+     "passes": 4,
+     "troops": 6715.454840393273,
+     "armies": 2574
+    },
+    "袁术": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 1335.789302531239,
+     "armies": 551
+    },
+    "刘表": {
+     "cities": 5,
+     "passes": 0,
+     "troops": 5163.5285254138025,
+     "armies": 691
+    },
+    "孙坚": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 620.5294143181997,
+     "armies": 0
+    },
+    "士燮": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 1771.9520909033652,
+     "armies": 906
+    }
+   },
+   "operations": 9,
+   "transports": 11,
+   "leaderlessSorties": 103,
+   "transfers": 76
+  },
+  {
+   "t": 600,
+   "alive": 13,
+   "ended": false,
+   "holdings": {
+    "公孙度": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 214.35130181816422,
+     "armies": 0
+    },
+    "袁绍": {
+     "cities": 3,
+     "passes": 0,
+     "troops": 930.5121150196767,
+     "armies": 655
+    },
+    "韩馥": {
+     "cities": 2,
+     "passes": 1,
+     "troops": 780.4213703671705,
+     "armies": 177
+    },
+    "刘备": {
+     "cities": 2,
+     "passes": 0,
+     "troops": 361.587809909444,
+     "armies": 466
+    },
+    "孔融": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 320.3056772727232,
+     "armies": 0
+    },
+    "董卓": {
+     "cities": 7,
+     "passes": 5,
+     "troops": 4130.9956991503805,
+     "armies": 2054
+    },
+    "陶谦": {
+     "cities": 6,
+     "passes": 0,
+     "troops": 4330.604380318717,
+     "armies": 367
+    },
+    "马腾": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 250.3916396467771,
+     "armies": 0
+    },
+    "刘焉": {
+     "cities": 8,
+     "passes": 4,
+     "troops": 6715.454840393273,
+     "armies": 2574
+    },
+    "袁术": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 1335.789302531239,
+     "armies": 551
+    },
+    "刘表": {
+     "cities": 5,
+     "passes": 0,
+     "troops": 5163.5285254138025,
+     "armies": 691
+    },
+    "孙坚": {
+     "cities": 1,
+     "passes": 0,
+     "troops": 620.5294143181997,
+     "armies": 0
+    },
+    "士燮": {
+     "cities": 4,
+     "passes": 0,
+     "troops": 1771.9520909033652,
+     "armies": 906
+    }
+   },
+   "operations": 9,
+   "transports": 11,
+   "leaderlessSorties": 103,
+   "transfers": 76
+  }
+ ],
+ "summary": {
+  "gameSeconds": 600,
+  "ticks": 2400,
+  "realSeconds": 63.18,
+  "endReason": "time-limit",
+  "aliveFactions": 13,
+  "tickCostMs": {
+   "p50": 20.9,
+   "p95": 54.32,
+   "max": 200.11
+  }
+ },
+ "final": {
+  "holdings": {
+   "公孙度": {
+    "cities": 1,
+    "passes": 0,
+    "troops": 214
+   },
+   "袁绍": {
+    "cities": 3,
+    "passes": 0,
+    "troops": 930
+   },
+   "韩馥": {
+    "cities": 2,
+    "passes": 1,
+    "troops": 781
+   },
+   "刘备": {
+    "cities": 2,
+    "passes": 0,
+    "troops": 361
+   },
+   "孔融": {
+    "cities": 1,
+    "passes": 0,
+    "troops": 320
+   },
+   "董卓": {
+    "cities": 7,
+    "passes": 5,
+    "troops": 4132
+   },
+   "陶谦": {
+    "cities": 6,
+    "passes": 0,
+    "troops": 4331
+   },
+   "马腾": {
+    "cities": 1,
+    "passes": 0,
+    "troops": 250
+   },
+   "刘焉": {
+    "cities": 8,
+    "passes": 4,
+    "troops": 6715
+   },
+   "袁术": {
+    "cities": 4,
+    "passes": 0,
+    "troops": 1337
+   },
+   "刘表": {
+    "cities": 5,
+    "passes": 0,
+    "troops": 5164
+   },
+   "孙坚": {
+    "cities": 1,
+    "passes": 0,
+    "troops": 621
+   },
+   "士燮": {
+    "cities": 4,
+    "passes": 0,
+    "troops": 1772
+   }
+  },
+  "research": {
+   "公孙度": {
+    "completed": 3,
+    "active": null
+   },
+   "袁绍": {
+    "completed": 6,
+    "active": "bazaar"
+   },
+   "韩馥": {
+    "completed": 6,
+    "active": "canals"
+   },
+   "刘备": {
+    "completed": 6,
+    "active": "bazaar"
+   },
+   "孔融": {
+    "completed": 5,
+    "active": null
+   },
+   "董卓": {
+    "completed": 7,
+    "active": "households"
+   },
+   "陶谦": {
+    "completed": 6,
+    "active": "canals"
+   },
+   "马腾": {
+    "completed": 6,
+    "active": null
+   },
+   "刘焉": {
+    "completed": 8,
+    "active": "ly_dongzhou"
+   },
+   "袁术": {
+    "completed": 5,
+    "active": "infirmary"
+   },
+   "刘表": {
+    "completed": 6,
+    "active": "canals"
+   },
+   "孙坚": {
+    "completed": 5,
+    "active": null
+   },
+   "士燮": {
+    "completed": 6,
+    "active": null
+   }
+  },
+  "commanderCoverage": {
+   "公孙度": {
+    "cities": 1,
+    "withCommander": 1
+   },
+   "袁绍": {
+    "cities": 3,
+    "withCommander": 3
+   },
+   "韩馥": {
+    "cities": 3,
+    "withCommander": 2
+   },
+   "刘备": {
+    "cities": 2,
+    "withCommander": 2
+   },
+   "孔融": {
+    "cities": 1,
+    "withCommander": 1
+   },
+   "董卓": {
+    "cities": 12,
+    "withCommander": 6
+   },
+   "陶谦": {
+    "cities": 6,
+    "withCommander": 5
+   },
+   "马腾": {
+    "cities": 1,
+    "withCommander": 1
+   },
+   "刘焉": {
+    "cities": 12,
+    "withCommander": 3
+   },
+   "袁术": {
+    "cities": 4,
+    "withCommander": 3
+   },
+   "刘表": {
+    "cities": 5,
+    "withCommander": 5
+   },
+   "孙坚": {
+    "cities": 1,
+    "withCommander": 1
+   },
+   "士燮": {
+    "cities": 4,
+    "withCommander": 1
+   }
+  }
+ }
+}
