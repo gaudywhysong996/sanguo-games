@@ -13,17 +13,22 @@
   .water-review{margin-top:10px;border:1px solid #e2d2b7;border-radius:7px;background:#fcf8eb;font-size:12px}.water-review summary{padding:10px 11px;cursor:pointer;color:#805638;font-weight:600}.water-review-list{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:0 10px 10px}.water-review-list button{font-size:12px;padding:4px 8px}.water-review-list p{width:100%;margin:2px 0 5px;color:#776f60;line-height:1.5}
   .map-wrap{flex:1;min-width:0;min-height:0;overflow:auto;background:#d9dfd1}svg{display:block;width:auto;height:100%;min-height:0;aspect-ratio:1292/1288;background:#a8c3b9;border:1px solid #a9b1a0;box-shadow:0 6px 24px #43594a22}
   @media(max-width:720px){body{height:auto;min-height:100dvh;flex-direction:column}header{width:auto;max-height:none;overflow:visible;padding:16px;border-right:0;border-bottom:1px solid #c8c0a9}.control-section{margin-top:14px;padding-top:12px}.layer-grid{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}.map-wrap{flex:none;width:100%;height:55vh}}
-  .land{fill:url(#draft-land);stroke:#9daf9e;stroke-width:1.7;stroke-linejoin:round}.rivers path{fill:none;stroke-linecap:round;stroke-linejoin:round}.rivers .primary{stroke:#749b91;stroke-width:4.2}.rivers .secondary{stroke:#a8c2b2;stroke-width:2.2}
+  .land{fill:url(#draft-land);stroke:#9daf9e;stroke-width:1.7;stroke-linejoin:round}.rivers path{fill:none;stroke-linecap:round;stroke-linejoin:round}.rivers .primary{stroke:#a5bfae;stroke-width:4.2}.rivers .secondary{stroke:#a5bfae;stroke-width:2.2}
+  .rivers .yangtze-glint{stroke:#e7edda;stroke-width:.36;stroke-opacity:.65;pointer-events:none}
   .roads path{fill:none;stroke:#8b8067;stroke-width:1.4;stroke-dasharray:5 5;opacity:.75}.roads path.road-hit{stroke:transparent;stroke-width:12;stroke-dasharray:none;opacity:1;cursor:pointer;pointer-events:stroke}.roads path.road-selected{stroke:#ab6632;stroke-width:3;stroke-dasharray:none;opacity:1}.sites g{cursor:grab;touch-action:none;font:600 12px "KaiTi","STKaiti","Microsoft YaHei",serif}.sites g[data-label-hidden] text{display:none}.sites circle{fill:#3c6250;stroke:#fffdf3;stroke-width:2.5}.sites text{font:inherit;fill:#34483b;stroke:#f5f0df;stroke-width:1.2667;paint-order:stroke;stroke-linejoin:round}.sites .outside circle{fill:#ac4736}.sites .outside text{fill:#9e392a}
   .roads path.road-mismatch{stroke:#af6940;stroke-width:2;stroke-dasharray:3 3;opacity:.9}.roads path.road-selected{stroke:#ab6632;stroke-width:3;stroke-dasharray:none;opacity:1}
   .sites .site-hit{fill:transparent;stroke:none;pointer-events:all}.sites g:focus-visible{outline:none}.sites g.selected text,.sites g:focus-visible text{fill:#824d26}.sites g[data-label-hidden].selected text,.sites g[data-label-hidden]:focus-visible text{display:block}
   .sites .site-building{stroke:#706650;stroke-width:.55;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.sites .site-building .ground{fill:#5c5949;opacity:.17;stroke:none}.sites .site-building .front{fill:#aa9474}.sites .site-building .side{fill:#907d64}.sites .site-building .court{fill:#d5c9aa}.sites .site-building .tower{fill:#e0d4b8}.sites .site-building .roof{fill:#5e786c;stroke:#4d6259}.sites .site-building .eaves{fill:#485e54;stroke:none}.sites .site-building .door{fill:#5a584b;stroke:none}.sites .site-building .light{fill:#f8efd8;stroke:none}.sites .site-building .flag{fill:#aa7058}.sites [data-kind="pass"] .site-building .roof{fill:#8d7863;stroke:#6f604e}.sites .outside .site-building .front{fill:#b55e4c}.sites g.selected .site-building,.sites g:focus-visible .site-building{filter:drop-shadow(0 0 1.5px #bf7b3f)}
+  .sites .site-building .wall-top{fill:#eee3c8}.sites .site-building .wall-shade{fill:#8a795e;stroke:none;opacity:.35}.sites .site-building .timber{fill:#765b49}.sites .site-building .window{fill:#594d3c;stroke:none}.sites .site-building .foliage{fill:#91a184;stroke:#788d72;stroke-width:.35}.sites .site-building .detail{fill:none;stroke:#75664f;stroke-width:.35}.sites .site-building.north .roof{fill:#5b7074;stroke:#495e61}.sites .site-building.north .front{fill:#a99677}.sites .site-building.north .tower{fill:#d5c6a7}.sites .site-building.south .roof{fill:#547a6e;stroke:#49675d}.sites .site-building.south .front{fill:#ded2b6}.sites .site-building.south .tower{fill:#eee5cf}.sites .site-building.south .foliage{fill:#89a47c;stroke:#738d6d}.sites .site-building.shu .front{fill:#b6a180}.sites .site-building.shu .timber{fill:#8a5544}.sites .site-building.xiliang .front{fill:#c1a17b}.sites .site-building.xiliang .roof{fill:#d1ba92;stroke:#816d52}.sites .site-building.nanzhong .front{fill:#bca17a}.sites .site-building.nanzhong .roof{fill:#c6a56d;stroke:#826d4f}.sites .site-building.capital .roof{fill:#4d7068}.sites .site-building.capital .timber{fill:#925d49}.sites .site-building.capital .crest{fill:#d0ac6c;stroke:none}
+  .sites .site-building.pass-mark .pass-wall{fill:#b09b7c}.sites .site-building.pass-mark .pass-side{fill:#8d7b62}.sites .site-building.pass-mark .pass-top{fill:#d8c9a9}.sites .site-building.pass-mark .pass-gate{fill:#594f40;stroke:none}.sites .site-building.pass-mark .pass-wood{fill:#755f4c}.sites .site-building.pass-mark .pass-stone{fill:none;stroke:#86765f;stroke-width:.35}.sites [data-kind="pass"] .site-building.gate-shu .roof{fill:#6c8072;stroke:#54695e}.sites .outside .site-building.pass-mark .pass-wall{fill:#b55e4c}
+  .sites .site-building .faction-flag{fill:var(--site-faction-color,#aa7058)}.sites .faction-preview-mark{pointer-events:none}.sites .faction-preview-mark rect{fill:var(--site-faction-color);stroke:#f6efdc;stroke-width:.5}.sites .faction-preview-mark text,.sites g.selected .faction-preview-mark text{font:600 5px 'KaiTi',serif;fill:#fff9eb;stroke:none;text-anchor:middle;paint-order:normal}
   .site-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:10px 0 0;color:#716c5d;font-size:12px}.site-legend span{display:inline-flex;align-items:center;gap:5px}.site-legend i{display:inline-block;width:10px;height:10px;border:1px solid #52665b;background:#6c8375;transform:rotate(45deg)}.site-legend .pass-key{border-color:#79644e;background:#a48b70}
   .geography-name{font:10px 'KaiTi',serif;letter-spacing:1px;fill:#768b79;opacity:.72;pointer-events:none}.river-name{fill:#749b91;opacity:.72}
   .regional-name{font:9px 'KaiTi',serif;letter-spacing:1px;fill:#788b78;opacity:.55;pointer-events:none}
   .sea-name{font:11px 'KaiTi',serif;fill:#678e86;opacity:.65;letter-spacing:.18em;pointer-events:none}
   .frame{fill:none;stroke:#b7ae98;stroke-width:1;pointer-events:none}.map-title{font:22px serif;letter-spacing:.18em;fill:#435c51}.map-note{font:11px system-ui,sans-serif;fill:#61776d}.legend{font:12px system-ui,sans-serif;fill:#465e52}.hidden-layer{display:none}
   .examples{pointer-events:none}.examples text{font:4.6667px system-ui,sans-serif;fill:#30463a}.examples .army rect{fill:#f3e4c9;stroke:#b16d4f;stroke-width:.5333}.examples .garrison rect{fill:#f8f4e7;stroke:#7c9b87;stroke-width:.5333}
+  .army-preview{pointer-events:none}.army-preview .preview-line{fill:none;stroke:#806e55;stroke-width:.65;stroke-linecap:round}.army-preview .preview-point{fill:#645b49;stroke:#f6f0df;stroke-width:.7}.army-preview .preview-pole{fill:none;stroke:#74614a;stroke-width:1;stroke-linecap:round}.army-preview .preview-flag{fill:var(--flag);stroke:#6f6251;stroke-width:.45;stroke-linejoin:round}.army-preview .preview-plate{fill:#f8f2df;stroke:#a18d6d;stroke-width:.65}.army-preview .preview-flag-text{font:600 5px 'KaiTi',serif;fill:#fff8e9;text-anchor:middle}.army-preview .preview-text{font:600 5.2px 'Microsoft YaHei',sans-serif;fill:#3d493e}.army-preview .preview-state{font:600 4.5px 'Microsoft YaHei',sans-serif;fill:#865a42}.army-preview .preview-accent{fill:var(--flag)}
 </style>
 </head>
 <body>
@@ -41,7 +46,7 @@
   <button id="view-north" type="button" aria-pressed="false">幽燕北方</button>
   <button id="view-jiangnan" type="button" aria-pressed="false">吴会江南</button>
   <button id="view-yunnan" type="button" aria-pressed="false">南中云南</button>
-  </div></section>
+  </div><div class="control-grid" role="group" aria-label="地图缩放" style="margin-top:10px"><button id="zoom-out" type="button" aria-label="缩小地图">−</button><button id="zoom-reset" type="button" title="恢复默认缩放">100%</button><button id="zoom-in" type="button" aria-label="放大地图">＋</button></div><p class="hint">按住 Ctrl 滚动鼠标滚轮可缩放；普通滚轮仍可滚动地图。</p></section>
   <section class="control-section" aria-labelledby="layer-title"><h2 class="section-title" id="layer-title">显示图层</h2><div class="layer-grid">
   <label><input type="checkbox" data-layer="relief" checked>山地示意</label>
   <label><input type="checkbox" data-layer="rivers" checked>江河湖泊</label>
@@ -49,7 +54,9 @@
   <label><input type="checkbox" data-layer="roads" checked>道路</label>
   <label><input type="checkbox" data-layer="sites" checked>城市与关口</label>
   <label><input type="checkbox" data-layer="examples">兵力与部队示例</label>
-  </div><p class="site-legend" aria-label="据点图例"><span><i aria-hidden="true"></i>城池</span><span><i class="pass-key" aria-hidden="true"></i>关口</span></p></section>
+  <label><input type="checkbox" data-layer="army-preview" checked>部队样式试画</label>
+  <label><input type="checkbox" data-layer="faction-preview" checked>城市势力配色试画</label>
+  </div><p class="site-legend" aria-label="据点图例"><span><i aria-hidden="true"></i>城池</span><span><i class="pass-key" aria-hidden="true"></i>关口</span></p><p class="hint">部队与城市势力颜色均为静态试画，不代表实际战局归属。</p></section>
   <section class="control-section" aria-labelledby="layout-title"><h2 class="section-title" id="layout-title">位置调整</h2><div class="control-grid">
   <button id="reset" type="button">重置位置</button>
   <button id="reset-central" type="button" title="清除中原片区的手动位置，使用当前默认布局；其他地区不变">应用中原默认布局</button>
@@ -60,14 +67,14 @@
   <p class="hint" id="site-info" role="status">选择城池或关口查看名称，也可拖动调整位置。</p>
   </div>
   <details class="water-review"><summary id="water-review-summary">道路与水系核对</summary><div id="water-review-list" class="water-review-list"></div></details>
-  <details class="help"><summary>操作与底稿说明</summary><p>地图已等比例放大，可用滚动条或触控板查看各处。点击道路查看现行规则；点按城关或使用回车、空格查看名称。拖动超过 6 像素可调整城关，位置保存在本机浏览器；红色表示中心位于陆地外。</p><p>全国视图优先显示城名。兵力与部队仅为占位示例。底稿基于现代地理数据，部分河段按游戏布局示意；永安—武陵水系关系仍待校准。小河和支流不自动增加渡河效果，需结合道路规则核对。</p></details>
+  <details class="help"><summary>操作与底稿说明</summary><p>使用缩放按钮或 Ctrl＋滚轮查看细节，可用滚动条或触控板查看各处。点击道路查看现行规则；点按城关或使用回车、空格查看名称。拖动超过 6 像素可调整城关，位置保存在本机浏览器；红色表示中心位于陆地外。</p><p>全国视图优先显示城名。兵力与部队仅为占位示例。底稿基于现代地理数据，部分河段按游戏布局示意；永安—武陵水系关系仍待校准。小河和支流不自动增加渡河效果，需结合道路规则核对。</p></details>
   </section>
 </header>
 <div class="map-wrap" id="map-wrap" tabindex="0" aria-label="放大的地图区域，可滚动查看"><svg id="map" viewBox="0 0 1292 1288" role="group" aria-label="全国地图地理底稿"></svg></div>
 <script src="../src/world-map.js"></script><script src="national-map-geography.js"></script>
 <script>
   const W=WorldMap,geo=NationalDraftGeography,svg=document.getElementById('map'),mapWrap=document.getElementById('map-wrap'),moves=new Map(),storageKey='national-map-draft-positions-v1',mapExpansion=1.5,markerScale=1/mapExpansion;
-  let selectedRoad=null,selectedSite=null,activeView='view-national';
+  let selectedRoad=null,selectedSite=null,activeView='view-national',mapZoom=1;
   const anchors=[['xiangping',123.17,41.27],['beiping',118.16,39.63],['ji',116.41,39.9],['nanpi',116.7,38.05],['pingyuan',116.43,37.17],['beihai',118.8,36.7],['xiapi',117.96,34.32],['guangling',119.42,32.4],['jianye',118.8,32.06],['wu',120.59,31.3],['kuaiji',120.58,30],['jianan',118.32,27.03],['nanhai',113.26,23.13],['jiaozhi',105.85,21.03],['luoyang',112.45,34.62],['changan',108.94,34.34],['chengdu',104.07,30.67]].map(([id,lon,lat])=>({id,lon,lat,x:W.byId[id].x,y:W.byId[id].y}));
   const project=(lon,lat)=>({x:(lon-96)*38,y:(45-lat)*46});
   // Fit the existing reference-inspired layout as a whole, preserving relative city and pass positions.
@@ -86,6 +93,18 @@
   try{const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))for(const [id,p] of Object.entries(saved))if(W.byId[id]&&p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.x<=1292&&p.y>=0&&p.y<=1288)moves.set(id,{x:p.x,y:p.y});}catch{}
   function savePositions(){try{localStorage.setItem(storageKey,JSON.stringify(Object.fromEntries(moves)));}catch{document.getElementById('road-info').textContent='浏览器无法保存位置，本次调整仅在当前页面生效。';}}
   const poly=geo.land.map(ring=>ring.map(([lon,lat])=>project(lon,lat)));
+  // 海面用大面积柔和水色与稀疏曲线，陆地稍后覆盖，避免纹理压上海岸。
+  const seaTexture=`<g class="sea-texture" fill="none" stroke-linecap="round" pointer-events="none">
+    <g stroke="#dce9dc" stroke-opacity=".23" stroke-width="1.4">
+      <path d="M860 315q20-5 37-1t34 0 M951 338q24-6 45-1 M1025 391q20-5 38-2t34 0"/>
+      <path d="M1042 478q23-5 43-1t31 0 M975 550q17-4 32-1 M1084 594q24-6 45-2t37-1"/>
+      <path d="M990 660q17-4 32-1 M1040 746q25-6 48-2t35-1 M1000 836q18-4 34-1"/>
+      <path d="M938 920q20-5 38-1t31 0 M894 1005q22-5 41-2 M820 1090q18-4 34-1"/>
+    </g>
+    <g stroke="#81a99e" stroke-opacity=".18" stroke-width=".8">
+      <path d="M925 286q11-3 22-1 M995 353q12-3 23-1 M1097 441q13-3 24-1 M1006 513q12-3 22-1"/>
+      <path d="M1134 684q14-3 26-1 M1019 790q12-3 23-1 M1060 887q14-3 26-1 M954 971q12-3 22-1"/>
+    </g></g>`;
   function inLand(point){return poly.some(ring=>{let inside=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if((a.y>point.y)!==(b.y>point.y)&&point.x<(b.x-a.x)*(point.y-a.y)/(b.y-a.y)+a.x)inside=!inside;}return inside;});}
   const path=points=>points.map((p,i)=>`${i?'L':'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('');
   // 仅配置需要随地形转折的道路；弯点相对两端生成，拖动城池后仍连续。
@@ -104,7 +123,8 @@
       }
       points.push(end);return a===from?points:points.reverse();
     }
-    const bends=[['yongan','wuling',.35,18],['changan','hanzhong',.5,12],['hanzhong','shangyong',.5,-12],['yangping','hanzhong',.48,3]];
+    // 建业至吴沿太湖北岸绕行；沿用同一折线绘制、点击与水系核对。
+    const bends=[['jianye','wu',.5,-23],['yongan','wuling',.35,18],['changan','hanzhong',.5,12],['hanzhong','shangyong',.5,-12],['yangping','hanzhong',.48,3]];
     const bend=bends.find(([from,to])=>(a===from&&b===to)||(a===to&&b===from));
     if(!bend)return [position(a),position(b)];
     const [from,to,along,offset]=bend,start=position(from),end=position(to),dx=end.x-start.x,dy=end.y-start.y,len=Math.hypot(dx,dy)||1;
@@ -128,11 +148,37 @@
     }
     if(current.length>1)runs.push({kind:'primary',width,points:current});return runs;
   }
-  const drawRiver=r=>riverRuns(r).map(run=>`<path class="${run.kind}"${run.width?` style="stroke-width:${run.width}"`:''} d="${path(run.points)}"/>`).join('');
+  function yangtzeGlints(runs){
+    // 少量偏离中心的短弧沿水势分散，只在较宽且足够平顺的河段绘制。
+    let distance=0,next=48,index=0,result='';
+    for(const run of runs){
+      for(let i=1;i<run.points.length;i++){
+        const a=run.points[i-1],b=run.points[i],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);
+        if(len>=10&&run.width>=4&&distance+len>=next){
+          const ux=dx/len,uy=dy/len,side=index%2?-.19:.19,offset=run.width*side,span=Math.min(8,len*.55),mid=.5;
+          const point=t=>({x:a.x+dx*t-uy*offset,y:a.y+dy*t+ux*offset});
+          const start=point(mid-span/(2*len)),end=point(mid+span/(2*len)),center=point(mid);
+          const control={x:center.x-uy*.45,y:center.y+ux*.45};
+          result+=`<path class="yangtze-glint" d="M${start.x.toFixed(1)} ${start.y.toFixed(1)}Q${control.x.toFixed(1)} ${control.y.toFixed(1)} ${end.x.toFixed(1)} ${end.y.toFixed(1)}"/>`;
+          index++;next=distance+len+65;
+        }
+        distance+=len;
+      }
+    }
+    return result;
+  }
+  function drawYangtze(rivers){
+    const runs=rivers.flatMap(r=>riverRuns(r));
+    // 不再逐段描画岸线：所有河段先合成同色水面，接缝和汇流处不出现内部弧线。
+    const water=runs.map(run=>`<path class="primary" style="stroke-width:${run.width}" d="${path(run.points)}"/>`).join('');
+    return `<g class="yangtze-body">${water}</g>`+yangtzeGlints(runs);
+  }
+  const drawRiver=r=>{if(r.name==='Yangtze')return drawYangtze([r]);const runs=riverRuns(r),water=runs.map(run=>`<path class="${run.kind}"${run.width?` style="stroke-width:${run.width}"`:''} d="${path(run.points)}"/>`).join('');return water+(r.name==='Yellow'?yangtzeGlints(runs):'');};
   // 交叉检测使用与 SVG path 相同的一位小数坐标，避免显示线与判定线偏移。
   const displayPoint=p=>({x:Number(p.x.toFixed(1)),y:Number(p.y.toFixed(1))});
   const waterLines=name=>geo.rivers.filter(r=>r.name===name).map(r=>r.points.map(p=>displayPoint(project(...p))));
   const yellow=waterLines('Yellow'),yangtze=waterLines('Yangtze'),han=waterLines('Han'),huai=waterLines('Huai');
+  const tributaryLines=[['渭水',waterLines('Wei')],['岷江',waterLines('Min')],['嘉陵江',waterLines('Jialing')]];
   const side=(a,b,c)=>(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
   function crossesWater(lines,a,b){return lines.some(line=>line.slice(1).some((p,i)=>side(a,b,line[i])*side(a,b,p)<0&&side(line[i],p,a)*side(line[i],p,b)<0));}
   function roadCrossesWater(lines,a,b){const points=roadPoints(a,b).map(displayPoint);return points.slice(1).some((p,i)=>crossesWater(lines,points[i],p));}
@@ -140,12 +186,12 @@
   const roadPair=(a,b)=>[a,b].sort().join(':');
   const upstreamReview=new Map([[['jinyang','anding'],'黄河'],[['anding','wuwei'],'黄河'],[['tianshui','wuwei'],'黄河'],[['chengdu','jianning'],'长江'],[['jiangzhou','jianning'],'长江']].map(([ids,river])=>[roadPair(...ids),river]));
   function waterMismatches(a,b){const travel=W.travel(a,b),mismatches=[],review=upstreamReview.get(roadPair(a,b));for(const [name,lines] of [['黄河',yellow],['长江',yangtze]]){const crosses=roadCrossesWater(lines,a,b),expected=travel.river===name;if(crosses!==expected&&!(crosses&&!expected&&review===name))mismatches.push(`${name}示意水线与道路规则不一致`);}if(travel.river==='汉水'&&!roadCrossesWater(han,a,b))mismatches.push('汉水渡河规则与示意水线待核对');return mismatches;}
-  function waterNotes(a,b){const travel=W.travel(a,b),notes=[],review=upstreamReview.get(roadPair(a,b));if(travel.river!=='汉水'&&roadCrossesWater(han,a,b))notes.push('路线穿过汉水示意线，是否需要渡河效果需结合河段和桥梁核对');if(roadCrossesWater(huai,a,b))notes.push('路线穿过淮水示意线，是否需要渡河效果需结合河段和桥梁核对');if(review&&travel.river!==review&&roadCrossesWater(review==='黄河'?yellow:yangtze,a,b))notes.push(`路线穿过${review}上游示意水线，是否需要渡河效果需结合河段和桥梁核对`);return notes.join('；');}
+  function waterNotes(a,b){const travel=W.travel(a,b),notes=[],review=upstreamReview.get(roadPair(a,b));if(travel.river!=='汉水'&&roadCrossesWater(han,a,b))notes.push('路线穿过汉水示意线，是否需要渡河效果需结合河段和桥梁核对');if(roadCrossesWater(huai,a,b))notes.push('路线穿过淮水示意线，是否需要渡河效果需结合河段和桥梁核对');for(const [name,lines] of tributaryLines)if(roadCrossesWater(lines,a,b))notes.push(`路线穿过${name}示意线，是否需要渡河效果需结合河段和桥梁核对`);if(review&&travel.river!==review&&roadCrossesWater(review==='黄河'?yellow:yangtze,a,b))notes.push(`路线穿过${review}上游示意水线，是否需要渡河效果需结合河段和桥梁核对`);return notes.join('；');}
   function updateRoadInfo(){if(!selectedRoad)return;const [a,b]=selectedRoad.split(':'),travel=W.travel(a,b),mismatches=waterMismatches(a,b),note=waterNotes(a,b);document.getElementById('road-info').textContent=`${W.byId[a].name}—${W.byId[b].name}：${travel.terrain}${travel.crossing?` · ${travel.river||'渡河'}`:' · 无渡河'}；${travel.distanceKm}公里（现行规则）${mismatches.length?'；'+mismatches.join('；'):''}${note?'；'+note:''}；水线核对不含示意补线`;}
   function updateWaterReview(){const issues=W.roads.map(([a,b])=>({a,b,issues:waterMismatches(a,b)})).filter(row=>row.issues.length),summary=document.getElementById('water-review-summary'),list=document.getElementById('water-review-list');summary.textContent=`道路与水系核对 · ${issues.length} 处待检查`;list.innerHTML=`<p>橙色道路表示示意水线与现行规则不同；上游和补线仍需人工核对。</p>${issues.length?issues.map(({a,b,issues})=>`<button type="button" data-review-road="${a}:${b}" title="${issues.join('；')}">${W.byId[a].name}—${W.byId[b].name}</button>`).join(''):'<span>当前未发现主河线与道路规则的差异。</span>'}`;}
   // 全国视图以屏幕尺寸调整城名字号；先排城市，再排关口，避免关名遮住城名。
   function siteLabelLayout(){
-    const result=new Map(),national=activeView==='view-national',rect=svg.getBoundingClientRect?.(),scale=rect?.width&&rect?.height?Math.min(rect.width/1292,rect.height/1288)/mapExpansion:800/1292;
+    const result=new Map(),national=activeView==='view-national',rect=svg.getBoundingClientRect?.(),scale=rect?.width&&rect?.height?Math.min(rect.width/1292,rect.height/1288)/(mapExpansion*mapZoom):800/1292;
     const font=(national?Math.max(18,Math.min(26,12/scale)):12)*markerScale,occupied=W.sites.map(s=>siteBounds(s));
     const overlap=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
     const sites=[...W.sites].sort((a,b)=>(a.kind==='pass')-(b.kind==='pass'));
@@ -172,25 +218,179 @@
     }
     for(const [a,b,count] of [['hangu','luoyang','700'],['hulao','luoyang','800'],['wan','xuchang','600'],['xinye','xiangyang','500'],['jiangling','jiangxia','900']]){
       const p=position(a),q=position(b),dx=q.x-p.x,dy=q.y-p.y,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len,candidates=[];
-      for(const t of [.5,.35,.65,.25,.75,.15,.85,.1,.9])for(const n of [0,5,-5,10,-10,15,-15])candidates.push({x:p.x+dx*t+(-13.5+nx*n)*markerScale,y:p.y+dy*t+(-5+ny*n)*markerScale});
+      for(const t of [.5,.35,.65,.25,.75,.15,.85,.1,.9])for(const n of [0,5,-5,10,-10,15,-15,20,-20,25,-25,30,-30])candidates.push({x:p.x+dx*t+(-13.5+nx*n)*markerScale,y:p.y+dy*t+(-5+ny*n)*markerScale});
       if(!choose('army','军 '+count,candidates))missing++;
     }
     return {placed,missing};
   }
+  // 静态试画：锚点落在道路上，旗牌避让城关、文字及其余示例；不是实际战局数据。
+  const armyPreviewScale=markerScale*1.4;
+  function armyShowcase(layout=siteLabelLayout(),examples=[]){
+    const occupied=[];
+    for(const s of W.sites){const label=layout.get(s.id);occupied.push(siteBounds(s));if(!label.hidden)occupied.push(label.box);}
+    occupied.push(...examples);
+    const placed=[],overlap=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
+    const samples=[
+      {a:'wuling',b:'changsha',name:'关羽',count:'1200',flag:'蜀',color:'#66836c',state:'行'},
+      {a:'xiangyang',b:'jiangling',name:'曹仁',count:'800',flag:'魏',color:'#657988',state:'战'},
+      {a:'jiangling',b:'jiangxia',name:'周瑜',count:'900',flag:'吴',color:'#a56e56',state:'集'},
+      {a:'chengdu',b:'jianning',name:'粮车',count:'600',flag:'蜀',color:'#66836c',state:'运'}
+    ];
+    function pointOnRoad(a,b,t){const points=roadPoints(a,b),lengths=points.slice(1).map((p,i)=>Math.hypot(p.x-points[i].x,p.y-points[i].y)),total=lengths.reduce((sum,n)=>sum+n,0);let distance=total*t;for(let i=0;i<lengths.length;i++){if(distance<=lengths[i]||i===lengths.length-1){const k=lengths[i]?distance/lengths[i]:0;return {x:points[i].x+(points[i+1].x-points[i].x)*k,y:points[i].y+(points[i+1].y-points[i].y)*k};}distance-=lengths[i];}return points[0];}
+    for(const sample of samples){
+      let chosen=null;
+      for(const t of [.5,.4,.6,.3,.7]){
+        const anchor=pointOnRoad(sample.a,sample.b,t),flagBox={x:anchor.x-2*armyPreviewScale,y:anchor.y-16*armyPreviewScale,w:15*armyPreviewScale,h:17*armyPreviewScale};
+        if(occupied.some(o=>overlap(flagBox,o)))continue;
+        for(const [dx,dy] of [[15,-14],[-45,-14],[15,4],[-45,4],[15,-26],[-45,-26]]){
+          const box={x:anchor.x+dx*armyPreviewScale,y:anchor.y+dy*armyPreviewScale,w:40*armyPreviewScale,h:10*armyPreviewScale};
+          if(box.x<0||box.y<0||box.x+box.w>1292||box.y+box.h>1288||occupied.some(o=>overlap(box,o)))continue;
+          chosen={...sample,anchor,flagBox,box};break;
+        }
+        if(chosen)break;
+      }
+      if(chosen){occupied.push(chosen.flagBox,chosen.box);placed.push(chosen);}
+    }
+    return placed;
+  }
+  function drawArmyShowcase(item){
+    const {anchor,box,flag,name,count,color,state}=item,x=(box.x-anchor.x)/armyPreviewScale,y=(box.y-anchor.y)/armyPreviewScale,near=x<0?x+40:x;
+    const other=state==='战'?'<path class="preview-pole" d="M7 0V-10"/><path class="preview-flag" style="--flag:#a56e56" d="M7-10h5l-1 2 1 2H7Z"/>':state==='集'?'<path class="preview-pole" d="M7 0V-10"/><path class="preview-flag" d="M7-10h5l-1 2 1 2H7Z"/>':state==='运'?'<path class="preview-plate" d="M5-4h6v3H5Z"/><circle class="preview-point" cx="6" cy="0" r="1"/><circle class="preview-point" cx="10" cy="0" r="1"/>':'';
+    return `<g data-preview-state="${state}" transform="translate(${anchor.x.toFixed(2)} ${anchor.y.toFixed(2)}) scale(${armyPreviewScale})" style="--flag:${color}"><title>${name} · ${count}人 · ${state}（样式示意）</title><path class="preview-line" d="M0 0L${near.toFixed(2)} ${(y+5).toFixed(2)}"/><circle class="preview-point" r="1.7"/>${other}<path class="preview-pole" d="M0 0V-14"/><path class="preview-flag" d="M0-14h8l-1.3 3 1.3 3H0Z"/><text class="preview-flag-text" x="4" y="-9.5">${flag}</text><g transform="translate(${x.toFixed(2)} ${y.toFixed(2)})"><rect class="preview-plate" width="40" height="10" rx="1.6"/><path class="preview-accent" d="M0 1.6Q0 0 1.6 0H2v10h-.4Q0 10 0 8.4Z"/><text class="preview-text" x="3.5" y="7">${name} ${count}</text><text class="preview-state" x="35" y="7">${state}</text></g></g>`;
+  }
   const flags=()=>Object.fromEntries([...document.querySelectorAll('[data-layer]')].map(x=>[x.dataset.layer,x.checked]));
   // 画布放大，城关与其文字反向缩放；草稿坐标及浏览器中已保存的位置保持原口径。
-  function resizeMap(center=false){const w=mapWrap.clientWidth,h=mapWrap.clientHeight;if(!w||!h||!svg.style)return;const fit=Math.min(w/1292,h/1288);svg.style.width=`${1292*fit*mapExpansion}px`;svg.style.height=`${1288*fit*mapExpansion}px`;if(center){mapWrap.scrollLeft=Math.max(0,(mapWrap.scrollWidth-w)/2);mapWrap.scrollTop=Math.max(0,(mapWrap.scrollHeight-h)/2);}}
-  function siteBounds(site){const p=position(site.id),scale=(site.kind==='pass'?1:site.size==='large'?1:site.size==='medium'?.84:.68)*markerScale,half=(site.kind==='pass'?13:16)*scale,top=(site.kind==='pass'?15:site.size==='large'?25:19)*scale;return {x:p.x-half,y:p.y-top,w:half*2,h:top+11*scale};}
-  // 山水舆图风格：城池使用斜视城墙和屋脊，关口使用横向关墙。
-  function siteBuilding(site){
-    if(site.kind==='pass')return '<g class="site-building"><ellipse class="ground" cx="0" cy="7" rx="12" ry="2"/><path class="front" d="M-12 0L-4 2 0 1 4 2 12 0V5L4 7 0 6-4 7-12 5Z"/><path class="side" d="M-12 0L-10-3-4-2-4 2Z M4 2V-2l6-1 2 3Z"/><path class="tower" d="M-5-2V-8H5v6L0 0Z"/><path class="roof" d="M-8-8Q-4-9 0-13 4-9 8-8L6-6H-6Z"/><path class="eaves" d="M-6-7H6v1H-6z"/><path class="door" d="M-2.4 6V3.2a2.4 2.4 0 0 1 4.8 0V6L0 5.5Z"/><path class="light" d="M-9 1l3 .5v.7l-3-.5zm15 .5 3-.5v.7l-3 .5z"/></g>';
-    const scale=site.size==='large'?1:site.size==='medium'?.84:.68;
-    const wings=site.size==='small'?'':`<path class="tower" d="M-12-2v-5h4v5l-2 1Zm20 0v-5h4v5l-2 1Z"/><path class="roof" d="M-13-7l3-3 3 3ZM7-7l3-3 3 3Z"/>`;
-    return `<g class="site-building" transform="scale(${scale})"><ellipse class="ground" cx="0" cy="8" rx="14" ry="2"/><path class="front" d="M-14-1L0 5 14-1V4L0 10-14 4Z"/><path class="side" d="M0 5L14-1V4L0 10Z"/><path class="court" d="M-14-1L0-8 14-1 0 5Z"/>${wings}<path class="tower" d="M-6-6v-7H6v7L0-3Z"/><path class="roof" d="M-9-13Q-5-14 0-19 5-14 9-13L6-11H-6Z"/><path class="eaves" d="M-6-12H6v1H-6z"/><path class="light" d="M-4-10h2v2h-2zm6 0h2v2H2z"/><path class="door" d="M-2.5 8V5a2.5 2.5 0 0 1 5 0v3L0 9Z"/>${site.size==='large'?'<path d="M0-19v-5" fill="none"/><path class="flag" d="M0-24l5 2-5 2Z"/>':''}</g>`;
+  function resizeMap(center=false){const w=mapWrap.clientWidth,h=mapWrap.clientHeight;if(!w||!h||!svg.style)return;const fit=Math.min(w/1292,h/1288);svg.style.width=`${1292*fit*mapExpansion*mapZoom}px`;svg.style.height=`${1288*fit*mapExpansion*mapZoom}px`;if(center){mapWrap.scrollLeft=Math.max(0,(mapWrap.scrollWidth-w)/2);mapWrap.scrollTop=Math.max(0,(mapWrap.scrollHeight-h)/2);}}
+  function setMapZoom(value,anchor={x:mapWrap.clientWidth/2,y:mapWrap.clientHeight/2}){
+    if(drag)return;
+    const next=Math.max(.5,Math.min(4,value));if(!Number.isFinite(next)||Math.abs(next-mapZoom)<1e-6)return;
+    const ratio=next/mapZoom,left=(mapWrap.scrollLeft+anchor.x)*ratio-anchor.x,top=(mapWrap.scrollTop+anchor.y)*ratio-anchor.y;
+    mapZoom=next;resizeMap();mapWrap.scrollLeft=Math.max(0,left);mapWrap.scrollTop=Math.max(0,top);
+    document.getElementById('zoom-reset').textContent=`${Math.round(mapZoom*100)}%`;
+    document.getElementById('zoom-out').disabled=mapZoom<=.5;document.getElementById('zoom-in').disabled=mapZoom>=4;
+    draw();
   }
-  function draw(){const shown=flags(),outside=W.sites.filter(s=>!inLand(position(s.id))),layout=siteLabelLayout(),hidden=[...layout.values()].filter(x=>x.hidden).length,crowded=[...layout.values()].filter(x=>x.crowded).length,examples=shown.examples?spaceExamples(layout):{placed:[],missing:0};document.getElementById('status').textContent=(outside.length?'待调整：'+outside.map(s=>s.name).join('、'):'所有据点中心均在陆地内')+(hidden?`；全国视图省略 ${hidden} 个关名，局部视图显示`:'' )+(crowded?`；${crowded} 处城名仍需检查`:'')+(shown.examples?(examples.missing?`；${examples.missing} 个示例空间不足未显示`:'；密集区域示例已显示'):'');updateRoadInfo();updateWaterReview();
+  const cityScale=site=>site.size==='large'?1:site.size==='medium'?.90:.78;
+  function siteBounds(site){const p=position(site.id),scale=(site.kind==='pass'?1:cityScale(site))*markerScale,half=(site.kind==='pass'?13:site.size==='large'?19:site.size==='medium'?17:16)*scale,top=(site.kind==='pass'?15:site.size==='large'?25:19)*scale;return {x:p.x-half,y:p.y-top,w:half*2,h:top+11*scale};}
+  // 地域由据点身份决定，不随拖动改变；只影响地图底稿的外观。
+  function cityStyle(site){
+    if(site.id==='luoyang')return 'capital';
+    if(['jianning','yunnan'].includes(site.id))return 'nanzhong';
+    if(['wuwei','anding'].includes(site.id))return 'xiliang';
+    if(site.region==='yi')return 'shu';
+    if(['jingbei','jingnan','yang','jiao'].includes(site.region))return 'south';
+    return 'north';
+  }
+  // 仅用于比较颜色和标记，正式归属应由战局提供，不把示意分配写入地图数据。
+  function previewFaction(site){
+    if(site.kind!=='city')return null;
+    if(['luoyang','changan','ye','xuchang','puyang'].includes(site.id))return {mark:'魏',color:'#657988'};
+    if(['chengdu','hanzhong','zitong','jiangzhou','yongan'].includes(site.id))return {mark:'蜀',color:'#66836c'};
+    if(['jianye','wu','kuaiji','jiangling','changsha'].includes(site.id))return {mark:'吴',color:'#a56e56'};
+    return null;
+  }
+  function factionBadge(site,faction){
+    if(!faction)return '';
+    const scale=cityScale(site),width=scale*(site.size==='large'?1.3:site.size==='medium'?1.16:1);
+    return `<g class="faction-preview-mark" aria-hidden="true" transform="scale(${width} ${scale})"><rect x="-13" y=".1" width="6.5" height="6.1" rx=".4"/><text x="-9.75" y="4.8">${faction.mark}</text></g>`;
+  }
+  // 洛阳单独绘制：宫殿、台阶、内院和正门按远近叠放，范围沿用大城避让区。
+  function luoyangBuilding(){return `<g class="site-building capital" transform="scale(1.3 1)">
+    <ellipse class="ground" cx="0" cy="9" rx="14" ry="2"/>
+    <path class="side" d="M-12-8l3-2H9l3 2 2 6-3 3H-11l-3-3Z"/>
+    <path class="court" d="M-11-7l3-2H8l3 2 1 5-4 3H-8l-4-3Z"/>
+    <path class="tower" d="M-8-7l1-4H7l1 4 2 2H-10Z"/>
+    <path class="detail" d="M-7-6H7M-5-5H5M-3-4H3"/>
+    <path class="timber" d="M-7-11v-5H7v5Z"/>
+    <path class="light" d="M-6-15h2v2h-2zm3 0h2v2h-2zm4 0h2v2H1zm3 0h2v2H4Z"/>
+    <path class="roof" d="M-10-16q2 1 3-3H7q1 4 3 3-.6 2-3 2H-7q-2.4 0-3-2Z"/>
+    <path class="crest" d="M-2-15h4l-.4 1H-1.6Z"/>
+    <path class="timber" d="M-5.5-17v-3h11v3Z"/>
+    <path class="light" d="M-4-19h2v1h-2zm3 0h2v1h-2zm3 0h2v1H2Z"/>
+    <path class="roof" d="M-8-20q2 1 3-2H5q1 3 3 2-.5 2-3 2H-5q-2.5 0-3-2Z"/>
+    <path class="detail" style="stroke:#c6a96e;stroke-width:.5" d="M-7-20h14 M-9-16H9"/>
+    <path class="timber" d="M-12-3v-6h4v6Zm20 0v-6h4v6Z"/>
+    <path class="tower" d="M-11-8h2v2h-2zm20 0h2v2H9Z"/>
+    <path class="roof" d="M-13-9q1.5 0 3-3 1.5 3 3 3l-1 1h-4ZM7-9q1.5 0 3-3 1.5 3 3 3l-1 1H8Z"/>
+    <path class="front" d="M-14-3l4 1 2 1H8l2-1 4-1-1 8-4 3H-9l-4-3Z"/>
+    <path class="wall-top" d="M-14-3l2-.5v1l2 .5v-1l2 .5v1h2v-1h2v1h8v-1h2v1h2v-1l2-.5v1l2-.5v-1l2 .5-.3 2-4 1H-10l-3.7-1Z"/>
+    <path class="wall-shade" d="M-14-1l4 1v7l-3-2zm24 1 4-1-1 6-3 2Z"/>
+    <path class="tower" d="M-5 0H5l1 8H-6Z"/>
+    <path class="timber" d="M-4.5-.3h9v1h-9Z"/>
+    <path class="roof" d="M-6-1q1.5.3 2-2h8q.5 2.3 2 2l-1 1H-5Z"/>
+    <path class="flag" d="M-2.4 8V5a2.4 2.4 0 0 1 4.8 0v3Z"/>
+    <path class="crest" d="M-.3 4h.6v4h-.6Z"/>
+    <path class="faction-flag" d="M-9 0h1.5v4l-.75.7L-9 4Zm16.5 0H9v4l-.75.7L7.5 4Z"/>
+    <path class="crest" d="M-8.5 1h.5v2h-.5Zm16.5 0h.5v2H8Z"/>
+    <path d="M3-22v-2" fill="none"/><path class="faction-flag" d="M3-24q2-1 4 .5t3 .5q-1 2-3 1t-4 0Z"/>
+  </g>`;}
+  // 关隘画作一道横向关墙：两翼接墙，中央关楼扼住门洞，不使用城池的院落或角楼。
+  function passBuilding(site){
+    const shu=site.region==='yi',strong=['tongguan','hangu','hulao','jiange'].includes(site.id);
+    return `<g class="site-building pass-mark ${shu?'gate-shu':'gate-north'}">
+      <ellipse class="ground" cx="0" cy="6" rx="12" ry="1.5"/>
+      <path class="pass-wall" d="M-12-1h7v5.5l-7-.8ZM5-1h7v4.7l-7 .8Z"/>
+      <path class="pass-top" d="M-12-2h2v1h2v-1h2v1h1v1h-7ZM5-1h1v-1h2v1h2v-1h2v2H5Z"/>
+      <path class="pass-side" d="M-12-.2h1v4l-1-.1Zm23 0h1v3.9l-1 .1Z"/>
+      <path class="pass-wood" d="M-4.5-3v-5h9v5Z"/>
+      <path class="tower" d="M-3.5-7h7v2.5h-7Z"/>
+      <path class="window" d="M-2.5-6h1.5v1h-1.5Zm3.5 0h1.5v1H1Z"/>
+      <path class="roof" d="M-7-8Q-4-9 0-12q4 3 7 4l-1.5 1H-5.5Z"/>
+      ${strong?'<g class="pass-upper-roof"><path class="pass-wood" d="M-3.5-10v-2h7v2Z"/><path class="roof" d="M-6-12Q-3-13 0-14q3 1 6 2l-1 1H-5Z"/></g>':''}
+      <path class="pass-wall" d="M-5.5-3h11L6 5.5H-6Z"/>
+      <path class="pass-top" d="M-5.5-3h11v1h-11Z"/>
+      <path class="pass-gate" d="M-2.5 5.5V2.8a2.5 2.5 0 0 1 5 0v2.7Z"/>
+      <path class="pass-stone" d="M-11 1h2m1 2h2m12 0h2m1-2h2M-5 1h1m8 0h1"/>
+    </g>`;
+  }
+  // 地图标记采用共同视角和城墙轮廓，地域、等级决定屋顶和院内轮廓。
+  function siteBuilding(site){
+    if(site.kind==='pass')return passBuilding(site);
+    if(site.id==='luoyang')return luoyangBuilding();
+    const scale=cityScale(site),style=cityStyle(site),large=site.size==='large',small=site.size==='small';
+    // 后墙围住院落，主楼、两侧建筑和门楼依前后关系分层。
+    const backWall=small?'<path class="side" d="M-12-5l4-2H8l4 2 2 5-4 2H-10l-4-2Z"/><path class="court" d="M-11-4l4-2H7l4 2 1 3-4 2H-8l-4-2Z"/>':'<path class="side" d="M-12-7l3-2h18l3 2 2 6-3 2H-11l-3-2Z"/><path class="court" d="M-11-6l3-2H8l3 2 1 4-4 2H-8l-4-2Z"/>';
+    const greenery=style==='south'?'<path class="foliage" d="M-11-3q-2-1-1-3 1-2 2-1 1-3 3-1 2 1 1 4l-1 2Zm17 0q-1-2 1-3 1-3 3-2 2-1 2 2 2 1 1 3l-2 1Z"/>':
+      style==='shu'?'<path class="foliage" d="M-12-3q0-3 2-3 1-2 3 0 1 1 1 3Zm18 0q0-3 2-3 1-2 3 0 1 1 1 3Z"/>':
+      style==='nanzhong'?'<path class="foliage" d="M-11-2q-1-4-3-5 3 0 4 3-1-4 1-5 0 3 1 4 1-3 3-3-2 3-2 6Zm19 0q0-4-2-5 3 0 4 3 0-4 2-5-1 3 0 4 1-2 3-2-2 3-2 5Z"/>':'';
+    const wings=small?'':style==='north'
+      ? '<g class="north-watchtowers"><path class="tower" d="M-13-3v-7h5v7Zm21 0v-7h5v7Z"/><path class="wall-top" d="M-13-10v-1h1v.7h2v-.7h2v1Zm21 0v-1h1v.7h2v-.7h2v1Z"/><path class="roof" d="M-14-11l3.5-2.5L-7-11ZM7-11l3.5-2.5L14-11Z"/><path class="window" d="M-11-8h1v2h-1zm21 0h1v2h-1z"/></g>'
+      :style==='south'&&!large
+      ? '<g class="south-courtyard"><path class="tower" d="M-13-3v-4l3-2 3 2v4Zm20 0v-4l3-2 3 2v4Z"/><path class="roof" d="M-14-7l4-3.5L-6-7l-1 1h-6ZM6-7l4-3.5L14-7l-1 1H7Z"/><path class="window" d="M-11-6h1v2h-1Zm20 0h1v2H9Z"/></g>'
+      :style==='shu'&&!large
+      ? '<g class="shu-residence"><path class="tower" d="M-12-3v-3l3-1.5 3 1.5v3Z"/><path class="roof" d="M-13-6l4-3 4 3-1 1h-6Z"/><path class="window" d="M-10-5h1v1h-1Z"/></g>'
+      :style==='shu'||style==='capital'
+      ? '<path class="timber" d="M-12-3v-6h4v6Zm20 0v-6h4v6Z"/><path class="tower" d="M-11-8h2v2h-2zm20 0h2v2H9z"/><path class="roof" d="M-13-9q1 0 3-3 2 3 3 3l-1 1h-4ZM7-9q1 0 3-3 2 3 3 3l-1 1H8Z"/>'
+      : '<path class="tower" d="M-12-3v-3l3-2 3 2v3Zm18 0v-3l3-2 3 2v3Z"/><path class="roof" d="M-13-6l4-3 4 3-1 1h-6ZM5-6l4-3 4 3-1 1H6Z"/><path class="window" d="M-10-5h1v1h-1zm18 0h1v1H8z"/>';
+    const hall=style==='south'&&large
+      ? '<g class="south-grand-hall"><path class="tower" d="M-7-5v-6H7v6Z"/><path class="timber" d="M-7-9h14v2H-7Z"/><path class="light" d="M-5-9h2v1h-2zm4 0h2v1h-2zm4 0h2v1H3Z"/><path class="roof" d="M-11-12Q-8-10-7-14H7Q8-10 11-12Q10-9 7-9H-7Q-10-9-11-12Z"/><path class="tower" d="M-5.5-13v-3h11v3Z"/><path class="timber" d="M-5.5-15h11v1.5h-11Z"/><path class="light" d="M-4-15h1.4v1H-4zm3.3 0H.7v1H-.7zm3.3 0H4v1H2.6Z"/><path class="roof" d="M-9-18Q-7-16-5-20H5Q7-16 9-18Q8-15 5-15H-5Q-8-15-9-18Z"/></g>'
+      :style==='south'&&small
+      ? '<g class="south-small-hall"><path class="tower" d="M-5-4v-7H5v7Z"/><path class="window" d="M-3-9h2v2h-2zm4 0h2v2H1Z"/><path class="roof" d="M-8-11Q-4-12 0-17q4 5 8 6l-2 2H-6Z"/><path class="detail" d="M0-16v5"/></g>'
+      :style==='south'
+      ? '<g class="south-pavilion"><path class="tower" d="M-6-5v-7H6v7Z"/><path class="timber" d="M-6-9h12v1H-6Z"/><path class="window" d="M-4-11h2v1h-2zm3 0h2v1h-2zm3 0h2v1H2z"/><path class="roof" d="M-10-13q2.5 1.5 4-4H6q1.5 5.5 4 4-.5 2.5-3.5 3H-6.5Q-9.5-10.5-10-13Z"/></g>'
+      :style==='north'&&small
+      ? '<g class="north-small-hall"><path class="tower" d="M-5-4v-7H5v7Z"/><path class="window" d="M-3-9h2v2h-2zm4 0h2v2H1Z"/><path class="roof" d="M-8-11l8-6 8 6-2 1H-6Z"/></g>'
+      :style==='north'
+      ? '<g class="north-hall"><path class="tower" d="M-7-5v-8H7v8Z"/><path class="window" d="M-5-11h2v2h-2zm4 0h2v2h-2zm4 0h2v2H3z"/><path class="roof" d="M-9-13l3-5H6l3 5-1.5 1H-7.5Z"/><path class="detail" d="M-6-15h12"/>'+(large?'<path class="tower" d="M-5-14v-3H5v3Z"/><path class="roof" d="M-8-17l3-3H5l3 3-1 1H-7Z"/>':'')+'</g>'
+      :style==='shu'&&small
+      ? '<g class="shu-small-hall"><path class="tower" d="M-5-4v-7H5v7Z"/><path class="timber" d="M-5-8h10v1H-5Z"/><path class="window" d="M-3.5-10h2v1.5h-2zm5 0h2v1.5h-2Z"/><path class="roof" d="M-8-11Q-4-12 0-17q4 5 8 6l-2 2H-6Z"/><path class="detail" d="M0-16v5"/></g>'
+      :style==='shu'&&large
+      ? '<g class="shu-palace"><path class="tower" d="M-7-5v-6H7v6Z"/><path class="timber" d="M-7-9h14v2H-7Z"/><path class="light" d="M-5-9h2v1h-2zm4 0h2v1h-2zm4 0h2v1H3Z"/><path class="roof" d="M-10-11q2 .5 3-3H7q1 3.5 3 3-1 2-3 2H-7q-2 0-3-2Z"/><path class="tower" d="M-5.5-13v-3h11v3Z"/><path class="timber" d="M-5.5-15h11v1.5h-11Z"/><path class="light" d="M-4-15h1.4v1H-4zm3.3 0H.7v1H-.7zm3.3 0H4v1H2.6Z"/><path class="roof" d="M-8-17q2 .5 3-3H5q1 3.5 3 3-1 2-3 2H-5q-2 0-3-2Z"/><path class="detail" d="M-5-19h10"/></g>'
+      :style==='xiliang'
+      ? '<path class="tower" d="M-6-5v-7h12v7Z"/><path class="timber" d="M-4-10h8v3h-8Z"/><path class="roof" d="M-8-12Q-5-16 0-18q5 2 8 6l-1 1H-7Z"/><path class="detail" d="M0-18v6m-4-4 1 4m7-4-1 4"/>'
+      : style==='nanzhong'
+      ? '<path class="timber" d="M-6-4v-8H6v8Z"/><path class="tower" d="M-5-10h10v2H-5Z"/><path class="roof" d="M-9-12Q-4-14 0-18q4 4 9 6l-1 1H-8Z"/><path class="detail" d="M-4-14l-2 2m6-5v5m4-2 2 2"/>'
+      : `<path class="tower" d="M-7-5v-8H7v8Z"/><path class="timber" d="M-7-8h14v1H-7Z"/><path class="window" d="M-5-12h2v2h-2zm4 0h2v2h-2zm4 0h2v2H3z"/><path class="roof" d="M-9-14Q-7-13-6-18H6q1 5 3 4 0 2-3 3H-6q-3-1-3-3Z"/><path class="detail" d="M-5-17h10"/>${large?'<path class="roof" d="M-8-18q2 0 3-2H5q1 2 3 2-1 2-3 2H-5q-2 0-3-2Z"/>':''}`;
+    const ornament=style==='capital'?'<path class="crest" d="M-2-13h4l-.4 1h-3.2Z"/>':'';
+    const gate=small?'<path class="door" d="M-2.3 8V5a2.3 2.3 0 0 1 4.6 0v3Z"/>':style==='shu'&&!large?'<path class="tower" d="M-4 0h8l.7 8h-9.4Z"/><path class="door" d="M-2.2 8V5a2.2 2.2 0 0 1 4.4 0v3Z"/>':'<path class="tower" d="M-4.5 0h9L5.5 8h-11Z"/><path class="roof" d="M-5.5 0q1 .3 1.5-2h8q.5 2 1.5 2l-1 1h-9Z"/><path class="door" d="M-2.3 8V5a2.3 2.3 0 0 1 4.6 0v3Z"/>';
+    const bastions=large?'<path class="tower" d="M-13-4l3 1v3l-3-1Zm23 1 3-1v3l-3 1Z"/><path class="roof" d="M-14-4l2.5-2.5L-9-4Zm23 0 2.5-2.5L14-4Z"/><path class="faction-flag" d="M-9 0h1.5v4.5l-.75.6-.75-.6Zm16.5 0H9v4.5l-.75.6-.75-.6Z"/>':'';
+    const wall=small?'<path class="front" d="M-14-1l5 1h18l5-1-1 6-4 3H-9l-4-3Z"/><path class="wall-top" d="M-14-1l5 1H9l5-1-.3 1.5L9 2H-9l-4.7-1.5Z"/>':style==='north'?'<g class="north-rampart"><path class="front" d="M-14-4l4 1 2 1H8l2-1 4-1-1 9-4 3H-9l-4-3Z"/><path class="wall-top" d="M-14-4l2-.6v1l2 .6v-1l2 .5v1h2v-1h2v1h2v-1h2v1h2v-1h2v1h2v-1h2v1l2-.5v-1l2-.6v1l2 .6-.3 2-4 1H-10l-3.7-1Z"/></g>':'<path class="front" d="M-14-3l4 1 2 1H8l2-1 4-1-1 8-4 3H-9l-4-3Z"/><path class="wall-top" d="M-14-3l2-.5v1l2 .5v-1l2 .5v1H8v-1l2-.5v1l2-.5v-1l2 .5-.3 2-4 1H-10l-3.7-1Z"/>';
+    // 大、中城横向展开院落；siteBounds 与点击范围覆盖轮廓。
+    return `<g class="site-building ${style}" transform="scale(${scale*(large?1.3:small?1:1.16)} ${scale})"><ellipse class="ground" cx="0" cy="9" rx="14" ry="2"/>${backWall}${greenery}${wings}<path class="tower" d="M-7-7h14v5H-7Z"/>${hall}${wall}<path class="wall-shade" d="M-14-1l4 1v7l-3-2zm24 1 4-1-1 6-3 2Z"/>${bastions}${gate}<path class="detail" d="M-12 3l2 .5m20 0 2-.5"/>${ornament}${large?'<path d="M3-20v-4" fill="none"/><path class="faction-flag" d="M3-24q2-1 4 .5t3 .5q-1 2-3 1t-4 0Z"/>':''}</g>`;
+  }
+  function draw(){const shown=flags(),outside=W.sites.filter(s=>!inLand(position(s.id))),layout=siteLabelLayout(),hidden=[...layout.values()].filter(x=>x.hidden).length,crowded=[...layout.values()].filter(x=>x.crowded).length,examples=shown.examples?spaceExamples(layout):{placed:[],missing:0},showcase=shown['army-preview']?armyShowcase(layout,examples.placed):[];document.getElementById('status').textContent=(outside.length?'待调整：'+outside.map(s=>s.name).join('、'):'所有据点中心均在陆地内')+(hidden?`；全国视图省略 ${hidden} 个关名，局部视图显示`:'' )+(crowded?`；${crowded} 处城名仍需检查`:'')+(shown['army-preview']&&showcase.length<4?`；${4-showcase.length} 个部队试画空间不足未显示`:'')+(shown.examples?(examples.missing?`；${examples.missing} 个示例空间不足未显示`:'；密集区域示例已显示'):'');updateRoadInfo();updateWaterReview();
     const landPaths=poly.map(p=>`<path d="${path(p)}Z"/>`).join('');
-    svg.innerHTML=`<defs><linearGradient id="draft-land" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1ecd9"/><stop offset="1" stop-color="#e6dfc6"/></linearGradient><pattern id="draft-paper" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="5" cy="10" r=".6" fill="#a99e7c" opacity=".13"/><path d="M21 23l3-1" stroke="#a99e7c" stroke-width=".5" opacity=".12"/></pattern><pattern id="draft-sea" width="62" height="54" patternUnits="userSpaceOnUse"><path d="M6 17q5-2 10 0 M32 39q5-2 10 0" fill="none" stroke="#e4eee4" stroke-width=".8" opacity=".16"/></pattern><clipPath id="relief-land">${landPaths}</clipPath></defs><rect width="1292" height="1288" fill="#afc7bd"/><rect width="1292" height="1288" fill="url(#draft-sea)" pointer-events="none"/><g class="sea-labels" pointer-events="none"><text class="sea-name" x="888" y="300">渤海</text><text class="sea-name" x="1020" y="450">黄海</text><text class="sea-name" x="1010" y="720">东海</text></g><g fill="none" stroke="#e9f1e7" stroke-width="5" opacity=".28" pointer-events="none">${landPaths}</g><g class="land">${landPaths}</g><rect width="1292" height="1288" fill="url(#draft-paper)" clip-path="url(#relief-land)" pointer-events="none"/><g class="relief ${shown.relief?'':'hidden-layer'}" clip-path="url(#relief-land)" pointer-events="none"><image href="national-map-relief.svg" x="0" y="0" width="1292" height="1288"/><text class="regional-name" x="150" y="740">横断山</text><text class="regional-name" x="780" y="398">泰山</text><text class="regional-name" x="830" y="432">沂蒙</text><text class="regional-name" x="470" y="475">关中</text><text class="regional-name" x="330" y="720">成都平原</text><text class="regional-name" x="730" y="550">中原</text><text class="regional-name" x="570" y="950">南岭</text><text class="geography-name" x="480" y="520">秦岭</text><text class="geography-name" x="630" y="270">太行山</text><text class="geography-name" x="460" y="580">巴山</text></g><g class="rivers ${shown.rivers?'':'hidden-layer'}"><image href="national-map-water-joins.svg" width="1292" height="1288" pointer-events="none"/>${geo.rivers.filter(r=>r.name!=='Yellow'&&r.name!=='Yangtze').map(drawRiver).join('')}${geo.rivers.filter(r=>r.name==='Yellow'||r.name==='Yangtze').map(drawRiver).join('')}<text class="geography-name river-name" x="635" y="613">汉水</text><text class="geography-name river-name" x="814" y="550">淮水</text></g><g class="rural ${shown.rural?'':'hidden-layer'}" pointer-events="none"><image href="national-map-rural.svg" width="1292" height="1288"/></g><g class="roads ${shown.roads?'':'hidden-layer'}">${W.roads.map(([a,b])=>{const d=path(roadPoints(a,b)),key=[a,b].join(':'),travel=W.travel(a,b),mismatches=waterMismatches(a,b);return `<path class="${selectedRoad===key?'road-selected':mismatches.length?'road-mismatch':''}" d="${d}" pointer-events="none"/><path class="road-hit" d="${d}" data-road="${key}" tabindex="0" role="button" aria-label="${W.byId[a].name}至${W.byId[b].name}，${travel.terrain}${travel.crossing?'，渡河':''}${mismatches.length?'，水线待校准':''}"><title>${W.byId[a].name}—${W.byId[b].name} · ${travel.terrain}${travel.crossing?' · 渡河':''}</title></path>`;}).join('')}</g><g class="sites ${shown.sites?'':'hidden-layer'}">${W.sites.map(s=>{const p=position(s.id),label=layout.get(s.id);return `<g data-site="${s.id}" class="${inLand(p)?'':'outside'}${selectedSite===s.id?' selected':''}" tabindex="0" role="button" data-kind="${s.kind}" aria-pressed="${selectedSite===s.id}" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})" aria-label="${s.name}，${s.kind==='pass'?'关口':'城池'}，按回车或空格查看" style="font-size:${label.font}px"${label.hidden?' data-label-hidden="true"':''}><title>${s.name}</title><circle class="site-hit" r="${16*markerScale}"/><g transform="scale(${markerScale})">${siteBuilding(s)}</g><text x="${label.x}" y="${label.y}" text-anchor="${label.anchor}">${s.name}</text></g>`;}).join('')}</g><g class="examples ${shown.examples?'':'hidden-layer'}" aria-label="兵力与部队示例">${examples.placed.map(e=>'<g class="'+e.kind+'" data-example-kind="'+e.kind+'"><rect x="'+e.x.toFixed(1)+'" y="'+e.y.toFixed(1)+'" width="'+e.w+'" height="'+e.h+'" rx="2"/><text x="'+(e.x+2*markerScale).toFixed(1)+'" y="'+(e.y+7.5*markerScale).toFixed(1)+'">'+e.text+'</text></g>').join('')}</g><rect class="frame" x="1" y="1" width="1290" height="1286"/><text class="map-title" x="24" y="42">山河舆图</text><text class="map-note" x="25" y="63">现代地形参考 · 游戏布局草案</text><text class="legend" x="1238" y="42" text-anchor="end">北 ↑</text><text class="map-note" x="25" y="82">赭色虚线：水线与道路规则待校准</text>`;
+    svg.innerHTML=`<defs><linearGradient id="draft-land" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1ecd9"/><stop offset="1" stop-color="#e6dfc6"/></linearGradient><pattern id="draft-paper" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="5" cy="10" r=".6" fill="#a99e7c" opacity=".13"/><path d="M21 23l3-1" stroke="#a99e7c" stroke-width=".5" opacity=".12"/></pattern><linearGradient id="draft-ocean" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bfd2c6"/><stop offset=".52" stop-color="#b2cabe"/><stop offset="1" stop-color="#a7c1b6"/></linearGradient><clipPath id="relief-land">${landPaths}</clipPath></defs><rect width="1292" height="1288" fill="url(#draft-ocean)"/>${seaTexture}<g class="sea-labels" pointer-events="none"><text class="sea-name" x="888" y="300">渤海</text><text class="sea-name" x="1020" y="450">黄海</text><text class="sea-name" x="1010" y="720">东海</text></g><g fill="none" stroke="#e9f1e7" stroke-width="5" opacity=".28" pointer-events="none">${landPaths}</g><g class="land">${landPaths}</g><rect width="1292" height="1288" fill="url(#draft-paper)" clip-path="url(#relief-land)" pointer-events="none"/><g class="relief ${shown.relief?'':'hidden-layer'}" clip-path="url(#relief-land)" pointer-events="none"><image href="national-map-relief.svg" x="0" y="0" width="1292" height="1288"/><text class="regional-name" x="150" y="740">横断山</text><text class="regional-name" x="780" y="398">泰山</text><text class="regional-name" x="830" y="432">沂蒙</text><text class="regional-name" x="470" y="475">关中</text><text class="regional-name" x="330" y="720">成都平原</text><text class="regional-name" x="730" y="550">中原</text><text class="regional-name" x="570" y="950">南岭</text><text class="geography-name" x="480" y="520">秦岭</text><text class="geography-name" x="630" y="270">太行山</text><text class="geography-name" x="480" y="586">巴山</text></g><g class="rivers ${shown.rivers?'':'hidden-layer'}"><image href="national-map-water-joins.svg" width="1292" height="1288" pointer-events="none"/>${geo.rivers.filter(r=>r.name!=='Yellow'&&r.name!=='Yangtze').map(drawRiver).join('')}${geo.rivers.filter(r=>r.name==='Yellow').map(drawRiver).join('')}${drawYangtze(geo.rivers.filter(r=>r.name==='Yangtze'))}<text class="geography-name river-name" x="635" y="613">汉水</text><text class="geography-name river-name" x="814" y="550">淮水</text></g><g class="rural ${shown.rural?'':'hidden-layer'}" pointer-events="none"><image href="national-map-rural.svg" width="1292" height="1288"/></g><g class="roads ${shown.roads?'':'hidden-layer'}">${W.roads.map(([a,b])=>{const d=path(roadPoints(a,b)),key=[a,b].join(':'),travel=W.travel(a,b),mismatches=waterMismatches(a,b);return `<path class="${selectedRoad===key?'road-selected':mismatches.length?'road-mismatch':''}" d="${d}" pointer-events="none"/><path class="road-hit" d="${d}" data-road="${key}" tabindex="0" role="button" aria-label="${W.byId[a].name}至${W.byId[b].name}，${travel.terrain}${travel.crossing?'，渡河':''}${mismatches.length?'，水线待校准':''}"><title>${W.byId[a].name}—${W.byId[b].name} · ${travel.terrain}${travel.crossing?' · 渡河':''}</title></path>`;}).join('')}</g><g class="sites ${shown.sites?'':'hidden-layer'}">${W.sites.map(s=>{const p=position(s.id),label=layout.get(s.id),faction=shown['faction-preview']?previewFaction(s):null;return `<g data-site="${s.id}" class="${inLand(p)?'':'outside'}${selectedSite===s.id?' selected':''}" tabindex="0" role="button" data-kind="${s.kind}" aria-pressed="${selectedSite===s.id}" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})" aria-label="${s.name}，${s.kind==='pass'?'关口':'城池'}，按回车或空格查看" style="font-size:${label.font}px${faction?`;--site-faction-color:${faction.color}`:''}"${label.hidden?' data-label-hidden="true"':''}><title>${s.name}${faction?` · 势力示例 ${faction.mark}`:''}</title><circle class="site-hit" r="${(s.kind==='city'&&s.size==='large'?20:16)*markerScale}"/><g transform="scale(${markerScale})">${siteBuilding(s)}${factionBadge(s,faction)}</g><text x="${label.x}" y="${label.y}" text-anchor="${label.anchor}">${s.name}</text></g>`;}).join('')}</g><g class="army-preview ${shown['army-preview']?'':'hidden-layer'}" aria-label="部队样式试画">${showcase.map(drawArmyShowcase).join('')}</g><g class="examples ${shown.examples?'':'hidden-layer'}" aria-label="兵力与部队示例">${examples.placed.map(e=>'<g class="'+e.kind+'" data-example-kind="'+e.kind+'"><rect x="'+e.x.toFixed(1)+'" y="'+e.y.toFixed(1)+'" width="'+e.w+'" height="'+e.h+'" rx="2"/><text x="'+(e.x+2*markerScale).toFixed(1)+'" y="'+(e.y+7.5*markerScale).toFixed(1)+'">'+e.text+'</text></g>').join('')}</g><rect class="frame" x="1" y="1" width="1290" height="1286"/><text class="map-title" x="24" y="42">山河舆图</text><text class="map-note" x="25" y="63">现代地形参考 · 游戏布局草案</text><text class="legend" x="1238" y="42" text-anchor="end">北 ↑</text><text class="map-note" x="25" y="82">赭色虚线：水线与道路规则待校准</text>`;
   }
   document.querySelectorAll('[data-layer]').forEach(input=>input.addEventListener('change',draw));document.getElementById('reset').addEventListener('click',()=>{moves.clear();savePositions();draw();});
   document.getElementById('reset-central').addEventListener('click',()=>{for(const id of ['tongguan','hangu','luoyang','hulao','wuguan','shangyong','wan','puyang','chenliu','xiaopei','xiapi','xuchang','runan','shouchun'])moves.delete(id);savePositions();draw();});
@@ -208,7 +408,12 @@
   function moveSite(e){if(!drag||drag.pointer!==e.pointerId)return;if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<=dragThreshold)return;const p=mapPoint(e.clientX,e.clientY);if(!p)return;drag.moved=true;moves.set(drag.id,{x:Math.max(0,Math.min(1292,drag.original.x+p.x-drag.start.x)),y:Math.max(0,Math.min(1288,drag.original.y+p.y-drag.start.y))});draw();}
   svg.addEventListener('pointermove',moveSite);
   svg.addEventListener('pointerup',e=>{if(!drag||drag.pointer!==e.pointerId)return;moveSite(e);const current=drag;drag=null;if(current.moved){savePositions();if(selectedSite===current.id)selectSite(current.id);}else{selectSite(current.id);svg.querySelector(`[data-site="${current.id}"]`)?.focus({preventScroll:true});}});
-  const cancelDrag=e=>{if(!drag||drag.pointer!==e.pointerId)return;const current=drag;drag=null;if(current.moved){if(current.hadMove)moves.set(current.id,current.original);else moves.delete(current.id);draw();}};svg.addEventListener('pointercancel',cancelDrag);svg.addEventListener('lostpointercapture',cancelDrag);resizeMap(true);draw();
+  const cancelDrag=e=>{if(!drag||drag.pointer!==e.pointerId)return;const current=drag;drag=null;if(current.moved){if(current.hadMove)moves.set(current.id,current.original);else moves.delete(current.id);draw();}};svg.addEventListener('pointercancel',cancelDrag);svg.addEventListener('lostpointercapture',cancelDrag);
+  document.getElementById('zoom-in').addEventListener('click',()=>setMapZoom(mapZoom*1.25));
+  document.getElementById('zoom-out').addEventListener('click',()=>setMapZoom(mapZoom/1.25));
+  document.getElementById('zoom-reset').addEventListener('click',()=>setMapZoom(1));
+  mapWrap.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey)||!e.deltaY)return;e.preventDefault();const rect=mapWrap.getBoundingClientRect();setMapZoom(mapZoom*(e.deltaY<0?1.25:1/1.25),{x:e.clientX-rect.left,y:e.clientY-rect.top});},{passive:false});
+  resizeMap(true);draw();
   if(typeof window!=='undefined')window.addEventListener('resize',()=>{resizeMap();if(activeView==='view-national')draw();});
 </script>
 </body></html>

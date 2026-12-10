@@ -4,10 +4,10 @@ const S=require('../src/scenario-190.js'),H=require('../src/heroes.js'),W=requir
 const War=require('../src/scenario-war.js'),G=War.forScenario(S);
 assert.equal(S.id,'coalition-190');assert.equal(S.title,'反董卓联盟');assert.equal(S.year,190);assert.equal(S.month,1);assert.equal(S.playable,true);
 assert.equal(S.saveKey,'sanguo-coalition-190-v1');assert.equal(S.shortTitle,'反董卓');assert.equal(S.technologyLabel,'190年反董卓联盟');
-assert.equal(S.heroes.length,258);assert.equal(new Set(S.heroes.map(h=>h.id)).size,258);
+assert.equal(S.heroes.length,264);assert.equal(new Set(S.heroes.map(h=>h.id)).size,264);
 assert(S.heroes.every(h=>H.byId[h.id]?.name===h.name));
 const statuses=Object.fromEntries(['faction','free','unavailable','undiscovered','unconfigured','dead'].map(status=>[status,S.heroes.filter(h=>h.status===status).length]));
-assert.deepEqual(statuses,{faction:114,free:13,unavailable:96,undiscovered:23,unconfigured:2,dead:10});
+assert.deepEqual(statuses,{faction:114,free:13,unavailable:96,undiscovered:23,unconfigured:8,dead:10});
 // 归属与在野地点直接来自190年1月人物表；田畴是唯一因刘虞不在全局名录而保留地点改为在野的例外。
 assert.equal(S.heroOverrides.tianchou.assignment,'蓟(野)');
 assert.deepEqual(S.heroes.filter(h=>h.status==='free').map(h=>`${h.name}@${h.location}`),['程昱@濮阳','廖化@汝南','严白虎@吴','严舆@吴','管亥@北海','刘繇@寿春','刘辟@汝南','田畴@蓟','龚都@汝南','何仪@汝南','周仓@汝南','卢植@洛阳','张燕@晋阳']);
@@ -59,7 +59,7 @@ for(let i=0;i<coalition.length;i++)for(let j=i+1;j<coalition.length;j++)assert(S
 assert(!S.initialAlliances.some(e=>e.from==='董卓'||e.to==='董卓'));
 
 const initial=E.createScenarioRoster(S);
-assert.equal(initial.heroes.length,258);assert.equal(initial.alliances.length,120);assert.equal(initial.cities.length,46);
+assert.equal(initial.heroes.length,264);assert.equal(initial.alliances.length,120);assert.equal(initial.cities.length,46);
 assert.equal(initial.cities.filter(c=>c.owner).length,32);assert.equal(initial.rulers.leaders['董卓'],'dongzhuo');assert.equal(initial.rulers.leaders['公孙度'],'gongsundu');
 E.validateScenarioRoster(JSON.parse(JSON.stringify(initial)));
 assert.equal(War.forScenario(S),G);assert.notEqual(G,War);assert.equal(War.forScenario(require('../src/scenario-184.js')),War);
@@ -67,21 +67,21 @@ assert.throws(()=>G.validate(War.create('何进')),/反董卓战局(格式|配�
 assert.throws(()=>War.validate(G.create('董卓')),/黄巾战局(格式|配置)无效/);
 for(const player of [...names,null]){
   const s=G.create(player);assert.equal(s.player,player);assert.equal(s.war.player,player);assert.equal(s.war.scenario,'world');assert.equal(s.war.startYear,190);assert.equal(s.war.startMonth,1);
-  assert.equal(s.war.factions.length,17);assert.equal(s.war.heroes.length,258);assert.equal(s.war.alliances.length,120);assert.equal(!!s.war.observer,player===null);
+  assert.equal(s.war.factions.length,17);assert.equal(s.war.heroes.length,264);assert.equal(s.war.alliances.length,120);assert.equal(!!s.war.observer,player===null);
   assert.deepEqual(s.war.rulers.leaders,initial.rulers.leaders);
-  G.validate(s);const round=JSON.parse(JSON.stringify(s));G.validate(round);assert.equal(round.war.heroes.length,258);
+  G.validate(s);const round=JSON.parse(JSON.stringify(s));G.validate(round);assert.equal(round.war.heroes.length,264);
 }
 const ticking=G.create('曹操'),start=ticking.war.time;for(let i=0;i<4;i++)G.tick(ticking,1);
 assert.equal(ticking.war.time,start+4);G.validate(ticking);
 // 反董卓旧档：缺最近若干整批扩充武将时补员，进度、随机状态与幂等一律保持。
-for(const drop of [1,21,42]){
+for(const drop of [1,2,3,4,5,6,7,27,48]){
   const missing=new Set(H.heroes.slice(-drop).map(h=>h.id)),s=JSON.parse(JSON.stringify(G.create('曹操')));
   s.war.heroes=s.war.heroes.filter(h=>!missing.has(h.id));
   for(const key of Object.keys(s.war.skillRuntime))if(missing.has(key.split(':')[0]))delete s.war.skillRuntime[key];
   s.war.time=1800;for(const h of s.war.heroes)if(h.arrival.status==='pending'&&h.arrival.availableAt<=1800){h.arrival.status='available';h.city=h.arrival.city;}
   const rng=s.war.rngState,keep=structuredClone(s.war.heroes);
   G.validate(s);
-  assert.equal(s.war.heroes.length,258);assert.equal(s.war.time,1800);assert.equal(s.war.rngState,rng);
+  assert.equal(s.war.heroes.length,264);assert.equal(s.war.time,1800);assert.equal(s.war.rngState,rng);
   assert.deepEqual(s.war.heroes.slice(0,keep.length),keep);
   const once=JSON.parse(JSON.stringify(s));G.validate(s);assert.deepEqual(s,once);
 }

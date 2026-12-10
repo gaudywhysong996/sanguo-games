@@ -1,5 +1,11 @@
 const assert=require('node:assert/strict'),E=require('../src/engine.js'),W=require('../src/world-map.js');
 const s=require('./testing-fixtures.cjs').fundedGame(E),old={scenario:'classic'};
+assert(W.neighbors('puyang').some(site=>site.id==='beihai'),'濮阳与北海应有直接道路');
+assert(W.neighbors('beihai').some(site=>site.id==='puyang'),'濮阳与北海应能双向通行');
+assert(E.roadsFor({scenario:'world'}).some(([a,b])=>a==='puyang'&&b==='beihai'),'全国战局应使用这条道路');
+assert(!E.roadsFor(old).some(([a,b])=>a==='puyang'&&b==='beihai'),'荆襄战局道路不应受影响');
+assert.equal(W.travel('puyang','beihai').terrainId,'hills','濮阳—北海应为丘陵道路');
+assert.equal(W.travel('puyang','beihai').crossing,false,'该道路未配置渡河效果');
 for(const [a,b] of [...W.roads,...E.ROADS,...E.roadsFor(old)]){
  const t=W.travel(a,b);assert(t);assert.equal(t,W.travel(b,a));
  assert(W.terrainTypes[t.terrainId]);assert(t.terrainTags.includes(t.terrainId));
@@ -9,7 +15,7 @@ for(const [a,b] of [...W.roads,...E.ROADS,...E.roadsFor(old)]){
 }
 for(const [from,to,speed,damage,type] of [
  ['jiangling','xiangyang',1,1,null],['chai','lujiang',.85*.7,.8,'greatRiver'],
- ['shangyong','xiangyang',.75*.8,.85*.9,'river'],['pingyuan','puyang',.8,.9,'river'],['pingyuan','beihai',.8,.9,'river'],
+ ['shangyong','xiangyang',.75*.8,.85*.9,'river'],['pingyuan','puyang',.8,.9,'river'],['pingyuan','beihai',.8,.9,'river'],['puyang','beihai',.85,1,null],
  ['hanzhong','changan',.55,.8,null],['changan','wuguan',.75,.85,null]
 ]){
  const t=W.travel(from,to);assert.equal(t.speedFactor,speed);assert.equal(t.damageFactor,damage);assert.equal(t.waterType,type);

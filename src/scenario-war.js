@@ -10,7 +10,13 @@
   const heroExpansionBatches=[
     ['huangfusong','zhujun','luzhi','zumao','zhangyan','baoxin','caochun','chendao','huojun','dengzhi','caozhang','liufeng','mengda','menghuo','zhurong','gongsundu','gongsunkang','diaochan','xiahouba','zhugeke','yanghu'],
     ['caoshuang','xiahouxuan','wangji','guanqiujian','zhugedan','heyan','qiaozhou','huoyi','zongyu','dongjue','simafu','huanfan','wangchang','xumiao','xinxianying','fanjian','huangchong','zhangshao','liuyin','mazhong'],
-    ['s_jiangwei']
+    ['s_jiangwei'],
+    ['s_lvbu'],
+    ['s_chengong'],
+    ['s_cao'],
+    ['s_yuanshao'],
+    ['s_zhang'],
+    ['s_lumeng']
   ];
   // 旧档缺的必须正好是最近若干整批扩充武将；缺失形状对不上时不迁移，交给 validate 拒绝。
   function heroExpansionIds(savedIds){

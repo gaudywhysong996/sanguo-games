@@ -21,6 +21,8 @@
   const gearById=new Map(EquipmentData.items.map(item=>[item.id,item])),fantasyGear=new Set(EquipmentData.fantasyIds);
   const statLabels={command:'统率',might:'武力',intelligence:'智力',politics:'政治'};
   const searchKey=value=>String(value??'').normalize('NFKC').toLowerCase();
+  const heroFactions=[['all','全部'],['wei','魏'],['shu','蜀'],['wu','吴'],['qun','群'],['blank','白板']];
+  const heroFaction=hero=>blanksById.has(hero.id)?'blank':(globalThis.HeroDetailViewer?.factionFor(officerIdentity(hero.id))??'qun');
   const gearStats=item=>Object.entries(statLabels).filter(([key])=>item.attributes?.[key]).map(([key,label])=>`${label}${item.attributes[key]>0?'+':''}${item.attributes[key]}`).join(' · ')||'无四维加成';
   const gearDescription=item=>[item.description,...(item.skills??[]).map(id=>globalThis.SkillCatalogue?.registry?.byId[id]?.name??id),...(item.enhancements??[]).map(e=>`增强${globalThis.SkillCatalogue?.registry?.byId[e.skillId]?.name??e.skillId}`)].filter(Boolean).join('、')||'暂无特殊效果。';
   let gearPicker=null;
@@ -50,7 +52,7 @@
   $('duel-equipment-clear').addEventListener('click',()=>{if(gearPicker)selectGear('');});
   $('duel-equipment-close').addEventListener('click',()=>gearDialog.close());
   gearDialog.addEventListener('close',()=>{const opener=gearPicker?.opener;gearPicker=null;opener?.focus();});
-  let timer=null,opener=null,initialized=false,picker=null;
+  let timer=null,opener=null,initialized=false,picker=null,activeTeam=0;
   const customSelects=[];
   function closeSelects(except=null){for(const entry of customSelects)if(entry.details!==except)entry.details.open=false;}
   function syncSelect(entry){
@@ -86,17 +88,17 @@
     const makeCard=(faction,index)=>`<fieldset class="duel-side" data-duel-faction="${faction}" data-duel-team="${index}">
       <legend>${teamLabel(faction,index)}</legend>
       <div class="duel-officers">${[['main','主将'],['deputy','副将']].map(([role,label])=>`<button class="duel-officer" type="button" data-duel-slot="${role}" aria-expanded="false"><small>${label}</small><strong>选择${label}</strong></button>`).join('')}</div>
-      <div class="duel-picker" data-duel-picker hidden><input type="search" data-duel-search aria-label="搜索武将姓名" placeholder="输入姓名，点击结果选将" autocomplete="off"><div class="duel-pick-results" data-duel-matches></div></div>
+      <div class="duel-picker" data-duel-picker hidden><input type="search" data-duel-search aria-label="搜索武将姓名" placeholder="输入姓名，点击结果选将" autocomplete="off"><div class="duel-hero-filters" role="group" aria-label="武将分类">${heroFactions.map(([id,label])=>`<button type="button" data-duel-hero-faction="${id}" aria-pressed="${id==='all'}">${label}</button>`).join('')}</div><div class="duel-pick-results" data-duel-matches></div></div>
       <label>总兵力<input type="number" data-duel-troops min="1" max="${duel.troopLimit}" step="1" value="400"></label>
       <label data-duel-valley hidden>姜维开战「伐」层数<select>${stackOptions(duel.valleyMax)}</select></label>
       <label data-duel-ren hidden>司马懿开战「忍」层数<select>${stackOptions(duel.renMax)}</select></label>
       <label data-duel-reserve hidden>邓艾开战「储」层数<select>${stackOptions(duel.reserveMax)}</select></label>
-      <div class="duel-gear-panel"><div class="duel-gear-heading"><strong>装备配置</strong><span>选择装备可查看效果</span></div>${equipmentFields('main','主将')}${equipmentFields('deputy','副将')}</div>
+      <details class="duel-gear-panel"><summary class="duel-gear-heading"><strong>装备配置</strong><span>选择装备可查看效果</span></summary>${equipmentFields('main','主将')}${equipmentFields('deputy','副将')}</details>
       <details><summary>编成 <span data-duel-mix></span></summary><div class="duel-units">
         ${duel.units.map(unit=>`<label>${esc(unit.name)}<input type="number" data-duel-unit="${unit.id}" min="0" step="1" value="0"></label>`).join('')}
       </div></details>
     </fieldset>`;
-    $('field-duel-sides').innerHTML=teamNames.map((_,faction)=>`<div class="duel-team-column" data-duel-faction="${faction}">${Array.from({length:duel.teamLimit},(_,i)=>makeCard(faction,i)).join('')}</div>`).join('');
+    $('field-duel-sides').innerHTML=`<nav class="duel-team-tabs" aria-label="队伍选择">${Array.from({length:duel.teamLimit},(_,i)=>`<button type="button" data-duel-team-tab="${i}" aria-pressed="${i===0}">第 ${i+1} 队</button>`).join('')}</nav>`+teamNames.map((_,faction)=>`<div class="duel-team-column" data-duel-faction="${faction}">${Array.from({length:duel.teamLimit},(_,i)=>makeCard(faction,i)).join('')}<div class="duel-team-empty" data-duel-empty="${faction}" hidden>该方未配置此队</div></div>`).join('');
     for(const side of allSides()){
       setOfficer(side.querySelector('[data-duel-slot="main"]'),side.dataset.duelTeam==='0'?['zhao','xia'][Number(side.dataset.duelFaction)]:undefined);
       setOfficer(side.querySelector('[data-duel-slot="deputy"]'));
@@ -107,9 +109,17 @@
   }
   function allSides(){return [...form.querySelectorAll('.duel-side')];}
   function sides(){return allSides().filter(side=>!side.hidden);}
+  function updateTeamPage(){
+    const total=Math.max(...counts.map(count=>Number(count.value)||1));
+    activeTeam=Math.min(activeTeam,total-1);
+    for(const side of allSides())side.classList?.toggle('duel-team-inactive',Number(side.dataset.duelTeam)!==activeTeam);
+    for(const tab of form.querySelectorAll('[data-duel-team-tab]')){const index=Number(tab.dataset.duelTeamTab);tab.hidden=index>=total;tab.setAttribute('aria-pressed',String(index===activeTeam));}
+    for(const empty of form.querySelectorAll('[data-duel-empty]'))empty.hidden=activeTeam<Number(counts[Number(empty.dataset.duelEmpty)].value);
+  }
   function updateScale(){
     closePicker();
     for(const side of allSides())side.hidden=Number(side.dataset.duelTeam)>=Number(counts[Number(side.dataset.duelFaction)].value);
+    updateTeamPage();
     const taken=new Set();
     let cleared=false;
     for(const side of sides())for(const slot of side.querySelectorAll('[data-duel-slot]')){
@@ -136,10 +146,11 @@
     const {button,box}=picker;
     const term=box.querySelector('[data-duel-search]').value.trim().toLowerCase();
     const taken=new Set(sides().flatMap(side=>[...side.querySelectorAll('[data-duel-slot]')]).filter(slot=>slot!==button).map(slot=>officerIdentity(slot.dataset.hero)));
-    const matches=heroes.filter(h=>(blanksById.has(h.id)||!taken.has(officerIdentity(h.id)))&&(h.name.includes(term)||h.id.includes(term)));
+    const matches=heroes.filter(h=>(picker.faction==='all'||heroFaction(h)===picker.faction)&&(blanksById.has(h.id)||!taken.has(officerIdentity(h.id)))&&(h.name.toLowerCase().includes(term)||h.id.toLowerCase().includes(term)));
     if(term)matches.sort((a,b)=>Number(b.name===term)-Number(a.name===term)||Number(b.name.startsWith(term))-Number(a.name.startsWith(term)));
     const clear=button.dataset.duelSlot==='deputy'?'<button type="button" data-duel-pick="">不带副将</button>':'';
-    box.querySelector('[data-duel-matches]').innerHTML=clear+(matches.length?matches.map(h=>`<button type="button" data-duel-pick="${h.id}"><strong>${esc(h.name)}</strong><small>${blanksById.has(h.id)?`四维 ${h.command} · 无技能`:`统 ${h.command} · 武 ${h.might}`}</small></button>`).join(''):'<p>没有可选武将，试试其他名字。</p>');
+    for(const tab of box.querySelectorAll('[data-duel-hero-faction]'))tab.setAttribute('aria-pressed',String(tab.dataset.duelHeroFaction===picker.faction));
+    box.querySelector('[data-duel-matches]').innerHTML=clear+(matches.length?matches.map(h=>`<button type="button" data-duel-pick="${h.id}"><strong>${esc(h.name)}</strong><small>${blanksById.has(h.id)?`四维 ${h.command} · 无技能`:`统 ${h.command} · 武 ${h.might}`}</small></button>`).join(''):'<p>没有可选武将，试试其他分类或名字。</p>');
   }
   function closePicker(restoreFocus=false){
     if(!picker)return;
@@ -152,7 +163,7 @@
     if(picker?.button===button){closePicker(true);return;}
     closePicker();
     const box=button.closest('.duel-side').querySelector('[data-duel-picker]');
-    picker={button,box};
+    picker={button,box,faction:'all'};
     box.hidden=false;
     button.setAttribute('aria-expanded','true');
     const input=box.querySelector('[data-duel-search]');
@@ -188,23 +199,28 @@
     for(const side of sides())side.disabled=false;
     syncSelects();
   }
-  function showBattle(state,lineups,roadLabel,marchTimes){
+  function showBattle(state,lineups,roadLabel,marchTimes,lineupByArmyId,ownerSides){
     const time=Math.floor(state.time*10)/10;
     result.hidden=false;
-    const cards=state.armies.map((army,index)=>{
-      const officers=[army.hero,...army.deputies].map(id=>state.heroes.find(h=>h.id===id));
-      const names=officers.map(h=>h.name).join('、');
+    const cards=state.armies.map(army=>{
+      const entry=lineupByArmyId.get(army.id),parent=lineupByArmyId.get(army.yuanSummon?.sourceId),side=entry?.lineup.side??parent?.lineup.side??ownerSides.get(army.owner);
+      const officers=[army.hero,...army.deputies].map(id=>state.heroes.find(h=>h.id===id)).filter(Boolean);
+      const names=officers.map(h=>h.name).join('、')||(army.yuanSummon?'临时骑兵':'无主将部队');
       const jiangwei=officers.find(h=>h.id===duel.valleyHero);
       const valleys=jiangwei?Object.values(jiangwei.skillValleys??{}).reduce((sum,n)=>sum+n,0):null;
-      const ren=officers[0].jiufaRen;
+      const ren=officers[0]?.jiufaRen;
       const renText=ren===undefined?'':` · 忍 ${ren} 层${GameEngine.hasStatus(state,army,'renCounterattack')?' · 后发制人':''}`;
-      const reserveText=lineups[index].reserve===undefined?'':` · 储 ${lineups[index].reserve} 层`;
-      const seconds=marchTimes[index],marchText=Number.isFinite(seconds)?` · 全程行军 ${seconds.toFixed(1)} 秒`:'';
-      const troops=Math.ceil(army.troops),remaining=Math.min(troops,lineups[index].troops);
-      const label=teamLabel(lineups[index].side,lineups[index].team);
-      return `<article class="${troops===0?'duel-defeated':''}"><header><small>${label}</small><strong>${esc(names)}</strong>${troops===0?'<b>已溃散</b>':''}</header><progress value="${remaining}" max="${lineups[index].troops}" aria-label="${label}剩余兵力"></progress><span>可战 <b>${troops}</b> · 伤兵 ${Math.floor(army.wounded)} · 士气 ${Math.round(army.morale)}${valleys===null?'':` · 伐 ${valleys} 层`}${renText}${reserveText}${marchText}</span></article>`;
+      const reserveText=entry?.lineup.reserve===undefined?'':` · 储 ${entry.lineup.reserve} 层`;
+      const yuanText=army.hero==='s_yuanshao'?` · ${army.yuanMode==='summon'?'召兵':'突击'}形态`:'';
+      const summonStats=army.yuanSummon?GameEngine.armyCombatStats?.(state,army):null;
+      const summonStatText=summonStats?` · 统 ${Math.round(summonStats.command*10)/10} · 武 ${Math.round(summonStats.might*10)/10} · 智 ${Math.round(summonStats.intelligence*10)/10}`:'';
+      const battleStatuses=(GameEngine.statusEntries?.(state,army)??[]).filter(row=>row.type==='huwei'||row.type==='yehuo'||row.id==='feiRage').map(row=>` · ${esc(row.name)}`).join('');
+      const seconds=entry?marchTimes[entry.index]:null,marchText=Number.isFinite(seconds)?` · 全程行军 ${seconds.toFixed(1)} 秒`:'';
+      const troops=Math.ceil(army.troops),initial=entry?.lineup.troops??army.sortieTroops??Math.max(1,troops),remaining=Math.min(troops,initial);
+      const label=entry?teamLabel(side,entry.lineup.team):`${teamNames[side]??'友方'}援军`;
+      return {side,html:`<article class="${troops===0?'duel-defeated':''}"><header><small>${label}</small><strong>${esc(names)}</strong>${troops===0?'<b>已溃散</b>':''}</header><progress value="${remaining}" max="${initial}" aria-label="${label}剩余兵力"></progress><span>可战 <b>${troops}</b> · 伤兵 ${Math.floor(army.wounded)} · 士气 ${Math.round(army.morale)}${valleys===null?'':` · 伐 ${valleys} 层`}${renText}${reserveText}${yuanText}${summonStatText}${battleStatuses}${marchText}</span></article>`};
     });
-    const columns=teamNames.map((_,side)=>`<div class="duel-team-column" data-duel-faction="${side}">${cards.filter((_,index)=>lineups[index].side===side).join('')}</div>`).join('');
+    const columns=teamNames.map((_,side)=>`<div class="duel-team-column" data-duel-faction="${side}">${cards.filter(card=>card.side===side).map(card=>card.html).join('')}</div>`).join('');
     result.innerHTML=`<h3>战况 <small>${esc(roadLabel)} · ${time} 游戏秒</small></h3><div class="duel-scoreboard">${columns}</div>${state.logs.length?`<ul class="duel-log" aria-label="最近战报">${state.logs.slice(0,5).map(row=>`<li>${Math.floor(row.time)} 秒 · ${esc(row.text)}</li>`).join('')}</ul>`:''}`;
   }
   function run(event){
@@ -215,6 +231,8 @@
     try{state=duel.create(lineups,undefined,roadSelect.value);}catch(error){status.textContent=error.message;return;}
     const roadLabel=roadSelect.selectedOptions[0].textContent;
     const marchTimes=state.armies.map(army=>duel.travelTime(state,army));
+    const lineupByArmyId=new Map(state.armies.map((army,index)=>[army.id,{lineup:lineups[index],index}]));
+    const ownerSides=new Map(state.armies.map((army,index)=>[army.owner,lineups[index].side]));
     closePicker();
     for(const side of sides())side.disabled=true;
     start.disabled=true;
@@ -223,14 +241,14 @@
     syncSelects();
     stop.hidden=false;
     status.textContent='交战中…';
-    showBattle(state,lineups,roadLabel,marchTimes);
+    showBattle(state,lineups,roadLabel,marchTimes,lineupByArmyId,ownerSides);
     result.scrollIntoView({block:'nearest'});
     function frame(){
       for(let step=0;step<Number(speed.value)&&!state.ended;step++)duel.advance(state);
-      showBattle(state,lineups,roadLabel,marchTimes);
+      showBattle(state,lineups,roadLabel,marchTimes,lineupByArmyId,ownerSides);
       if(!state.ended){timer=setTimeout(frame,250);return;}
-      const winner=state.armies.findIndex(a=>a.owner===state.winner);
-      status.textContent=winner>=0?`${teamNames[lineups[winner].side]}获胜` : state.armies.every(a=>a.troops<=0)?'双方兵力耗尽，平局':'达到时限，双方未分胜负';
+      const winner=ownerSides.get(state.winner);
+      status.textContent=winner!==undefined?`${teamNames[winner]}获胜` : state.armies.every(a=>a.troops<=0)?'双方兵力耗尽，平局':'达到时限，双方未分胜负';
       start.textContent='再打一场';
       finish();
     }
@@ -246,6 +264,8 @@
   form.addEventListener('submit',run);
   for(const count of counts)count.addEventListener('change',updateScale);
   form.addEventListener('click',event=>{
+    const teamTab=event.target.closest('[data-duel-team-tab]');
+    if(teamTab){const index=Number(teamTab.dataset.duelTeamTab),total=Math.max(...counts.map(count=>Number(count.value)||1));if(Number.isInteger(index)&&index>=0&&index<total){closePicker();closeSelects();activeTeam=index;updateTeamPage();}return;}
     const option=event.target.closest('[data-duel-option]');
     if(option){const entry=customSelects.find(x=>x.details===option.closest('.duel-select'));if(entry&&!entry.select.matches(':disabled')&&!option.disabled){entry.select.value=option.dataset.duelOption;entry.select.dispatchEvent(new Event('change',{bubbles:true}));entry.details.open=false;entry.summary.focus();}return;}
     const selectSummary=event.target.closest('.duel-select-value');
@@ -253,6 +273,8 @@
     closeSelects();
     const gear=event.target.closest('[data-duel-gear-open]');
     if(gear){openGear(gear);return;}
+    const heroFactionTab=event.target.closest('[data-duel-hero-faction]');
+    if(heroFactionTab&&picker&&picker.box.contains(heroFactionTab)&&heroFactions.some(([id])=>id===heroFactionTab.dataset.duelHeroFaction)){picker.faction=heroFactionTab.dataset.duelHeroFaction;showMatches();return;}
     const slot=event.target.closest('[data-duel-slot]');
     if(slot){openPicker(slot);return;}
     const choice=event.target.closest('[data-duel-pick]');

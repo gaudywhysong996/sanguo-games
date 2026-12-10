@@ -6,13 +6,13 @@
   'use strict';
   function EngineSkillEvents(deps) {
     const {EFFECTS, SKILLS, WORLD, ENGINE_MAP, equipmentHasEventGrants, equipmentEventGrants, equipmentEventRule, advanceCombatGrowth, applyModifierGrant, applyEquipmentModifierGrant, applyNamedStatus,
-      applySortieStatus, applyValley, armyCombatStats, auraPulseEffect, battleReductionRecipients, battleTerrain,
+      applySortieStatus, applyValley, armyCombatStats, auraPulseEffect, battleReductionRecipients, battleTerrain, allied,
       besiegers, changeMorale, city, cityMaxDurability, cleanupTroopGuards, combatOpponent, combatPairStats, combatRandom, dealTroopLoss,
       dispatchCouncilHit, dispatchCouncilTask, eventObject, exactKeys, factionsFor, grantRally, grantValleyShield, healWounded,
       heroEffectiveCommand, hookContextFields, isIsolated, localHeroes, namedStatus,
       recordDiplomacyVictory, recordRescueDefeat, recordLongyouVictory, residentEnemyGrant, targetEnemyGrant, resolvePreparedInjury, sameBattle,
       skillContext, skillCooldownDuration, skillFacts, sortieHeroStats, statusAvailable,
-      syncSkillStatuses, troopLossHit, unitHostile, valleyStacksOf}=deps;
+      syncSkillStatuses, troopLossHit, unitHostile, valleyStacksOf, applyYuanmenMark, addSijie, addHuace, addWeiwu}=deps;
   const eventKey=r=>JSON.stringify([r.heroId,r.skillId,r.ruleId,...(r.equipmentId?[r.equipmentId]:[])]);
   const eventHeroIds=new Set(Object.entries(SKILLS.registry.bindings).filter(([,ids])=>ids.some(id=>SKILLS.registry.byId[id].rules.some(r=>SKILLS.eventHooks.includes(r.hook)))).map(([heroId])=>heroId));
   const eventRuleRows=new Map();
@@ -139,6 +139,8 @@
   }
   function commitSkillEvent(s,u,r,target,m,queuedHits=null,snapshotTargets=null,lossAmount=null){
     const h=s.heroes.find(h=>h.id===r.heroId),t=r.rule.trigger,row=eventRow(m,r);
+    const yuanAssault=r.rule.effects.find(e=>e.handler==='yuanAssault');
+    if(yuanAssault&&((u.yuanMode??'attack')!=='attack'||(u.yuanHitReadyAt??0)>s.time))return false;
     if(!h||u.troops<=0||(t.once||t.firstAttack)&&row.sortieUsed||t.once==='battle'&&row.battleUsed||t.bladeSeal&&row.sealReadyAt>s.time||t.cooldown&&!t.resetCooldown&&(h.skillCooldowns?.readyAt[r.skillId]??0)>s.time)return false;
     if(t.perTarget&&(!target||row.targets.some(p=>p[0]===target.id&&p[1]===target.owner)))return false;
     const window=t.window&&m.rules.find(x=>x.heroId===r.heroId&&x.skillId===r.skillId&&x.ruleId===t.window);
@@ -165,7 +167,30 @@
           status.expiresAt=Math.min(status.expiresAt,s.time+e.duration);if(status.shieldUntil!==undefined)status.shieldUntil=Math.min(status.shieldUntil,status.expiresAt);
           delete status.until;delete status.sortieGrant;
         }
-      }else if(e.handler==='grantSortieStatus')applySortieStatus(s,v,e.status,u,{sourceHeroId:h.id});
+      }else if(e.handler==='grantSortieStatus')applySortieStatus(s,v,e.status,u,{sourceHeroId:h.id,...(e.shieldAmount!==undefined?{shieldAmount:e.shieldAmount}:{})});
+      else if(e.handler==='weiwupulse'){
+        let applied=false;
+        const enemies=s.armies.filter(a=>a.troops>0&&unitHostile(s,u,a)&&sameBattle(s,u,a)).sort((a,b)=>a.id.localeCompare(b.id)).slice(0,e.limit);
+        for(const enemy of enemies)if(applyNamedStatus(s,enemy,'starvation',e.duration,u,{sourceHeroId:h.id}))applied=true;
+        if(applied)addWeiwu(s,u);
+      }
+      else if(e.handler==='grantBattleAllies'){
+        const others=s.armies.filter(a=>a!==u&&allied(s,a.owner,u.owner)&&a.troops>0&&sameBattle(s,u,a)).sort((a,b)=>armyCombatStats(s,b).might-armyCombatStats(s,a).might||a.id.localeCompare(b.id)).slice(0,e.limit);
+        for(const ally of [u,...others]){addSijie(s,ally,u);addHuace(s,ally,u);}
+      }
+      else if(e.handler==='grantWeakestAlly'){
+        const ratio=a=>a.sortieTroops>0?a.troops/a.sortieTroops:Infinity;
+        const ally=[u,...s.armies.filter(a=>a!==u&&allied(s,a.owner,u.owner)&&a.troops>0&&sameBattle(s,u,a))].sort((a,b)=>ratio(a)-ratio(b)||a.id.localeCompare(b.id))[0];
+        if(ally)addSijie(s,ally,u);
+      }
+      else if(e.handler==='shieldMarkedAllies'){
+        for(const ally of [u,...s.armies.filter(a=>a!==u&&allied(s,a.owner,u.owner)&&a.troops>0&&sameBattle(s,u,a)&&namedStatus(s,a,e.status))])applyNamedStatus(s,ally,'shield',e.duration,u,{sourceHeroId:h.id,shieldAmount:ally.troops*e.ratio});
+      }
+      else if(e.handler==='sweepDamage'){
+        const enemies=s.armies.filter(a=>a.troops>0&&sameBattle(s,u,a)&&unitHostile(s,u,a)).sort((a,b)=>armyCombatStats(s,a).command-armyCombatStats(s,b).command||a.id.localeCompare(b.id)).slice(0,e.limit);
+        const might=Math.max(0,armyCombatStats(s,u)[e.attribute]);
+        for(const enemy of enemies)if(enemy.troops>0)dealTroopLoss(s,enemy,might*e.ratio,u);
+      }
       else if(e.handler==='grantUnitEndStatus')applyNamedStatus(s,v,e.status,Number.MAX_SAFE_INTEGER-s.time,u,{sourceHeroId:h.id,until:'unitEnd',...(e.tether?{skillGrant:{skillId:r.skillId,ruleId:r.ruleId}}:{})});
       else if(e.handler==='grantBattlePoison')deps.applyJiufaZhonghuiPoison(s,u,v,h.id);
       else if(e.handler==='grantStatus'){
@@ -189,6 +214,7 @@
         queuedHits.push(troopLossHit(s,v,amount,u));
       }else if(e.handler==='grantModifiers'){if(r.equipmentId)applyEquipmentModifierGrant(s,v,r,e);else applyModifierGrant(s,v,h.id,r.skillId,r.ruleId,e.modifiers,e.duration,e.negative===true);}
       else if(e.handler==='reflectLoss'){if(Number.isFinite(lossAmount)&&lossAmount>0&&v.troops>0)dealTroopLoss(s,v,lossAmount*e.ratio,u,{true:true});}
+      else if(e.handler==='yuanAssault'){u.yuanHitReadyAt=s.time+e.interval;const amount=Math.max(0,armyCombatStats(s,u)[e.attribute])*e.ratio;if(amount>0&&v.troops>0)dealTroopLoss(s,v,amount,u);}
       else if(e.handler==='hitDamage'){const stats=h.id===u.hero?armyCombatStats(s,u):sortieHeroStats(h,u);const amount=Math.max(0,(stats?.[e.attribute]??0))*e.ratio;if(amount>0&&v.troops>0){if(r.equipmentId&&r.rule.hook==='battleEnter'){if(!Array.isArray(queuedHits))return false;queuedHits.push(troopLossHit(s,v,amount,u));}else dealTroopLoss(s,v,amount,u);}}
       else if(e.handler==='equipmentWallStrike'){if(v.defense===undefined)return false;v.durability=Math.max(0,v.durability-cityMaxDurability(v,s)*e.ratio);}
       else if(e.handler==='extendBurn'){const burn=namedStatus(s,v,'burn');if(!burn||burn.until!==undefined||(burn.burnExtensions?.length??0)>=128)return false;const before=burn.expiresAt;(burn.burnExtensions??=[]).push({heroId:h.id,at:s.time,before});burn.expiresAt=before+e.duration;}
@@ -327,7 +353,11 @@
       const row=eventRow(m,r);
       if(!battle||seconds<dt-1e-9)row.clock=0;
     }
-    if(!battle)return;
+    if(!battle){
+      // A sortie threshold is also meaningful when losses occur outside combat.
+      for(const r of candidates)if(r.rule.hook==='condition'&&r.rule.effects.some(e=>e.handler==='grantSortieStatus'&&e.shieldAmount!==undefined)&&eventEligible(s,u,r,{}))commitSkillEvent(s,u,r,u,m);
+      return;
+    }
     for(const r of candidates)if(r.rule.trigger.resetOnTargetChange)resetHitCounterTarget(m,r,target);
     const entered=!m.active;m.active=true;m.idle=0;
     const road=u.from&&u.to?ENGINE_MAP.travelFor(s,u.from,u.to):null;
@@ -397,6 +427,9 @@
       }
     }
     for(const r of candidates)if(r.rule.hook==='combatTime'&&r.rule.trigger.resetAfter!==0&&eventEligible(s,u,r,details)){
+      // A pre-balance deadlock clock can already exceed the new interval; only
+      // settle the pending pulse once this unit actually accumulates battle time.
+      if(r.skillId==='s_chengong.baimensijie'&&r.ruleId==='cycle'&&seconds<=0)continue;
       if(r.rule.trigger.battleFury||r.rule.trigger.battleCharge)continue;
       if(r.rule.effects[0]?.handler==='combatModifiers'){const row=eventRow(m,r),effect=r.rule.effects[0];if(r.rule.trigger.afterLoss&&!row.lossStarted||row.stacks>=effect.maxStacks)continue;row.clock+=seconds;const gained=Math.floor((row.clock+1e-9)/r.rule.trigger.every);row.stacks=Math.min(effect.maxStacks,row.stacks+gained);row.clock=row.stacks===effect.maxStacks?0:Math.max(0,row.clock-gained*r.rule.trigger.every);continue;}
       if(r.rule.effects[0].handler==='combatGrowth'){advanceCombatGrowth(s,r,seconds);continue;}
@@ -454,6 +487,12 @@
     }
   }
   function dispatchAttackEvents(s,hits){
+    for(const hit of hits)if(hit.normal&&hit.field&&hit.amount>0&&hit.a?.troops>0&&hit.b?.troops>0&&hit.a.defense===undefined&&hit.b.defense===undefined&&unitHostile(s,hit.a,hit.b)){
+      for(const [source,target] of [[hit.a,hit.b],[hit.b,hit.a]]){
+        const rule=eventCandidates(s,source).find(r=>r.skillId==='s_lvbu.yuanmentianwei'&&r.rule.effects.some(e=>e.handler==='sweepDamage'));
+        if(rule&&eventEligible(s,source,rule,{opponent:target,battle:'field',damageKind:'normal',targetKind:'army'}))applyYuanmenMark(s,target,source);
+      }
+    }
     // These bounded packages were accepted before casualties and spent their cooldown once.
     for(const hit of hits)if(hit.b.troops>0)for(const g of hit.hitGrants??[])applyNamedStatus(s,hit.b,g.status,g.duration,hit.a,{sourceHeroId:g.heroId,...(g.equipmentId?{equipmentGrant:{equipmentId:g.equipmentId,skillId:g.skillId,ruleId:g.ruleId,at:s.time}}:{})});
     for(const hit of hits)if(hit.actualLoss>0)for(const strike of hit.prepared??[]){
@@ -594,8 +633,8 @@
           if(t.once==='battle'){if(row.battleUsed===undefined)row.battleUsed=m.idle<5&&(m.active||unitFighting(s,u));if(typeof row.battleUsed!=='boolean'||m.idle===5&&row.battleUsed)throw Error('每战一次记录无效');}else if(row.battleUsed!==undefined)throw Error('每战一次来源无效');
           if(r.rule.hook==='combatTarget'||t.perTarget){if(!Array.isArray(row.targets)||row.targets.some(p=>!Array.isArray(p)||p.length!==2||!targetOwner(p[1])||typeof p[0]!=='string'||!p[0])||new Set(row.targets.map(p=>JSON.stringify(p))).size!==row.targets.length||!t.perTarget&&((t.allBesiegers?row.clock<t.after-1e-9:row.clock<=t.after)&&row.targets.length||row.clock>t.after+1)||m.idle===5&&(row.clock>0||row.targets.length))throw Error('交战目标记录无效');}else if(row.targets!==undefined)throw Error('交战目标规则无效');
           if(t.targetChange&&(row.targets.length>1||row.clock!==row.targets.length))throw Error('切换目标记录无效');
-          // Older Qilin Bow saves may contain up to five seconds toward the next stack.
-          const savedPeriod=t.battleCharge&&r.equipmentId==='weapon_麒麟弓'?Math.max(t.every,5):t.every;
+          // Older saves retain accumulated seconds from the previous, longer interval.
+          const savedPeriod=t.battleCharge&&r.equipmentId==='weapon_麒麟弓'?Math.max(t.every,5):r.skillId==='s_chengong.baimensijie'&&r.ruleId==='cycle'?Math.max(t.every,12):t.every;
           if(['combatTarget','combatThreshold'].includes(r.rule.hook)?false:savedPeriod?row.clock>=savedPeriod:row.clock!==0)throw Error('技能交战周期无效');
           if(!packageDuration&&(t.opensWindow?row.windowUntil>s.time+t.opensWindow:row.windowUntil!==0||row.consumed&&!['combatThreshold','cityThreshold','moraleThreshold'].includes(r.rule.hook)))throw Error('技能事件窗口无效');
           if(r.rule.hook==='combatThreshold'&&(row.clock>t.after||row.consumed&&row.clock!==t.after||m.idle===5&&(row.clock!==0||row.consumed)))throw Error('交战一次阈值记录无效');

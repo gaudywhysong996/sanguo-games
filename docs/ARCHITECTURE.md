@@ -64,7 +64,7 @@
 | `src/hero-appearances.js` | 公共出场资料；184/190 节点是武将归属与登场状态的唯一来源 | 约 270 行 |
 | `src/world-map.js` | 全国底图数据：46 城＋10 关坐标、地理道路与距离、`moneyBase` 等基础表 | 约 250 行 |
 | `src/units.js` / `src/heroes.js` / `src/effects.js` | 兵种目录 / 258 人属性 / 共用状态效果结算 | 各 150～200 行 |
-| `src/world-map-art.js` / `src/atlas.js` | 共用底图绘制层 / 全国地图浏览页（仍为预览，非战局） | 各约 100 行 |
+| `src/world-map-art.js` / `src/national-map-art.js` / `src/atlas.js` | 荆襄底图 / 全国战局与地图浏览共用视觉适配 / 全国地图浏览页（浏览页仍为预览）；全国视觉适配由 `tools/build-national-map-art.cjs` 从底稿生成 | — |
 | `src/scenario-jiufa.js` / `src/scenario-jiufa-map.js` | 九伐中原独立地图：开局纪年 234 年十月、42 处城关谷道、归属、独立道路里程与正常行军耗时（默认子午道、阴平道减速修正、战斗伤害规则、修正接口、沿用 253/1 参考快照的魏蜀 50 将名册与驻城、42 处据点初始钱粮兵、`siteOverrides` 集中登记蜀属关口与汉中的驻军上限，另把子午谷与阴平两处险道小据点的三项容量与三项产量压到档下） / 全屏地图预览（含武将名册弹窗与据点初始钱粮兵，无实际收入） | 690／180 行 |
 | `src/hero-library-data.js` / `src/hero-library.js` | 武将卡展示快照（人工维护）/ 卡片交互 | 快照约 2700 行 |
 | `src/style.css` / `src/hero-library.css` | 主页面与武将库样式 | — |

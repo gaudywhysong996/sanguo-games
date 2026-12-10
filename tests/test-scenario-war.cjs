@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),G=require('../src/scenario-war.js'),W=require('../src/world-map.js'),E=require('../src/engine.js');
-let s=G.create('张角');assert.equal(s.war.cities.length,56);assert.equal(s.war.heroes.length,258);assert.equal(s.war.alliances.length,21);
+let s=G.create('张角');assert.equal(s.war.cities.length,56);assert.equal(s.war.heroes.length,264);assert.equal(s.war.alliances.length,21);
 assert.equal(G.city(s,'nanpi').troops,1700);assert.equal(G.city(s,'nanpi').grain,3300);
 // Permanent opening bias: yellow weighs the Han court 1.2x over the one-city
 // factions, and the reverse direction or other targets stay untouched.

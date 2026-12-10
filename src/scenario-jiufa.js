@@ -147,7 +147,7 @@
   // 本图以特殊武将「九伐孤忠｜姜维」取代普通姜维：普通姜维整条排除，特殊武将按刘禅归属入蜀。
   // 曹芳 232 年生、239 年才入嗣为皇位继承人，开局 234 年 10 月他只有两岁，整条排除；
   // 本图的魏帝是曹叡（226—239 在位），他在 249/1 表里已记为 x，靠 heroOverrides 强制入册。
-  const excludedHeroIds=Object.freeze(['jiangwei','caofang']);
+  const excludedHeroIds=Object.freeze(['jiangwei','caofang','s_lvbu','s_chengong','s_cao','s_yuanshao','s_zhang','s_lumeng']);
   // 名册再放宽一档：诸葛亮卒年（234 年）及以后仍在世的九名魏蜀将官按 253 年归属留册，
   // 他们在 249/1 表里已记为 x，所以要用 heroOverrides 直接指定归属，ignoreDeaths 管不到。
   // 羊祜 253 年在野且默认城濮阳不在本图，直接编入魏。

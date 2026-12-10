@@ -41,7 +41,7 @@ function redeploy(f){f.s.armies=[f.enemy];f.h.army=null;f.h.city='jiangling';f.c
 const banner=f=>f.a.statuses?.find(e=>e.type==='banner')??null;
 
 test('catalogue carries both nine-expedition skills on the special hero',()=>{
-  assert.equal(S.registry.list.length,357);
+  assert.equal(S.registry.list.length,363);
   assert.deepEqual(S.registry.bindings.s_jiangwei,['s_jiangwei.jiufa','s_jiangwei.tianren']);
   assert.equal(S.registry.byId['s_jiangwei.jiufa'].rules.length,20);
   assert.equal(S.registry.byId['s_jiangwei.tianren'].rules.length,11);

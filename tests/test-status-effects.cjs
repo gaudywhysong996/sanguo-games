@@ -5,8 +5,8 @@ function units(s){const a={id:'a1',owner:'shu',from:'jiangling',to:'xiangyang',p
 function put(s,u,type,d=100,source){assert(E.applyNamedStatus(s,u,type,d,source));}
 function hit(s,a,b,roll=()=>1){return E.losses(s,a,b,0,0,roll).b;}
 const raw=E.troopBaseDamage(10000)*E.modifiers().attack*(1-E.modifiers().reduction);
-test('69 definitions, Chinese aliases, refresh and atomic invalid application',()=>{
- assert.equal(Object.keys(F.statusDefinitions).length,69);assert.equal(F.statusDefinition('错令'),F.statusDefinitions.misorder);const s=game(),[a]=units(s);put(s,a,'虚弱',10);put(s,a,'weakness',20);assert.equal(a.statuses.length,1);assert.equal(a.statuses[0].expiresAt,20);
+test('78 definitions, Chinese aliases, refresh and atomic invalid application',()=>{
+ assert.equal(Object.keys(F.statusDefinitions).length,78);assert.equal(F.statusDefinition('错令'),F.statusDefinitions.misorder);const s=game(),[a]=units(s);put(s,a,'虚弱',10);put(s,a,'weakness',20);assert.equal(a.statuses.length,1);assert.equal(a.statuses[0].expiresAt,20);
  const before=JSON.stringify(s);assert(!E.applyNamedStatus(s,a,'未定义效果',10));assert(!E.applyNamedStatus(s,a,'poison',0));assert.equal(JSON.stringify(s),before);
  const flag=game(),[u]=units(flag);put(flag,u,'汉旗',30);assert.equal(u.statuses[0].type,'banner');assert.equal(u.statuses[0].negative,false,'汉旗为正面状态');
  assert.equal(F.statusDefinition('后发制人'),F.statusDefinitions.renCounterattack);

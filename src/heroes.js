@@ -182,7 +182,13 @@
     ["liuyin","柳隐",76,74,62,40],
     ["mazhong","马忠",80,74,70,74],
     // 特殊武将：仅入目录，未配置出场与剧本归属，以后单独实装。
-    ["s_jiangwei","九伐孤忠｜姜维",96,90,92,82]
+    ["s_jiangwei","九伐孤忠｜姜维",96,90,92,82],
+    ["s_lvbu","天下无双｜吕布",96,105,35,25],
+    ["s_chengong","白门死节｜陈宫",80,40,100,85],
+    ["s_cao","魏武挥鞭｜曹操",100,75,100,98],
+    ["s_yuanshao","本初统军｜袁绍",90,75,75,85],
+    ["s_zhang","瞋目横矛｜张飞",88,103,40,35],
+    ["s_lumeng","业火焚舟｜吕蒙",95,82,94,80]
   ];
   const heroes=Object.freeze(rows.map(([id,name,command,might,intelligence,politics,troopLimit=400])=>
     Object.freeze({id,name,command,might,intelligence,politics,troopLimit})));

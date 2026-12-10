@@ -35,6 +35,8 @@ const context={
 context.window=context;
 vm.createContext(context);
 vm.runInNewContext(readBrowserSource('world-map-art.js'),context);
+vm.runInNewContext(fs.readFileSync('tools/national-map-geography.js','utf8'),context);
+vm.runInNewContext(readBrowserSource('national-map-art.js'),context);
 vm.runInNewContext(readBrowserSource('scenario-map-layout.js'),context);
 context.HeroAppearances=require('../src/hero-appearances.js');
 context.HeroLibraryData=require('../src/hero-library-data.js');

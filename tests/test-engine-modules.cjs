@@ -14,7 +14,7 @@ let passed = 0;
 function test(name, fn) { try { fn(); passed++; console.log('PASS ' + name); } catch (error) { console.error('FAIL ' + name + '\n' + error.stack); process.exitCode = 1; } }
 function loadUpTo(last) { const i = scriptOrder.indexOf(last); assert(i >= 0, 'index.html 未加载 ' + last); return scriptOrder.slice(0, i + 1); }
 // 只按顺序取无 DOM 依赖的模块：页面层脚本不参与引擎装配。
-const PAGE_MODULES = new Set(['app.js', 'atlas.js', 'hero-library.js', 'hero-library-data.js', 'scenario-map-layout.js', 'scenario-play.js', 'scenario-preview.js', 'scenario-190-preview.js']);
+const PAGE_MODULES = new Set(['app.js', 'atlas.js', 'national-map-art.js', 'hero-library.js', 'hero-library-data.js', 'scenario-map-layout.js', 'scenario-play.js', 'scenario-preview.js', 'scenario-190-preview.js']);
 // 生产式加载：不注入任何替身，只有 Node 侧的 console／structuredClone 可用。
 // engineInternals 沿用其它回归的做法，只在 engine 的 api 字面量上补一个内部入口。
 function browserContext(files, engineInternals = false) {

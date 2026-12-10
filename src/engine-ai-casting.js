@@ -78,7 +78,27 @@
       }
       if(plan.handler==='castBattleDisruption'){score+=plan.packets.reduce((sum,p)=>sum+4+p.amount/100,0);continue;}
       if(plan.handler==='castOfficerStatus'){score+=5+(plan.duration??0)*.02;continue;}
-      if(plan.handler==='castStrike'){
+      if(plan.handler==='castYuanMode'){
+        const heal=heroSkills(h.id,s).find(candidate=>castEffects(s,h,candidate).some(effect=>effect.handler==='castYuanHeal'));
+        const effect=heal&&castEffects(s,h,heal).find(row=>row.handler==='castYuanHeal');
+        const canHeal=!!(heal&&effect&&skillAvailability(s,h.id,heal.id).ok&&skillActions.castYuanHeal.targets(s,h,effect).some(target=>quoteSkill(s,h.id,heal.id,target.id).ok));
+        if(plan.nextMode==='summon'&&canHeal)score+=20;
+        if(plan.nextMode==='attack'&&!canHeal)score+=4;
+        continue;
+      }
+      if(plan.handler==='castYuanHeal'){score+=5+Math.min(4,(plan.amount??0)/100);continue;}
+      if(plan.handler==='castFeiCover'){if(plan.allyCount>0)score+=4+Math.min(3,plan.allyCount);continue;}
+      if(plan.handler==='castFeiHeal'){if(plan.amount>0)score+=5+Math.min(4,plan.amount/100);continue;}
+      if(plan.handler==='castProtectAlly'){
+        const unit=s.armies.find(a=>a.id===plan.targetId);
+        if(unit){const mark=(unit.statuses??[]).find(e=>e.type==='sijie'&&e.expiresAt>s.time);score+=4+Math.min(4,(unit.wounded??0)/100)+(mark?2:0);}
+        continue;
+      }
+      if(plan.handler==='castMarkedStrike'||plan.handler==='castWeiwustrike'||plan.handler==='castLumengStrike'){
+        score+=5+(plan.packets??[]).reduce((sum,packet)=>sum+Math.max(0,Math.min(packet.amount??0,s.armies.find(a=>a.id===packet.targetId)?.troops??0)),0)/100;
+        continue;
+      }
+      if(plan.handler==='castStrike'||plan.handler==='castDuijiu'){
         const target=city(s,plan.targetId)??s.armies.find(a=>a.id===plan.targetId);
         const damage=Math.max(0,Math.min(plan.amount??0,target?.troops??Infinity));
         score+=5+damage/100;continue;
@@ -159,12 +179,14 @@
         const selfOnly=effects.every(e=>e.selector==='self'&&(e.packets??[]).every(p=>p.target==='self'));
         if(!engaged&&selfOnly&&(contact??=aiContactLead(s,host))>fieldCastLead(effects))continue;
         const action=skillActions[effects[0].handler];
-        for(const target of action.targets(s,h,effects[0])){
-          const quote=quoteSkill(s,h.id,def.id,target.id);
+        const targets=action.targets(s,h,effects[0]),selections=targets.map(target=>target.id);
+        if(effects[0].handler==='castLumengStrike')for(let i=0;i<targets.length;i++)for(let j=i+1;j<targets.length;j++)selections.push([targets[i].id,targets[j].id]);
+        for(const targetId of selections){
+          const quote=quoteSkill(s,h.id,def.id,targetId);
           if(!quote.ok||recallReturning(s,quote))continue;
           const score=aiCastScore(s,h,def,quote,1);
           if(score<3)continue;
-          const candidate=castCandidate(s,def.id,target.id,score,quote);
+          const candidate=castCandidate(s,def.id,targetId,score,quote);
           if(preferCast(candidate,best))best=candidate;
         }
       }

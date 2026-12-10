@@ -94,6 +94,16 @@ test('an engaged army casts its offensive packet on the field enemy and spends t
   assert.equal(e.skillAvailability(s,'zhao',battleCurse.id).reason,'cooldown');
 });
 
+test('Shen Lv Bu AI casts the marked strike on an engaged enemy',()=>{
+  const id='s_lvbu.yuanmentianwei',{e,s}=fixture({s_lvbu:[id]});
+  const h=s.heroes.find(x=>x.id==='zhao');h.id='s_lvbu';h.might=105;
+  const {a,b}=fieldBattle(e,s,h.id,'liu');b.fieldTarget=a.id;
+  assert(e.applyYuanmenMark(s,b,a));const before=b.troops;
+  e.aiCastFieldSkills(s);
+  assert(b.troops<before);assert.equal(e.yuanmenStacks(s,b,a),0);
+  near(s.skillRuntime[h.id+':'+id].readyAt,40);
+});
+
 test('Luo Yi weighs both critical bonuses against vulnerability and casts without spending RNG',()=>{
   const id='xuchu.luoyi',def=S.registry.byId[id],{e,s}=fixture({zhao:[id]});
   const {a}=fieldBattle(e,s,'zhao','liu');
@@ -241,7 +251,57 @@ test('the field whitelist holds exactly the road-castable handlers',()=>{
   const NL=String.fromCharCode(10);
   const line=readBrowserSource('engine-ai-officers.js').split(NL).find(l=>l.includes('AI_FIELD_CAST_HANDLERS=new Set('));
   const inner=line.slice(line.indexOf('new Set(')+8,line.indexOf('])'));
-  assert.deepEqual(inner.match(/[a-zA-Z]+/g).sort(),['castBattleDisruption','castOfficerStatus','castPacket','castStrike','forceReturn','castChoice'].sort());
+  assert.deepEqual(inner.match(/[a-zA-Z]+/g).sort(),['castBattleDisruption','castOfficerStatus','castPacket','castStrike','castMarkedStrike','castProtectAlly','castWeiwustrike','castDuijiu','castYuanMode','castYuanHeal','castFeiCover','castFeiHeal','castLumengStrike','forceReturn','castChoice'].sort());
+});
+
+test('Shen Chengong AI casts its protective skill on a field ally',()=>{
+  const id='s_chengong.baimensijie', {e,s}=fixture({s_chengong:[id,'s_chengong.shouzhengbuhui']});
+  s.heroes.find(h=>h.id==='zhao').id='s_chengong';
+  const {a,b}=fieldBattle(e,s,'s_chengong','liu');b.fieldTarget=a.id;
+  e.aiCastFieldSkills(s);
+  assert.equal(s.skillRuntime['s_chengong:'+id].readyAt,30);
+  assert(e.hasStatus(s,a,'sijie'));assert(e.hasStatus(s,a,'huace'));
+});
+
+test('Shen Cao Cao AI casts either field strike against an engaged enemy',()=>{
+  for(const id of ['s_cao.weiwuhuibian','s_cao.duijiudangge']){
+    const {e,s}=fixture({s_cao:[id]}),h=s.heroes.find(x=>x.id==='zhao');h.id='s_cao';
+    const {a,b}=fieldBattle(e,s,h.id,'liu');b.fieldTarget=a.id;const before=b.troops;
+    e.aiCastFieldSkills(s);
+    assert(s.skillRuntime['s_cao:'+id]?.readyAt>0,id);assert(b.troops<before,id);
+  }
+});
+
+test('Yuan Shao AI switches before treating and summons one cavalry unit',()=>{
+  const mode='s_yuanshao.diaobinqianjiang',heal='s_yuanshao.taohuidaishi';
+  const {e,s}=fixture({s_yuanshao:[mode,heal]}),h=s.heroes.find(x=>x.id==='zhao');h.id='s_yuanshao';
+  const {a,b}=fieldBattle(e,s,h.id,'liu');b.fieldTarget=a.id;a.wounded=500;
+  e.aiCastFieldSkills(s);assert.equal(a.yuanMode,'summon');assert.equal(s.skillRuntime['s_yuanshao:'+mode].readyAt,10);
+  const before=a.troops,amount=e.quoteSkill(s,h.id,heal,a.id).plans[0].amount;e.aiCastFieldSkills(s);near(a.troops,before+amount);assert.equal(s.skillRuntime['s_yuanshao:'+heal].readyAt,30);
+  const summoned=s.armies.filter(u=>u.yuanSummon?.sourceId===a.id);assert.equal(summoned.length,1);near(summoned[0].troops,a.troops*.2);
+});
+
+test('Shen Zhang Fei AI covers field allies but conserves cover when alone',()=>{
+  const id='s_zhang.chenmuhengmao',{e,s}=fixture({s_zhang:[id]}),h=s.heroes.find(x=>x.id==='zhao');h.id='s_zhang';
+  const {a,b}=fieldBattle(e,s,h.id,'liu');b.fieldTarget=a.id;
+  e.aiCastFieldSkills(s);assert.equal(s.skillRuntime[h.id+':'+id],undefined);
+  const ally=lead(e,s,'guan','changan','wan',.5);ally.fighting=true;ally.fieldTarget=b.id;
+  e.aiCastFieldSkills(s);assert.equal(s.skillRuntime[h.id+':'+id].readyAt,35);assert(e.hasStatus(s,a,'cover'));
+});
+
+test('Shen Zhang Fei AI treats wounded troops on the field',()=>{
+  const id='s_zhang.renxinhuji',{e,s}=fixture({s_zhang:[id]}),h=s.heroes.find(x=>x.id==='zhao');h.id='s_zhang';
+  const {a,b}=fieldBattle(e,s,h.id,'liu');b.fieldTarget=a.id;a.wounded=200;const before=a.troops;
+  e.aiCastFieldSkills(s);assert(a.troops>before);assert.equal(s.skillRuntime[h.id+':'+id].readyAt,30);
+});
+
+test('Shen Lu Meng AI selects two enemies for its field active skill',()=>{
+  const id='s_lumeng.kuidiyangrui',{e,s}=fixture({s_lumeng:['s_lumeng.yehuofenzhou',id]}),h=s.heroes.find(x=>x.id==='zhao');h.id='s_lumeng';
+  const {a,b}=fieldBattle(e,s,h.id,'liu');b.fieldTarget=a.id;
+  const other=lead(e,s,'guan','changan','wan',.5);other.owner='shu';other.fighting=true;other.fieldTarget=a.id;
+  const before=[b.troops,other.troops];e.aiCastFieldSkills(s);
+  assert.equal(s.skillRuntime[h.id+':'+id].readyAt,30);assert(b.troops<before[0]);assert(other.troops<before[1]);
+  assert(e.hasStatus(s,b,'yehuo'));assert(e.hasStatus(s,other,'yehuo'));
 });
 
 test('a player-owned army is never driven by the field caster',()=>{

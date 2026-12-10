@@ -1,8 +1,8 @@
 (function(){
   'use strict';
-  const W=WorldMap,$=id=>document.getElementById(id),svg=$('atlas-svg'),bounds=W.viewport;
+  const W=WorldMap,A=NationalMapArt,$=id=>document.getElementById(id),svg=$('atlas-svg'),bounds=W.viewport;
   const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  let view={...bounds},viewMode='cover',viewAspect=0,selected=null,origin=null,route=[],drag=null,moved=false,lastCamera=null;
+  let view={...bounds},viewMode='cover',viewAspect=0,selected=null,origin=null,route=[],drag=null,moved=false,lastCamera=null,dragFrame=null;
   // Separate silhouettes so size remains distinguishable without relying on color.
   const castlePaths={
     pass:'<g transform="scale(.72)"><path d="M-29 12V0h6v-6h8V0h8v-6H7V0h8v-6h8V0h6v12Z" fill="currentColor"/><path d="M-12 1v-16h5v-5H7v5h5V1Z" fill="currentColor"/><path d="M-16-20L0-30 16-20Z" fill="currentColor"/><path d="M-29 7H29V12H-29Z" fill="#000" opacity=".1" stroke="none"/><path d="M-5 12V5a5 5 0 0 1 10 0v7" fill="#f7f0db"/><path d="M-24 5h12M12 5h12M-7-11H7M-34 12L-29 1M34 12L29 1" fill="none" stroke="#f7f0db" stroke-width="2" stroke-linecap="round"/></g>',
@@ -16,17 +16,17 @@
   function render(){
     const highlighted=new Set(route.slice(1).map((id,i)=>[route[i],id].sort().join('|')));
     const neighbors=new Set(selected?W.neighbors(selected).map(c=>c.id):[]);
-    svg.innerHTML=`<defs><radialGradient id="atlas-city-glow"><stop offset="0" stop-color="#fbf6e7" stop-opacity=".8"/><stop offset=".58" stop-color="#f7efd9" stop-opacity=".4"/><stop offset="1" stop-color="#f7efd9" stop-opacity="0"/></radialGradient><radialGradient id="atlas-city-shadow"><stop offset="0" stop-color="#4f4836" stop-opacity=".16"/><stop offset=".62" stop-color="#4f4836" stop-opacity=".1"/><stop offset="1" stop-color="#4f4836" stop-opacity="0"/></radialGradient>${Object.entries(castlePaths).map(([size,paths])=>`<g id="atlas-castle-${size}">${paths}</g>`).join('')}</defs>${WorldMapArt.renderBase('atlas')}
-    <g class="atlas-road-layer">${W.roads.map(([a,b])=>{const x=W.byId[a],y=W.byId[b],active=highlighted.has([a,b].sort().join('|'));return `<path class="atlas-road ${active?'route-active':''}" d="M${x.x} ${x.y}L${y.x} ${y.y}"/>`;}).join('')}</g>
-    ${WorldMapArt.renderWaterOverlay('atlas')}
-    <g>${W.sites.map(c=>`<g class="atlas-city size-${c.size} ${selected===c.id?'is-selected':''} ${neighbors.has(c.id)?'is-neighbor':''} ${origin===c.id?'is-origin':''}" data-world-city="${c.id}" role="button" tabindex="0" aria-label="${c.name}，${W.regions[c.region].name}，${W.sizes[c.size].label}" transform="translate(${c.x} ${c.y})" style="color:${W.regions[c.region].color}"><title>${c.name} · ${W.regions[c.region].name} · ${W.sizes[c.size].label}</title><circle class="atlas-city-glow" r="${Math.round(W.sizes[c.size].radius*1.5)}"/><path class="atlas-city-shadow" d="${cityShadowPath(c.size)}"/><circle class="atlas-halo" r="${W.sizes[c.size].radius}"/><use href="#atlas-castle-${c.size}"/><text x="${c.labelX??0}" y="${c.labelY??W.sizes[c.size].labelY}" text-anchor="${c.labelAnchor??'middle'}">${c.name}</text></g>`).join('')}</g>`;
+    svg.innerHTML=`<defs><radialGradient id="atlas-city-glow"><stop offset="0" stop-color="#fbf6e7" stop-opacity=".8"/><stop offset=".58" stop-color="#f7efd9" stop-opacity=".4"/><stop offset="1" stop-color="#f7efd9" stop-opacity="0"/></radialGradient><radialGradient id="atlas-city-shadow"><stop offset="0" stop-color="#4f4836" stop-opacity=".16"/><stop offset=".62" stop-color="#4f4836" stop-opacity=".1"/><stop offset="1" stop-color="#4f4836" stop-opacity="0"/></radialGradient>${Object.entries(castlePaths).map(([size,paths])=>`<g id="atlas-castle-${size}">${paths}</g>`).join('')}</defs>${A.renderBase('atlas')}
+    <g class="atlas-road-layer">${W.roads.map(([a,b])=>{const active=highlighted.has([a,b].sort().join('|'));return `<path class="atlas-road ${active?'route-active':''}" d="${A.roadPath(a,b)}"/>`;}).join('')}</g>
+    
+    <g>${W.sites.map(original=>{const c=A.byId[original.id];return `<g class="atlas-city size-${c.size} ${selected===c.id?'is-selected':''} ${neighbors.has(c.id)?'is-neighbor':''} ${origin===c.id?'is-origin':''}" data-world-city="${c.id}" role="button" tabindex="0" aria-label="${c.name}，${W.regions[c.region].name}，${W.sizes[c.size].label}" transform="translate(${c.x} ${c.y})" style="color:${W.regions[c.region].color}"><title>${c.name} · ${W.regions[c.region].name} · ${W.sizes[c.size].label}</title><circle class="atlas-city-glow" r="${Math.round(W.sizes[c.size].radius*1.5)}"/><path class="atlas-city-shadow" d="${cityShadowPath(c.size)}"/><circle class="atlas-halo" r="${W.sizes[c.size].radius}"/><circle r="18" fill="transparent" pointer-events="all"/>${A.renderSite(c)}<text style="font-size:${c.labelFont}px" x="${c.labelX??0}" y="${c.labelY??W.sizes[c.size].labelY}" text-anchor="${c.labelAnchor??'middle'}">${c.name}</text></g>`;}).join('')}</g>`;
     applyView();renderLayers();
   }
   function cameraSize(){
     const box=svg.getBoundingClientRect(),aspect=box.width>0&&box.height>0?box.width/box.height:bounds.w/bounds.h;
     return {box,aspect,fit:Math.max(bounds.w,bounds.h*aspect),cover:Math.min(bounds.w,bounds.h*aspect)};
   }
-  function applyView(camera=null){
+  function applyView(camera=null,panOnly=false){
     camera=camera||cameraSize();lastCamera=camera;
     const {box,aspect,fit,cover}=camera;
     const center={x:view.x+view.w/2,y:view.y+view.h/2};
@@ -40,6 +40,7 @@
     view.x=view.w>=bounds.w?bounds.x+(bounds.w-view.w)/2:Math.max(bounds.x,Math.min(bounds.x+bounds.w-view.w,center.x-view.w/2));
     view.y=view.h>=bounds.h?bounds.y+(bounds.h-view.h)/2:Math.max(bounds.y,Math.min(bounds.y+bounds.h-view.h,center.y-view.h/2));
     svg.setAttribute('viewBox',`${view.x} ${view.y} ${view.w} ${view.h}`);
+    if(panOnly)return;
     const scale=box.width/view.w||1;
     svg.style.setProperty('--atlas-city-font',`${Math.max(18,Math.min(29,12/scale))}px`);
     $('atlas-zoom-label').textContent=Math.round(fit/view.w*100)+'%';
@@ -52,7 +53,7 @@
   }
   function position(e){const matrix=svg.getScreenCTM();return matrix?new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse()):{x:view.x,y:view.y};}
   function selectCity(id,focus=false){
-    if(!W.byId[id])return;selected=id;const c=W.byId[id];route=origin?W.route(origin,id)||[]:[];
+    if(!W.byId[id])return;selected=id;const c=A.byId[id];route=origin?W.route(origin,id)||[]:[];
     if(focus){viewMode='custom';view.w=750;view.h=view.w/cameraSize().aspect;view.x=c.x-view.w/2;view.y=c.y-view.h/2;}
     render();renderDetails();renderList();
   }
@@ -73,15 +74,16 @@
   $('atlas-region').insertAdjacentHTML('beforeend',Object.entries(W.regions).map(([id,r])=>`<option value="${id}">${r.name}</option>`).join(''));
   $('atlas-size-legend').innerHTML=Object.entries(W.sizes).map(([size,info])=>`<span><svg viewBox="${size==='large'?'-34 -42 68 58':'-34 -34 68 55'}" aria-hidden="true">${castlePaths[size]}</svg>${info.label}<small>${W.sites.filter(c=>c.size===size).length}</small></span>`).join('');
   $('open-atlas').onclick=()=>{$('atlas-screen').hidden=false;document.body.classList.add('at-atlas');render();renderDetails();renderList();$('close-atlas').focus();};
-  function close(){$('atlas-screen').hidden=true;document.body.classList.remove('at-atlas');$('open-atlas').focus();}
+  function close(){flushDrag();drag=null;$('atlas-screen').hidden=true;document.body.classList.remove('at-atlas');$('open-atlas').focus();}
   $('close-atlas').onclick=close;
   $('atlas-search').oninput=renderList;$('atlas-region').onchange=renderList;
   $('atlas-screen').addEventListener('click',e=>{const button=e.target.closest('[data-locate-city]');if(button)selectCity(button.dataset.locateCity,true);});
+  function flushDrag(){if(dragFrame!==null){cancelAnimationFrame(dragFrame);dragFrame=null;if(drag)applyView(drag.camera,true);}}
   svg.onpointerdown=e=>{if(e.button!==0)return;moved=false;const camera=lastCamera||cameraSize();drag={id:e.pointerId,city:e.target.closest('[data-world-city]')?.dataset.worldCity,clientX:e.clientX,clientY:e.clientY,x:view.x,y:view.y,w:view.w,h:view.h,camera};svg.setPointerCapture(e.pointerId);};
-  svg.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.clientX,dy=e.clientY-drag.clientY;if(Math.hypot(dx,dy)>5)moved=true;if(!moved)return;viewMode='custom';view.x=drag.x-dx*drag.w/drag.camera.box.width;view.y=drag.y-dy*drag.h/drag.camera.box.height;applyView(drag.camera);};
-  svg.onpointerup=e=>{if(!drag||drag.id!==e.pointerId)return;const city=drag.city;if(svg.hasPointerCapture(e.pointerId))svg.releasePointerCapture(e.pointerId);drag=null;if(!moved&&city)selectCity(city);};
-  svg.onpointercancel=()=>{drag=null;moved=false;};
-  svg.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.02:1/1.02,position(e));},{passive:false});
+  svg.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.clientX,dy=e.clientY-drag.clientY;if(Math.hypot(dx,dy)>5)moved=true;if(!moved)return;viewMode='custom';view.x=drag.x-dx*drag.w/drag.camera.box.width;view.y=drag.y-dy*drag.h/drag.camera.box.height;if(dragFrame===null)dragFrame=requestAnimationFrame(()=>{dragFrame=null;if(drag)applyView(drag.camera,true);});};
+  svg.onpointerup=e=>{if(!drag||drag.id!==e.pointerId)return;const city=drag.city;flushDrag();if(svg.hasPointerCapture(e.pointerId))svg.releasePointerCapture(e.pointerId);drag=null;if(!moved&&city)selectCity(city);};
+  svg.onpointercancel=()=>{flushDrag();drag=null;moved=false;};
+  svg.addEventListener('wheel',e=>{e.preventDefault();flushDrag();zoom(e.deltaY>0?1.02:1/1.02,position(e));},{passive:false});
   svg.onkeydown=e=>{const city=e.target.closest('[data-world-city]');if(city&&(e.key==='Enter'||e.key===' ')){e.preventDefault();selectCity(city.dataset.worldCity);svg.querySelector(`[data-world-city="${city.dataset.worldCity}"]`).focus();return;}
     const directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};if(directions[e.key]){e.preventDefault();viewMode='custom';view.x+=directions[e.key][0]*view.w*.1;view.y+=directions[e.key][1]*view.h*.1;applyView();}};
   $('atlas-screen').addEventListener('keydown',e=>{
@@ -94,5 +96,5 @@
   $('atlas-zoom-in').onclick=()=>zoom(1/1.1);$('atlas-zoom-out').onclick=()=>zoom(1.1);
   $('atlas-reset').onclick=()=>{viewMode='fit';applyView();};
   for(const id of ['atlas-roads','atlas-terrain','atlas-regions'])$(id).onchange=renderLayers;
-  window.addEventListener('resize',()=>{if(!$('atlas-screen').hidden)applyView();});
+  window.addEventListener('resize',()=>{if(!$('atlas-screen').hidden){flushDrag();applyView();}});
 })();

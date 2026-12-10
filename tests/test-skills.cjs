@@ -6,7 +6,7 @@ let passed=0;function test(name,fn){fn();passed++;console.log('PASS '+name);}
 const modifier=(value=.2)=>({kind:'modifier',stat:'grainProduction',operation:'percent',value});
 const definition=(id,scope='faction',extra={})=>({id,name:id,scope,hook:'production',effects:[modifier()],...extra});
 test('default catalogue contains only enabled skills and definitions are validated and immutable',()=>{
-  assert.equal(S.registry.list.length,357);
+  assert.equal(S.registry.list.length,369);
   const d=definition('a'),r=S.createRegistry([d],{liu:['a']});d.effects[0].value=10;
   assert.equal(r.byId.a.effects[0].value,.2);assert(Object.isFrozen(r.byId.a.effects[0]));
   for(const defs of [[definition('a'),definition('a')],[definition('a','bad')],[definition('a','faction',{hook:'bad'})],[definition('a','faction',{effects:[modifier(NaN)]})],[definition('a','faction',{when:{typo:['x']}})]])assert.throws(()=>S.createRegistry(defs));

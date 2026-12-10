@@ -80,7 +80,7 @@ sections.resources=()=>{
 sections.save=()=>{
   const expanded=new Set(['huangfusong','zhujun','luzhi','zumao','zhangyan','baoxin','caochun','chendao','huojun','dengzhi','caozhang','liufeng','mengda','menghuo','zhurong','gongsundu','gongsunkang','diaochan','xiahouba','zhugeke','yanghu',
     'caoshuang','xiahouxuan','wangji','guanqiujian','zhugedan','heyan','qiaozhou','huoyi','zongyu','dongjue','simafu','huanfan','wangchang','xumiao','xinxianying','fanjian','huangchong','zhangshao','liuyin','mazhong',
-    's_jiangwei']);
+    's_jiangwei','s_lvbu','s_chengong','s_cao','s_yuanshao','s_zhang','s_lumeng']);
   function oldSave(player='张角'){
     const s=copy(G.create(player));
     s.war.heroes=s.war.heroes.filter(h=>!expanded.has(h.id));
@@ -93,7 +93,7 @@ sections.save=()=>{
     for(const h of s.war.heroes)if(h.arrival.status==='pending'&&h.arrival.availableAt<=s.war.time){h.arrival.status='available';h.city=h.arrival.city;}
     const oldHeroes=structuredClone(s.war.heroes);
     G.validate(s);
-    assert.equal(s.war.heroes.length,258);
+    assert.equal(s.war.heroes.length,264);
     assert.deepEqual(s.war.heroes.slice(0,216),oldHeroes);
     assert.equal(s.war.rngState,oldRng);
     assert.equal(s.war.time,2500);

@@ -83,7 +83,7 @@ test('regional roster has explicit preferences without faction-wide friendship',
  }
  assert.equal(score('chentai','caofang').lord,2.5);
  assert.equal(score('chentai','cao').lord,1.5);
- for(const h of C.heroes.slice(151)){if(h.id==='s_jiangwei')continue;/* 特殊武将未配置君主倾向，单独实装时删除本跳过 */assert(Object.keys(R.profiles[h.id].lords).length>0,h.id);}
+ for(const h of C.heroes.slice(151)){if(['s_jiangwei','s_lvbu','s_chengong','s_cao','s_yuanshao','s_zhang','s_lumeng'].includes(h.id))continue;/* 特殊武将未配置君主倾向 */assert(Object.keys(R.profiles[h.id].lords).length>0,h.id);}
  assert.equal(R.lordRelation('s_jiangwei','liu').coefficient,1.5);assert.equal(Object.keys(R.profiles.s_jiangwei.lords).length,0);
  for(const id of ['zhangbao_huangjin','zhangliang']){
   assert.equal(score(id,'zhangjiao').lord,4);

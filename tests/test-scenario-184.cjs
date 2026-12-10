@@ -2,7 +2,7 @@ const {readBrowserSource}=require('./browser-source.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const S=require('../src/scenario-184.js'),H=require('../src/heroes.js'),W=require('../src/world-map.js');
 assert.equal(S.year,184);assert.equal(S.month,2);assert.equal(S.playable,true);
-assert.equal(S.heroes.length,258);assert.equal(new Set(S.heroes.map(h=>h.id)).size,258);
+assert.equal(S.heroes.length,261);assert.equal(new Set(S.heroes.map(h=>h.id)).size,261);
 for(const h of H.heroes.slice(181))assert(S.heroes.some(existing=>existing.id===h.id));
 assert(S.heroes.every(h=>H.byId[h.id]?.name===h.name));
 const roster=name=>S.factions.find(f=>f.name===name).heroIds;
@@ -39,7 +39,7 @@ assert.equal(S.heroes.find(h=>h.id==='liudai').death,192);
 assert.equal(S.heroes.filter(h=>h.status==='unavailable').length,145);
 assert.equal(S.heroes.filter(h=>h.status==='undiscovered').length,41);
 assert.equal(S.heroes.filter(h=>h.status==='free').length,4);
-assert.equal(S.heroes.filter(h=>h.status==='unconfigured').length,2);
+assert.equal(S.heroes.filter(h=>h.status==='unconfigured').length,5);
 
 const assigned=S.factions.flatMap(f=>f.cityIds);
 assert.equal(assigned.length,16);assert.equal(new Set(assigned).size,16);

@@ -90,3 +90,72 @@ const NationalDraftGeography={"box":[96,17,130,45],"land":[[[121.3213,18.5041],[
     if(end>0)river.points.splice(1,end-1,...bend);
   }
 }
+
+// 柔化江州至江陵示意河段的大折角；保留两端连接点，绘制与道路核对共用这些采样点。
+{
+  const river=NationalDraftGeography.rivers.find(r=>r.name==='Yangtze'&&r.points.some(([lon,lat])=>Math.abs((lon-96)*38-390)<.2&&Math.abs((45-lat)*46-809)<.2));
+  if(river){
+    let points=river.points.map(([lon,lat])=>[(lon-96)*38,(45-lat)*46]);
+    for(let pass=0;pass<2;pass++){
+      const smooth=[points[0]];
+      for(let i=1;i<points.length;i++){
+        const a=points[i-1],b=points[i];
+        smooth.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75]);
+      }
+      smooth.push(points.at(-1));points=smooth;
+    }
+    river.points=points.map(([x,y])=>[96+x/38,45-y/46]);
+    // 江州西侧两段共用接点但切向不同：用短弧衔接两侧，保留起点经度以延续渐宽配置。
+    const originalStart=river.points[0],upper=NationalDraftGeography.rivers.find(r=>r!==river&&r.name==='Yangtze'&&Math.hypot((r.points.at(-1)[0]-originalStart[0])*38,(r.points.at(-1)[1]-originalStart[1])*46)<.01);
+    if(upper&&upper.points.length>1&&river.points.length>4){
+      const xy=([lon,lat])=>[(lon-96)*38,(45-lat)*46],toGeo=([x,y])=>[96+x/38,45-y/46];
+      const a=xy(upper.points.at(-2)),control=xy(originalStart),b=xy(river.points[3]);
+      if(a[0]<control[0]&&control[0]<b[0]){
+        const curve=t=>[(1-t)*(1-t)*a[0]+2*(1-t)*t*control[0]+t*t*b[0],(1-t)*(1-t)*a[1]+2*(1-t)*t*control[1]+t*t*b[1]];
+        let lo=0,hi=1;
+        for(let i=0;i<32;i++){const mid=(lo+hi)/2;if(curve(mid)[0]<control[0])lo=mid;else hi=mid;}
+        const split=(lo+hi)/2,join=toGeo(curve(split));join[0]=originalStart[0];
+        const first=Array.from({length:4},(_,i)=>i===3?join:toGeo(curve(split*(i+1)/4)));
+        const second=Array.from({length:5},(_,i)=>i===0?join:toGeo(curve(split+(1-split)*i/4)));
+        upper.points.splice(upper.points.length-1,1,...first);
+        river.points.splice(0,4,...second);
+      }
+    }
+  }
+}
+
+// 渭水、岷江与嘉陵江按地图布局示意；末端吸附干流，细线只展示水系，不推断渡河规则。
+{
+  const project=([lon,lat])=>[(lon-96)*38,(45-lat)*46],toGeo=([x,y])=>[96+x/38,45-y/46];
+  const junction=(name,target)=>{
+    let nearest=null,best=Infinity;
+    for(const river of NationalDraftGeography.rivers.filter(r=>r.name===name)){
+      const line=river.points.map(project);
+      for(let i=1;i<line.length;i++){
+        const a=line[i-1],b=line[i],dx=b[0]-a[0],dy=b[1]-a[1],length=dx*dx+dy*dy;
+        if(!length)continue;
+        const t=Math.max(0,Math.min(1,((target[0]-a[0])*dx+(target[1]-a[1])*dy)/length));
+        const p=[a[0]+dx*t,a[1]+dy*t],distance=Math.hypot(p[0]-target[0],p[1]-target[1]);
+        if(distance<best){best=distance;nearest=p;}
+      }
+    }
+    return nearest;
+  };
+  for(const [name,parent,waypoints,target] of [
+    ['Wei','Yellow',[[340,444],[365,452],[392,463],[420,470],[450,476],[480,476],[505,472],[525,468]],[542,465]],
+    ['Min','Yangtze',[[246,641],[250,666],[252,686],[258,706],[265,724],[278,739]],[298,753]],
+    ['Jialing','Yangtze',[[457,550],[464,568],[466,590],[460,610],[449,628],[432,642],[427,663],[435,683],[448,704],[444,727],[431,753],[417,779]],[400,808]]
+  ]){
+    const end=junction(parent,target);if(!end)continue;
+    let points=[...waypoints,end];
+    for(let pass=0;pass<2;pass++){
+      const smooth=[points[0]];
+      for(let i=1;i<points.length;i++){
+        const a=points[i-1],b=points[i];
+        smooth.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75]);
+      }
+      smooth.push(points.at(-1));points=smooth;
+    }
+    NationalDraftGeography.rivers.push({name,points:points.map(toGeo)});
+  }
+}

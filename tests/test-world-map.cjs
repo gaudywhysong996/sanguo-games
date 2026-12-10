@@ -7,7 +7,7 @@ const W=require('../src/world-map.js');
 
 // Small DOM adapter for event/state checks. This does not test browser layout.
 function createHarness(withBattle=false,engineOverride=null){
-  const nodes=new Map(),box={width:1100,height:720},windowEvents={},intervals=[];
+  const nodes=new Map(),box={width:1100,height:720},windowEvents={},intervals=[],frames=new Map();let nextFrame=0;
   function register(html){for(const match of html.matchAll(/id="([^"\s]+)"/g))if(!nodes.has(match[1]))nodes.set(match[1],makeNode());}
   function makeNode(){return {
     value:'',checked:true,hidden:true,attributes:{},events:{},classes:new Set(),markup:'',
@@ -26,21 +26,33 @@ function createHarness(withBattle=false,engineOverride=null){
   const get=id=>{assert(nodes.has(id),'Missing element '+id);return nodes.get(id);};
   const storage=new Map();
   let heroDetail=null;const engine=engineOverride??require('../src/engine.js'),context={// 存档在页面里由宿主 realm 解析：注入同一份 JSON，读档对象才与共享给页面的引擎原型一致。
-    JSON,WorldMap:W,GameEngine:{...engine,createGame:options=>options?.observer?engine.createGame(options):require('./testing-fixtures.cjs').fundedGame(engine)},HeroCatalogue:require('../src/heroes.js'),HeroDetailViewer:{open(id,options){heroDetail={id,options};}},setInterval(fn,ms){intervals.push({fn,ms});},
+    JSON,WorldMap:W,GameEngine:{...engine,createGame:options=>options?.observer?engine.createGame(options):require('./testing-fixtures.cjs').fundedGame(engine)},HeroCatalogue:require('../src/heroes.js'),HeroDetailViewer:{open(id,options){heroDetail={id,options};}},setInterval(fn,ms){intervals.push({fn,ms});},requestAnimationFrame(fn){const id=++nextFrame;frames.set(id,fn);return id;},cancelAnimationFrame(id){frames.delete(id);},
     SkillCatalogue:require('../src/skills.js'),localStorage:{getItem:key=>storage.get(key),setItem:(key,value)=>storage.set(key,value)},
     document:{getElementById:get,querySelectorAll:()=>[],body:{classList:{add(){},remove(){},toggle(){}}}},window:{addEventListener(name,fn){(windowEvents[name]??=[]).push(fn);}},
     DOMPoint:class{constructor(x,y){this.x=x;this.y=y;}matrixTransform(){return this;}}};
   vm.createContext(context);
   vm.runInContext(readBrowserSource('world-map-art.js'),context);
+  vm.runInContext(fs.readFileSync('tools/national-map-geography.js','utf8'),context);
+  vm.runInContext(readBrowserSource('national-map-art.js'),context);
   if(withBattle)vm.runInContext(readBrowserSource('app.js'),context);
   vm.runInContext(readBrowserSource('atlas.js'),context);
-  return {get,storage,heroDetail:()=>heroDetail,openTechnologyPreview:(...args)=>context.window.openTechnologyPreview(...args),openBattleResearch:(...args)=>context.window.openBattleResearch(...args),tick(){for(const timer of intervals)if(timer.ms===250)timer.fn();},key(event){context.document.onkeydown?.(event);},resize(width,height){Object.assign(box,{width,height});for(const fn of windowEvents.resize||[])fn();}};
+  return {get,storage,heroDetail:()=>heroDetail,openTechnologyPreview:(...args)=>context.window.openTechnologyPreview(...args),openBattleResearch:(...args)=>context.window.openBattleResearch(...args),tick(){for(const timer of intervals)if(timer.ms===250)timer.fn();},flushFrames(){const pending=[...frames.values()];frames.clear();pending.forEach(fn=>fn());},pendingFrames:()=>frames.size,key(event){context.document.onkeydown?.(event);},resize(width,height){Object.assign(box,{width,height});for(const fn of windowEvents.resize||[])fn();}};
 }
 function insideLand(x,y){let inside=false;const points=W.landOutline;for(let i=0,j=points.length-1;i<points.length;j=i++){const [xi,yi]=points[i],[xj,yj]=points[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))inside=!inside;}return inside;}
 function distanceToLandEdge(x,y,a,b){const [ax,ay]=a,[bx,by]=b,dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)));return Math.hypot(x-ax-t*dx,y-ay-t*dy);}
 function run(){
   let passed=0;const test=(name,fn)=>{fn();passed++;console.log('PASS '+name);};
   test('shared map art loads before atlas and scenario views',()=>{const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8'),at=file=>html.indexOf(`src="src/${file}"`);assert(at('world-map.js')<at('world-map-art.js'));assert(at('world-map-art.js')<at('atlas.js'));assert(at('atlas.js')<at('scenario-play.js'));});
+  test('national visuals use the same endpoints for roads and both directions of movement',()=>{
+    const context={WorldMap:W};vm.runInNewContext(fs.readFileSync('tools/national-map-geography.js','utf8'),context);vm.runInNewContext(readBrowserSource('national-map-art.js'),context);
+    const art=context.NationalMapArt;
+    for(const [a,b] of W.roads){for(const t of [0,.2,.5,1]){const p=art.roadPosition(a,b,t),q=art.roadPosition(b,a,1-t);assert(Math.hypot(p.x-q.x,p.y-q.y)<1e-6,`${a}-${b} movement differs by direction`);}for(const [id,t] of [[a,0],[b,1]]){const p=art.roadPosition(a,b,t);assert(Math.hypot(p.x-art.byId[id].x,p.y-art.byId[id].y)<1e-6,`${id} road endpoint`);}}
+    const city=art.byId.luoyang,red=art.renderSite(city,{color:'#a03224',mark:'董'}),blue=art.renderSite(city,{color:'#345e81',mark:'曹'});assert(red.includes('--site-faction-color:#a03224')&&red.includes('董'));assert(blue.includes('--site-faction-color:#345e81')&&blue.includes('曹'));assert(!art.renderSite(city).includes('faction-preview-mark'));
+    for(const id of ['luoyang','wan','xiaopei','hangu']){const s=art.byId[id],owned=art.renderSite(s,{color:'#f2cc35',mark:'张'}),neutral=art.renderSite(s);assert(owned.includes('data-faction="true"')&&owned.includes('--site-faction-color:#f2cc35'),`${id} 应显示实际势力配色`);assert(!neutral.includes('data-faction=')&&!neutral.includes('faction-preview-mark'),`${id} 的空城或地图预览应保持中性`);}
+    assert(art.renderBase('scenario').includes('.national-site[data-faction] .site-building .pass-wall'),'关隘须与城池一样有可见的势力色');
+    for(const page of ['atlas','scenario'])for(const label of ['横断山','关中','中原','南岭','秦岭','太行山','巴山','汉水','淮水'])assert(art.renderBase(page).includes(`>${label}</text>`),`${page} should retain ${label} label from draft`);
+    const relief=fs.readFileSync('tools/national-map-relief.svg','utf8'),wan=relief.match(/<g id="wan-north-foothills"[\s\S]*?<g id="xiaopei-outskirts-trees"/);assert(wan,'宛北与小沛装饰应保留独立图层');assert(wan[0].includes('url(#other-regional-ground-gradient)')&&wan[0].includes('href="#hd-v1-range"'),'宛北复用现有山形与山麓渐变');
+  });
   test('46 distinct cities have valid regions, coordinates and roads; every site stays on land',()=>{
     assert.equal(W.cities.length,46);assert.equal(new Set(W.cities.map(c=>c.id)).size,46);
     assert.equal(new Set(W.cities.map(c=>c.name)).size,46);
@@ -55,8 +67,8 @@ function run(){
     assert(insideLand(1250,240),'渤海湾西岸应保留河北陆地');
     assert(insideLand(1370,355),'青州北海应位于海湾南岸陆地');
     const {get}=createHarness();get('open-atlas').onclick();
-    assert(get('atlas-svg').innerHTML.includes('>渤 海</text>'));
-    assert(get('atlas-svg').innerHTML.includes(`d="${W.landPath}"`));
+    assert(get('atlas-svg').innerHTML.includes('>渤海</text>'));
+    assert(get('atlas-svg').innerHTML.includes('url(#national-land)'));
   });
   test('Shandong opens Laizhou Bay, keeps Beihai inland and names its uplands',()=>{
     assert(!insideLand(1434,330),'莱州湾应为海面');
@@ -139,11 +151,11 @@ function run(){
   });
   test('atlas opens, filters, locates cities, previews routes and returns home',()=>{
     const {get}=createHarness();get('open-atlas').onclick();assert.equal(get('atlas-screen').hidden,false);
-    assert(get('atlas-svg').innerHTML.includes(`d="${W.landPath}" fill="url(#atlas-paper)"`));
+    assert(get('atlas-svg').innerHTML.includes('tools/national-map-relief.svg'));
     assert.equal((get('atlas-svg').innerHTML.match(/data-world-city=/g)||[]).length,56);
-    assert(!get('atlas-svg').innerHTML.includes('<ellipse'));
     assert(parseInt(get('atlas-zoom-label').textContent)>100);
-    for(const size of Object.keys(W.sizes)){assert.equal((get('atlas-svg').innerHTML.match(new RegExp('href="#atlas-castle-'+size+'"','g'))||[]).length,W.sites.filter(c=>c.size===size).length);assert(get('atlas-size-legend').innerHTML.includes(W.sizes[size].label));}
+    assert.equal((get('atlas-svg').innerHTML.match(/class="national-site"/g)||[]).length,W.sites.length);
+    for(const size of Object.keys(W.sizes))assert(get('atlas-size-legend').innerHTML.includes(W.sizes[size].label));
     get('atlas-search').value='幽州';get('atlas-search').oninput();assert.equal(get('atlas-count').textContent,'3 / 56');
     get('atlas-search').value='宛城';get('atlas-search').oninput();assert.equal(get('atlas-count').textContent,'1 / 56');
     get('atlas-search').value='山路';get('atlas-search').oninput();assert(get('atlas-city-list').innerHTML.includes('data-locate-city="changan"'),'可按相邻道路地形查找');
@@ -171,6 +183,14 @@ function run(){
     get('atlas-reset').onclick();assert.equal(get('atlas-zoom-label').textContent,'100%');
     const [x,y,w,h]=svg.attributes.viewBox.split(' ').map(Number);
     assert(W.sites.every(c=>c.x>=x&&c.x<=x+w&&c.y>=y&&c.y<=y+h));
+  });
+  test('atlas drag coalesces pointer updates and flushes the final position',()=>{
+    const h=createHarness();h.get('open-atlas').onclick();const svg=h.get('atlas-svg');h.get('atlas-zoom-in').onclick();
+    const e={button:0,pointerId:9,clientX:500,clientY:300,target:{closest:()=>null}},before=svg.attributes.viewBox;
+    let writes=0;const set=svg.setAttribute;svg.setAttribute=function(k,v){if(k==='viewBox')writes++;return set.call(this,k,v);};
+    svg.onpointerdown(e);svg.onpointermove({...e,clientX:480});svg.onpointermove({...e,clientX:440});assert.equal(h.pendingFrames(),1);assert.equal(writes,0);
+    h.flushFrames();assert.equal(writes,1);assert.notEqual(svg.attributes.viewBox,before);
+    svg.onpointermove({...e,clientX:420});svg.onpointerup({...e,clientX:420});assert.equal(writes,2);assert.equal(h.pendingFrames(),0);
   });
   test('default camera fills wide and tall panels proportionally, pans and fits on resize',()=>{
     const {get,resize}=createHarness();get('open-atlas').onclick();const svg=get('atlas-svg');
