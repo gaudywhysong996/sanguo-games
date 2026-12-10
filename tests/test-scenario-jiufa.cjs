@@ -152,7 +152,7 @@ function run(){
   });
 
   test('253 roster keeps the listed 249–253 casualties plus nine post-234 officers, seats 曹叡 as Wei ruler and stations every officer',()=>{
-    assert.equal(S.heroes.length,HeroCatalogue.heroes.length-2);assert.equal(S.heroes.length,256);
+    assert.equal(S.heroes.length,HeroCatalogue.heroes.length-8);assert.equal(S.heroes.length,256);
     const byId=Object.fromEntries(S.heroes.map(hero=>[hero.id,hero]));
     const wei=S.factions.find(faction=>faction.id==='wei'),shu=S.factions.find(faction=>faction.id==='shu');
     assert.equal(wei.heroIds.length,25);assert.equal(shu.heroIds.length,25);
@@ -180,7 +180,7 @@ function run(){
     assert.equal(byId.feiyi.status,'faction','a death year of 253 stays on the roster');
     assert.equal(byId.xiahouba.faction,'蜀');assert.equal(byId.xiahouba.assignment,'刘禅');
     assert.deepEqual(S.heroOverrides,{caorui:{assignment:'曹叡'},xiahouba:{assignment:'刘禅'},s_jiangwei:{assignment:'刘禅'},chenqun:{assignment:'曹芳'},xinpi:{assignment:'曹芳'},yanghu:{assignment:'曹芳'},manchong:{assignment:'曹芳'},huangquan:{assignment:'曹芳'},jiangwan:{assignment:'刘禅'},wangping:{assignment:'刘禅'},madai:{assignment:'刘禅'},weiyan:{assignment:'刘禅'}});
-    assert.deepEqual(S.excludedHeroIds,['jiangwei','caofang']);assert.equal(byId.jiangwei,undefined,'普通姜维不进入本图名册');
+    assert.deepEqual(S.excludedHeroIds,['jiangwei','caofang','s_lvbu','s_chengong','s_cao','s_yuanshao','s_zhang','s_lumeng']);assert.equal(byId.jiangwei,undefined,'普通姜维不进入本图名册');assert.equal(byId.s_lvbu,undefined,'神吕布不进入九伐名册');assert.equal(byId.s_chengong,undefined,'神陈宫不进入九伐名册');assert.equal(byId.s_yuanshao,undefined,'特殊袁绍不进入九伐名册');assert.equal(byId.s_zhang,undefined,'特殊张飞不进入九伐名册');assert.equal(byId.s_lumeng,undefined,'特殊吕蒙不进入九伐名册');
     assert.equal(byId.s_jiangwei.status,'faction');assert.equal(byId.s_jiangwei.faction,'蜀');assert.equal(byId.s_jiangwei.assignment,'刘禅');
     for(const id of ['dingfeng','lukang','zhugeke'])assert.equal(byId[id].reason,'missing-faction',`${id} is Wu, not a Jiufa faction`);
     assert.equal(byId.yanghu.status,'faction','羊祜直接编入魏，不再留在野');assert.equal(byId.huatuo.status,'unconfigured');

@@ -5,8 +5,8 @@ function node(){return {value:'',valueAsNumber:400,innerHTML:'',textContent:'',h
 for(const [,id] of html.matchAll(/id="([^"]+)"/g))nodes.set(id,node());
 const get=id=>{assert(nodes.has(id),id);return nodes.get(id);};
 const gearData=require('../src/equipment-data.js');
-const sides=[0,1].map(faction=>{
-  const side=node();side.dataset={duelFaction:String(faction),duelTeam:'0'};
+const sides=[0,1,0,1].map((faction,index)=>{
+  const side=node();side.dataset={duelFaction:String(faction),duelTeam:String(index>=2?1:0)};const activeClasses=new Set();side.classList={toggle(name,on){on?activeClasses.add(name):activeClasses.delete(name);},contains(name){return activeClasses.has(name);}};
   const roles=Object.fromEntries(['main','deputy'].map(role=>{
     const group=node();group.dataset.duelGearRole=role;
     const inputs={},buttons={};
@@ -23,9 +23,9 @@ const sides=[0,1].map(faction=>{
     const officer=node(),label=node();officer.dataset.duelSlot=role;officer.querySelector=()=>label;officer.closest=()=>side;return [role,officer];
   }));
   const special=node();special.hidden=true;const troops=node(),mix=node();
-  const picker=node(),officerSearch=node(),officerMatches=node();
+  const picker=node(),officerSearch=node(),officerMatches=node();picker.contains=()=>true;
   picker.querySelector=selector=>selector==='[data-duel-search]'?officerSearch:officerMatches;
-  side.roles=roles;side.officers=officers;side.officerMatches=officerMatches;
+  side.roles=roles;side.officers=officers;side.officerMatches=officerMatches;side.officerSearch=officerSearch;
   side.querySelectorAll=selector=>selector==='[data-duel-slot]'?Object.values(officers):[];
   side.querySelector=selector=>{
     if(selector.includes('data-duel-gear-role'))return roles[selector.match(/="([^"]+)"/)[1]];
@@ -45,15 +45,19 @@ for(const [select,label,values] of [[road,'交战道路',[['road','平原'],['mo
   select.insertAdjacentElement=(where,details)=>{select.details=details;};
 }
 speed.value='4';
-form.querySelectorAll=selector=>selector==='.duel-side'?sides:selector==='select'?[road,...counts,speed]:[];
+const teamTabs=[0,1].map(index=>{const tab=node();tab.dataset.duelTeamTab=String(index);return tab;}),emptyTeams=[0,1].map(index=>{const empty=node();empty.dataset.duelEmpty=String(index);return empty;});
+form.querySelectorAll=selector=>selector==='.duel-side'?sides:selector==='[data-duel-team-tab]'?teamTabs:selector==='[data-duel-empty]'?emptyTeams:selector==='select'?[road,...counts,speed]:[];
 get('field-duel-count-a').value='1';get('field-duel-count-b').value='1';
 get('duel-equipment-list').querySelector=()=>node();
 let submitted,submittedRoad;
 const {specialHeroes}=require('../src/engine.js').fieldDuel;
-const duel={blankHeroes:[],specialHeroes,teamLimit:1,troopLimit:10000,units:[],valleyMax:0,renMax:0,reserveMax:0,roads:()=>[{id:'road',mapId:'world',from:'a',to:'b'}],defaultRoad:'road',create(lineups,seed,roadId){submitted=lineups;submittedRoad=roadId;throw Error('检查完成');}};
-const context={GameEngine:{fieldDuel:duel},HeroCatalogue:require('../src/heroes.js'),EquipmentData:gearData,SkillCatalogue:require('../src/skills.js'),WorldMap:{travel:()=>({terrainId:'plain'})},document:{getElementById:get,createElement(tag){const n=node();if(tag==='summary')n.querySelector=()=>n.children[0];return n;}},Event:class{constructor(type){this.type=type;}},setTimeout,clearTimeout};
-vm.runInNewContext(fs.readFileSync('src/field-duel.js','utf8'),context);
+const duel={blankHeroes:[{id:'duel_blank_60',name:'白板武将 · 60',command:60}],specialHeroes,teamLimit:2,troopLimit:10000,units:[],valleyMax:0,renMax:0,reserveMax:0,roads:()=>[{id:'road',mapId:'world',from:'a',to:'b'}],defaultRoad:'road',create(lineups,seed,roadId){submitted=lineups;submittedRoad=roadId;throw Error('检查完成');}};
+const context={GameEngine:{fieldDuel:duel},HeroCatalogue:require('../src/heroes.js'),HeroDetailViewer:{factionFor:id=>({cao:'wei',s_cao:'wei',zhonghui:'wei',s_zhang:'shu',s_lumeng:'wu',sun:'wu'}[id]??'qun')},EquipmentData:gearData,SkillCatalogue:require('../src/skills.js'),WorldMap:{travel:()=>({terrainId:'plain'})},document:{getElementById:get,createElement(tag){const n=node();if(tag==='summary')n.querySelector=()=>n.children[0];return n;}},Event:class{constructor(type){this.type=type;}},setTimeout,clearTimeout};
+vm.runInNewContext(fs.readFileSync('src/field-duel.js','utf8').replace('  function showBattle(','  globalThis.testShowBattle = function showBattle('),context);
 get('open-field-duel').events.click({currentTarget:node()});
+const setupMarkup=get('field-duel-sides').innerHTML;
+assert.match(setupMarkup,/<details class="duel-gear-panel"><summary class="duel-gear-heading">/,'装备配置默认收起，仍可用键盘展开');
+assert(!/<details class="duel-gear-panel"\s+open/.test(setupMarkup),'装备配置初始不得展开');
 assert(road.hidden&&road.details,'道路选择使用自定义菜单');
 const roadSummary=road.details.children[0],roadOptions=road.details.children[1].children;
 assert.equal(roadSummary.children[0].textContent,'平原');
@@ -67,6 +71,12 @@ const countSummary=counts[0].details.children[0],countOptions=counts[0].details.
 countOptions[1].closest=selector=>selector==='.duel-select'?counts[0].details:null;
 form.events.click({target:{closest:selector=>selector==='[data-duel-option]'?countOptions[1]:null}});
 assert.equal(counts[0].value,'2');assert.equal(countSummary.children[0].textContent,'2 队');
+assert(!sides[2].hidden&&sides[2].classList.contains('duel-team-inactive'),'未显示的参战队伍仍应保留');
+const clickTeam=index=>form.events.click({target:{closest:selector=>selector==='[data-duel-team-tab]'?teamTabs[index]:null}});
+clickTeam(1);assert(sides[0].classList.contains('duel-team-inactive'));assert(!sides[2].classList.contains('duel-team-inactive'));assert(!emptyTeams[1].hidden,'乙方只有一队时应显示占位');
+sides[2].officers.main.dataset.hero='duel_blank_60';sides[2].roles.main.hidden=false;sides[2].roles.main.inputs.weapon.value='weapon_青龙偃月刀';sides[2].querySelector('[data-duel-troops]').valueAsNumber=725;
+clickTeam(0);assert(!sides[0].classList.contains('duel-team-inactive'));assert(sides[2].classList.contains('duel-team-inactive'));
+form.events.submit({preventDefault(){}});assert.equal(submitted.length,3,'分页不能遗漏已配置的参战队伍');const second=submitted.find(row=>row.side===0&&row.team===1);assert(second&&second.hero==='duel_blank_60'&&second.troops===725&&second.equipment.main.weapon==='weapon_青龙偃月刀','切换后保留武将、兵力与装备');
 const speedOptions=speed.details.children[1].children;speedOptions[0].closest=selector=>selector==='.duel-select'?speed.details:null;
 form.events.click({target:{closest:selector=>selector==='[data-duel-option]'?speedOptions[0]:null}});assert.equal(speed.value,'1');
 const clickGear=(side,role,slot)=>form.events.click({target:{closest:selector=>selector==='[data-duel-gear-open]'?side.roles[role].buttons[slot]:null}});
@@ -95,8 +105,16 @@ assert.equal(submitted[0].equipment.main.treasure,'treasure_八宝夜明铠');
 assert(!submitted[0].equipment.main.mount);
 const openOfficer=side=>form.events.click({target:{closest:selector=>selector==='[data-duel-slot]'?side.officers.main:null}});
 openOfficer(sides[0]);
+const selectHeroFaction=id=>form.events.click({target:{closest:selector=>selector==='[data-duel-hero-faction]'?{dataset:{duelHeroFaction:id}}:null}});
+selectHeroFaction('wei');assert(sides[0].officerMatches.innerHTML.includes('data-duel-pick="cao"'));assert(sides[0].officerMatches.innerHTML.includes('data-duel-pick="s_zhonghui"'));assert(!sides[0].officerMatches.innerHTML.includes('data-duel-pick="sun"'));
+selectHeroFaction('blank');assert(sides[0].officerMatches.innerHTML.includes('data-duel-pick="duel_blank_60"'));assert(!sides[0].officerMatches.innerHTML.includes('data-duel-pick="cao"'));
+selectHeroFaction('wei');sides[0].officerSearch.value='曹操';form.events.input({target:{closest:()=>sides[0],matches:selector=>selector==='[data-duel-search]'}});assert(sides[0].officerMatches.innerHTML.includes('data-duel-pick="cao"'));assert(!sides[0].officerMatches.innerHTML.includes('data-duel-pick="zhonghui"'));sides[0].officerSearch.value='';
+openOfficer(sides[0]);
+openOfficer(sides[0]);
 assert(sides[0].officerMatches.innerHTML.includes('data-duel-pick="s_zhonghui"'));
 assert(sides[0].officerMatches.innerHTML.includes('data-duel-pick="zhonghui"'));
+assert(sides[0].officerMatches.innerHTML.includes('data-duel-pick="s_zhang"'));
+assert(sides[0].officerMatches.innerHTML.includes('data-duel-pick="s_lumeng"'));
 form.events.click({target:{closest:selector=>selector==='[data-duel-pick]'?{dataset:{duelPick:'s_zhonghui'}}:null}});
 assert.equal(sides[0].officers.main.querySelector('strong').textContent,'矫诏问鼎｜钟会');
 openOfficer(sides[1]);
@@ -104,4 +122,14 @@ assert(!sides[1].officerMatches.innerHTML.includes('data-duel-pick="zhonghui"'))
 assert(!sides[1].officerMatches.innerHTML.includes('data-duel-pick="s_zhonghui"'));
 form.events.submit({preventDefault(){}});
 assert.equal(submitted[0].hero,'s_zhonghui');
+{
+  const lineups=[{side:0,team:0,troops:400},{side:1,team:0,troops:400}],byId=new Map([['a1',{lineup:lineups[0],index:0}],['a2',{lineup:lineups[1],index:1}]]),owners=new Map([['shu',0],['wei',1]]);
+  const state={time:1,logs:[],heroes:[{id:'s_yuanshao',name:'袁绍'},{id:'right',name:'敌将'}],armies:[{id:'a2',owner:'wei',hero:'right',deputies:[],troops:390,wounded:10,morale:100},{id:'a1',owner:'shu',hero:'s_yuanshao',yuanMode:'summon',deputies:[],troops:380,wounded:20,morale:100},{id:'a3',owner:'shu',hero:null,deputies:[],troops:80,sortieTroops:80,wounded:0,morale:100,yuanSummon:{sourceId:'a1',expiresAt:13}}]};
+  context.testShowBattle(state,lineups,'平原',[1,2],byId,owners);
+  const html=get('field-duel-result').innerHTML;assert(html.includes('临时骑兵'));assert(html.includes('甲方援军'));assert(html.includes('袁绍'));assert(html.includes('召兵形态'));assert(html.includes('乙方第 1 队'));
+  context.GameEngine.statusEntries=(s,a)=>a.id==='a1'?[{id:'feiRage',name:'瞋目·3层'}]:a.id==='a2'?[{type:'huwei',name:'虎威·2层'},{type:'yehuo',name:'业火·2层'}]:[];
+  context.GameEngine.armyCombatStats=()=>({command:54,might:45,intelligence:45});
+  context.testShowBattle(state,lineups,'平原',[1,2],byId,owners);
+  assert(get('field-duel-result').innerHTML.includes('瞋目·3层'));assert(get('field-duel-result').innerHTML.includes('虎威·2层'));assert(get('field-duel-result').innerHTML.includes('业火·2层'));assert(get('field-duel-result').innerHTML.includes('统 54 · 武 45 · 智 45'));
+}
 console.log('斗蛐蛐装备、神将选择、同一人物排重与战斗配置专项通过');

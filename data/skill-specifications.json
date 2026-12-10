@@ -9,13 +9,13 @@
     "sha256": "9810ed47ec483f4d82b4b0f02d3b840517d25b24bf8c7143e6e02bd7663a743c"
   },
   "counts": {
-    "heroes": 258,
-    "skills": 357,
+    "heroes": 260,
+    "skills": 361,
     "partial": 0,
     "notEnabled": 0,
-    "noLocalOpenIssue": 125,
+    "noLocalOpenIssue": 129,
     "withLocalOpenIssue": 232,
-    "enabled": 357,
+    "enabled": 361,
     "remainingImplementation": 0,
     "resolvedLocalIssues": 380
   },
@@ -3915,7 +3915,7 @@
       "implementation": {
         "status": "enabled",
         "runtimeId": "jiaxu.dushi",
-        "detail": "已通过公共规则及效果适配器完整接入默认技能目录：担任主将或副将时，对有负面状态的目标造成的普通攻击伤害提高20%；攻击处于「混乱」状态的目标时，本次攻击获得「看破」效果。 当前11将试玩名单不扩展；v20运行记录按需保存，读档不重发奖励。"
+        "detail": "担任主将或副将时，对有负面状态的目标造成的普通攻击伤害提高20%；攻击混乱目标的本次攻击获得看破。首次野战接战对当前敌军施加中毒5秒，连续脱战5秒后重置。"
       },
       "recipeFamilies": [
         "MOD",
@@ -3929,18 +3929,24 @@
         {
           "id": "seeThrough",
           "name": "看破"
+        },
+        {
+          "id": "poison",
+          "name": "中毒"
         }
       ],
       "specification": {
         "clauses": [
-          "主将/副将攻击带任意负面状态的目标→普攻+20%；目标混乱→仅此击获得看破"
+          "主将/副将攻击带任意负面状态的目标→普攻+20%；目标混乱→仅此击获得看破",
+          "首次野战接战对当前交战敌军施加5秒中毒；连续脱战5秒后重置"
         ],
-        "lifecycle": "逐攻击快照，无持久看破状态"
+        "lifecycle": "看破逐攻击结算；接战施毒连续脱战5秒重置"
       },
       "openIssues": [],
       "acceptance": [
         "多种负面只加一次",
-        "看破不会影响之后打正常目标"
+        "看破不会影响之后打正常目标",
+        "接战施毒持续5秒，短暂脱战不重复触发"
       ],
       "reviewStatus": "enabled_in_catalogue"
     },
@@ -18917,6 +18923,130 @@
         "不同目标间隔独立，存读档保留进度"
       ],
       "reviewStatus": "enabled_in_catalogue"
+    },
+    {
+      "number": 358,
+      "id": "s_lvbu.1",
+      "heroId": "s_lvbu",
+      "heroName": "天下无双｜吕布",
+      "slot": 1,
+      "name": "飞将无双",
+      "source": {"sheet": "用户确认", "text": "主将行军速度+25%、普攻伤害+20%，持续纳降；接战破军15秒，每累计交战20秒再获10秒；击溃恢复10士气和当前伤兵30%；每次出征首次低于出征兵力50%，获得120护盾及12秒普攻减伤15%。"},
+      "implementation": {"status": "enabled", "runtimeId": "s_lvbu.feijiangwushuang", "detail": "护盾保留至耗尽、驱散、入城或覆灭。"},
+      "recipeFamilies": ["MOD", "STATUS"],
+      "namedStatuses": ["纳降", "破军", "护盾"],
+      "specification": {"clauses": ["主将常驻增益、交战破军、击溃治疗和低兵力保命"], "lifecycle": "连续脱战5秒重置战斗周期，保命每次出征一次。"},
+      "openIssues": [],
+      "acceptance": ["野战和攻城均生效", "旧档缺出征兵力不推测"],
+      "reviewStatus": "enabled_in_catalogue"
+    },
+    {
+      "number": 359,
+      "id": "s_lvbu.2",
+      "heroId": "s_lvbu",
+      "heroName": "天下无双｜吕布",
+      "slot": 2,
+      "name": "辕门天威",
+      "source": {"sheet": "用户确认", "text": "野战命中叠辕门，每目标2秒最多1层，上限8层、持续15秒；每层本队普攻增伤2%，治疗或新盾失效概率10%加每层5%。每6秒横扫两名最低统率敌军，造成有效武力15%直接兵损。主动40秒冷却，主目标70%并消耗最多3层每层追加15%，其他两名印记最高者30%并消耗全部印记、每层增加5个百分点上限45%。"},
+      "implementation": {"status": "enabled", "runtimeId": "s_lvbu.yuanmentianwei", "detail": "免疫、抵挡及反计按负面状态规则处理，反计消除印记。"},
+      "recipeFamilies": ["STATUS", "DAMAGE"],
+      "namedStatuses": ["辕门"],
+      "specification": {"clauses": ["主将野战叠印、压制、横扫与消印爆发"], "lifecycle": "印记存在目标身上；脱战5秒重置横扫周期。"},
+      "openIssues": [],
+      "acceptance": ["格挡不算命中，护盾吸收仍算命中", "仅有效治疗或新盾消耗随机数", "次要目标同层按部队ID排序"],
+      "reviewStatus": "enabled_in_catalogue"
+    },
+    {
+      "number": 360,
+      "id": "s_chengong.1",
+      "heroId": "s_chengong",
+      "heroName": "白门死节｜陈宫",
+      "slot": 1,
+      "name": "白门死节",
+      "source": {"sheet": "用户确认", "text": "主副将野战入场对本队及另外两支有效武力最高友军施加死节与画策；每8秒给兵力比例最低友军施加死节；主动选择友军施加两种状态，冷却30秒。"},
+      "implementation": {"status": "enabled", "runtimeId": "s_chengong.baimensijie", "detail": "死节记录兵力，第二次授予消耗并按记录后损失兵力或当前伤兵50%的较大值恢复，上限为记录兵力35%和当前伤兵；画策触发谋势和下次主动冷却缩减。"},
+      "recipeFamilies": ["STATUS"],
+      "namedStatuses": ["死节", "画策", "谋势"],
+      "specification": {"clauses": ["死节20秒，不可驱散；持有期间伤兵转化率提高20个百分点，最高100%；消费后获得8秒普攻减伤15%。", "画策15秒，主动技能造成直接兵损后50%获得谋势，每层属性+3%，最多4层，持续15秒，下一次主动技能冷却缩减20%。"], "lifecycle": "短脱战暂停周期，连续脱战5秒清零。"},
+      "openIssues": [],
+      "acceptance": ["主将与副将野战均生效", "仅有效施技兵损触发概率判定", "已有冷却不变化"],
+      "reviewStatus": "enabled_in_catalogue"
+    },
+    {
+      "number": 361,
+      "id": "s_chengong.2",
+      "heroId": "s_chengong",
+      "heroName": "白门死节｜陈宫",
+      "slot": 2,
+      "name": "守正不回",
+      "source": {"sheet": "用户确认", "text": "主副将野战每15秒为本队及有死节的同场友军提供10秒护盾，盾值为受护方当前兵力10%；死节友军将溃败时牺牲本队当前兵力20%至少留1，目标保留1兵并获得50加牺牲兵力1.5倍的10秒盾，每次出征一次。"},
+      "implementation": {"status": "enabled", "runtimeId": "s_chengong.shouzhengbuhui", "detail": "救援不触发无限递归，次数随出征记录。"},
+      "recipeFamilies": ["STATUS"],
+      "namedStatuses": ["死节", "护盾"],
+      "specification": {"clauses": ["周期护盾", "每次出征最多一次舍身援护"], "lifecycle": "短脱战暂停周期，连续脱战5秒清零。"},
+      "openIssues": [],
+      "acceptance": ["自身无死节也获得周期护盾", "舍身至少保留一兵", "援护次数可存档且不重复"],
+      "reviewStatus": "enabled_in_catalogue"
+    },
+    {
+      "number": 362, "id": "s_cao.1", "heroId": "s_cao", "heroName": "魏武挥鞭｜曹操", "slot": 1, "name": "魏武挥鞭",
+      "source": {"sheet": "用户确认", "text": "主将野战接战与每8秒向最多3支敌军施加10秒断粮；主动造成智力50%直接兵损并施加15秒断粮，冷却25秒。"},
+      "implementation": {"status": "enabled", "runtimeId": "s_cao.weiwuhuibian", "detail": "成功施加负面后每次至多一层魏武，每层普攻及主动直接兵损提高8%，最多5层20秒。"},
+      "recipeFamilies": ["STATUS", "DAMAGE"], "namedStatuses": ["断粮", "魏武"],
+      "specification": {"clauses": ["首次接战及累计交战8秒施加断粮。", "成功施负面获得魏武，单次最多一层。"], "lifecycle": "短暂脱战暂停计时，连续脱战5秒重置。"},
+      "openIssues": [], "acceptance": ["免疫抵挡反计不叠层", "多目标单次只叠一层", "新层不提高本次伤害"], "reviewStatus": "enabled_in_catalogue"
+    },
+    {
+      "number": 363, "id": "s_cao.2", "heroId": "s_cao", "heroName": "魏武挥鞭｜曹操", "slot": 2, "name": "对酒当歌",
+      "source": {"sheet": "用户确认", "text": "野战窃取敌军有效统率和智力各15%持续10秒，再按双方对应有效属性差造成以自身有效武力和智力为基础的两次直接兵损；每段最低15%、最高50%，每领先1点提高1个百分点，冷却40秒。"},
+      "implementation": {"status": "enabled", "runtimeId": "s_cao.duijiudangge", "detail": "只保留最近一次成功窃取，被免疫抵挡反计时窃取失败但伤害照常。"},
+      "recipeFamilies": ["STATUS", "DAMAGE"], "namedStatuses": ["魏武"],
+      "specification": {"clauses": ["有效统率、智力各15%转移。", "窃取结算后以选中双方有效武力差、智力差分别计算两段倍率：15%加每领先1点1个百分点，上限50%。", "成功窃取后获得魏武，新层不提高本次伤害。"], "lifecycle": "窃取10秒，主动冷却40秒。"},
+      "openIssues": [], "acceptance": ["窃取不能重复叠加", "两段伤害走直接兵损规则"], "reviewStatus": "enabled_in_catalogue"
+    },
+    {
+      "number": 364, "id": "s_yuanshao.1", "heroId": "s_yuanshao", "heroName": "本初统军｜袁绍", "slot": 1, "name": "调兵遣将",
+      "source": {"sheet": "用户确认", "text": "主将野战可切换进攻与调兵形态，进攻普攻命中追击，调兵形态成功主动治疗后无消耗召唤当前兵力20%骑兵12秒，骑兵吸引一支敌军。"},
+      "implementation": {"status": "enabled", "runtimeId": "s_yuanshao.diaobinqianjiang", "detail": "进攻追击有效武力50%，目标普攻伤害降低10%持续6秒，追击冷却8秒；切换冷却10秒。"},
+      "recipeFamilies": ["STATUS", "DAMAGE"], "namedStatuses": ["挑衅"],
+      "specification": {"clauses": ["进攻与调兵形态切换。", "调兵虚空召唤骑兵不扣本队兵力，同时至多一支，尝试挑衅一支敌军。", "骑兵使用召唤时袁绍部队有效统率、武力、智力的60%快照；自疗触发的本队属性加成先结算。"], "lifecycle": "骑兵12秒，切换10秒，追击8秒。"},
+      "openIssues": [], "acceptance": ["不扣本队兵力", "最多一队骑兵", "优先挑衅攻击袁绍的一支敌军"], "reviewStatus": "enabled_in_catalogue"
+    },
+    {
+      "number": 365, "id": "s_yuanshao.2", "heroId": "s_yuanshao", "heroName": "本初统军｜袁绍", "slot": 2, "name": "韬晦待时",
+      "source": {"sheet": "用户确认", "text": "主将野战主动治疗同场友军，基础治疗为目标伤兵40%加有效智力40%；本队获得主动治疗后武智各+8和80护盾10秒。"},
+      "implementation": {"status": "enabled", "runtimeId": "s_yuanshao.taohuidaishi", "detail": "治疗30秒冷却，受治疗奖励10秒冷却。"},
+      "recipeFamilies": ["STATUS"], "namedStatuses": ["护盾"],
+      "specification": {"clauses": ["治疗受封疗限制。", "仅袁绍本队实际获得主动治疗触发奖励。"], "lifecycle": "治疗30秒，奖励10秒。"},
+      "openIssues": [], "acceptance": ["无伤兵无法治疗", "封疗不能召唤", "受到主动治疗才获盾"], "reviewStatus": "enabled_in_catalogue"
+    },
+    {
+      "number": 366, "id": "s_zhang.1", "heroId": "s_zhang", "heroName": "瞋目横矛｜张飞", "slot": 1, "name": "瞋目横矛",
+      "source": {"sheet": "用户确认", "text": "主将野战普攻减伤15%，主动掩护12秒，冷却35秒；同场友军受直接兵损有概率给攻击者虎威并叠瞋目，满5层反击。"},
+      "implementation": {"status": "enabled", "runtimeId": "s_zhang.chenmuhengmao", "detail": "虎威最多4层12秒，每3秒每层武力4%；瞋目反击武力60%，附概率眩晕2秒。"},
+      "recipeFamilies": ["STATUS", "DAMAGE"], "namedStatuses": ["掩护", "虎威", "眩晕"],
+      "specification": {"clauses": ["同攻击者威慑冷却2秒。", "瞋目5层消耗；同目标眩晕判定冷却10秒。"], "lifecycle": "掩护12秒；连续脱战5秒清瞋目。"},
+      "openIssues": [], "acceptance": ["掩护转移不重复触发", "虎威和反击不递归"], "reviewStatus": "enabled_in_catalogue"
+    },
+    {
+      "number": 367, "id": "s_zhang.2", "heroId": "s_zhang", "heroName": "瞋目横矛｜张飞", "slot": 2, "name": "仁心虎济",
+      "source": {"sheet": "用户确认", "text": "野战治疗兵力比例最低且有伤兵的最多3支同场友军，每支治疗伤兵15%加武力30%，每层虎威增加武力部分5个百分点，最高70%。"},
+      "implementation": {"status": "enabled", "runtimeId": "s_zhang.renxinhuji", "detail": "治疗不消耗虎威，冷却30秒，受现有治疗规则限制。"},
+      "recipeFamilies": ["STATUS"], "namedStatuses": ["虎威"],
+      "specification": {"clauses": ["治疗最多3支同场友军。", "武力部分最多计入8层虎威。"], "lifecycle": "冷却30秒。"},
+      "openIssues": [], "acceptance": ["仅恢复伤兵", "封疗生效", "虎威不被消耗"], "reviewStatus": "enabled_in_catalogue"
+    },
+    {
+      "number":368,"id":"s_lumeng.1","heroId":"s_lumeng","heroName":"业火焚舟｜吕蒙","slot":1,"name":"业火焚舟",
+      "source":{"sheet":"用户确认","text":"野战接战施加业火，敌军普攻或主动后概率反制，业火可转移。"},
+      "implementation":{"status":"enabled","runtimeId":"s_lumeng.yehuofenzhou","detail":"每4秒最多判定，50%反制，业火最多4层持续12秒，每3秒按智力造成周期损失。"},
+      "recipeFamilies":["STATUS","DAMAGE"],"namedStatuses":["业火"],"specification":{"clauses":["接战施1层；反制时尝试叠层并转移。","业火周期伤害可被护盾吸收。"],"lifecycle":"业火12秒，脱战5秒重置首次接战。"},"openIssues":[],"acceptance":["失败仍消耗反制判定间隔","转移失败不消耗原层"],"reviewStatus":"enabled_in_catalogue"
+    },
+    {
+      "number":369,"id":"s_lumeng.2","heroId":"s_lumeng","heroName":"业火焚舟｜吕蒙","slot":2,"name":"溃敌养锐",
+      "source":{"sheet":"用户确认","text":"主动选择最多两支同场敌军，各造成智力30%直接兵损并附加业火。"},
+      "implementation":{"status":"enabled","runtimeId":"s_lumeng.kuidiyangrui","detail":"业火周期伤害提高20%；吕蒙本人主动成功施加负面状态时获得60护盾8秒，10秒冷却。"},
+      "recipeFamilies":["STATUS","DAMAGE"],"namedStatuses":["业火","护盾"],"specification":{"clauses":["主动最多两支敌军。","单次施法最多获得一次护盾。"],"lifecycle":"主动冷却30秒，护盾冷却10秒。"},"openIssues":[],"acceptance":["免疫抵挡反计不获得护盾","多目标只获一次护盾"],"reviewStatus":"enabled_in_catalogue"
     }
   ]
 }

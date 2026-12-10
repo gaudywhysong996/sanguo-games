@@ -3,7 +3,7 @@
   'use strict';
   function EngineFieldDuel(deps) {
     const {CONFIG, PERSISTED_UNITS, CATALOGUE, ENGINE_MAP, SKILLS, valleyGainEffects, jiufaRenMax, applyZhonghuiRebelForm, validateDuelEquipment,
-      createGame, city, newArmy, applyValley, enforceProtections, departureSkillEffects, eventMemory, advanceMoraleThresholds,
+      createGame, city, newArmy, applyValley, enforceProtections, departureSkillEffects, eventMemory, advanceMoraleThresholds, advanceYuanCavalry,
       advanceEquipmentLamps, advanceDeferredLoss, syncSkillStatuses, advanceStatuses, settleBanners, injuryFrame, fieldBattles, settleInjuries,
       armyTravelTime,aiCastFieldSkills}=deps;
 
@@ -127,6 +127,7 @@
       if(s.ended)return;
       const dt=.25;
       s.time+=dt;
+      advanceYuanCavalry(s);
       s.battleClock+=dt;
       const round=s.battleClock>=CONFIG.battleInterval;
       if(round)s.battleClock-=CONFIG.battleInterval;

@@ -144,7 +144,7 @@
     return pending.map(effect=>handlers[effect.handler](effect,context));
   }
   const statusDefinitions=Object.freeze(Object.fromEntries([
-    ['tigerMark','虎视',true],['battleSpirit','战意',false],['isolation','孤立',true],['stealth','隐匿',false],
+    ['weiwu','魏武',false],['caoSteal','对酒夺势',true],['sijie','死节',false],['sijieGuard','死节守护',false],['huace','画策',false],['moushi','谋势',false],['yuanmen','辕门',true],['tigerMark','虎视',true],['battleSpirit','战意',false],['isolation','孤立',true],['stealth','隐匿',false],
     ['recuperate','休整',false],['healing','疗伤',false],['fatigue','疲敝',true],['yellowHeaven','黄天当立',false],
     ['discern','洞悉',false],['seeThrough','看破',false],['counterScheme','反计',false],
     ['fervor','奋战',false],['retaliate','反击',false],['slow','迟滞',true],['healBlock','封疗',true],
@@ -160,7 +160,7 @@
     ['pierce','破军',false],['starvation','断粮',true],['root','定身',true],
     ['stun','眩晕',true],['weakness','虚弱',true],['vulnerable','易伤',true],
     ['burn','燃烧',true],['berserk','狂暴',false],['ironwall','铁壁',false],
-    ['chain','连环',true],['cowardice','怯战',true],['doubleStrike','连击',false],['flanked','夹击',true],
+    ['chain','连环',true],['cowardice','怯战',true],['huwei','虎威',true],['yehuo','业火',true],['doubleStrike','连击',false],['flanked','夹击',true],
     ['momentum','乘胜',false],['banner','汉旗',false],['renCounterattack','后发制人',false],
     ['bladeYang','阳印',true],['bladeYin','阴印',true],['bladeShadow','剑影',true],['bladeOpening','破绽',true]
   ].map(([id,name,negative])=>[id,Object.freeze({id,name,negative,...(id==='berserk'?{normalDamageDealt:1.3,normalDamageTaken:1.2}:{})})])));

@@ -412,7 +412,7 @@ test('garrison combines commander combat stats with highest resident intelligenc
 });
 test('global catalogue is separate from scenario membership and runtime state',()=>{
   const catalogue=require('../src/heroes.js'),s=fundedGame();
-  assert.equal(catalogue.heroes.length,258);
+  assert.equal(catalogue.heroes.length,264);
   assert.equal(new Set(catalogue.heroes.map(h=>h.id)).size,catalogue.heroes.length);
   assert.equal(new Set(catalogue.heroes.map(h=>h.name)).size,catalogue.heroes.length);
   assert.equal(s.heroes.length,11);

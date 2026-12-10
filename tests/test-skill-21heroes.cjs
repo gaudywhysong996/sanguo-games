@@ -21,9 +21,9 @@ test('the 26 new skills are registered with the planned scopes and bindings',()=
   for(const [id,scope] of Object.entries(plan)){const def=S.registry.byId[id];assert(def,id);assert.equal(def.scope,scope,id);assert(def.name&&def.description,id);}
   const bound=new Set(Object.entries(S.registry.bindings).filter(([h])=>['huangfusong','zhujun','luzhi','zumao','zhangyan','baoxin','caochun','chendao','huojun','dengzhi','caozhang','liufeng','mengda','menghuo','zhurong','gongsundu','gongsunkang','diaochan','xiahouba','zhugeke','yanghu'].includes(h)).flatMap(([,ids])=>ids));
   assert.deepEqual(bound,new Set(Object.keys(plan)));
-  assert.equal(S.registry.list.length,357);
+  assert.equal(S.registry.list.length,363);
   const specs=JSON.parse(fs.readFileSync('data/skill-specifications.json','utf8'));
-  assert.equal(specs.skills.length,357);
+  assert.equal(specs.skills.length,363);
   for(const id of Object.keys(plan)){const spec=specs.skills.find(x=>x.implementation?.runtimeId===id);assert(spec,id+' spec');assert(spec.openIssues.every(x=>x.resolution?.status==='resolved'),id);}
 });
 

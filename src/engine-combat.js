@@ -28,8 +28,12 @@
       const base={...h};for(const g of unit.sortieAttributes||[])if(g.heroId===h.id){const rule=SKILLS.registry.byId[g.skillId]?.rules.find(r=>r.id===g.ruleId);for(const e of rule?.effects??[])if(e.handler==='departureAttributes')for(const [key,value] of Object.entries(e.attributes))base[key]+=value;}return heroEffectiveStats(base);
     }
     function baseArmyCombatStats(s,unit){
+      const strength=stats=>{const stacks=namedStatus(s,unit,'moushi')?.stacks??0,factor=1+stacks*SKILLS.baimen.moushiAttribute;
+        const stolen=namedStatus(s,unit,'caoSteal'),given=unit.hero==='s_cao'?s.armies.map(a=>namedStatus(s,a,'caoSteal')).find(e=>e?.sourceUnitId===unit.id):null;
+        const yuan=unit.hero==='s_yuanshao'&&unit.yuanBuffUntil>s.time?SKILLS.yuanForm.healBuffAmount:0;
+        return {...stats,command:Math.max(0,stats.command*factor-(stolen?.stealCommand??0)+(given?.stealCommand??0)),might:stats.might*factor+yuan,intelligence:Math.max(0,stats.intelligence*factor+yuan-(stolen?.stealIntelligence??0)+(given?.stealIntelligence??0))};};
       const original=s.heroes.find(h=>h.id===unit.hero),lead=original&&sortieHeroStats(original,unit);
-      if(!lead)return councilCombatStats(s,unit,{name:'无主将部队',command:40,might:30,intelligence:30,politics:0,boost:null});
+      if(!lead)return strength(councilCombatStats(s,unit,{name:'无主将部队',command:40,might:30,intelligence:30,politics:0,boost:null,...unit.yuanSummon?.attributes}));
       // 主将临时属性先计入本人面板，再和副将补位值比较。
       const attributeEffects=skillEffects(s,unit,'attributes');
       lead.command+=EFFECTS.modify(0,'effectiveCommand',attributeEffects);
@@ -51,7 +55,7 @@
         const source=s.heroes.find(h=>h.id===e.sourceId);
         for(const key of e.attributes||SKILLS.attributeKeys)result[key]+=source[key]*e.ratio;
       }
-      return councilCombatStats(s,unit,result);
+      return strength(councilCombatStats(s,unit,result));
     }
     function general(s,unit){if(unit.defense!==undefined)return localHeroes(s,unit).map(heroEffectiveStats).sort((a,b)=>b.command-a.command)[0];return baseArmyCombatStats(s,unit);}
     function strategist(s,unit){if(unit.defense!==undefined)return localHeroes(s,unit).map(heroEffectiveStats).sort((a,b)=>b.intelligence-a.intelligence)[0];return baseArmyCombatStats(s,unit);}
@@ -219,7 +223,9 @@
       const assaultBonus=defender.defense!==undefined&&s.factionTechnologyProfiles?.[attacker.owner]==='sunjian'&&hasFactionTechnology(s,attacker.owner,'sj_xiandeng')&&attacker.to===defender.id?SUNJIAN_SIEGE_ASSAULT:0;
       const timedAttack=factionWindow(s,attacker.owner,'sj_pobai','sjGloryAt')?.1:0;
       const veteranAttack=sunjianVeteranAttack(s,attacker.owner),mightAttack=attacker.bingzhouMight?1+BINGZHOU_MIGHT_ATTACK:1,reliefAttack=attacker.dzReliefAttack?1+DONGZHUO_RELIEF_ATTACK:1,rewardAttack=attacker.dzRewardAttack?1+DONGZHUO_DISPATCH_ATTACK:1;
-      const outgoing=EFFECTS.modify(base*chargeFactor*attachmentEffects(attacker,terrain,s).attack*(1+technologyBonus(s,attacker.owner,'attack')+timedAttack+veteranAttack)*(1+assaultBonus)*(attacker.sjRaidBonus?1+SUNJIAN_RAID_ATTACK:1)*reliefAttack*rewardAttack*mightAttack,'damageDealt',[...skillEffects(s,attacker,'damage',{...context,opponent:defender,mightGap:(ha?.might??30)-(hd?.might??30)}),...prepared.map(r=>({kind:'modifier',stat:'damageDealt',operation:'percent',value:r.effect.damageBonus,sourceId:r.heroId,skillId:r.skillId}))])*(hasStatus(s,realDefender,'shield')?skillValue(s,attacker,'damage','shieldTargetMultiplier',1,{...context,opponent:realDefender}):1);
+      const yuanmen=namedStatus(s,realDefender,'yuanmen'),yuanmenBonus=attacker.hero==='s_lvbu'&&yuanmen?.sourceUnitId===attacker.id?yuanmen.stacks*.02:0;
+      const weiwu=(namedStatus(s,attacker,'weiwu')?.stacks??0)*SKILLS.caowei.weiwuDamage;
+      const outgoing=EFFECTS.modify(base*chargeFactor*attachmentEffects(attacker,terrain,s).attack*(1+technologyBonus(s,attacker.owner,'attack')+timedAttack+veteranAttack)*(1+assaultBonus)*(attacker.sjRaidBonus?1+SUNJIAN_RAID_ATTACK:1)*reliefAttack*rewardAttack*mightAttack,'damageDealt',[...skillEffects(s,attacker,'damage',{...context,opponent:defender,mightGap:(ha?.might??30)-(hd?.might??30)}),...(weiwu?[{kind:'modifier',stat:'damageDealt',operation:'percent',value:weiwu}]:[]),...(yuanmenBonus?[{kind:'modifier',stat:'damageDealt',operation:'percent',value:yuanmenBonus}]:[]),...prepared.map(r=>({kind:'modifier',stat:'damageDealt',operation:'percent',value:r.effect.damageBonus,sourceId:r.heroId,skillId:r.skillId}))])*(hasStatus(s,realDefender,'shield')?skillValue(s,attacker,'damage','shieldTargetMultiplier',1,{...context,opponent:realDefender}):1);
       const defenderDamageEffects=skillEffects(s,defender,'damage',{...context,opponent:attacker,mightGap:(hd?.might??30)-(ha?.might??30)});
       const incomingEffects=defenderDamageEffects.filter(e=>!piercing||e.value>=0);
       const chargeGuards=incomingEffects.filter(e=>e.stat==='chargeDamageTaken').map(e=>({...e,stat:'damageTaken'}));

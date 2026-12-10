@@ -10,6 +10,7 @@ for(const [,id] of html.matchAll(/id="([^"]+)"/g))nodes.set(id,{value:'',innerHT
 const get=id=>{assert(nodes.has(id),id);return nodes.get(id);};
 const context={GameEngine,HeroCatalogue:H,HeroAppearances:require('../src/hero-appearances.js'),HeroLibraryData:data,EquipmentData:require('../src/equipment-data.js'),document:{getElementById:get}};
 vm.createContext(context);vm.runInContext(readBrowserSource('hero-library.js'),context);
+for(const [id,faction] of Object.entries({cao:'wei',s_cao:'wei',zhao:'shu',s_zhang:'shu',s_jiangwei:'shu',zhou:'wu',s_lumeng:'wu',s_lvbu:'qun',s_chengong:'qun'}))assert.equal(context.HeroDetailViewer.factionFor(id),faction,id+' 分类');
 get('hero-library-screen').scrollTop=700;get('equipment-library-screen').scrollTop=350;
 get('hero-library-top').onclick();
 assert.equal(get('hero-library-screen').scrollTop,0);assert.equal(get('equipment-library-screen').scrollTop,350);
@@ -33,14 +34,14 @@ assert.equal(get('library-count').textContent,`${libraryCount} / ${libraryCount}
 assert.equal((get('library-rows').innerHTML.match(/<tr /g)||[]).length,libraryCount);
 // 快照来自武将编辑表 G:J；2026-10-31 补的 20 人已录入名称与效果，逻辑实装另行进行。
 assert(Object.keys(data.skills).every(id=>H.byId[id]));
-assert.deepEqual(Object.keys(H.byId).filter(id=>!data.skills[id]).sort(),[]);
+assert.deepEqual(Object.keys(H.byId).filter(id=>!data.skills[id]).sort(),['s_cao','s_chengong','s_lumeng','s_lvbu','s_yuanshao','s_zhang']);
 assert.equal(data.skills.caoshuang[0].name,'权倾朝野');
 assert.equal(data.skills.mazhong[1].name,'讨叛');
 assert(Object.values(data.skills).every(pair=>pair.length===2&&pair.every(s=>typeof s.name==='string'&&typeof s.description==='string')));
 assert.equal(data.skills.liu[1].name,'仁德');
 assert(data.skills.zhangjiao[0].description.length>0);
 const factionRows=new Set();
-for(const [faction,examples] of Object.entries({wei:['cao','yujin',form.baseId],shu:['zhao','pangtong','s_jiangwei'],wu:['sun','zhou'],qun:['lvbu','chengong','liuzhang',form.id]})){
+for(const [faction,examples] of Object.entries({wei:['cao','yujin',form.baseId,form.id],shu:['zhao','pangtong','s_jiangwei'],wu:['sun','zhou'],qun:['lvbu','chengong','liuzhang']})){
   get('library-faction-'+faction).onclick();
   assert.equal(get('library-faction-'+faction).attributes['aria-pressed'],'true');
   const ids=[...get('library-rows').innerHTML.matchAll(/<tr data-hero-id="([^"]+)"/g)].map(match=>match[1]);
@@ -84,6 +85,22 @@ assert(get('detail-skills').innerHTML.includes('九伐'));assert(get('detail-ski
 assert(get('detail-skills').innerHTML.includes(data.skills.s_jiangwei[1].description));
 get('detail-close').onclick();
 context.SkillCatalogue=require('../src/skills.js');
+get('library-search').value='对酒当歌';get('library-search').oninput();
+assert(get('library-rows').innerHTML.includes('魏武挥鞭｜曹操'));
+get('library-rows').onclick({target:{closest:()=>({dataset:{heroId:'s_cao'}})}});
+assert(get('detail-skills').innerHTML.includes('魏武挥鞭')&&get('detail-skills').innerHTML.includes('对酒当歌'));
+get('detail-close').onclick();
+get('library-search').value='守正不回';get('library-search').oninput();
+assert(get('library-rows').innerHTML.includes('白门死节｜陈宫'));
+get('library-rows').onclick({target:{closest:()=>({dataset:{heroId:'s_chengong'}})}});
+assert(get('detail-skills').innerHTML.includes('白门死节')&&get('detail-skills').innerHTML.includes('守正不回'));
+get('detail-close').onclick();
+get('library-search').value='飞将无双';get('library-search').oninput();
+assert(get('library-rows').innerHTML.includes('天下无双｜吕布'));
+assert(get('library-rows').innerHTML.includes('辕门天威'));
+get('library-rows').onclick({target:{closest:()=>({dataset:{heroId:'s_lvbu'}})}});
+assert(get('detail-skills').innerHTML.includes('飞将无双')&&get('detail-skills').innerHTML.includes('辕门天威'));
+get('detail-close').onclick();
 get('library-search').value='钟会';get('library-search').oninput();
 for(const id of [form.id,form.baseId])assert(get('library-rows').innerHTML.includes(`<tr data-hero-id="${id}">`));
 for(const term of ['密檄夺令','腹中藏锋']){

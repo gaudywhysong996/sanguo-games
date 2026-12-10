@@ -11,8 +11,8 @@
     const registry=globalThis.SkillCatalogue?.registry;
     const zhonghui=globalThis.SkillCatalogue?.jiufaZhonghui;
     if(forms.has(h.id)&&h.id===zhonghui?.duelId)return [zhonghui.active,zhonghui.passive].map(id=>registry.byId[id]);
-    const reference=HeroLibraryData.skills[h.id]||[{name:'',description:''},{name:'',description:''}];
     const live=(registry?.bindings[h.id]??[]).map(id=>registry.byId[id]);
+    const reference=HeroLibraryData.skills[h.id]??(live.length?live:[{name:'',description:''},{name:'',description:''}]);
     const byName=new Map(live.map(skill=>[skill.name,skill]));
     return reference.map(slot=>byName.get(slot.name)??slot);
   }
@@ -85,7 +85,9 @@
   const libraryFactions=new Map(libraryHeroes.map(hero=>{
     const appearance=HeroAppearances.byId[hero.id];
     const assignment=appearance?.timeline.findLast(point=>factionByRuler.has(point.assignment))?.assignment;
-    return [hero.id,factionOverrides[hero.id]??factionByRuler.get(assignment)??'qun'];
+    const baseId=hero.id.startsWith('s_')?hero.id.slice(2):null;
+    const baseAssignment=baseId&&HeroAppearances.byId[baseId]?.timeline.findLast(point=>factionByRuler.has(point.assignment))?.assignment;
+    return [hero.id,factionOverrides[hero.id]??factionByRuler.get(assignment)??(baseId&&factionOverrides[baseId])??factionByRuler.get(baseAssignment)??'qun'];
   }));
   let selectedFaction='all',effectsOpener=null,detailCloseCallback=null;
   function render(){
@@ -179,5 +181,5 @@
     });
   }
   render();
-  globalThis.HeroDetailViewer=Object.freeze({open:openDetail});
+  globalThis.HeroDetailViewer=Object.freeze({open:openDetail,factionFor:id=>libraryFactions.get(id)??'qun'});
 })();

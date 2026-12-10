@@ -1137,6 +1137,38 @@
       id:'a'+s.nextArmy++,owner,from,to,march:{origin:from,destination,via:null},progress:0,troops,sortieTroops:troops,hero,deputies:[...deputies],
       morale,moraleClock:0,wounded:0,woundedClock:0,injuryClock:0,injuryThreat:null,fighting:false,camped:false,campClock:0,overflowReturn:false};
   }
+  // Temporary cavalry is created from virtual troops; it never subtracts from its source.
+  function summonYuanCavalry(s,source){
+    if(s.ended||!s.armies.includes(source)||source.hero!=='s_yuanshao'||source.yuanMode!=='summon'||source.troops<=0||!source.fighting||!source.fieldTarget||s.armies.some(a=>a.troops>0&&a.yuanSummon?.sourceId===source.id))return false;
+    const n=source.troops*SKILLS.yuanForm.summonRatio;
+    if(!(n>0))return false;
+    const unit=newArmy(s,source.owner,source.from,source.to,armyDestination(source),n,null,[],source.morale,{cavalry:n});
+    unit.progress=source.progress;unit.fighting=true;unit.fieldTarget=source.fieldTarget;unit.fieldJoinedAt=s.time;
+    const stats=armyCombatStats(s,source),ratio=SKILLS.yuanForm.summonAttributeRatio;
+    unit.yuanSummon={sourceId:source.id,expiresAt:s.time+SKILLS.yuanForm.summonDuration,attributes:{command:stats.command*ratio,might:stats.might*ratio,intelligence:stats.intelligence*ratio}};
+    s.armies.push(unit);
+    // Prefer an enemy currently attacking Yuan Shao; otherwise use his target.
+    const enemies=s.armies.filter(a=>a!==unit&&unitHostile(s,unit,a)&&sameBattle(s,unit,a));
+    const target=enemies.sort((a,b)=>Number(b.fieldTarget===source.id)-Number(a.fieldTarget===source.id)||Number(b.id===source.fieldTarget)-Number(a.id===source.fieldTarget)||a.id.localeCompare(b.id))[0];
+    if(target)applyNamedStatus(s,target,'taunt',SKILLS.yuanForm.summonDuration,unit);
+    return true;
+  }
+  function advanceYuanCavalry(s){
+    const expired=s.armies.filter(a=>{if(!a.yuanSummon)return false;const source=s.armies.find(x=>x.id===a.yuanSummon.sourceId);return a.troops<=0||a.yuanSummon.expiresAt<=s.time||!source||source.troops<=0||!source.fighting;});
+    const removed=new Set();
+    for(const unit of expired){
+      const source=s.armies.find(a=>a.id===unit.yuanSummon.sourceId&&a.troops>0);
+      if(unit.troops<=0){removed.add(unit.id);continue;}
+      if(source&&(sameRoadPoint(source,unit)||nearbyArmies(source,unit))){
+        source.troops+=unit.troops;source.wounded+=(unit.wounded??0);
+        for(const [ready,wounded] of specialistPairs){source[ready]=(source[ready]??0)+(unit[ready]??0);source[wounded]=(source[wounded]??0)+(unit[wounded]??0);}
+        removed.add(unit.id);
+      }else if(isFieldDuel(s)){removed.add(unit.id);}
+      else{delete unit.yuanSummon;beginWithdrawal(s,unit,[]);}
+    }
+    if(expired.length){const ids=new Set(expired.map(a=>a.id));for(const a of s.armies)if(a.statuses)a.statuses=a.statuses.filter(e=>e.type!=='taunt'||!ids.has(e.targetId));}
+    if(removed.size){s.armies=s.armies.filter(a=>!removed.has(a.id));for(const a of s.armies)if(removed.has(a.fieldTarget)){delete a.fieldTarget;delete a.fieldJoinedAt;delete a.effectBattle;a.fighting=false;}}
+  }
   function send(s,from,to,ratio,heroId,deputyIds=[],attachment=null,direct=false,councilSelections=[],finalTarget=to,distancePath=null){
     const a=city(s,from),b=city(s,to),finalCity=city(s,finalTarget);
     if(s.ended||!a||!b||!finalCity||!Number.isFinite(ratio)||ratio<0||!Array.isArray(deputyIds)||deputyIds.length>1||new Set(deputyIds).size!==deputyIds.length)return false;
@@ -2244,7 +2276,7 @@
   function aiDepartureCouncils(s,cityId,heroId,deputyIds=[]){
     const seen=new Set();return listDepartureCouncils(s,cityId,heroId,deputyIds).filter(x=>x.available&&!seen.has(x.heroId)&&seen.add(x.heroId)).map(({heroId,skillId})=>({heroId,skillId}));
   }
-  const battleEvents=BATTLE_EVENTS({CONFIG, SKILLS, EFFECTS, ENGINE_MAP, equipmentEscapeRoute, beginEquipmentEscape, equipmentGrantValid, equipmentEventRule, equipmentEnhanceEffect, factionsFor, playerFaction, isRear, canPublicSupport, CATALOGUE, technologyBonus, hasYouzhou, technologyUnitEffect, specialistPairs, allied, city, linked, log, roadDistance, travelTime, friendlyRoute, passageProtected, unitHostile, routeDistance, transfers, applyValley, injuryChance, injurySource, battleInjuryRisk, injuryDamage, commitOfficerInjury, sortieHeroStats, general, strategist, combatPairStats, armyCombatStats, modifiers, combatRandom, cityMaxDurability, battleTerrain, attackSeesThrough, attackDamage, cityPolitics, clampCityDurability, production, cityCapacity, multiRoadSiegeRoads, skillEffects, grantId, residentEnemyGrant, validSustainSource, syncSkillStatuses, allNamedStatuses, exactKeys, targetEnemyGrant, skillValue, addCityMoney, addCityGrain, demobilizeGarrison, attachmentEffects, combinedSkillValue, moraleFloor, immuneToNegative, isIsolated, troopGuardDefinition, cleanupTroopGuards, statusAvailable, hasStatus, councilLinkedSource, validCouncilSource, get isFieldDuel(){return isFieldDuel}, get momentumDamageMultiplier(){return momentumDamageMultiplier}, get momentumDotSource(){return momentumDotSource}, get factionWindow(){return factionWindow}, get liuyanPeaceActive(){return liuyanPeaceActive}, get awardWhiteHorseVictory(){return awardWhiteHorseVictory}, get awardJiufaFieldDefeat(){return awardJiufaFieldDefeat}, get awardJiufaXingshi(){return awardJiufaXingshi}, get advanceMoraleThresholds(){return advanceMoraleThresholds}, get commitSkillEvent(){return commitSkillEvent}, get defeatCredits(){return defeatCredits}, get dispatchAttackEvents(){return dispatchAttackEvents}, get dispatchEquipmentArmor(){return dispatchEquipmentArmor}, get dispatchConsumedStatus(){return dispatchConsumedStatus}, get dispatchDefeatEvents(){return dispatchDefeatEvents}, get dispatchLossTakenEvents(){return dispatchLossTakenEvents}, get dispatchMarkHits(){return dispatchMarkHits}, get dispatchNormalAttackCounts(){return dispatchNormalAttackCounts}, get dispatchShieldEvents(){return dispatchShieldEvents}, get eventCandidates(){return eventCandidates}, get eventEligible(){return eventEligible}, get eventMemory(){return eventMemory}, get eventRow(){return eventRow}, get spendEventCooldown(){return spendEventCooldown}});
+  const battleEvents=BATTLE_EVENTS({recordActiveNegative:(...args)=>recordActiveNegative(...args),recordActiveHealing:(...args)=>recordActiveHealing(...args),recordActiveCastDamage:(...args)=>recordActiveCastDamage(...args),CONFIG, SKILLS, EFFECTS, ENGINE_MAP, equipmentEscapeRoute, beginEquipmentEscape, equipmentGrantValid, equipmentEventRule, equipmentEnhanceEffect, factionsFor, playerFaction, isRear, canPublicSupport, CATALOGUE, technologyBonus, hasYouzhou, technologyUnitEffect, specialistPairs, allied, city, linked, log, roadDistance, travelTime, friendlyRoute, passageProtected, unitHostile, routeDistance, transfers, applyValley, injuryChance, injurySource, battleInjuryRisk, injuryDamage, commitOfficerInjury, sortieHeroStats, general, strategist, combatPairStats, armyCombatStats, modifiers, combatRandom, cityMaxDurability, battleTerrain, attackSeesThrough, attackDamage, cityPolitics, clampCityDurability, production, cityCapacity, multiRoadSiegeRoads, skillEffects, grantId, residentEnemyGrant, validSustainSource, syncSkillStatuses, allNamedStatuses, exactKeys, targetEnemyGrant, skillValue, addCityMoney, addCityGrain, demobilizeGarrison, attachmentEffects, combinedSkillValue, moraleFloor, immuneToNegative, isIsolated, troopGuardDefinition, cleanupTroopGuards, statusAvailable, hasStatus, councilLinkedSource, validCouncilSource, get isFieldDuel(){return isFieldDuel}, get momentumDamageMultiplier(){return momentumDamageMultiplier}, get momentumDotSource(){return momentumDotSource}, get factionWindow(){return factionWindow}, get liuyanPeaceActive(){return liuyanPeaceActive}, get awardWhiteHorseVictory(){return awardWhiteHorseVictory}, get awardJiufaFieldDefeat(){return awardJiufaFieldDefeat}, get awardJiufaXingshi(){return awardJiufaXingshi}, get advanceMoraleThresholds(){return advanceMoraleThresholds}, get commitSkillEvent(){return commitSkillEvent}, get defeatCredits(){return defeatCredits}, get dispatchAttackEvents(){return dispatchAttackEvents}, get dispatchEquipmentArmor(){return dispatchEquipmentArmor}, get dispatchConsumedStatus(){return dispatchConsumedStatus}, get dispatchDefeatEvents(){return dispatchDefeatEvents}, get dispatchLossTakenEvents(){return dispatchLossTakenEvents}, get dispatchMarkHits(){return dispatchMarkHits}, get dispatchNormalAttackCounts(){return dispatchNormalAttackCounts}, get dispatchShieldEvents(){return dispatchShieldEvents}, get eventCandidates(){return eventCandidates}, get eventEligible(){return eventEligible}, get eventMemory(){return eventMemory}, get eventRow(){return eventRow}, get spendEventCooldown(){return spendEventCooldown}});
   const {isArmyVisible, statusEntries, statusNames, residentEndGrant, applyNamedStatus, applyEquipmentModifierGrant, isMountain, namedStatus, isExternalHelp, changeMorale, preparedStrikes, resolvePreparedInjury, combatHit, updateFortify, absorbShield, selfStatus, advanceRecovery, moraleLossRate, combatMoraleLossRate, yellowSiegeFactor, publicSupportBaseRate, publicSupportRate, changePublicSupport, changeNaturalPublicSupport, canAttack, statusTaken, nearbyArmies, sameBattle, deferDamage, advanceDeferredLoss, normalHitPackets, settleHits, rewardBattleDeaths, settleWoundedTransfers, roadPointCity, sameRoadPoint, woundedTransportEffect, planWoundedRoute, createWoundedTransport, transportIntercepted, advanceWoundedTransports, validateWoundedTransports, applyCasualties, expireEquipmentLamp, setCamp, changeArmyCamp, campGrainRate, campSupplyCity, campSupply, consumeCampGrain, advanceRest, healingSpeed, healWounded, validActiveSkill, activeSkillLoss, troopLossHit, dealTroopLoss, advanceStatuses, choiceDefinition, validStatus, roadSeparation, rejectNegativeStatus, applyStatus}=battleEvents;
   const actions=ACTIONS({CONFIG, XINGSHI_SORTIE, SKILLS, equipmentRetreatSpeed, armyRoute, changeMorale, jiufaCoupMarchSeconds:TECHNOLOGY_CATALOGUE.find("jf_wei_gaopingling").trigger.waveMarchSeconds, EFFECTS, ENGINE_MAP, factionsFor, DONGZHUO_RELIEF_SPEED, technologyBonus, roadDisruption, roadDisruptionActive, hasYouzhou, setFactionRuler, allied, city, linked, log, localHeroes, travelTime, armyDestination, modifiers, dismissGovernor, clampCityDurability, skillEffects, allNamedStatuses, skillValue, attachmentEffects, immuneToNegative, hasStatus, rejectNegativeStatus, supportSpeedBonus, casterUnit, get factionWindow(){return factionWindow}, get cleanupSkillEvents(){return cleanupSkillEvents}});
   const {expeditionDistanceQuote, advanceExpeditionDistance, validateExpeditionDistance, momentumRows, momentumWindowActive, momentumDamageMultiplier, beginMomentumWindow, momentumDotSource, recruitTokenRate, recruitmentChance, armyRouteTime, armyTravelTime, canDispatchTo, compressDispatchBan, hasOfficerStatus, applyOfficerStatus, officerDepartureQuote, forceOfficerDeparture, officerSkillTargets, skillCooldownDuration}=actions;
@@ -2277,6 +2309,11 @@
     return supportRoute(s,from,goal,a.owner);
   }
   // Mechanism adapters quote all effects before the first state mutation. No hero-name dispatch.
+  function applyYuanmenMark(...args){return battleEvents.applyYuanmenMark(...args);}
+  function addWeiwu(...args){return battleEvents.addWeiwu(...args);}
+  function yuanmenStacks(...args){return battleEvents.yuanmenStacks(...args);}
+  function huweiStacks(...args){return battleEvents.huweiStacks(...args);}
+  function consumeYuanmen(...args){return battleEvents.consumeYuanmen(...args);}
   function casterUnit(s,h){if(!h)return null;return h.city?city(s,h.city):s.armies.find(a=>a.id===h.army&&a.troops>0&&(a.hero===h.id||a.deputies.includes(h.id)));}
   function applyModifierGrant(s,u,heroId,skillId,ruleId,modifiers,duration,negative=false){const source=negative?casterUnit(s,s.heroes.find(h=>h.id===heroId)):u;return applyStatus(s,u,{id:'skill:'+(negative?'':heroId+':')+skillId+':'+ruleId,negative,sourceUnitId:source?.id??u.id,sourceHeroId:heroId,skillModifier:{skillId,ruleId},expiresAt:s.time+duration,modifiers:modifiers.map(({stat,operation,value})=>({hook:stat==='siegeSupportDecline'?'production':'damage',stat,operation,value}))});}
   function activeTargets(s,h,e){
@@ -2288,6 +2325,7 @@
     if(e.selector==='incomingEnemy'&&host.defense!==undefined)targets=s.armies.filter(a=>a.to===host.id&&a.progress<1&&a.troops>0&&unitHostile(s,host,a)&&!a.withdrawal);
     if(e.selector==='siegeCity'&&host.defense===undefined&&host.progress>=1&&!host.fieldTarget){const c=city(s,host.to);if(c&&unitHostile(s,host,c))targets=[c];}
     if(e.selector==='battleEnemy')targets=s.armies.filter(a=>sameBattle(s,host,a)&&unitHostile(s,host,a));
+    if(e.selector==='battleFriend')targets=s.armies.filter(a=>allied(s,a.owner,host.owner)&&a.troops>0&&(a===host||sameBattle(s,host,a)));
     if(e.selector==='currentEnemy')targets=s.armies.filter(a=>a.id===host.fieldTarget&&sameBattle(s,host,a)&&unitHostile(s,host,a));
     if(e.selector==='roadEnemy')targets=s.armies.filter(a=>a.troops>0&&unitHostile(s,host,a)&&(host.defense!==undefined?(a.from===host.id||a.to===host.id):!!battleTerrain(host,a,s)));
     if(e.selector==='roadEnemy'&&e.cityRatio!==undefined&&host.defense===undefined){
@@ -2335,6 +2373,12 @@
     delete a.operation;delete a.support;delete a.transitTrail;
     a.camped=false;a.campClock=0;a.fighting=false;
     delete a.fieldTarget;delete a.fieldJoinedAt;delete a.effectBattle;
+  }
+  // Snapshot both selected combatants at once: matching-attribute effects must
+  // compare the selected target, even if the unit currently attacks another.
+  function duijiuDamage(s,host,target){
+    const [own,enemy]=combatPairStats(s,host,target),cfg=SKILLS.caowei;
+    return ['might','intelligence'].map(key=>Math.max(0,own?.[key]??0)*Math.min(cfg.duijiuMax,cfg.duijiuMin+Math.max(0,(own?.[key]??0)-(enemy?.[key]??0))*cfg.duijiuGapRate));
   }
   const skillActions={
     grantCityResources:{
@@ -2415,6 +2459,91 @@
           if(applied)applyJiufaZhonghuiPoison(s,host,target,h.id);
           dealTroopLoss(s,target,packet.amount,host,{activeSkill});
         }
+        log(s,`${h.name}发动${def.name}。`);return true;
+      }
+    },
+    castWeiwustrike:{
+      targets:activeTargets,
+      quote(s,h,e,targetId){
+        const host=casterUnit(s,h),target=s.armies.find(a=>a.id===targetId);
+        if(!host||host.withdrawal||!host.fighting||!host.fieldTarget||!target||!activeTargets(s,h,e).some(x=>x.id===targetId))return {ok:false,reason:'target'};
+        const enemies=s.armies.filter(a=>a!==target&&a.troops>0&&sameBattle(s,host,a)&&unitHostile(s,host,a)).sort((a,b)=>a.id.localeCompare(b.id)).slice(0,e.limit-1);
+        const amount=Math.max(0,armyCombatStats(s,host).intelligence)*e.ratio;
+        return {ok:true,handler:e.handler,targetId,duration:e.duration,packets:[target,...enemies].map(a=>({targetId:a.id,amount}))};
+      },
+      commit(s,h,p,def){
+        const host=casterUnit(s,h),activeSkill={heroId:h.id,skillId:def.id};
+        for(const packet of p.packets){const target=s.armies.find(a=>a.id===packet.targetId);if(target?.troops>0)dealTroopLoss(s,target,packet.amount,host,{activeSkill});}
+        let applied=false;
+        for(const packet of p.packets){const target=s.armies.find(a=>a.id===packet.targetId);if(target?.troops>0&&applyNamedStatus(s,target,'starvation',p.duration,host,{sourceHeroId:h.id}))applied=true;}
+        if(applied)addWeiwu(s,host);log(s,`${h.name}发动${def.name}。`);return true;
+      }
+    },
+    castLumengStrike:{
+      targets:activeTargets,
+      quote(s,h,e,targetId){
+        const host=casterUnit(s,h),available=activeTargets(s,h,e),ids=Array.isArray(targetId)?targetId:[targetId];
+        if(!host||host.withdrawal||!host.fighting||!host.fieldTarget||!ids.length||ids.length>2||new Set(ids).size!==ids.length||ids.some(id=>typeof id!=='string'||!available.some(t=>t.id===id)))return {ok:false,reason:'target'};
+        const amount=Math.max(0,armyCombatStats(s,host).intelligence)*SKILLS.shenLumeng.activeRatio;
+        return {ok:true,handler:e.handler,packets:ids.map(id=>({targetId:id,amount}))};
+      },
+      commit(s,h,p,def){
+        const host=casterUnit(s,h),activeSkill={heroId:h.id,skillId:def.id};if(!host)return false;
+        for(const packet of p.packets){const target=s.armies.find(a=>a.id===packet.targetId);if(!target||target.troops<=0)continue;dealTroopLoss(s,target,packet.amount,host,{activeSkill});if(target.troops>0)battleEvents.applyYehuo(s,target,host);}
+        log(s,`${h.name}发动${def.name}。`);return true;
+      }
+    },
+    castDuijiu:{
+      targets:activeTargets,
+      quote(s,h,e,targetId){const host=casterUnit(s,h),target=s.armies.find(a=>a.id===targetId);if(!host||host.withdrawal||!host.fighting||!host.fieldTarget||!target||!activeTargets(s,h,e).some(x=>x.id===targetId))return {ok:false,reason:'target'};return {ok:true,handler:e.handler,targetId,amount:duijiuDamage(s,host,target).reduce((sum,n)=>sum+n,0)};},
+      commit(s,h,p,def){const host=casterUnit(s,h),target=s.armies.find(a=>a.id===p.targetId),activeSkill={heroId:h.id,skillId:def.id};if(!host||!target)return false;const stolen=battleEvents.stealCaoStats(s,host,target),amounts=duijiuDamage(s,host,target);for(const amount of amounts)if(target.troops>0)dealTroopLoss(s,target,amount,host,{activeSkill});if(stolen&&host.troops>0)addWeiwu(s,host);log(s,`${h.name}发动${def.name}。`);return true;}
+    },
+    castYuanMode:{
+      targets:activeTargets,
+      quote(s,h,e,targetId){const host=casterUnit(s,h);if(!host||host.withdrawal||!host.fighting||!host.fieldTarget||host.id!==targetId)return {ok:false,reason:'target'};return {ok:true,handler:e.handler,targetId,nextMode:(host.yuanMode??'attack')==='attack'?'summon':'attack'};},
+      commit(s,h,p,def){const host=casterUnit(s,h);if(!host||host.id!==p.targetId)return false;host.yuanMode=p.nextMode;log(s,`${h.name}切换${p.nextMode==='attack'?'进攻':'调兵'}形态。`);return true;}
+    },
+    castYuanHeal:{
+      targets:activeTargets,
+      quote(s,h,e,targetId){const host=casterUnit(s,h),target=s.armies.find(a=>a.id===targetId);if(!host||host.withdrawal||!host.fighting||!host.fieldTarget||!target||!activeTargets(s,h,e).some(t=>t.id===targetId)||!(target.wounded>0)||hasStatus(s,target,'healBlock'))return {ok:false,reason:'target'};const amount=Math.min(target.wounded,target.wounded*e.ratio+Math.max(0,armyCombatStats(s,host).intelligence)*SKILLS.yuanForm.healIntelligence);return {ok:true,handler:e.handler,targetId,amount};},
+      commit(s,h,p,def){const host=casterUnit(s,h),target=s.armies.find(a=>a.id===p.targetId);if(!host||!target)return false;const healed=healWounded(s,target,p.amount,host,{sourceHeroId:h.id});if(healed>0&&(host.yuanMode??'attack')==='summon'){if(activeCastDamageFrame?.state===s)activeCastDamageFrame.yuanSummon=host;else summonYuanCavalry(s,host);}log(s,`${h.name}发动${def.name}。`);return true;}
+    },
+    castFeiCover:{
+      targets:activeTargets,
+      quote(s,h,e,targetId){const host=casterUnit(s,h);if(!host||host.withdrawal||!host.fighting||!host.fieldTarget||host.id!==targetId)return {ok:false,reason:'target'};const allyCount=s.armies.filter(a=>a!==host&&a.troops>0&&!isIsolated(s,a)&&allied(s,host.owner,a.owner)&&sameBattle(s,host,a)).length;return {ok:true,handler:e.handler,targetId,allyCount};},
+      commit(s,h,p,def){const host=casterUnit(s,h);if(!host||host.id!==p.targetId)return false;applyNamedStatus(s,host,'cover',SKILLS.shenZhang.coverDuration,host,{sourceHeroId:h.id});log(s,`${h.name}发动${def.name}。`);return true;}
+    },
+    castFeiHeal:{
+      targets:activeTargets,
+      quote(s,h,e,targetId){
+        const host=casterUnit(s,h),c=SKILLS.shenZhang;if(!host||host.withdrawal||!host.fighting||!host.fieldTarget||host.id!==targetId)return {ok:false,reason:'target'};
+        const stacks=s.armies.filter(a=>a!==host&&unitHostile(s,host,a)&&sameBattle(s,host,a)).reduce((n,a)=>n+huweiStacks(s,a),0);
+        const ratio=Math.min(c.healMax,c.healBase+stacks*c.healPerStack),might=Math.max(0,armyCombatStats(s,host).might);
+        const friends=s.armies.filter(a=>a.troops>0&&a.wounded>0&&allied(s,host.owner,a.owner)&&(a===host||sameBattle(s,host,a))).sort((a,b)=>a.troops/(a.sortieTroops||1)-b.troops/(b.sortieTroops||1)||a.id.localeCompare(b.id)).slice(0,c.healLimit);
+        const packets=friends.map(a=>({targetId:a.id,amount:a.wounded*c.healWounded+might*ratio}));
+        const amount=packets.reduce((sum,p)=>{const a=s.armies.find(x=>x.id===p.targetId);return sum+(hasStatus(s,a,'healBlock')||a!==host&&isIsolated(s,a)?0:Math.min(a.wounded,p.amount));},0);
+        if(!(amount>0))return {ok:false,reason:'target'};return {ok:true,handler:e.handler,targetId,packets,amount};
+      },
+      commit(s,h,p,def){const host=casterUnit(s,h);if(!host||host.id!==p.targetId)return false;for(const packet of p.packets){const target=s.armies.find(a=>a.id===packet.targetId);if(target)healWounded(s,target,packet.amount,host,{sourceHeroId:h.id});}log(s,`${h.name}发动${def.name}。`);return true;}
+    },
+    castProtectAlly:{
+      targets:activeTargets,
+      quote(s,h,e,targetId){const host=casterUnit(s,h),target=s.armies.find(a=>a.id===targetId);if(!host||host.withdrawal||!host.fighting||!host.fieldTarget||!target||!activeTargets(s,h,e).some(t=>t.id===targetId))return {ok:false,reason:'target'};return {ok:true,handler:e.handler,targetId};},
+      commit(s,h,p,def){const source=casterUnit(s,h),target=s.armies.find(a=>a.id===p.targetId);if(!source||!target||target.troops<=0)return false;battleEvents.addSijie(s,target,source);battleEvents.addHuace(s,target,source);log(s,`${h.name}发动${def.name}。`);return true;}
+    },
+    castMarkedStrike:{
+      targets:activeTargets,
+      quote(s,h,e,targetId){
+        const host=casterUnit(s,h),target=s.armies.find(a=>a.id===targetId);
+        if(!host||host.withdrawal||!host.fighting||!host.fieldTarget||!target||!activeTargets(s,h,e).some(x=>x.id===targetId))return {ok:false,reason:'target'};
+        const enemies=s.armies.filter(a=>a!==target&&a.troops>0&&sameBattle(s,host,a)&&unitHostile(s,host,a)).sort((a,b)=>yuanmenStacks(s,b,host)-yuanmenStacks(s,a,host)||a.id.localeCompare(b.id)).slice(0,e.secondaryLimit);
+        const units=[target,...enemies],might=Math.max(0,armyCombatStats(s,host)[e.attribute]);
+        const packets=units.map((a,index)=>{const stacks=yuanmenStacks(s,a,host),consume=index===0?Math.min(stacks,e.maxStacks):stacks,ratio=index===0?e.ratio+consume*e.perStack:Math.min(e.secondaryMaxRatio,e.secondaryRatio+consume*e.secondaryPerStack);return {targetId:a.id,consume,amount:might*ratio};});
+        return {ok:true,handler:e.handler,packets};
+      },
+      commit(s,h,p,def){
+        const host=casterUnit(s,h),activeSkill={heroId:h.id,skillId:def.id};
+        for(const packet of p.packets){const target=s.armies.find(a=>a.id===packet.targetId);if(!target||target.troops<=0)continue;consumeYuanmen(s,target,host,packet.consume);dealTroopLoss(s,target,packet.amount,host,{activeSkill});}
         log(s,`${h.name}发动${def.name}。`);return true;
       }
     },
@@ -2582,17 +2711,41 @@
     return skillActions[first.handler].targets(s,h,first).map(target=>({...target,quote:quoteSkill(s,heroId,skillId,target.id)}));
   }
   function previewSupport(s,heroId,targetId){return quoteSkill(s,heroId,'jiuzhu',targetId);}
+  // One synchronous cast may create several damage packets; record it only once.
+  let activeCastDamageFrame=null;
+  function recordActiveCastDamage(s,source,origin,amount){
+    const frame=activeCastDamageFrame;
+    if(frame&&frame.state===s&&frame.unit===source&&origin?.heroId===frame.heroId&&origin?.skillId===frame.skillId&&amount>0)frame.hit=true;
+  }
+  function recordActiveHealing(s,unit,amount){if(activeCastDamageFrame?.state===s&&amount>0)activeCastDamageFrame.healed.add(unit);}
+  function recordActiveNegative(s,target,status,reflected){const f=activeCastDamageFrame;if(f?.state===s&&!reflected&&f.heroId==='s_lumeng'&&f.unit?.hero==='s_lumeng'&&status.negative&&status.sourceUnitId===f.unit.id&&unitHostile(s,f.unit,target))f.lumengNegative=true;}
   function castSkill(s,heroId,skillId,targetId){
     // Never accept a caller-supplied quote: ownership, route, resources and cooldown are rechecked.
     const quote=quoteSkill(s,heroId,skillId,targetId);if(!quote.ok)return quote;
     const h=s.heroes.find(h=>h.id===heroId),def=SKILLS.registry.byId[skillId],key=heroId+':'+skillId;
-    const cooldown=Math.max(0,skillCooldownDuration(s,h,def.cooldown??0)-(h.equipment?EQUIPMENT.cooldownReduction(h,skillId,equipmentCatalogue):0));
+    const unit=casterUnit(s,h),huace=unit&&namedStatus(s,unit,'huace'),nextCooldown=unit?.huaceCooldownReady===true;
+    const cooldown=Math.max(0,skillCooldownDuration(s,h,def.cooldown??0)-(h.equipment?EQUIPMENT.cooldownReduction(h,skillId,equipmentCatalogue):0))*(nextCooldown ? SKILLS.baimen.moushiCooldownFactor : 1);
     const activation=EFFECTS.activated({...def,cooldown},s.skillRuntime[key],s.time);
     // Resource-consuming order first; all other supported commits are infallible after the quote.
     const plans=[...quote.plans].sort((a,b)=>Number(b.handler==='supportArmy')-Number(a.handler==='supportArmy'));
-    for(const plan of plans)if(!skillActions[plan.handler].commit(s,h,plan,def))return {ok:false,reason:'order'};
+    const previousFrame=activeCastDamageFrame,frame={state:s,unit,heroId,skillId,hit:false,healed:new Set()};
+    activeCastDamageFrame=frame;
+    try{for(const plan of plans)if(!skillActions[plan.handler].commit(s,h,plan,def))return {ok:false,reason:'order'};}
+    finally{activeCastDamageFrame=previousFrame;}
     if(def.sortieUses)casterUnit(s,h).skillCastUses[key]++;
-    s.skillRuntime[key]=activation.runtime;applyCastResponses(s,h,skillId);return {ok:true};
+    s.skillRuntime[key]=activation.runtime;
+    for(const recipient of frame.healed){
+      if(recipient.hero!=='s_yuanshao'||!recipient.fighting||!recipient.fieldTarget||recipient.troops<=0||(recipient.yuanBuffReadyAt??0)>s.time)continue;
+      const rule=eventCandidates(s,recipient).find(r=>r.skillId==='s_yuanshao.taohuidaishi'&&r.rule.effects.some(e=>e.handler==='yuanHealBuff'));
+      if(!rule||!eventEligible(s,recipient,rule,{battle:'field'}))continue;
+      recipient.yuanBuffUntil=s.time+SKILLS.yuanForm.healBuffDuration;recipient.yuanBuffReadyAt=s.time+SKILLS.yuanForm.healBuffCooldown;
+      applyNamedStatus(s,recipient,'shield',SKILLS.yuanForm.healBuffDuration,recipient,{sourceHeroId:recipient.hero,shieldAmount:SKILLS.yuanForm.healShield});
+    }
+    if(frame.yuanSummon)summonYuanCavalry(s,frame.yuanSummon);
+    if(frame.lumengNegative&&unit?.troops>0&&unit.fighting&&unit.fieldTarget&&!misordered(s,unit)&&(unit.lumengShieldReadyAt??0)<=s.time){unit.lumengShieldReadyAt=s.time+SKILLS.shenLumeng.shieldCooldown;applyNamedStatus(s,unit,'shield',SKILLS.shenLumeng.shieldDuration,unit,{sourceHeroId:h.id,shieldAmount:SKILLS.shenLumeng.shield});}
+    if(nextCooldown)delete unit.huaceCooldownReady;
+    if(huace&&frame.hit&&combatRandom(s)<SKILLS.baimen.moushiChance&&battleEvents.addMoushi(s,unit))unit.huaceCooldownReady=true;
+    applyCastResponses(s,h,skillId);if(unit?.defense===undefined&&unit?.fighting)battleEvents.lumengReact(s,unit);return {ok:true};
   }
   function refreshSupportOrders(s){
     for(const a of s.armies){const m=a.support;if(!m||a.camped)continue;
@@ -3038,8 +3191,8 @@
     if(!object(s.skillRuntime)||Object.keys(initial).some(key=>!Object.hasOwn(s.skillRuntime,key))||Object.keys(s.skillRuntime).some(key=>!allowed.has(key)))throw Error('技能运行状态无效');
     for(const key of Object.keys(s.skillRuntime)){
       const v=s.skillRuntime[key],def=SKILLS.registry.byId[key.split(':')[1]];
-      // Saves from before the Fire Attack cooldown change can retain the old deadline.
-      const maxSavedCooldown=def.id==='luxun.huoshaolianying'?Math.max(150,def.cooldown):def.cooldown;
+      // Saves from before cooldown reductions retain their original deadlines.
+      const maxSavedCooldown=def.id==='luxun.huoshaolianying'?Math.max(150,def.cooldown):def.id==='s_yuanshao.diaobinqianjiang'?Math.max(15,def.cooldown):def.cooldown;
       if(!object(v)||!Number.isFinite(v.readyAt)||v.readyAt<0||!Number.isSafeInteger(v.uses)||v.uses<0||v.uses>(def.maxUses??Number.MAX_SAFE_INTEGER)||def.runtime==='lazy'&&v.readyAt>s.time+maxSavedCooldown)throw Error('技能冷却或次数无效');
     }
     if(!Array.isArray(s.dispatchBans)||s.dispatchBans.length>Object.keys(factionsFor(s)).length-1||s.dispatchBans.some(b=>!b||!SKILLS.registry.bindings[b.source]?.includes('xietianzi')||!factionsFor(s)[b.issuer]||!factionsFor(s)[b.target]||b.issuer===b.target||!Number.isFinite(b.expiresAt)||b.expiresAt<0||b.expiresAt>s.time+120))throw Error('禁出兵状态无效');
@@ -3251,6 +3404,7 @@
   function advanceStoreBurn(s,fire,c,seconds){if(!fire)return;fire.pulseProgress=(fire.pulseProgress??0)+Math.max(0,seconds-Math.max(0,s.time-fire.expiresAt))/3;while(fire.pulseProgress>=1-1e-9){c.grain*=.99;fire.pulseProgress=Math.max(0,fire.pulseProgress-1);}}
   // Non-fighting armies have no sameBattle observers at the start-of-step snapshot.
   function tickStep(s,dt){if(s.ended)return;tickHeroesByOwner=new Map(Object.keys(factionsFor(s)).map(owner=>[owner,[]]));for(const h of s.heroes)tickHeroesByOwner.get(h.owner)?.push(h);tickProductionSources=new Map();tickOwnerHooks=new Map();tickHookPools=new Map();tickEventCandidates=new Map();resetTickCityCapacity();const deathFrames=s.armies.filter(a=>a.troops>0&&a.fighting).map(a=>({a,observers:[...s.armies,...s.cities].filter(u=>unitHostile(s,u,a)&&sameBattle(s,u,a))}));const storeBurns=new Map([...s.armies.map(a=>[a,namedStatus(s,a,'burnStores')]),...s.cities.map(c=>[c,namedStatus(s,c,'storesBurning')])]);syncJiufaGuardSieges(s);syncJiufaShuControl(s);const renPreviousTime=s.time;s.time+=dt;advanceJiufaRen(s,renPreviousTime);syncYellowFormerCities(s);advanceHeroArrivals(s);advanceExiles(s);completeEnvoys(s);for(const h of s.heroes)if(h.officerStatuses){const unit=casterUnit(s,h);h.officerStatuses=h.officerStatuses.filter(e=>e.expiresAt>s.time&&!(unit&&immuneToNegative(s,unit,e.type,true)));if(!h.officerStatuses.length)delete h.officerStatuses;}syncAnnualGrowth(s);if(!s.observer&&s.tokens<CONFIG.maxRecruitTokens)s.recruitClock+=dt*recruitTokenRate(s,playerFaction(s));else s.recruitClock=0;s.aiClock+=dt;s.battleClock+=dt;while(s.tokens<CONFIG.maxRecruitTokens&&s.recruitClock>=CONFIG.recruitmentInterval){s.tokens++;s.recruitClock-=CONFIG.recruitmentInterval;}if(s.tokens>=CONFIG.maxRecruitTokens)s.recruitClock=0;
+    advanceYuanCavalry(s);
     triggerAntiYellowCoalition(s,COALITION_DURATION);
     for(const c of s.cities){if(c.productionPenalty?.expiresAt<=s.time)delete c.productionPenalty;updateCivil(s,c);advanceCityThresholds(s,c);}
     const productionCopies=s.heroes.some(h=>governanceDefinition(h)?.mode==='copyProduction')?productionCopySnapshot(s):false;
@@ -3467,6 +3621,21 @@
     for(const a of s.armies)if(a.whiteHorseEncounter!==undefined){const entries=a.whiteHorseEncounter;
       if(!Array.isArray(entries)||!s.factionTechnologyProfiles?.[a.owner]||new Set(entries.map(e=>e?.target)).size!==entries.length||entries.some(e=>!e||typeof e.target!=='string'||!e.target||e.target===a.id||!finite(e.white)||!finite(e.enemy)||typeof e.damaged!=='boolean'))throw Error('白马交战记录无效');
     }
+    for(const a of s.armies)if(a.yuanmenCooldowns!==undefined&&(!Array.isArray(a.yuanmenCooldowns)||a.hero!=='s_lvbu'||a.yuanmenCooldowns.some(row=>!Array.isArray(row)||row.length!==2||typeof row[0]!=='string'||!row[0]||!Number.isFinite(row[1])||row[1]<0||row[1]>s.time+2)||new Set(a.yuanmenCooldowns.map(row=>row[0])).size!==a.yuanmenCooldowns.length))throw Error('辕门冷却无效');
+    for(const a of s.armies){
+      if(a.feiRage!==undefined&&(a.hero!=='s_zhang'||!Number.isInteger(a.feiRage)||a.feiRage<0||a.feiRage>=SKILLS.shenZhang.rageMax))throw Error('瞋目层数无效');
+      if(a.feiLastCombatAt!==undefined&&(a.hero!=='s_zhang'||!finite(a.feiLastCombatAt)||a.feiLastCombatAt>s.time))throw Error('瞋目计时无效');
+      for(const [key,duration] of [['feiThreatCooldowns',SKILLS.shenZhang.triggerCooldown],['feiStunCooldowns',SKILLS.shenZhang.stunCooldown]])if(a[key]!==undefined&&(!Array.isArray(a[key])||a.hero!=='s_zhang'||a[key].some(row=>!Array.isArray(row)||row.length!==2||typeof row[0]!=='string'||!/^a[1-9][0-9]*$/.test(row[0])||Number(row[0].slice(1))>=s.nextArmy||!finite(row[1])||row[1]>s.time+duration)||new Set(a[key].map(row=>row[0])).size!==a[key].length))throw Error('张飞战法冷却无效');
+    }
+    for(const a of s.armies)if(a.huaceCooldownReady!==undefined&&a.huaceCooldownReady!==true)throw Error('画策冷却奖励无效');
+    for(const a of s.armies){
+      for(const [key,duration] of [['lumengReactionReadyAt',SKILLS.shenLumeng.reactionCooldown],['lumengShieldReadyAt',SKILLS.shenLumeng.shieldCooldown]])if(a[key]!==undefined&&(a.hero!=='s_lumeng'||!finite(a[key])||a[key]>s.time+duration))throw Error('吕蒙技能计时无效');
+      if(a.yuanMode!==undefined&&(a.hero!=='s_yuanshao'||!['attack','summon'].includes(a.yuanMode)))throw Error('袁绍形态无效');
+      for(const [key,duration] of [['yuanHitReadyAt',SKILLS.yuanForm.assaultInterval],['yuanBuffUntil',SKILLS.yuanForm.healBuffDuration],['yuanBuffReadyAt',SKILLS.yuanForm.healBuffCooldown]])if(a[key]!==undefined&&(a.hero!=='s_yuanshao'||!finite(a[key])||a[key]>s.time+duration))throw Error('袁绍技能计时无效');
+      if(a.yuanSummon!==undefined){const v=a.yuanSummon,source=s.armies.find(x=>x.id===v?.sourceId);
+        if(!exactKeys(v,v?.attributes===undefined?['sourceId','expiresAt']:['sourceId','expiresAt','attributes'])||v?.attributes!==undefined&&(!exactKeys(v.attributes,['command','might','intelligence'])||!['command','might','intelligence'].every(k=>finite(v.attributes[k])))||typeof v.sourceId!=='string'||!/^a[1-9][0-9]*$/.test(v.sourceId)||Number(v.sourceId.slice(1))>=s.nextArmy||v.sourceId===a.id||!Number.isFinite(v.expiresAt)||v.expiresAt<=s.time||v.expiresAt>s.time+SKILLS.yuanForm.summonDuration||a.hero!==null||a.deputies.length||source&&(source.hero!=='s_yuanshao'||source.owner!==a.owner)||s.armies.filter(x=>x.yuanSummon?.sourceId===v.sourceId).length>1)throw Error('袁绍召唤部队无效');
+      }
+    }
     for(const a of s.armies)if(a.duanguWins!==undefined&&(!Number.isInteger(a.duanguWins)||a.duanguWins<0||a.duanguWins>2||scenarioIdOf(s)!=='jiufa-253'||a.owner!=='shu'||a.hero!=='s_jiangwei'))throw Error('段谷出征胜场无效');
     for(const a of s.armies)if(a.jiufaXingshiCampaign!==undefined&&(a.jiufaXingshiCampaign!==true||s.mapId!=='jiufa'||a.owner!=='wei'||!s.research?.wei?.completed?.includes('jf_wei_caoshuang_shu')))throw Error('兴势战役部队记录无效');
     const xingshiCampaign=TECHNOLOGY_CATALOGUE.find('jf_wei_caoshuang_shu');
@@ -3583,10 +3752,10 @@
   // 战斗推进、普攻计数、伤兵／盾破／灭队结算与 validate 继续按原名调用；
   // tickEventCandidates 与 tickHeroesByOwner 是引擎的运行期缓存，用 getter 注入，
   // 创建与清空仍由 tickStep 独占。
-  const skillEvents=SKILL_EVENTS({applyJiufaZhonghuiPoison,EFFECTS,SKILLS,WORLD,ENGINE_MAP,equipmentHasEventGrants,equipmentEventGrants,equipmentEventRule,expireEquipmentLamp,advanceCombatGrowth,applyModifierGrant,applyEquipmentModifierGrant,applyNamedStatus,applySortieStatus,applyValley,armyCombatStats,auraPulseEffect,battleReductionRecipients,battleTerrain,besiegers,changeMorale,city,cityMaxDurability,cleanupTroopGuards,combatOpponent,combatPairStats,combatRandom,dealTroopLoss,dispatchCouncilHit,dispatchCouncilTask,eventObject,exactKeys,factionsFor,grantRally,grantValleyShield,healWounded,heroEffectiveCommand,hookContextFields,isIsolated,localHeroes,namedStatus,recordDiplomacyVictory,recordRescueDefeat,recordLongyouVictory,residentEnemyGrant,targetEnemyGrant,resolvePreparedInjury,sameBattle,skillContext,skillCooldownDuration,skillFacts,sortieHeroStats,statusAvailable,syncSkillStatuses,troopLossHit,unitHostile,valleyStacksOf,get tickEventCandidates(){return tickEventCandidates},get tickHeroesByOwner(){return tickHeroesByOwner}});
+  const skillEvents=SKILL_EVENTS({allied,addWeiwu,addSijie:(...args)=>battleEvents.addSijie(...args),addHuace:(...args)=>battleEvents.addHuace(...args),applyYuanmenMark,applyJiufaZhonghuiPoison,EFFECTS,SKILLS,WORLD,ENGINE_MAP,equipmentHasEventGrants,equipmentEventGrants,equipmentEventRule,expireEquipmentLamp,advanceCombatGrowth,applyModifierGrant,applyEquipmentModifierGrant,applyNamedStatus,applySortieStatus,applyValley,armyCombatStats,auraPulseEffect,battleReductionRecipients,battleTerrain,besiegers,changeMorale,city,cityMaxDurability,cleanupTroopGuards,combatOpponent,combatPairStats,combatRandom,dealTroopLoss,dispatchCouncilHit,dispatchCouncilTask,eventObject,exactKeys,factionsFor,grantRally,grantValleyShield,healWounded,heroEffectiveCommand,hookContextFields,isIsolated,localHeroes,namedStatus,recordDiplomacyVictory,recordRescueDefeat,recordLongyouVictory,residentEnemyGrant,targetEnemyGrant,resolvePreparedInjury,sameBattle,skillContext,skillCooldownDuration,skillFacts,sortieHeroStats,statusAvailable,syncSkillStatuses,troopLossHit,unitHostile,valleyStacksOf,get tickEventCandidates(){return tickEventCandidates},get tickHeroesByOwner(){return tickHeroesByOwner}});
   const {advanceCityThresholds,advanceCombatSkills,advanceEquipmentLamps,advanceEquipmentMarch,advanceEquipmentThresholds,advanceMoraleThresholds,advanceReinforcementSkills,battleGrantActive,cleanupSkillEvents,commitSkillEvent,defeatCredits,dispatchAllyInjury,dispatchAttackEvents,dispatchEquipmentArmor,dispatchConsumedStatus,dispatchDefeatEvents,dispatchLossTakenEvents,dispatchMarkHits,dispatchNormalAttackCounts,dispatchReinforcementReceived,dispatchShieldEvents,eventCandidates,eventEligible,eventHeroIds,eventMemory,eventRow,idleSkillEvents,rememberOpeningTargets,skillExpedition,spendEventCooldown,validateSkillEvents}=skillEvents;
 
-  const {fieldDuel,isFieldDuel}=FIELD_DUEL({CONFIG, PERSISTED_UNITS, CATALOGUE, ENGINE_MAP, SKILLS, valleyGainEffects, jiufaRenMax, applyZhonghuiRebelForm, validateDuelEquipment:value=>EQUIPMENT.validateSlots(value,equipmentCatalogue),
+  const {fieldDuel,isFieldDuel}=FIELD_DUEL({CONFIG, PERSISTED_UNITS, CATALOGUE, ENGINE_MAP, SKILLS, valleyGainEffects, jiufaRenMax, applyZhonghuiRebelForm, advanceYuanCavalry, validateDuelEquipment:value=>EQUIPMENT.validateSlots(value,equipmentCatalogue),
     createGame, city, newArmy, applyValley, enforceProtections, departureSkillEffects, eventMemory, advanceMoraleThresholds,
     advanceEquipmentLamps, advanceDeferredLoss, syncSkillStatuses, advanceStatuses, settleBanners, injuryFrame, fieldBattles, settleInjuries,
     armyTravelTime,aiCastFieldSkills});
@@ -3594,6 +3763,6 @@
   const scenarioRoster=ROSTER({CATALOGUE,WORLD,ENGINE_MAP,allianceKey,calendarDate,combatRandom,initializeDiplomacy,initializeRulers,touchAlliances,validateDiplomacy,validateRulers});
   const {ROSTER_MONTH_SECONDS,rosterDate,rosterDue,createScenarioRoster,validateScenarioRoster,tickScenarioRoster,scenarioRecruitQuote,scenarioRecruitableHeroes,recruitScenarioHero}=scenarioRoster;
 
-  const api={activateJiufaZhonghui,equipmentInventory,changeHeroEquipment,jiufaReserveStacks,jiufaCoupRebelSite,jiufaCoupOfficer,jiufaCoupOfficerLocked,createWorldGame,createMapGame,factionsFor,playerFaction,aiFactions,canGovern,aiAllianceEvaluation,aiOffenseChance,alliancePartnerCount,canInitiateAlliance,pendingAllianceOffers,proposeAlliance,respondAllianceOffer,aiProposeAlliance,recordFactionAttack,recordTreatyRelation,diplomacyGiftQuote,giveDiplomacyGift,recordDiplomacyVictory,cityRecoveryFactor,factionTechnologies,listDepartureCouncils,quoteDepartureCouncils,skillCooldownDuration,normalMissChance,normalBlockChance,rulerCatalogue:CATALOGUE.rulers,hasOfficerStatus,applyOfficerStatus,officerDepartureQuote,forceOfficerDeparture,calendarDate,combatPairStats,councilCapacity,councilAssignments,syncSkillStatuses,applySortieStatus,initializeRulers,validateRulers,factionRuler,factionPersonality,factionPolicy,setFactionRuler,setAiOffenseMultiplier,aiOffenseMultiplier,rulerAllowsOffense,aiAttackRequirement,aiProjectedAttackRequirement,aiTargetDefenseFactor,aiTargetValue,aiCityTargetBias,aiEffectiveTargetBias,aiRoadAttackWeight,setCityTargetBias,clearCityTargetBias,unitCatalogue:UNITS,technologyCatalogue:TECHNOLOGY_CATALOGUE,initializeDiplomacy,validateDiplomacy,factionAffinity,changeFactionAffinity,applyFactionRelationEffect,applyTechnologyDiplomacy,factionAllianceQuote,factionAllianceChance,betrayalChance,factionAttackWeight,rollFactionBetrayals,quoteSkill,listSkillActions,listSkillTargets,applyCouncilStatus,isArmyVisible,healWounded,troopBaseDamage,createScenarioRoster,validateScenarioRoster,tickScenarioRoster,rosterDate,scenarioRecruitQuote,scenarioRecruitableHeroes,recruitScenarioHero,cityMaxDurability,cityMoneyCapacity,attachmentEffects,moneyProduction,factionMoney,factionMoneyProduction,TECHNOLOGIES,technologyBonus,researchQuote,startResearch,chooseEventOption,aiDefensePlan,aiSafePlan,aiAttachment,aiCanSupplyOffense,aiSupplyTransport,playerSupplyPolicy,setPlayerSupplyPolicy,playerAutoSupplyTransport,aiHarassment,aiOpportunityStrike,aiInterceptColumns,aiOperationLimit,armyRoute,armyDestination,armyGathering,cityGrainCapacity,allianceDurationRemaining,publicSupportProductionFactor,publicSupportRate,multiRoadSiegeRoads,siegeArmyBonus,siegeArmyWear,siegeCounterattackFactor,cityRecruitLimit,cityCapacity,recruitmentCeiling,campGrainRate,campSupplyCity,campSupply,setCamp,allianceRemaining,changeMorale,applyNamedStatus,statusEntries,statusNames,hasStatus,dealTroopLoss,changePublicSupport,allianceEnvoys,allianceChance,cityGovernor,economicPolitics,appointGovernor,heroEffectiveStats,injuryChance,injurySource,injuryFrame,injuryContact,injuryDamage,settleInjuries,aiOfficerRole,aiOfficerFacts,aiCanLeadSortie,aiOfficerCandidates,aiGovernor,aiAppointGovernors,aiGovernancePlan,aiStationPlan,stationedProfile,aiResearch,aiExpeditionPlan,heroSkills,skillAvailability,castSkill,supportTargets,previewSupport,supportSpeedBonus,canDispatchTo,recruitTokenRate,recruitmentChance,recruitEnvoys,recruitQuote,attemptRecruit,aiRecruit,armyTravelTime,supplyTransportRoute,quoteSupplyTransport,dispatchSupplyTransport,supplyTransportPosition,applyStatus,moraleFloor,CONFIG,FACTIONS,CITY_DATA,ROADS,roadsFor,isPass,isRear,createGame,city,linked,allied,localHeroes,friendlyRoute,roadDistance,travelTime,routeDistance,attackRoadDamageFactor,transferHero,transferPosition,transferRemaining,armyCombatStats,moraleMultiplier,modifiers,cityDefense,gapCriticalChance,criticalChance,defensePenetration,politicalEffects,cityPolitics,siegeWear,wallRepairRate,recruitmentRate,troopLimit,expeditionTroops,previewExpedition,expeditionGrain,skillEffects,skillValue,factionGrain,grainProduction,factionGrainProduction,losses,send,recruit,alliance,tick,validate};api.technologyEffects=technologyEffects;if(typeof module!=='undefined')module.exports=api;root.GameEngine=api;
+  const api={applyYuanmenMark,yuanmenStacks,consumeYuanmen,activateJiufaZhonghui,equipmentInventory,changeHeroEquipment,jiufaReserveStacks,jiufaCoupRebelSite,jiufaCoupOfficer,jiufaCoupOfficerLocked,createWorldGame,createMapGame,factionsFor,playerFaction,aiFactions,canGovern,aiAllianceEvaluation,aiOffenseChance,alliancePartnerCount,canInitiateAlliance,pendingAllianceOffers,proposeAlliance,respondAllianceOffer,aiProposeAlliance,recordFactionAttack,recordTreatyRelation,diplomacyGiftQuote,giveDiplomacyGift,recordDiplomacyVictory,cityRecoveryFactor,factionTechnologies,listDepartureCouncils,quoteDepartureCouncils,skillCooldownDuration,normalMissChance,normalBlockChance,rulerCatalogue:CATALOGUE.rulers,hasOfficerStatus,applyOfficerStatus,officerDepartureQuote,forceOfficerDeparture,calendarDate,combatPairStats,councilCapacity,councilAssignments,syncSkillStatuses,applySortieStatus,initializeRulers,validateRulers,factionRuler,factionPersonality,factionPolicy,setFactionRuler,setAiOffenseMultiplier,aiOffenseMultiplier,rulerAllowsOffense,aiAttackRequirement,aiProjectedAttackRequirement,aiTargetDefenseFactor,aiTargetValue,aiCityTargetBias,aiEffectiveTargetBias,aiRoadAttackWeight,setCityTargetBias,clearCityTargetBias,unitCatalogue:UNITS,technologyCatalogue:TECHNOLOGY_CATALOGUE,initializeDiplomacy,validateDiplomacy,factionAffinity,changeFactionAffinity,applyFactionRelationEffect,applyTechnologyDiplomacy,factionAllianceQuote,factionAllianceChance,betrayalChance,factionAttackWeight,rollFactionBetrayals,quoteSkill,listSkillActions,listSkillTargets,applyCouncilStatus,isArmyVisible,healWounded,troopBaseDamage,createScenarioRoster,validateScenarioRoster,tickScenarioRoster,rosterDate,scenarioRecruitQuote,scenarioRecruitableHeroes,recruitScenarioHero,cityMaxDurability,cityMoneyCapacity,attachmentEffects,moneyProduction,factionMoney,factionMoneyProduction,TECHNOLOGIES,technologyBonus,researchQuote,startResearch,chooseEventOption,aiDefensePlan,aiSafePlan,aiAttachment,aiCanSupplyOffense,aiSupplyTransport,playerSupplyPolicy,setPlayerSupplyPolicy,playerAutoSupplyTransport,aiHarassment,aiOpportunityStrike,aiInterceptColumns,aiOperationLimit,armyRoute,armyDestination,armyGathering,cityGrainCapacity,allianceDurationRemaining,publicSupportProductionFactor,publicSupportRate,multiRoadSiegeRoads,siegeArmyBonus,siegeArmyWear,siegeCounterattackFactor,cityRecruitLimit,cityCapacity,recruitmentCeiling,campGrainRate,campSupplyCity,campSupply,setCamp,allianceRemaining,changeMorale,applyNamedStatus,statusEntries,statusNames,hasStatus,dealTroopLoss,changePublicSupport,allianceEnvoys,allianceChance,cityGovernor,economicPolitics,appointGovernor,heroEffectiveStats,injuryChance,injurySource,injuryFrame,injuryContact,injuryDamage,settleInjuries,aiOfficerRole,aiOfficerFacts,aiCanLeadSortie,aiOfficerCandidates,aiGovernor,aiAppointGovernors,aiGovernancePlan,aiStationPlan,stationedProfile,aiResearch,aiExpeditionPlan,heroSkills,skillAvailability,castSkill,supportTargets,previewSupport,supportSpeedBonus,canDispatchTo,recruitTokenRate,recruitmentChance,recruitEnvoys,recruitQuote,attemptRecruit,aiRecruit,armyTravelTime,supplyTransportRoute,quoteSupplyTransport,dispatchSupplyTransport,supplyTransportPosition,applyStatus,moraleFloor,CONFIG,FACTIONS,CITY_DATA,ROADS,roadsFor,isPass,isRear,createGame,city,linked,allied,localHeroes,friendlyRoute,roadDistance,travelTime,routeDistance,attackRoadDamageFactor,transferHero,transferPosition,transferRemaining,armyCombatStats,moraleMultiplier,modifiers,cityDefense,gapCriticalChance,criticalChance,defensePenetration,politicalEffects,cityPolitics,siegeWear,wallRepairRate,recruitmentRate,troopLimit,expeditionTroops,previewExpedition,expeditionGrain,skillEffects,skillValue,factionGrain,grainProduction,factionGrainProduction,losses,send,recruit,alliance,tick,validate};api.technologyEffects=technologyEffects;if(typeof module!=='undefined')module.exports=api;root.GameEngine=api;
   api.fieldDuel=fieldDuel;
 })(typeof globalThis!=='undefined'?globalThis:this);

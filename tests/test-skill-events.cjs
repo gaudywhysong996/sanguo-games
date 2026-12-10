@@ -118,7 +118,7 @@ test('an unknown status in an event bundle prevents all grants and cooldown cons
   advance(e,s,1);assert(!e.hasStatus(s,a,'retaliate'));assert.equal(h.skillCooldowns,undefined);
 });
 test('new definitions do not add heroes or empty event records to the default game',()=>{
-  const s=E.createGame();assert.equal(s.version,22);assert.equal(s.heroes.length,11);assert.equal(S.registry.list.length,357);assert(s.heroes.every(h=>h.skillCooldowns===undefined));assert([...s.cities,...s.armies].every(u=>u.skillEvents===undefined));assert.equal(JSON.stringify(saved(E,s)),JSON.stringify(s));
+  const s=E.createGame();assert.equal(s.version,22);assert.equal(s.heroes.length,11);assert.equal(S.registry.list.length,363);assert(s.heroes.every(h=>h.skillCooldowns===undefined));assert([...s.cities,...s.armies].every(u=>u.skillEvents===undefined));assert.equal(JSON.stringify(saved(E,s)),JSON.stringify(s));
   for(const [hero,id] of [['wenzhen',ids.wen],['yangang_hanzhong',ids.yang],['guosi',ids.guo],['dingfeng',ids.ding]])assert(S.registry.bindings[hero].includes(id));
 });
 console.log(`${passed} skill event tests passed`);

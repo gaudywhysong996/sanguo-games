@@ -14,7 +14,7 @@
   const AI_CITY_CAST_HANDLERS=new Set(['castBattleDisruption','dispatchBan','grantCityResources','armyOrder','assignGovernance','forceReturn','castChoice','castPacket','castOfficerStatus','castStrike','dismissOfficer']);
   // 随军白名单沿用驻城白名单里同一批handler：目标合法性完全由选择器（roadEnemy／
   // nearbyEnemyOfficer）与效果自带的要求决定，不需要为野战另立第二套判断。
-  const AI_FIELD_CAST_HANDLERS=new Set(['castBattleDisruption','castPacket','castStrike','forceReturn','castChoice','castOfficerStatus']);
+  const AI_FIELD_CAST_HANDLERS=new Set(['castBattleDisruption','castPacket','castStrike','castMarkedStrike','castProtectAlly','castWeiwustrike','castDuijiu','castYuanMode','castYuanHeal','castFeiCover','castFeiHeal','castLumengStrike','forceReturn','castChoice','castOfficerStatus']);
   const STATION_ZERO=Object.freeze({defense:0,economy:0,support:0}),STATION_ZERO_PROFILE=Object.freeze({defense:0,economy:0,support:0,active:0,council:0,fit:0});
   const stationRuleIndexes=new WeakMap();
   function stationDefenseRelevant(effect){

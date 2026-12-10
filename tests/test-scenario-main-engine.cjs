@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),G=require('../src/scenario-war.js'),E
 const clone=x=>JSON.parse(JSON.stringify(x));
 function test(name,fn){fn();console.log('PASS '+name);}
 test('八势力共用主引擎状态、全国道路和184年日历',()=>{
- for(const f of S.factions){const s=G.create(f.name);assert.equal(s.war.scenario,'world');assert.equal(s.war.heroes.length,258);assert.deepEqual(E.roadsFor(s.war),W.roads);assert.equal(E.playerFaction(s.war),f.name);assert.equal(E.aiFactions(s.war).length,7);assert.deepEqual(G.validate(clone(s)),s);assert.deepEqual(E.calendarDate(s.war.time,s.war.startYear,s.war.startMonth),{year:184,month:2});}
+ for(const f of S.factions){const s=G.create(f.name);assert.equal(s.war.scenario,'world');assert.equal(s.war.heroes.length,261);assert.deepEqual(E.roadsFor(s.war),W.roads);assert.equal(E.playerFaction(s.war),f.name);assert.equal(E.aiFactions(s.war).length,7);assert.deepEqual(G.validate(clone(s)),s);assert.deepEqual(E.calendarDate(s.war.time,s.war.startYear,s.war.startMonth),{year:184,month:2});}
  assert.equal(E.createGame().heroes.length,11);
 });
 test('张角统兵技能与黄巾生产读取主引擎',()=>{

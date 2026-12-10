@@ -167,7 +167,7 @@
     'ye pingyuan puyang chenliu hulao luoyang hangu tongguan changan tianshui wuwei', 'anding tianshui yangping hanzhong changan',
     'changan wuguan wan',
     'ye puyang xiaopei xiapi guangling jianye wu kuaiji jianan nanhai jiaozhi',
-    'beihai xiapi', 'chenliu xiaopei', 'chenliu xuchang runan shouchun guangling',
+    'beihai xiapi', 'puyang beihai', 'chenliu xiaopei', 'chenliu xuchang runan shouchun guangling',
     'wan xuchang', 'runan xinye', 'shouchun lujiang jianye',
     'hanzhong shangyong wan xinye xiangyang jiangling jiangxia chai lujiang',
     'shangyong xiangyang', 'jiangxia runan', 'jiangxia lujiang', 'chai jianan',
@@ -202,7 +202,7 @@
   const terrainByRoad=new Map(),riverRoads=new Map(),roadKey=(a,b)=>[a,b].sort().join('|');
   // Explicit corridors only: a river drawn across a line on the schematic is not a crossing rule.
   const terrainChains={
-    hills:['xiangping beiping ji','ye beihai','beihai xiapi','hulao luoyang hangu tongguan changan',
+    hills:['xiangping beiping ji','ye beihai','beihai xiapi','puyang beihai','hulao luoyang hangu tongguan changan',
       'wuwei anding','wuwei tianshui','wan jiangxia','xiangyang jiangxia','chai lujiang','chai changsha',
       'jiangzhou chengdu','zitong fushui mianzhu','wuling changsha guiyang'],
     mountain:['ji jinyang anding tianshui','jinyang huguan ye','tianshui yangping hanzhong',

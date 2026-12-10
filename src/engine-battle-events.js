@@ -30,7 +30,7 @@
     function momentumDotSource(...args){return deps.momentumDotSource(...args);}
     function isArmyVisible(s,unit,viewer){return !!unit&&(s.observer&&viewer===null||allied(s,unit.owner,viewer)||!hasStatus(s,unit,'stealth'));}
   
-    function statusEntries(s,unit){const visible=(unit?.statuses||[]).filter(e=>statusAvailable(s,unit,e)&&(!e.negative||!immuneToNegative(s,unit,e.type,true))),seen=new Set(),rows=[];for(const e of visible){const key=e.type??e.id;if(seen.has(key))continue;seen.add(key);const shield=e.type?namedStatus(s,unit,e.type):e,name=(EFFECTS.statusDefinitions[e.type]?.name??choiceDefinition(e)?.name??equipmentModifierName(s,e)??(e.skillModifier?SKILLS.registry.byId[e.skillModifier.skillId]?.name+(e.negative?(e.modifiers.some(m=>m.stat==='damageDealt'&&m.value<0)?'（普攻削弱）':'（普攻易伤）'):''):null)??e.id),remaining=Number.isFinite(e.expiresAt)&&e.expiresAt<Number.MAX_SAFE_INTEGER?Math.max(0,Math.ceil(e.expiresAt-s.time)):null;rows.push({id:e.id,type:e.type??null,name:e.type==='tigerMark'?name+'·'+e.stacks+'层':name,negative:!!e.negative,remaining,shield:['fortify','shield'].includes(e.type)&&shield.shield>0&&shield.shieldUntil>s.time?Math.ceil(shield.shield):0});}const lamp=Math.max(0,...(unit?.skillEvents?.rules??[]).map(r=>r.lampUntil??0));if(lamp>s.time)rows.push({id:'equipmentLamp',type:null,name:'续命·无敌',negative:false,remaining:Math.ceil(lamp-s.time),shield:0});if(unit?.productionPenalty?.expiresAt>s.time)rows.push({id:'productionPenalty',type:null,name:'减产'+Math.round((1-unit.productionPenalty.factor)*100)+'%',negative:true,remaining:Math.ceil(unit.productionPenalty.expiresAt-s.time),shield:0});return rows;}
+    function statusEntries(s,unit){const visible=(unit?.statuses||[]).filter(e=>statusAvailable(s,unit,e)&&(!e.negative||!immuneToNegative(s,unit,e.type,true))),seen=new Set(),rows=[];for(const e of visible){const key=e.type??e.id;if(seen.has(key))continue;seen.add(key);const shield=e.type?namedStatus(s,unit,e.type):e,name=(EFFECTS.statusDefinitions[e.type]?.name??choiceDefinition(e)?.name??equipmentModifierName(s,e)??(e.skillModifier?SKILLS.registry.byId[e.skillModifier.skillId]?.name+(e.negative?(e.modifiers.some(m=>m.stat==='damageDealt'&&m.value<0)?'（普攻削弱）':'（普攻易伤）'):''):null)??e.id),remaining=Number.isFinite(e.expiresAt)&&e.expiresAt<Number.MAX_SAFE_INTEGER?Math.max(0,Math.ceil(e.expiresAt-s.time)):null;rows.push({id:e.id,type:e.type??null,name:['tigerMark','yuanmen','moushi','weiwu','huwei','yehuo'].includes(e.type)?name+'·'+e.stacks+'层':name,negative:!!e.negative,remaining,shield:['fortify','shield'].includes(e.type)&&shield.shield>0&&shield.shieldUntil>s.time?Math.ceil(shield.shield):0});}if(unit?.hero==='s_zhang'&&unit.feiRage>0)rows.push({id:'feiRage',type:null,name:'瞋目·'+unit.feiRage+'层',negative:false,remaining:null,shield:0});const lamp=Math.max(0,...(unit?.skillEvents?.rules??[]).map(r=>r.lampUntil??0));if(lamp>s.time)rows.push({id:'equipmentLamp',type:null,name:'续命·无敌',negative:false,remaining:Math.ceil(lamp-s.time),shield:0});if(unit?.productionPenalty?.expiresAt>s.time)rows.push({id:'productionPenalty',type:null,name:'减产'+Math.round((1-unit.productionPenalty.factor)*100)+'%',negative:true,remaining:Math.ceil(unit.productionPenalty.expiresAt-s.time),shield:0});return rows;}
     function statusNames(s,unit){return statusEntries(s,unit).map(row=>row.name+(row.shield?'（护盾'+row.shield+'）':'')+(row.id==='productionPenalty'?'（'+row.remaining+'秒）':''));}
     function residentEndGrant(g,type){const rule=SKILLS.registry.byId[g?.skillId]?.rules.find(r=>r.id===g?.ruleId);return rule?.scope==='resident'&&rule.effects.some(e=>e.handler==='grantStatus'&&e.target==='self'&&e.status===type&&e.until==='unitEnd'&&e.tether);}
     const equipmentStatusId=(type,heroId,g)=>JSON.stringify(['equipment',heroId,g.equipmentId,g.skillId,g.ruleId,type]);
@@ -66,25 +66,32 @@
     function applyNamedStatus(s,unit,type,duration,source=null,options={}){
       const def=EFFECTS.statusDefinition(type),units=[...s.cities,...s.armies];
       if(s.ended||!units.includes(unit)||!def||!Number.isFinite(duration)||duration<=0||!Number.isFinite(s.time+duration)||source&&!units.includes(source)||!options||typeof options!=='object')return false;
+      if(def.id==='yehuo'&&!options.yehuoInternal)return !!source&&duration===SKILLS.shenLumeng.markDuration&&applyYehuo(s,unit,source);
+      if(def.id==='yehuo'&&(!source||source.hero!=='s_lumeng'||unit.defense!==undefined||!unitHostile(s,source,unit)||duration!==SKILLS.shenLumeng.markDuration))return false;
       if(options.activeSkill!==undefined&&!validActiveSkill(options.activeSkill))return false;
       if(options.castLock!==undefined&&(def.id!=='misorder'||!Number.isFinite(options.castLock)||options.castLock<0||options.castLock>SKILLS.jiufaZhonghui.primary.lock))return false;
       if(options.shieldAmount!==undefined&&(def.id!=='shield'||!Number.isFinite(options.shieldAmount)||options.shieldAmount<0||options.shieldAmount>10000))return false;
+      if(['sijie','huace','sijieGuard','moushi'].includes(def.id)&&(!source||source.defense!==undefined||!(source.hero==='s_chengong'||source.deputies?.includes('s_chengong'))||unit.defense!==undefined||!allied(s,source.owner,unit.owner)||options.sourceHeroId!=='s_chengong'))return false;
+      if(def.id==='yuanmen'&&(!source||source.hero!=='s_lvbu'||unit.defense!==undefined||!unitHostile(s,source,unit)||duration!==15))return false;
+      if(def.id==='huwei'&&(!source||source.hero!=='s_zhang'||unit.defense!==undefined||!unitHostile(s,source,unit)||duration!==SKILLS.shenZhang.markDuration))return false;
       if(options.sourceHeroId!==undefined&&!s.heroes.some(h=>h.id===options.sourceHeroId&&(source?.hero===h.id||source?.deputies?.includes(h.id)||source?.defense!==undefined&&h.city===source.id))&&!validSustainSource(s,unit,options.sourceHeroId,options.skillGrant,def.id)&&!(options.equipmentGrant&&equipmentEventRule(s,options.sourceHeroId,options.equipmentGrant)?.trigger.dragonMight&&source?.statuses?.some(e=>!e.negative&&e.sourceHeroId===options.sourceHeroId&&e.equipmentGrant?.equipmentId===options.equipmentGrant.equipmentId&&e.equipmentGrant?.ruleId===options.equipmentGrant.ruleId&&statusAvailable(s,source,e)))&&!(options.councilHeroId===options.sourceHeroId&&(validCouncilSource(s,unit,options.sourceHeroId,def.id,duration)||councilLinkedSource(s,unit,options.sourceHeroId))))return false;
       if(['levy','storesBurning'].includes(def.id)&&unit.defense===undefined||['stealth','momentum'].includes(def.id)&&unit.defense!==undefined)return false;
-      if(def.id==='taunt'&&(!source||unit.defense!==undefined||source.defense!==undefined||!unitHostile(s,source,unit)||!sameBattle(s,source,unit)||unit.progress>=1))return false;
+      if(def.id==='taunt'&&(!source||unit.defense!==undefined||source.defense!==undefined||!unitHostile(s,source,unit)||!sameBattle(s,source,unit)||unit.progress>=1&&!(source.yuanSummon&&source.progress>=1&&source.fieldTarget&&unit.fieldTarget)))return false;
       if(!def.negative&&isIsolated(s,unit)&&(source&&source!==unit||options.sourceHeroId&&options.sourceHeroId!==(unit.hero??general(s,unit)?.id)))return false;
       if(options.until!==undefined&&(!['sortieEnd','unitEnd'].includes(options.until)||options.until==='sortieEnd'&&!s.armies.includes(unit)||options.until==='unitEnd'&&!def.negative&&!(unit.defense!==undefined&&residentEndGrant(options.skillGrant,def.id))||['burnStores','storesBurning','lastStand'].includes(def.id)))return false;
       if(['burnStores','storesBurning'].includes(def.id))duration=Math.min(duration,12);
       if(def.id==='lastStand')duration=Math.min(duration,10);
       const delay=options.delay??0;if(!Number.isFinite(delay)||delay<0||delay>60)return false;
-      const interval=def.id==='inspired'?4:def.id==='healing'?5:def.id==='starvation'?3:1;
+      const interval=def.id==='inspired'?4:def.id==='healing'?5:def.id==='starvation'?3:def.id==='huwei'?SKILLS.shenZhang.markInterval:def.id==='yehuo'?SKILLS.shenLumeng.markInterval:1;
       const rate=def.id==='burn'?.008+.024*Math.max(0,Math.min(30,(strategist(s,source||{})?.intelligence??30)-(strategist(s,unit)?.intelligence??30)))/30:0;
       return applyStatus(s,unit,{id:options.equipmentGrant?equipmentStatusId(def.id,options.sourceHeroId,options.equipmentGrant):options.skillGrant?grantId(def.id,options.sourceHeroId,options.skillGrant.skillId,options.skillGrant.ruleId):'effect:'+def.id,...(options.equipmentGrant?{source:'equipment',equipmentGrant:options.equipmentGrant}:options.bladeSealGrant?{source:'equipment',bladeSealGrant:options.bladeSealGrant}:options.shadowGrant?{source:'equipment',shadowGrant:options.shadowGrant,stacks:options.shadowStacks}:options.openingGrant?{source:'equipment',openingGrant:options.openingGrant,stacks:1,readyAt:0}:{}),...(options.skillGrant?{skillGrant:options.skillGrant}:{}),type:def.id,negative:def.negative,...(delay?{startsAt:s.time+delay}:{}),expiresAt:options.until?Number.MAX_SAFE_INTEGER:s.time+delay+duration,...(options.until?{until:options.until}:{}),modifiers:[],nextPulse:s.time+delay+interval,burnRate:rate,lastUpdate:s.time+delay,pulseProgress:0,
         ...(options.troopGuard?{troopGuard:options.troopGuard}:{}),...(options.councilHeroId?{councilHeroId:options.councilHeroId}:{}),...(options.castGrant?{castGrant:options.castGrant}:{}),...(options.sortieGrant?{sortieGrant:options.sortieGrant}:{}),...(options.bonusDamage!==undefined?{bonusDamage:options.bonusDamage}:{}),...(options.battleGrant?{battleGrant:options.battleGrant}:{}),...(options.activeSkill?{activeSkill:options.activeSkill}:{}),...(source?{sourceUnitId:source.id}:{}),...(options.sourceHeroId?{sourceHeroId:options.sourceHeroId}:{}),
         ...(def.id==='misorder'&&options.castLock>0?{castLockedUntil:s.time+delay+Math.min(duration,options.castLock)}:{}),
         ...(def.id==='taunt'?{targetId:source.id}:{}),
         ...(['battleSpirit','discern'].includes(def.id)?{readyAt:0}:{}),
-        ...(def.id==='tigerMark'?{stacks:options.tigerStacks??1}:{}),
+        ...(def.id==='tigerMark'?{stacks:options.tigerStacks??1}:def.id==='yuanmen'?{stacks:1}:def.id==='huwei'?{stacks:1,huweiMight:Math.max(0,armyCombatStats(s,source).might)}:def.id==='yehuo'?{stacks:1,yehuoIntelligence:Math.max(0,armyCombatStats(s,source).intelligence)}:{}),
+        ...(def.id==='sijie'?{sijieTroops:unit.troops}:{}),
+        ...(def.id==='moushi'?{stacks:1}:{}),
         ...(def.id==='fervor'?{stacks:0,idle:0,targetId:null}:{}),
         ...(def.id==='chargeUp'?{idle:0}:{}),
         ...(def.id==='shield'?{shield:options.shieldAmount??unit.troops*.2,shieldUntil:options.until?Number.MAX_SAFE_INTEGER:s.time+duration}:{}),
@@ -96,6 +103,92 @@
     }
     const isMountain=id=>id==='mountain'||id==='gorge';
     function namedStatus(s,unit,type){if(!unit?.statuses?.length)return null;return allNamedStatuses(s,unit,type).sort((a,b)=>(b.stacks??b.shield??0)-(a.stacks??a.shield??0)||a.id.localeCompare(b.id))[0]??null;}
+    function addWeiwu(s,source){
+      if(!source||source.hero!=='s_cao'||!s.armies.includes(source)||source.troops<=0)return false;
+      const prior=namedStatus(s,source,'weiwu')?.stacks??0,form=SKILLS.caowei;
+      const status={id:'effect:weiwu',type:'weiwu',negative:false,expiresAt:s.time+form.weiwuDuration,modifiers:[],nextPulse:s.time+1,burnRate:0,lastUpdate:s.time,pulseProgress:0,sourceUnitId:source.id,sourceHeroId:'s_cao',stacks:1};
+      if(!applyStatus(s,source,status))return false;
+      namedStatus(s,source,'weiwu').stacks=Math.min(form.weiwuMax,prior+1);return true;
+    }
+    function stealCaoStats(s,source,target){
+      if(!source||source.hero!=='s_cao'||!s.armies.includes(source)||!s.armies.includes(target)||target.troops<=0||!unitHostile(s,source,target))return false;
+      const old=namedStatus(s,target,'caoSteal'),stats=combatPairStats(s,source,target)[1],form=SKILLS.caowei;
+      const status={id:'effect:caoSteal',type:'caoSteal',negative:true,expiresAt:s.time+form.stealDuration,modifiers:[],nextPulse:s.time+1,burnRate:0,lastUpdate:s.time,pulseProgress:0,sourceUnitId:source.id,sourceHeroId:'s_cao',stealCommand:Math.max(0,stats.command+(old?.stealCommand??0))*form.stealRatio,stealIntelligence:Math.max(0,stats.intelligence+(old?.stealIntelligence??0))*form.stealRatio};
+      if(!applyStatus(s,target,status))return false;
+      for(const other of s.armies)if(other!==target&&other.statuses)other.statuses=other.statuses.filter(e=>e.type!=='caoSteal'||e.sourceUnitId!==source.id);
+      return true;
+    }
+    function chengongSource(source){return !!source&&(source.hero==='s_chengong'||source.deputies?.includes('s_chengong'));}
+    function addSijie(s,target,source){
+      if(!chengongSource(source)||!s.armies.includes(target)||target.troops<=0||!allied(s,source.owner,target.owner)||isExternalHelp(s,target,source,{sourceHeroId:'s_chengong'}))return false;
+      const old=namedStatus(s,target,'sijie'),form=SKILLS.baimen;
+      if(!old)return applyNamedStatus(s,target,'sijie',form.sijieDuration,source,{sourceHeroId:'s_chengong'});
+      target.statuses=target.statuses.filter(e=>e!==old);
+      const cap=Math.max(0,Math.min(Math.max(old.sijieTroops-target.troops,target.wounded*form.sijieWoundedRatio),target.wounded,old.sijieTroops*form.sijieHealCap)),ratio=hasStatus(s,target,'recuperate')?1.2:1;
+      healWounded(s,target,cap/ratio,source,{sourceHeroId:'s_chengong'});
+      applyNamedStatus(s,target,'sijieGuard',form.sijieGuardDuration,source,{sourceHeroId:'s_chengong'});return true;
+    }
+    function addHuace(s,target,source){return chengongSource(source)&&applyNamedStatus(s,target,'huace',SKILLS.baimen.huaceDuration,source,{sourceHeroId:'s_chengong'});}
+    function addMoushi(s,target){
+      const grant=namedStatus(s,target,'huace'),form=SKILLS.baimen;if(!grant||!s.armies.includes(target)||target.troops<=0)return false;
+      const old=namedStatus(s,target,'moushi'),status={id:'effect:moushi',type:'moushi',negative:false,expiresAt:s.time+form.moushiDuration,modifiers:[],nextPulse:s.time+1,burnRate:0,lastUpdate:s.time,pulseProgress:0,sourceUnitId:grant.sourceUnitId,sourceHeroId:grant.sourceHeroId,stacks:1};
+      if(!applyStatus(s,target,status))return false;const mark=namedStatus(s,target,'moushi');mark.stacks=Math.min(form.moushiMax,(old?.stacks??0)+1);return true;
+    }
+    function yuanmenStacks(s,target,source=null){const mark=namedStatus(s,target,'yuanmen');return mark&&(!source||mark.sourceUnitId===source.id)?mark.stacks:0;}
+    function yehuoStacks(s,target,source=null){const mark=namedStatus(s,target,'yehuo');return mark&&(!source||mark.sourceUnitId===source.id)?mark.stacks:0;}
+    function applyYehuo(s,target,source){
+      if(!source||source.hero!=='s_lumeng'||!s.armies.includes(source)||!s.armies.includes(target)||target.troops<=0||!unitHostile(s,source,target))return false;
+      const old=namedStatus(s,target,'yehuo'),same=old?.sourceUnitId===source.id,stacks=same?old.stacks:0,nextPulse=same?old.nextPulse:null;
+      if(!applyNamedStatus(s,target,'yehuo',SKILLS.shenLumeng.markDuration,source,{sourceHeroId:'s_lumeng',yehuoInternal:true}))return false;
+      const mark=namedStatus(s,target,'yehuo');mark.stacks=Math.min(SKILLS.shenLumeng.markMax,stacks+1);if(nextPulse!==null)mark.nextPulse=nextPulse;return true;
+    }
+    function lumengReact(s,enemy){
+      if(!enemy||!s.armies.includes(enemy)||!enemy.fighting||!enemy.fieldTarget||enemy.troops<=0)return;
+      const f=SKILLS.shenLumeng;
+      for(const source of s.armies.filter(a=>a.hero==='s_lumeng'&&a.troops>0&&a.fighting&&a.fieldTarget&&!hasStatus(s,a,'misorder')&&unitHostile(s,a,enemy)&&sameBattle(s,a,enemy)).sort((a,b)=>a.id.localeCompare(b.id))){
+        if((source.lumengReactionReadyAt??0)>s.time)continue;source.lumengReactionReadyAt=s.time+f.reactionCooldown;
+        if(combatRandom(s)>=f.reactionChance)continue;
+        const stats=armyCombatStats(s,source);
+        for(const amount of [stats.might*f.reactionMight,stats.intelligence*f.reactionIntelligence])if(enemy.troops>0&&amount>0)dealTroopLoss(s,enemy,amount,source);
+        if(enemy.troops<=0||!applyYehuo(s,enemy,source))continue;
+        const targets=s.armies.filter(a=>a!==enemy&&a.troops>0&&unitHostile(s,source,a)&&sameBattle(s,source,a)&&yehuoStacks(s,a)<f.markMax).sort((a,b)=>yehuoStacks(s,a)-yehuoStacks(s,b)||a.id.localeCompare(b.id));
+        if(targets.length&&combatRandom(s)<f.spreadChance&&applyYehuo(s,targets[0],source)){const mark=namedStatus(s,enemy,'yehuo');if(mark&&mark.sourceUnitId===source.id){if(mark.stacks<=1)enemy.statuses=enemy.statuses.filter(e=>e!==mark);else mark.stacks--;}}
+      }
+    }
+    function huweiStacks(s,target,source=null){const mark=namedStatus(s,target,'huwei');return mark&&(!source||mark.sourceUnitId===source.id)?mark.stacks:0;}
+    function applyHuwei(s,target,source){
+      const old=namedStatus(s,target,'huwei'),stacks=old?.sourceUnitId===source.id?old.stacks:0,nextPulse=old?.sourceUnitId===source.id?old.nextPulse:null;
+      if(!applyNamedStatus(s,target,'huwei',SKILLS.shenZhang.markDuration,source,{sourceHeroId:'s_zhang'}))return false;
+      const mark=namedStatus(s,target,'huwei');mark.stacks=Math.min(SKILLS.shenZhang.markMax,stacks+1);if(nextPulse!==null)mark.nextPulse=nextPulse;return true;
+    }
+    function zhangThreat(s,hits){
+      const f=SKILLS.shenZhang;
+      for(const hit of hits){if(!hit.a||!hit.b||!(hit.actualLoss>0)||hit.dot||!(hit.normal||hit.activeSkill)||hit.a.troops<=0)continue;
+        for(const source of s.armies.filter(a=>a.hero==='s_zhang'&&a.troops>0&&a.fighting&&a.fieldTarget&&a.progress<1&&!hasStatus(s,a,'misorder')&&allied(s,a.owner,hit.b.owner)&&(a===hit.b||sameBattle(s,a,hit.b.troops>0?hit.b:{...hit.b,troops:1}))&&unitHostile(s,a,hit.a)).sort((a,b)=>a.id.localeCompare(b.id))){
+          source.feiThreatCooldowns=(source.feiThreatCooldowns??[]).filter(([,at])=>at>s.time);
+          if(source.feiThreatCooldowns.some(([id])=>id===hit.a.id))continue;
+          source.feiThreatCooldowns.push([hit.a.id,s.time+f.triggerCooldown]);
+          if(combatRandom(s)>=f.triggerChance)continue;
+          applyHuwei(s,hit.a,source);source.feiRage=(source.feiRage??0)+1;source.feiLastCombatAt=s.time;
+          if(source.feiRage<f.rageMax)continue;source.feiRage=0;
+          const stacks=huweiStacks(s,hit.a,source),amount=Math.max(0,armyCombatStats(s,source).might)*f.counterRatio;
+          dealTroopLoss(s,hit.a,amount,source);
+          source.feiStunCooldowns=(source.feiStunCooldowns??[]).filter(([,at])=>at>s.time);
+          if(hit.a.troops>0&&!source.feiStunCooldowns.some(([id])=>id===hit.a.id)){source.feiStunCooldowns.push([hit.a.id,s.time+f.stunCooldown]);if(combatRandom(s)<f.stunChance+f.stunPerStack*stacks)applyNamedStatus(s,hit.a,'stun',f.stunDuration,source,{sourceHeroId:'s_zhang'});}
+        }
+      }
+    }
+    function applyYuanmenMark(s,target,source){
+      if(!source||source.hero!=='s_lvbu'||!target||target.defense!==undefined||!unitHostile(s,source,target))return false;
+      const cooldowns=(source.yuanmenCooldowns??[]).filter(([,at])=>at>s.time);
+      if(cooldowns.some(([id])=>id===target.id))return false;
+      cooldowns.push([target.id,s.time+2]);source.yuanmenCooldowns=cooldowns;
+      const old=yuanmenStacks(s,target,source);
+      if(!applyNamedStatus(s,target,'yuanmen',15,source,{sourceHeroId:source?.hero}))return false;
+      const mark=namedStatus(s,target,'yuanmen');if(mark)mark.stacks=Math.min(8,old+1);return true;
+    }
+    function consumeYuanmen(s,target,source,count){const mark=namedStatus(s,target,'yuanmen');if(!mark||source&&mark.sourceUnitId!==source.id)return 0;const n=Math.min(mark.stacks,Math.max(0,Math.floor(count)));mark.stacks-=n;if(!mark.stacks)target.statuses=target.statuses.filter(e=>e!==mark);return n;}
+    function yuanmenBlocks(s,unit){const stacks=yuanmenStacks(s,unit);return stacks>0&&combatRandom(s)<.10+.05*stacks;}
     function isExternalHelp(s,unit,source,options={}){return isIsolated(s,unit)&&(source&&source!==unit||options.sourceHeroId&&options.sourceHeroId!==(unit.hero??general(s,unit)?.id));}
     function changeMorale(s,unit,amount,source=null,options={}){
       if(![...s.cities,...s.armies].includes(unit)||!Number.isFinite(amount))return 0;
@@ -195,7 +288,7 @@
     }
     function canAttack(s,unit){return !hasStatus(s,unit,'disarm')&&!hasStatus(s,unit,'stun');}
     function statusTaken(s,unit,loss=false,piercing=false,field=unit.defense===undefined&&unit.progress<1){
-      return (hasStatus(s,unit,'fortify')&&!loss&&!piercing?.9:1)*(hasStatus(s,unit,'insightGuard')&&!piercing?.8:1)*(hasStatus(s,unit,'reckless')&&!loss?1.1:1)*(hasStatus(s,unit,'confusion')&&!loss?1.1:1)*(hasStatus(s,unit,'vulnerable')?1.2:1)*(hasStatus(s,unit,'berserk')&&!loss?EFFECTS.statusDefinitions.berserk.normalDamageTaken:1)*(hasStatus(s,unit,'flanked')&&!loss?1.2:1)*(field&&unit.defense===undefined&&hasStatus(s,unit,'ironwall')&&!piercing?.8:1);
+      return (hasStatus(s,unit,'sijieGuard')&&!loss&&!piercing?1-SKILLS.baimen.sijieGuard:1)*(hasStatus(s,unit,'fortify')&&!loss&&!piercing?.9:1)*(hasStatus(s,unit,'insightGuard')&&!piercing?.8:1)*(hasStatus(s,unit,'reckless')&&!loss?1.1:1)*(hasStatus(s,unit,'confusion')&&!loss?1.1:1)*(hasStatus(s,unit,'vulnerable')?1.2:1)*(hasStatus(s,unit,'berserk')&&!loss?EFFECTS.statusDefinitions.berserk.normalDamageTaken:1)*(hasStatus(s,unit,'flanked')&&!loss?1.2:1)*(field&&unit.defense===undefined&&hasStatus(s,unit,'ironwall')&&!piercing?.8:1);
     }
     function nearbyArmies(a,b){
       if(a===b)return false;
@@ -364,7 +457,35 @@
       for(const {source,target,amount} of credits)if(amount>0&&target.troops>0&&source?.fighting&&target.fighting){const e=source.whiteHorseEncounter?.find(e=>e.target===target.id);if(e)e.damaged=true;const w=source.eventWatch?.find(e=>e.target===target.id);if(w)w.damaged=true;}
       const before=new Map([...remaining.keys()].map(u=>[u,u.troops]));
       const defeated=defeatCredits(credits,remaining),woundedTransfers=[],escaped=new Set();
+      const rescues=[];
+      for(const [target,amount] of [...remaining]){
+        if(target.defense!==undefined||target.troops<=0||!target.fighting||!target.fieldTarget||amount<target.troops||!namedStatus(s,target,'sijie'))continue;
+        const allies=s.armies.filter(a=>a!==target&&a.troops>0&&allied(s,a.owner,target.owner)&&sameBattle(s,a,target)).sort((a,b)=>a.id.localeCompare(b.id));
+        for(const source of allies){
+          // Counters are resolved after the main casualty batch. Preview their actual
+          // shield absorption on an isolated status copy so a counter-lethal rescuer
+          // cannot save another unit during the same settlement.
+          const probe={...source,statuses:(source.statuses??[]).map(status=>({...status}))};let counterLoss=0;
+          for(const counter of counters)if(counter.unit===source)counterLoss+=absorbShield(s,probe,activeSkillLoss(s,source,counter.amount,null,counter.source));
+          // Loss-triggered reflection is dispatched after counters but remains part
+          // of this same exchange; account for its shield interaction as well.
+          for(const hit of attackEvents)if(hit.normal&&hit.a===source&&hit.actualLoss>0&&hit.b?.troops>(remaining.get(hit.b)||0)){
+            const reflector=hit.b,candidates=eventCandidates(s,reflector);
+            for(const r of candidates)if(r.rule.hook==='lossTaken'&&eventEligible(s,reflector,r,{opponent:source}))for(const e of r.rule.effects)if(e.handler==='reflectLoss')counterLoss+=absorbShield(s,probe,hit.actualLoss*e.ratio);
+          }
+          const incoming=remaining.get(source)||0,survivors=source.troops-incoming-counterLoss;
+          if(survivors<=0)continue;
+          const candidates=eventCandidates(s,source),memory=eventMemory(s,source,false,candidates);
+          const rule=memory&&candidates.find(r=>r.rule.hook==='rescue'&&r.rule.effects.some(e=>e.handler==='rescueAlly')&&!eventRow(memory,r).sortieUsed&&eventEligible(s,source,r,{battle:'field',opponent:target,targetKind:'army'}));
+          if(!rule)continue;
+          const effect=rule.rule.effects.find(e=>e.handler==='rescueAlly'),sacrifice=Math.min(Math.max(0,survivors-1),source.troops*effect.ratio);
+          eventRow(memory,rule).sortieUsed=true;remaining.set(source,incoming+sacrifice);remaining.set(target,Math.max(0,target.troops-1));
+          for(const hit of attackEvents)if(hit.b===target)hit.actualLoss*=Math.max(0,target.troops-1)/target.troops;
+          rescues.push({target,source,heroId:rule.heroId,shield:effect.shieldBase+sacrifice*effect.shieldRatio,duration:effect.duration});break;
+        }
+      }
       for(const [unit,amount] of remaining){const before=unit.troops;if(applyCasualties(s,unit,amount,woundedTransfers)){escaped.add(unit);for(const hit of attackEvents)if(hit.b===unit)hit.actualLoss*=Math.max(0,before-1)/before;}}
+      for(const rescue of rescues)if(rescue.target.troops>0)applyNamedStatus(s,rescue.target,'shield',rescue.duration,rescue.source,{sourceHeroId:rescue.heroId,shieldAmount:rescue.shield});
       // 正式攻势记住守军真实最低点；否则两次 AI 节拍之间的补兵会掩盖曾经打出的兵损。
       if(s.aiAssaultMemory?.length)for(const [unit] of remaining)if(unit.defense!==undefined)for(const row of s.aiAssaultMemory)if(row.tracking&&row.target===unit.id&&row.owner!==unit.owner)row.lowestTroops=Math.min(row.lowestTroops,unit.troops);
       for(const h of counters){if(escaped.has(h.unit))continue;const amount=absorbShield(s,h.unit,activeSkillLoss(s,h.unit,h.amount,null,h.source),false,false,depleted);if(h.unit.defense===undefined&&h.unit.troops>0&&amount>=h.unit.troops)defeated.push({source:h.source,target:h.unit});injuryDamage(s,injuries,h.unit,h.source,Math.min(h.unit.troops,amount));if(applyCasualties(s,h.unit,amount,woundedTransfers))escaped.add(h.unit);}
@@ -374,7 +495,9 @@
       dispatchShieldEvents(s,depleted);
       for(const {unit,amount,heroId,duration} of lossShields)if(unit.troops>0)applyNamedStatus(s,unit,'shield',duration,unit,{sourceHeroId:heroId,shieldAmount:amount});
       dispatchEquipmentArmor(s,hits,[...credits,...devourOnly],remaining,before,escaped);
-      dispatchAttackEvents(s,attackEvents);dispatchLossTakenEvents(s,attackEvents.filter(h=>h.normal));dispatchMarkHits(s,hits);
+      dispatchAttackEvents(s,attackEvents);dispatchLossTakenEvents(s,attackEvents.filter(h=>h.normal));dispatchMarkHits(s,hits);zhangThreat(s,attackEvents);
+      if(field&&s.armies.some(a=>a.hero==='s_lumeng'&&a.troops>0&&a.fighting))for(const hit of hits)if(hit.normal&&hit.field&&hit.attempted)lumengReact(s,hit.a);
+      for(const h of attackEvents)if(h.activeSkill&&!h.dot&&h.a&&h.actualLoss>0)deps.recordActiveCastDamage(s,h.a,h.activeSkill,h.actualLoss);
       const actualDefeats=defeated.filter(d=>d.target.troops<=0);
       if(field){awardJiufaFieldDefeat(s,actualDefeats);awardJiufaXingshi(s,{defeated:actualDefeats});}
       dispatchDefeatEvents(s,actualDefeats);
@@ -503,7 +626,8 @@
         const retreat=lamp?[]:grants.filter(r=>r.rule.effects.some(e=>e.handler==='equipmentDefeatRetreat'));
         if(retreat.length){unit.equipmentDefeatRetreat=retreat.map(r=>({heroId:r.heroId,equipmentId:r.equipmentId,skillId:r.skillId,ruleId:r.ruleId,at:s.time}));for(const r of retreat)eventRow(m,r).sortieUsed=true;}
       }
-      const ratio=Math.min(1,skillValue(s,unit,'casualty','woundedRatio',CONFIG.woundedRatio)+technologyBonus(s,unit.owner,'woundedRatio'));
+      const casualtyEffects=skillEffects(s,unit,'casualty');
+      const ratio=Math.min(1,EFFECTS.modify(CONFIG.woundedRatio,'woundedRatio',[...casualtyEffects,...(hasStatus(s,unit,'sijie')?[{kind:'modifier',stat:'woundedRatio',operation:'add',value:SKILLS.baimen.sijieCasualtyBonus}]:[])])+technologyBonus(s,unit.owner,'woundedRatio'));
       if(!phoenix&&unit.defense===undefined&&unit.troops>0&&actual>=unit.troops){
         const receivers=s.armies.filter(a=>a!==unit&&sameBattle(s,unit,a)&&(a.owner===unit.owner&&skillValue(s,a,'casualty','acceptDefeatedWounded',0)>0||a.owner!==unit.owner&&allied(s,a.owner,unit.owner)&&skillEffects(s,a,'casualty').some(e=>e.equipmentId==='weapon_圣者宝剑'&&e.stat==='acceptDefeatedWounded'))).map(a=>a.id).sort();
         const casualties=skillEffects(s,unit,'casualty'),transport=casualties.find(e=>e.handler==='transportDefeatedWounded');
@@ -521,7 +645,7 @@
       if(unit.troops<=0){for(const k of specialistPairs.flat())unit[k]=0;unit.woundedClock=0;unit.veterans=0;unit.elites=0;unit.woundedVeterans=0;unit.woundedElites=0;}
       if(phoenix){
         unit.troops=phoenix.rule.effects.find(e=>e.handler==='equipmentPhoenixRevive').troops;
-        unit.statuses=[];
+        unit.statuses=(unit.statuses??[]).filter(e=>e.type==='sijie');
         delete unit.deferredLoss;
         const buff=phoenix.rule.effects.find(e=>e.handler==='grantModifiers');
         applyEquipmentModifierGrant(s,unit,phoenix,buff);
@@ -534,7 +658,7 @@
     function expireEquipmentLamp(s,unit){const transfers=[];applyCasualties(s,unit,unit.troops,transfers,{ignoreEquipment:true});settleWoundedTransfers(s,transfers);}
     function setCamp(s,id,camped){
       const a=s.armies.find(a=>a.id===id);
-      if(s.ended||!a||a.owner!==playerFaction(s)||a.troops<=0||a.withdrawal||a.fighting||a.progress>=1||typeof camped!=='boolean')return false;
+      if(s.ended||!a||a.yuanSummon||a.owner!==playerFaction(s)||a.troops<=0||a.withdrawal||a.fighting||a.progress>=1||typeof camped!=='boolean')return false;
       return changeArmyCamp(s,a,camped);
     }
     function changeArmyCamp(s,a,camped){
@@ -618,15 +742,17 @@
       if(s.ended||![...s.cities,...s.armies].includes(unit)||unit.troops<=0||!Number.isFinite(amount)||amount<=0||!(unit.wounded>0)||hasStatus(s,unit,'healBlock')||isExternalHelp(s,unit,source,options))return 0;
       const ratio=hasStatus(s,unit,'recuperate')?1.2:1,space=unit.defense!==undefined?Math.max(0,cityCapacity(unit,s)-unit.troops):Infinity;
       const healed=Math.min(unit.wounded,amount,space/ratio);
+      if(healed<=0||yuanmenBlocks(s,unit))return 0;
       for(const [key,woundedKey] of specialistPairs){const count=(unit[woundedKey]??0)*healed/unit.wounded;unit[key]=(unit[key]??0)+count;unit[woundedKey]=Math.max(0,(unit[woundedKey]??0)-count);}
-      unit.wounded=Math.max(0,unit.wounded-healed);unit.troops+=healed*ratio;return healed*ratio;
+      unit.wounded=Math.max(0,unit.wounded-healed);unit.troops+=healed*ratio;deps.recordActiveHealing(s,unit,healed*ratio);return healed*ratio;
     }
     function validActiveSkill(origin){return exactKeys(origin,['heroId','skillId'])&&typeof origin.heroId==='string'&&typeof origin.skillId==='string'&&SKILLS.registry.bindings[origin.heroId]?.includes(origin.skillId)&&SKILLS.hasHook(SKILLS.registry.byId[origin.skillId],'cast');}
     function activeSkillLoss(s,unit,amount,origin,source=null){return EFFECTS.modify(amount,'damageTaken',[...skillEffects(s,unit,'loss',{opponent:source}),...(origin?skillEffects(s,unit,'skillDamage',{damageKind:'active',opponent:source}):[])]);}
     function troopLossHit(s,unit,amount,source=null,options={}){
       if(options.true===true)return {a:source,b:unit,reflectBypass:true,amount};
       const origin=source??(options.dot?momentumDotSource(s,options.activeSkill):null);
-      const outgoing=origin?EFFECTS.modify(amount*momentumDamageMultiplier(s,origin),'damageDealt',skillEffects(s,origin,'skillDamage',{damageKind:'active',opponent:unit}))*(hasStatus(s,unit,'shield')?skillValue(s,origin,'skillDamage','shieldTargetMultiplier',1,{damageKind:'active',opponent:unit}):1):amount;
+      const weiwu=origin&&options.activeSkill&&!options.dot?(namedStatus(s,origin,'weiwu')?.stacks??0):0;
+      const outgoing=origin?EFFECTS.modify(amount*momentumDamageMultiplier(s,origin),'damageDealt',[...skillEffects(s,origin,'skillDamage',{damageKind:'active',opponent:unit}),...(weiwu?[{kind:'modifier',stat:'damageDealt',operation:'percent',value:weiwu*SKILLS.caowei.weiwuDamage}]:[])])*(hasStatus(s,unit,'shield')?skillValue(s,origin,'skillDamage','shieldTargetMultiplier',1,{damageKind:'active',opponent:unit}):1):amount;
       return {a:source,b:unit,activeSkill:options.activeSkill,dot:options.dot===true,...(options.armorSource?{armorSource:options.armorSource}:{}),amount:activeSkillLoss(s,unit,outgoing,options.activeSkill,source)*statusTaken(s,unit,true,source&&hasStatus(s,source,'pierce'))};
     }
     function dealTroopLoss(s,unit,amount,source=null,options={}){
@@ -634,6 +760,7 @@
       settleHits(s,[troopLossHit(s,unit,amount,source,options)],null);return true;
     }
     function advanceStatuses(s,dt){
+      for(const a of s.armies)if(a.hero==='s_zhang'&&a.feiRage){if(a.fighting&&a.fieldTarget&&a.progress<1)a.feiLastCombatAt=s.time;else if(s.time-(a.feiLastCombatAt??s.time)>=SKILLS.shenZhang.resetAfter){a.feiRage=0;delete a.feiLastCombatAt;}}
       for(const unit of [...s.cities,...s.armies])for(const e of unit.statuses||[]){
         if((e.startsAt??0)>s.time||!unit.statuses?.includes(e)||!e.type||e.negative&&immuneToNegative(s,unit,e.type,true))continue;
         if(!e.negative&&!statusAvailable({...s,time:Math.min(s.time,e.expiresAt-1e-9)},unit,e)){
@@ -662,6 +789,12 @@
             if(namedStatus({...s,time:at},unit,'inspired')===e)changeMorale(s,unit,1);
             e.nextPulse+=4;
           }continue;
+        }
+        if(e.type==='yehuo'){
+          while(e.nextPulse<=Math.min(s.time,e.expiresAt)+1e-9){const origin=s.armies.find(a=>a.id===e.sourceUnitId&&a.hero==='s_lumeng'),source=origin&&origin.troops>0&&origin.fighting&&origin.fieldTarget&&sameBattle(s,origin,unit)?origin:null;const intelligence=source?Math.max(0,armyCombatStats(s,source).intelligence):e.yehuoIntelligence,multiplier=source&&hasStatus(s,source,'misorder')?1:SKILLS.shenLumeng.markMultiplier;if(unit.troops>0)dealTroopLoss(s,unit,intelligence*SKILLS.shenLumeng.markRatio*multiplier*e.stacks,source??null);e.nextPulse+=SKILLS.shenLumeng.markInterval;}continue;
+        }
+        if(e.type==='huwei'){
+          while(e.nextPulse<=Math.min(s.time,e.expiresAt)+1e-9){const source=s.armies.find(a=>a.id===e.sourceUnitId&&a.hero==='s_zhang');const might=source?Math.max(0,armyCombatStats(s,source).might):e.huweiMight;dealTroopLoss(s,unit,might*SKILLS.shenZhang.markRatio*e.stacks,source??null,{dot:true});e.nextPulse+=SKILLS.shenZhang.markInterval;}continue;
         }
         const interval=1;
         if(!['starvation','poison','burn','lastStand'].includes(e.type))continue;
@@ -709,6 +842,26 @@
       if(e?.castLockedUntil!==undefined&&(e.type!=='misorder'||!Number.isFinite(e.castLockedUntil)||
         e.castLockedUntil<0||e.castLockedUntil>e.expiresAt||e.castLockedUntil>s.time+SKILLS.jiufaZhonghui.primary.lock))return false;
       if(e?.type==='tigerMark'&&!e.equipmentGrant)return false;
+      if(e?.type==='yuanmen'&&(!e.negative||e.sourceHeroId!=='s_lvbu'||typeof e.sourceUnitId!=='string'||e.until!==undefined||!Number.isInteger(e.stacks)||e.stacks<1||e.stacks>8||e.expiresAt>s.time+15))return false;
+      if(e?.type==='huwei'&&(!e.negative||e.sourceHeroId!=='s_zhang'||typeof e.sourceUnitId!=='string'||!/^a[1-9][0-9]*$/.test(e.sourceUnitId)||Number(e.sourceUnitId.slice(1))>=s.nextArmy||s.armies.some(a=>a.id===e.sourceUnitId&&a.hero!=='s_zhang')||e.until!==undefined||!Number.isInteger(e.stacks)||e.stacks<1||e.stacks>SKILLS.shenZhang.markMax||e.expiresAt>s.time+SKILLS.shenZhang.markDuration||e.nextPulse>s.time+SKILLS.shenZhang.markInterval||!Number.isFinite(e.huweiMight)||e.huweiMight<0||e.huweiMight>10000))return false;
+      if(e?.type==='yehuo'&&(!e.negative||e.sourceHeroId!=='s_lumeng'||typeof e.sourceUnitId!=='string'||!/^a[1-9][0-9]*$/.test(e.sourceUnitId)||Number(e.sourceUnitId.slice(1))>=s.nextArmy||s.armies.some(a=>a.id===e.sourceUnitId&&a.hero!=='s_lumeng')||e.until!==undefined||!Number.isInteger(e.stacks)||e.stacks<1||e.stacks>SKILLS.shenLumeng.markMax||e.expiresAt>s.time+SKILLS.shenLumeng.markDuration||e.nextPulse>s.time+SKILLS.shenLumeng.markInterval||!Number.isFinite(e.yehuoIntelligence)||e.yehuoIntelligence<0))return false;
+      if(e?.yehuoIntelligence!==undefined&&e.type!=='yehuo')return false;
+      if(e?.huweiMight!==undefined&&e.type!=='huwei')return false;
+      if(['weiwu','caoSteal'].includes(e?.type)){
+        const source=s.armies.find(a=>a.id===e.sourceUnitId),form=SKILLS.caowei;
+        if(e.sourceHeroId!=='s_cao'||typeof e.sourceUnitId!=='string'||!/^a[1-9][0-9]*$/.test(e.sourceUnitId)||Number(e.sourceUnitId.slice(1))>=s.nextArmy||source&&source.hero!=='s_cao'||e.until!==undefined||e.startsAt!==undefined||e.expiresAt>s.time+(e.type==='weiwu'?form.weiwuDuration:form.stealDuration))return false;
+        if(e.type==='weiwu'&&(e.negative||!Number.isInteger(e.stacks)||e.stacks<1||e.stacks>form.weiwuMax))return false;
+        if(e.type==='caoSteal'&&(!e.negative||![e.stealCommand,e.stealIntelligence].every(n=>Number.isFinite(n)&&n>=0&&n<=10000)))return false;
+      }
+      if((e?.stealCommand!==undefined||e?.stealIntelligence!==undefined)&&e.type!=='caoSteal')return false;
+      if(['sijie','sijieGuard','huace','moushi'].includes(e?.type)){
+        const form=SKILLS.baimen,duration=e.type==='sijie'?form.sijieDuration:e.type==='sijieGuard'?form.sijieGuardDuration:e.type==='huace'?form.huaceDuration:form.moushiDuration;
+        const source=s.armies.find(a=>a.id===e.sourceUnitId);
+        if(e.negative||e.sourceHeroId!=='s_chengong'||typeof e.sourceUnitId!=='string'||!/^a[1-9][0-9]*$/.test(e.sourceUnitId)||Number(e.sourceUnitId.slice(1))>=s.nextArmy||source&&!chengongSource(source)||e.until!==undefined||e.startsAt!==undefined||e.expiresAt>s.time+duration)return false;
+        if(e.type==='sijie'&&(!Number.isFinite(e.sijieTroops)||e.sijieTroops<=0))return false;
+        if(e.type==='moushi'&&(!Number.isInteger(e.stacks)||e.stacks<1||e.stacks>form.moushiMax))return false;
+      }
+      if(e?.sijieTroops!==undefined&&e.type!=='sijie'||e?.nextCooldown!==undefined)return false;
       if(['bladeYang','bladeYin'].includes(e?.type)&&!e.bladeSealGrant)return false;
       let originalExpiry=e?.expiresAt;
       if(e?.hanguangExtensions!==undefined){if(!Array.isArray(e.hanguangExtensions)||!e.hanguangExtensions.length||e.hanguangExtensions.length>128||!['confusion','panic','starvation','weakness','intimidation'].includes(e.type)||e.until!==undefined)return false;let end=null,lastAt=0;for(const h of e.hanguangExtensions){if(!exactKeys(h,['heroId','at','before'])||!knownStatusHero(s,h.heroId)||!Number.isFinite(h.at)||h.at<lastAt||h.at>s.time||!Number.isFinite(h.before)||h.before<=h.at||end!==null&&h.before!==end)return false;if(end===null)originalExpiry=h.before;end=h.before+(h.before-h.at);if(!Number.isFinite(end))return false;lastAt=h.at;}if(end!==e.expiresAt)return false;}
@@ -770,7 +923,7 @@
       if(e?.sourceHeroId!==undefined&&(typeof e.sourceHeroId!=='string'||!knownStatusHero(s,e.sourceHeroId)))return false;
       if(e?.targetId!==undefined&&e.targetId!==null&&(typeof e.targetId!=='string'||!e.targetId.length))return false;
       if(e?.type==='taunt'&&(typeof e.targetId!=='string'||!e.targetId.length))return false;
-      if(e?.stacks!==undefined&&(!Number.isInteger(e.stacks)||e.stacks<0||e.stacks>5))return false;
+      if(e?.stacks!==undefined&&(!Number.isInteger(e.stacks)||e.stacks<0||e.stacks>(e.type==='yuanmen'?8:5)))return false;
       for(const key of ['idle','recovery','stationary','shield','shieldUntil','readyAt','damageUntil'])if(e?.[key]!==undefined&&(!Number.isFinite(e[key])||e[key]<0))return false;
       if(e?.attackCount!==undefined&&(!Number.isSafeInteger(e.attackCount)||e.attackCount<0))return false;
       if(e?.fortified!==undefined&&typeof e.fortified!=='boolean')return false;
@@ -789,6 +942,7 @@
         }
       }
       if(status.negative&&!reflected&&hasStatus(s,unit,'counterScheme')){
+        if(status.type==='yuanmen'||status.type==='caoSteal'||status.type==='huwei'||status.type==='yehuo')return true;
         const target=s.armies.filter(a=>a!==unit&&a.troops>0&&unitHostile(s,unit,a)&&battleTerrain(unit,a,s)).sort((a,b)=>roadSeparation(unit,a)-roadSeparation(unit,b)||a.id.localeCompare(b.id))[0];
         if(target){const reflectedStatus={...status,sourceUnitId:residentEnemyGrant(status)?status.sourceUnitId:unit.id,...(status.type==='taunt'?{targetId:unit.id}:{})};if(status.equipmentGrant){delete reflectedStatus.equipmentGrant;delete reflectedStatus.source;delete reflectedStatus.sourceHeroId;reflectedStatus.id='effect:'+status.type;}applyStatus(s,target,reflectedStatus,true);}
         return true;
@@ -812,6 +966,9 @@
           if(next.castLockedUntil!==undefined)next.castLockedUntil=Math.min(next.castLockedUntil,next.expiresAt);
         }
       }
+      const livePrevious=previous?.expiresAt>s.time?previous:null;
+      if(next.type==='shield'&&next.shield>0&&next.shield>(livePrevious?.shield??0)&&yuanmenBlocks(s,unit))return false;
+      if(next.type==='fortify'&&next.shield>0&&!livePrevious&&yuanmenBlocks(s,unit))next.shield=0;
       // Refresh duration without resetting one-shot shields or cooldowns.
       if(previous&&previous.expiresAt>s.time)for(const key of ['idle','recovery','stationary','shield','shieldUntil','fortified','readyAt','attackCount','stacks','targetId'])if(previous[key]!==undefined&&!(key==='stacks'&&status.type==='bladeShadow'))next[key]=previous[key];
       if(status.type==='momentum'&&previous&&previous.expiresAt>s.time&&previous.damageUntil!==undefined)next.damageUntil=previous.damageUntil;
@@ -825,11 +982,12 @@
       if(status.type==='shield')next.shieldUntil=next.expiresAt;
       if(status.type==='fortify')next.shieldUntil=next.expiresAt;
       unit.statuses=[...(unit.statuses||[]).filter(e=>e.id!==status.id),next];
+      if(next.negative&&!reflected)deps.recordActiveNegative?.(s,unit,next,false);
       if(unit.defense!==undefined)clampCityDurability(s,unit);
       if(status.type==='intimidation'&&unit.morale>90)unit.morale=90;
       return true;
     }
-    return {isArmyVisible, statusEntries, statusNames, residentEndGrant, applyNamedStatus, applyEquipmentModifierGrant, isMountain, namedStatus, isExternalHelp, changeMorale, preparedStrikes, resolvePreparedInjury, combatHit, updateFortify, absorbShield, selfStatus, advanceRecovery, moraleLossRate, combatMoraleLossRate, yellowSiegeFactor, publicSupportBaseRate, publicSupportRate, changePublicSupport, changeNaturalPublicSupport, canAttack, statusTaken, nearbyArmies, sameBattle, deferDamage, advanceDeferredLoss, normalHitPackets, settleHits, rewardBattleDeaths, settleWoundedTransfers, roadPointCity, sameRoadPoint, woundedTransportEffect, planWoundedRoute, createWoundedTransport, transportIntercepted, advanceWoundedTransports, validateWoundedTransports, applyCasualties, expireEquipmentLamp, setCamp, changeArmyCamp, campGrainRate, campSupplyCity, campSupply, consumeCampGrain, advanceRest, healingSpeed, healWounded, validActiveSkill, activeSkillLoss, troopLossHit, dealTroopLoss, advanceStatuses, choiceDefinition, validStatus, roadSeparation, rejectNegativeStatus, applyStatus};
+    return {isArmyVisible, statusEntries, statusNames, residentEndGrant, applyNamedStatus, applyYehuo, yehuoStacks, lumengReact, addWeiwu, stealCaoStats, addSijie, addHuace, addMoushi, applyYuanmenMark, yuanmenStacks, huweiStacks, consumeYuanmen, applyEquipmentModifierGrant, isMountain, namedStatus, isExternalHelp, changeMorale, preparedStrikes, resolvePreparedInjury, combatHit, updateFortify, absorbShield, selfStatus, advanceRecovery, moraleLossRate, combatMoraleLossRate, yellowSiegeFactor, publicSupportBaseRate, publicSupportRate, changePublicSupport, changeNaturalPublicSupport, canAttack, statusTaken, nearbyArmies, sameBattle, deferDamage, advanceDeferredLoss, normalHitPackets, settleHits, rewardBattleDeaths, settleWoundedTransfers, roadPointCity, sameRoadPoint, woundedTransportEffect, planWoundedRoute, createWoundedTransport, transportIntercepted, advanceWoundedTransports, validateWoundedTransports, applyCasualties, expireEquipmentLamp, setCamp, changeArmyCamp, campGrainRate, campSupplyCity, campSupply, consumeCampGrain, advanceRest, healingSpeed, healWounded, validActiveSkill, activeSkillLoss, troopLossHit, dealTroopLoss, advanceStatuses, choiceDefinition, validStatus, roadSeparation, rejectNegativeStatus, applyStatus};
   }
   if(typeof module!=='undefined')module.exports=EngineBattleEvents;
   root.EngineBattleEvents=EngineBattleEvents;
